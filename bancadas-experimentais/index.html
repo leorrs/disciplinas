@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Projeto de Bancadas Experimentais | UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<!-- PWA: instalável no Windows (Edge/Chrome) e Android, com ícone da disciplina -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2026">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script src="assets/js/theme.js"></script>
+<style>
+  /* ===== Hub (observatório acadêmico) ===== */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,4rem); }
+
+  .hub-hero { position:relative; overflow:hidden; padding: 3.6rem clamp(1.2rem,5vw,4rem) 3.2rem;
+    background:
+      radial-gradient(900px 420px at 82% -25%, var(--accent-soft,rgba(111,179,232,.14)), transparent 60%),
+      linear-gradient(160deg, #171729, var(--primary-dark));
+    border-bottom:1px solid var(--border); }
+  .hub-hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: linear-gradient(var(--grid-line) 1px,transparent 1px), linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+    background-size:34px 34px; -webkit-mask-image: linear-gradient(180deg,#000,transparent 72%); mask-image: linear-gradient(180deg,#000,transparent 72%); }
+  .hub-hero .wrap { position:relative; z-index:1; }
+  .hub-hero .tag { display:inline-block; font-family:var(--mono); color: var(--accent-light); font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; padding:.32rem .7rem; border:1px solid var(--accent,#6fb3e8); border-radius:6px; background: var(--accent-soft); }
+  .hub-hero h1 { color:#fff; font-size: clamp(2rem, 4.6vw, 3rem); margin:.6rem 0 .5rem; font-weight:800; letter-spacing:-.02em; }
+  /* selo do laboratório do professor */
+  .hero-leap { display:flex; align-items:center; gap:.8rem; margin:.9rem 0 .2rem; }
+  .hero-leap img { width:clamp(52px,7vw,78px); height:auto; flex:0 0 auto;
+                   filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+  .hero-leap span { font-size:.82rem; line-height:1.45; color:#bdc3d8; }
+  .hero-leap b { color:#fff; letter-spacing:.06em; }
+  .hero-leap i { color: var(--text-dim); font-size:.95em; }
+  .hub-hero .sub { color:#bdc3d8; font-size:1.16rem; max-width:660px; line-height:1.6; }
+  .hero-meta { display:flex; gap:2.4rem; flex-wrap:wrap; margin-top:1.7rem; }
+  .hero-meta .v { font-family:var(--mono); font-size:1.55rem; font-weight:700; color:#fff; line-height:1; }
+  .hero-meta .k { font-size:.7rem; color: var(--text-dim); text-transform:uppercase; letter-spacing:.09em; margin-top:.3rem; }
+
+  /* ===== abertura: a planta em papel azul. A célula de carga gira, e os dez tiros saem juntos do centro (instrumentos.js) ===== */
+  .hub-hero { background:linear-gradient(150deg,#123450,#14283c 52%,var(--primary-dark)); }
+  .hub-hero::after { background-image:linear-gradient(rgba(159,208,245,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(159,208,245,.10) 1px,transparent 1px),linear-gradient(rgba(159,208,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(159,208,245,.05) 1px,transparent 1px); background-size:90px 90px,90px 90px,18px 18px,18px 18px; }
+  .hero-dupla { display:grid; gap:2rem clamp(1.6rem,4vw,3.4rem); align-items:center; }
+  .hero-dupla .sub { color:#d3e2ee; } .hero-dupla .sub b { color:#fff; }
+  .hero-dupla .hero-meta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem 1.2rem; }
+  .hero-dupla .hero-meta .k { color:#b4c9da; text-transform:none; letter-spacing:0; font-size:.86rem; }
+  @media (min-width:980px) { .hero-dupla { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  @media (max-width:480px) { .hero-dupla .hero-meta { grid-template-columns:1fr 1fr; gap:1.2rem 1rem; } }
+  .planta svg { display:block; width:100%; height:auto; max-width:540px; margin:0 auto; }
+  .pl-txt text { fill:#dcefff; font:600 14px var(--mono); } .pl-txt .pl-ambar { fill:#f0cd7c; } .pl-mini text { fill:#b7d9f3; font-size:13px; } .pl-mini .pl-num { fill:#fff; font-size:17px; font-weight:700; }
+  .pl-mesa { max-width:540px; margin:.8rem auto 0; }
+  .pl-mesa label { display:flex; justify-content:space-between; gap:1rem; align-items:baseline; color:#e7f1f9; font-weight:600; }
+  .pl-mesa label b { font-size:1.35rem; color:#fff; white-space:nowrap; }
+  .pl-mesa input { -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:.1rem 0 0; background:none; cursor:pointer; }
+  .pl-mesa input::-webkit-slider-runnable-track { height:8px; border-radius:4px; background:linear-gradient(90deg,#6fb3e8,#e6bd63); }
+  .pl-mesa input::-moz-range-track { height:8px; border-radius:4px; background:linear-gradient(90deg,#6fb3e8,#e6bd63); }
+  .pl-mesa input::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; margin-top:-10px; border-radius:50%; background:#f3f8fc; border:4px solid #14283c; box-shadow:0 0 0 2px #f3f8fc; }
+  .pl-mesa input::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#f3f8fc; border:4px solid #14283c; box-shadow:0 0 0 2px #f3f8fc; }
+  .pl-mesa input:focus-visible { outline:3px solid #9fd0f5; outline-offset:2px; border-radius:8px; }
+  @media (max-width:480px) { .hub-hero h1 { hyphens:manual; -webkit-hyphens:manual; } .pl-txt text { font-size:19px; } .pl-mini text { font-family:var(--font); font-size:16px; letter-spacing:-.01em; } .pl-mini .pl-num { font-family:var(--mono); font-size:22px; letter-spacing:0; } }
+  html[data-gp-tema="contraste-claro"] .hero-dupla .sub b { color:#000; } html[data-gp-tema="contraste-claro"] .hero-dupla .hero-meta .k { color:#333344; }
+  html[data-gp-tema="contraste-claro"] .planta { background:#14283c; border-radius:12px; padding:1.3rem 1.2rem 1rem; }
+  .pl-fala { margin:.2rem 0 0; color:#d3e2ee; font-size:1.05rem; line-height:1.45; min-height:4.4em; }
+
+  .section-eyebrow { font-family:var(--mono); text-transform:uppercase; letter-spacing:.16em; font-size:.7rem; color:var(--accent); margin:2.6rem 0 .2rem; }
+
+  /* A margem do topo era -1.9rem, para o card "montar" na borda de um hero
+     acima dele. Só que aqui ele é o PRIMEIRO filho do .wrap da aba "Aulas":
+     não há nada para sobrepor, e a margem negativa apenas puxava o bloco
+     inteiro 30 px para cima. No desktop isso o metia debaixo da barra de
+     navegação (a aba "Aulas" ficava por cima) e no celular jogava os 30 px de
+     cima para FORA da tela, cortando justamente a linha
+     "Seu progresso: N de 14 aulas concluídas". Medido em 1280, 375 e 390 px. */
+  .progress-wrap { background:var(--card-bg); border:1px solid var(--border); border-radius: var(--radius); padding:1.05rem 1.2rem; box-shadow: var(--shadow); margin:1.2rem 0 2rem; position:relative; z-index:2; }
+  .progress-wrap b { color: var(--ink); }
+  .progress-bar { height:8px; background: var(--bg); border:1px solid var(--border-soft); border-radius:999px; overflow:hidden; margin-top:.6rem; }
+  .progress-bar > i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); box-shadow:0 0 12px var(--accent-soft); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .prog-selos { float:right; font-size:1.05rem; letter-spacing:.15em; }
+  .prog-selos .off { opacity:.25; filter:grayscale(1); }
+  .prog-retomar { margin-top:.55rem; font-size:.85rem; }
+  .prog-retomar a { font-weight:700; }
+
+  .howto { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1.1rem 0 1rem; }
+  .howto .step { background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding:1.1rem 1.15rem; box-shadow: var(--shadow); }
+  .howto .step b { color: var(--ink); }
+  .howto .step .n { display:inline-flex; width:28px;height:28px; background:var(--accent-soft); color:var(--accent-light); border:1px solid var(--accent,#6fb3e8); border-radius:8px; align-items:center; justify-content:center; font-family:var(--mono); font-size:.85rem; font-weight:700; margin-right:.5rem; }
+
+  .aulas-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(330px,1fr)); gap:1.15rem; margin-top:1rem; }
+  .aula-card { position:relative; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden; display:flex; flex-direction:column; transition: box-shadow .18s, transform .18s, border-color .18s; }
+  .aula-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),transparent); opacity:0; transition:opacity .18s; }
+  .aula-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--accent-deep); }
+  .aula-card:hover::before { opacity:1; }
+  .aula-card .top { padding: 1rem 1.1rem .7rem; display:flex; align-items:flex-start; gap:.8rem; }
+  .aula-card .nbox { flex:0 0 auto; width:44px; height:44px; border-radius:11px; background:var(--bg); border:1px solid var(--border); color:var(--accent-light); font-family:var(--mono); font-weight:700; font-size:1.12rem; display:flex; align-items:center; justify-content:center; }
+  .aula-card .tema { font-weight:700; color: var(--ink); line-height:1.28; font-size:1.02rem; }
+  .aula-card .body { padding: 0 1.1rem .2rem; flex:1; }
+  .aula-card .acts { display:flex; gap:.4rem; flex-wrap:wrap; padding: .9rem 1.1rem; }
+  .aula-card .acts .btn { font-size:.8rem; padding:.5rem .6rem; flex:1 1 auto; text-align:center; }
+  .aula-card .done-row { display:flex; align-items:center; gap:.45rem; padding:.65rem 1.1rem; background: var(--bg); font-size:.8rem; color: var(--text-light); border-top:1px solid var(--border-soft); cursor:pointer; }
+  .aula-card .done-row input { accent-color: var(--accent); }
+  .aula-card .quiz-chip { margin-left:auto; color: var(--accent-light); font-family: var(--mono); font-size:.74rem; font-weight:700; }
+
+  .final-block { position:relative; overflow:hidden; background: linear-gradient(135deg, var(--surface-2), var(--primary-dark)); border:1px solid var(--border); border-left:4px solid var(--accent); color:#ededf6; border-radius: var(--radius); padding: 2rem 2.2rem; margin: 2.6rem 0; box-shadow: var(--shadow-md); }
+  .final-block::after { content:""; position:absolute; right:-60px; top:-70px; width:260px; height:260px; background:radial-gradient(circle, var(--accent-soft,rgba(111,179,232,.14)), transparent 70%); pointer-events:none; }
+  .final-block h2 { color:#fff; margin:.6rem 0 .6rem; }
+  .final-block p { color:#c6c6d6; max-width:760px; }
+  .final-block .pill { font-family:var(--mono); background: var(--accent-soft); color:var(--accent-light); border:1px solid var(--accent,#6fb3e8); border-radius:6px; padding:.3rem .7rem; font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* ===== Avaliação (quatro partes de 25) ===== */
+  .aval-intro { color: var(--text-light); max-width: 760px; line-height:1.6; margin:.2rem 0 1rem; }
+  .aval-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:1rem; margin:1rem 0 1.1rem; }
+  .aval-card { position:relative; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-left:4px solid var(--steel); border-radius: var(--radius); padding:1.25rem 1.35rem; box-shadow: var(--shadow); }
+  .aval-card.accent { border-left-color: var(--accent); }
+  .aval-card .aval-pct { font-family:var(--mono); font-size:2.15rem; font-weight:800; color:var(--ink); line-height:1; }
+  .aval-card .aval-tit { font-weight:700; color:var(--ink); margin:.35rem 0 .55rem; font-size:1.06rem; }
+  .aval-card p { color:var(--text-light); font-size:.92rem; line-height:1.55; margin:0; }
+  .aval-bar { display:flex; height:40px; border-radius:9px; overflow:hidden; border:1px solid var(--border); font-family:var(--mono); font-size:.78rem; font-weight:600; }
+  .aval-bar span { display:flex; align-items:center; justify-content:center; color:#cfcfdd; background:var(--surface-2); }
+  .aval-bar span.accent { background:var(--accent-soft); color:var(--accent-light); border-left:1px solid var(--border); }
+  .aval-note { color: var(--text-dim); font-size:.86rem; margin-top:.75rem; }
+
+  .sim-banner { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius: var(--radius); padding:1rem 1.3rem; margin-top:1.3rem; box-shadow: var(--shadow); color: var(--text-light); }
+
+  .site-footer { border-top:1px solid var(--border); color: var(--text-light); padding:2.2rem; text-align:center; margin-top:3rem; font-size:.88rem; }
+  .site-footer .reprod { font-style:italic; color: var(--text-dim); margin-top:.35rem; }
+  /* splash de abertura (1x por sessão; some sozinho ou ao toque) */
+  #mc-splash { position:fixed; inset:0; z-index:10010; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:.4rem; text-align:center; padding:2rem; cursor:pointer;
+    background:radial-gradient(ellipse at 50% 32%, #1d1d33 0%, var(--bg,#12121f) 65%);
+    transition:opacity .55s ease; }
+  html[data-gp-tema="contraste-claro"] #mc-splash { background:#fff; }   /* o texto escuro do tema claro sumia no centro escuro */
+  #mc-splash.out { opacity:0; pointer-events:none; }
+  #mc-splash img { width:86px; height:86px; border-radius:22px; margin-bottom:.8rem;
+    box-shadow:0 10px 36px rgba(111,179,232,.28); }
+  #mc-splash .sp-intro { color:var(--accent-light,#a9d3f5); font-size:.98rem; letter-spacing:.16em; text-transform:uppercase; }
+  #mc-splash .sp-titulo { color:var(--ink,#f5f2e6); font-size:2.05rem; font-weight:700; line-height:1.15; margin:.15rem 0 .7rem; }
+  #mc-splash .sp-prof { color:var(--text,#edeef6); font-size:1.03rem; }
+  #mc-splash .sp-uni { color:var(--text-light,#b8b9cc); font-size:.92rem; }
+  #mc-splash .sp-livre { color:var(--accent,#6fb3e8); font-size:.92rem; margin-top:1.2rem;
+    border:1px solid var(--border,#2c2c48); border-radius:999px; padding:.45rem 1rem;
+    background:var(--accent-soft,rgba(111,179,232,.14)); }
+  /* navegação das 3 telas (Início · Aulas · Projeto) */
+  .hub-nav { position:sticky; top:0; z-index:80; display:flex; justify-content:center; gap:.4rem;
+    background:var(--primary-dark,#0d0d18); border-bottom:1px solid var(--border);
+    padding:.45rem .6rem; }
+  .hub-nav [data-nav] { display:flex; align-items:center; gap:.45rem; background:none; border:none;
+    color:var(--text-light); font:inherit; font-weight:600; font-size:.95rem; padding:.5rem 1.1rem;
+    border-radius:999px; cursor:pointer; }
+  .hub-nav [data-nav] .ic { font-size:1.05rem; }
+  .hub-nav [data-nav]:hover { color:var(--ink); background:var(--primary-light); }
+  .hub-nav [data-nav][aria-current="page"] { color:var(--primary-dark); background:var(--accent); }
+  .hub-nav [data-nav]:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .hub-view { display:none; }
+  .hub-view.active { display:block; }
+  /* backup do progresso: duas caixas (exportar/importar) dentro do mesmo card */
+  code.mail { font-family:var(--mono,'IBM Plex Mono',Consolas,monospace); color:var(--accent-light);
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:6px; padding:.05em .35em;
+    user-select:all; -webkit-user-select:all; }
+  .bk-bloco { border:1px solid var(--border); border-radius:12px; padding:.8rem .9rem; margin:.8rem 0 0; }
+  .bk-bloco > b { color:var(--ink); }
+  .bk-nota { color:var(--text-light); font-size:.9rem; line-height:1.5; margin:.35rem 0 .7rem; }
+  .bk-linha { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.6rem; }
+  .bk-rot { display:block; font-size:.82rem; color:var(--text-light); font-weight:600; margin:.2rem 0 .25rem; }
+  /* 16px é piso, não estética: abaixo disso o iOS dá zoom sozinho ao focar o campo */
+  .bk-area { width:100%; box-sizing:border-box; max-width:100%; font-size:16px; line-height:1.35;
+    font-family:var(--mono,'IBM Plex Mono',Consolas,monospace); color:var(--text);
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:10px; padding:.5rem .6rem; }
+  .bk-msg { font-size:.88rem; line-height:1.45; color:var(--text-light); margin-top:.5rem; min-height:1.2em; }
+  .bk-msg.erro { color:var(--danger,#ef6b5e); font-weight:600; }
+  @media (max-width: 820px) {
+    body { padding-bottom: 76px; }                /* não cobrir conteúdo/rodapé */
+    .gp-cb { bottom: 86px !important; }           /* launcher do chatbot sobe um degrau */
+    .hub-nav { position:fixed; top:auto; bottom:0; left:0; right:0; border-bottom:none;
+      border-top:1px solid var(--border); padding:.3rem .4rem
+        calc(.3rem + env(safe-area-inset-bottom)); }
+    .hub-nav [data-nav] { flex:1; flex-direction:column; gap:.1rem; padding:.4rem .2rem;
+      font-size:.78rem; border-radius:12px; }
+    .hub-nav [data-nav] .ic { font-size:1.25rem; }
+  }
+  .mapa-cel { display:none; list-style:none; margin:0; padding:.2rem 0 .4rem; }
+  .mapa-cel li { position:relative; padding:0 0 1.1rem 1.5rem; border-left:2px solid var(--border); margin-left:.45rem; color:var(--ink-soft); line-height:1.45; }
+  .mapa-cel li::before { content:""; position:absolute; left:-8px; top:.35rem; width:14px; height:14px; border-radius:50%; background:var(--accent); }
+  .mapa-cel li:last-child { border-left-color:transparent; padding-bottom:0; }
+  .mapa-cel b { display:block; color:var(--ink); }
+  @media (max-width:700px) { .mapa-cel { display:block; } .mapa-cel-svg { display:none !important; } }
+  /* celular deitado: a abertura cabe inteira */
+  @media (max-height:520px) {
+    #mc-splash { overflow:auto; }
+    #mc-splash img { width:52px; height:52px; border-radius:14px; margin-bottom:.35rem; }
+    #mc-splash img.sp-leap { width:auto; height:44px; margin:.3rem 0 0; }
+    #mc-splash .sp-titulo { font-size:1.5rem; margin:.1rem 0 .3rem; }
+    #mc-splash .sp-livre { margin-top:.5rem; }
+  }
+</style>
+<script src="./assets/js/config.js"></script>
+</head>
+<body>
+
+<div id="mc-splash" role="presentation">
+  <img src="assets/icons/icon-192.png" alt="">
+  <div class="sp-intro">Pack da disciplina</div>
+  <div class="sp-titulo">Projeto de Bancadas Experimentais</div>
+  <div class="sp-prof">Prof. Leonardo Rosa Ribeiro da Silva, PhD</div>
+  <div class="sp-uni">UFU · Eng. Mecânica, Mecatrônica e Aeronáutica</div>
+  <div class="sp-livre">📖 Distribuição livre e gratuita · só o conhecimento liberta</div>
+</div>
+<script>
+(function () {
+  var sp = document.getElementById("mc-splash");
+  try {
+    if (sessionStorage.getItem("pb_splash_v1")) { sp.parentNode.removeChild(sp); return; }
+    sessionStorage.setItem("pb_splash_v1", "1");
+  } catch (e) {}
+  function out() {
+    if (!sp) return;
+    sp.classList.add("out");
+    setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); sp = null; }, 650);
+  }
+  sp.addEventListener("click", out);
+  setTimeout(out, 2600);
+})();
+</script>
+
+<nav class="hub-nav" aria-label="Telas do curso">
+  <button type="button" data-nav="inicio"><span class="ic">🏠</span><span>Início</span></button>
+  <button type="button" data-nav="aulas"><span class="ic">📚</span><span>Aulas</span></button>
+  <button type="button" data-nav="projeto"><span class="ic">🛠️</span><span>Desafio</span></button>
+</nav>
+
+<div class="hub-view" data-view="inicio">
+<header class="hub-hero">
+  <div class="wrap hero-dupla">
+    <div>
+      <div class="hero-leap">
+        <img src="assets/img/leap/leap_cor.png" alt="LEAP, Laboratório de Engenharia Pura e Aplicada">
+        <span><b>LEAP</b>, Laboratório de Engenharia Pura e Aplicada<br><i>campus Glória, Universidade Federal de Uberlândia</i></span>
+      </div>
+      <h1>Projeto de Bancadas Experimentais</h1>
+      <p class="sub">Uma bancada pode repetir o mesmo número dez vezes e estar errada nas dez. Em 14 aulas você aprende a <b>projetar a máquina que responde à pergunta certa, e a desconfiar dela</b>. Estude no seu ritmo e use o que aprendeu no desafio da sua equipe.</p>
+      <div class="hero-meta">
+        <div><div class="v">14</div><div class="k">aulas em telas</div></div>
+        <div><div class="v">13</div><div class="k">capítulos do jogo</div></div>
+        <div><div class="v">100</div><div class="k">pontos, quatro partes</div></div>
+        <div><div class="v">4</div><div class="k">equipes, uma decisão</div></div>
+      </div>
+    </div>
+    <div class="planta" id="planta">
+      <svg viewBox="0 0 460 344" role="img" aria-label="Desenho de um pino sobre uma pista, com a célula de carga presa ao pino, e um alvo com dez tiros: quando a célula gira, os tiros continuam juntos e saem do centro">
+        <g fill="none" stroke="#9fd0f5" stroke-width="1.6">
+          <path d="M14 14H446V330H14Z" opacity=".55"/><path d="M262 276V330M262 276H446M262 299H446M354 276V330" opacity=".55"/>
+          <path d="M20 214H244V236H20Z" fill="#17364f"/><path d="M20 236l14 14M48 236l14 14M76 236l14 14M104 236l14 14M132 236l14 14M160 236l14 14M188 236l14 14M216 236l14 14" opacity=".7"/>
+          <path d="M92 214V150H120V214" fill="#1d4463"/><path d="M80 118H132V150H80Z" fill="#17364f"/>
+          <path d="M244 96V176M244 96l12 -10M244 112l12 -10M244 128l12 -10M244 144l12 -10M244 160l12 -10M244 176l12 -10" opacity=".8"/>
+        </g>
+        <g id="pl-celula"><path d="M132 134H166M206 134H244" stroke="#e6bd63" stroke-width="5" fill="none"/><rect x="166" y="118" width="40" height="32" rx="5" fill="#2a2415" stroke="#e6bd63" stroke-width="2.4"/><path d="M174 142l8 -16 8 16 8 -16" stroke="#e6bd63" stroke-width="2" fill="none"/></g>
+        <path d="M132 134H252" stroke="#9fd0f5" stroke-width="1.2" stroke-dasharray="7 4 2 4"/>
+        <g stroke="#dcefff" stroke-width="2.6" fill="none"><path d="M106 48V104M98 92l8 14 8 -14"/><path d="M40 264H110M98 257l14 7 -14 7"/></g>
+        <g class="pl-txt"><text x="116" y="66">carga N</text><text x="120" y="269">a pista anda</text><text x="150" y="108" id="pl-ang" class="pl-ambar">célula</text></g>
+        <g fill="none" stroke="#9fd0f5"><circle cx="354" cy="142" r="84" opacity=".45"/><circle cx="354" cy="142" r="63" opacity=".55"/><circle cx="354" cy="142" r="42" opacity=".7"/><circle cx="354" cy="142" r="21"/><path d="M354 50V234M262 142H446" opacity=".45" stroke-dasharray="7 4 2 4"/></g>
+        <g id="pl-tiros"></g>
+        <g class="pl-txt pl-mini"><text x="270" y="292">verdadeiro</text><text x="362" y="292">publicado</text><text x="270" y="320" class="pl-num">0,200</text><text x="362" y="320" class="pl-num" id="pl-mu">0,200</text></g>
+      </svg>
+      <div class="pl-mesa">
+        <label for="pl-giro">Entorte a célula de carga <b id="pl-graus">0°</b></label>
+        <input type="range" id="pl-giro" min="0" max="5" step="0.1" value="2">
+        <p class="pl-fala" id="pl-fala" aria-live="polite">Dez corridas quase iguais. Falta saber se estão certas.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="section-eyebrow">comece aqui</p>
+  <h2>Como usar este pack</h2>
+  <div class="howto">
+    <div class="step"><span class="n">1</span><b>Estude e conclua a aula</b>: ouça a narração <b>até o fim, sem pular</b>, e acerte <b>100% no autoteste</b>. Só assim a aula é marcada como concluída. Depois, feche o <b>capítulo do jogo</b>, que abre a aula seguinte. As 14 aulas dão um certificado e os 13 capítulos dão outro: 25 pontos cada.</div>
+    <div class="step"><span class="n">2</span><b>Faça a lista</b> (20 questões) no Microsoft Forms da sua turma. São 14, todas obrigatórias, e a média dos acertos vale 25 pontos.</div>
+    <div class="step"><span class="n">3</span><b>Projete com a sua equipe.</b> Nas quatro primeiras semanas, o professor conduz as aulas presenciais e apresenta o problema. Da quinta em diante, a equipe toca o projeto e marca horário para orientação e correção. Veja <a href="trabalho-final/roteiros-encontros.html">o semestre, semana a semana</a>.</div>
+    <div class="step"><span class="n">4</span><b>Defenda a bancada na final</b>, na semana 16: 12 minutos de apresentação, perguntas do professor e de uma equipe rival. O desafio vale os últimos 25 pontos.</div>
+  </div>
+
+  <p class="section-eyebrow">regras do pack · leia antes de começar</p>
+  <h2>Identificação, conclusão e certificados</h2>
+  <p class="aval-intro">Este pack registra o seu progresso e emite dois certificados: o das aulas e o do jogo. Entenda as regras, porque elas valem nota.</p>
+  <div class="aval-card accent" style="margin:1rem 0 .5rem">
+    <div class="aval-tit">1 · Identifique-se (uma vez, logo no início)</div>
+    <p>Na primeira tela, informe <b>nome completo</b>, <b>matrícula</b> e <b>turma</b> (Graduação ou Pós-graduação) e confirme na tela de conferência. <b>Confira com muita atenção:</b> dados errados podem causar <b>perda de pontuação</b>: os certificados e os links do Forms ficam vinculados a eles. Seus dados aparecem como <b>marca d'água</b> nas páginas que valem nota: o portal, as aulas, o banco, o simulado e os certificados. <b>Trocar o nome ou a matrícula apaga todo o seu progresso</b>. Cada aluno usa a sua própria identificação.</p>
+  </div>
+  <div class="aval-card" style="margin:.5rem 0">
+    <div class="aval-tit">2 · Conclua cada aula de verdade</div>
+    <p>Uma aula só é marcada como concluída quando você cumpre as <b>duas etapas</b>: <b>(a)</b> ouvir a narração <b>até o fim, sem pular</b> (o botão de avançar não passa do trecho atual); e <b>(b)</b> acertar <b>100% no autoteste</b> (pode refazer quantas vezes quiser). Aí o botão <i>Concluir aula</i> libera. As aulas <b>abrem em sequência</b>: a próxima destrava quando você conclui a anterior e fecha o capítulo dela no Chrono Bancada.</p>
+  </div>
+  <div class="aval-card" style="margin:.5rem 0">
+    <div class="aval-tit">3 · Responda no Forms da sua turma</div>
+    <p>Ao fim de cada aula, o link da lista já aponta para o <b>questionário certo</b> (Graduação ou Pós), conforme a turma que você escolheu na identificação. A média dos acertos vale 25 pontos, e lista sem resposta conta zero.</p>
+  </div>
+  <div class="aval-card accent" style="margin:.5rem 0 .2rem">
+    <div class="aval-tit">4 · Gere e envie os dois certificados</div>
+    <p>As <b>14 aulas concluídas</b> liberam o <b>certificado das aulas</b>. Os <b>13 capítulos do Chrono Bancada</b> liberam o <b>certificado do jogo</b>. Um não depende do outro. Em cada um, confira os dados, marque a <b>declaração de honestidade</b>, tire um <b>print</b> (a marca d'água com seu nome cobre a tela) e <b>envie por e-mail para <code class="mail">leorrs@ufu.br</code></b>, com o print anexado. O assunto já vem pronto na página dos certificados, com o seu nome e a sua matrícula, e lá também há botões para copiar o endereço e o assunto. Cada certificado completo vale 25 pontos.</p>
+  </div>
+
+  <p class="section-eyebrow">avaliação</p>
+  <h2>Como você será avaliado</h2>
+  <p class="aval-intro">Sua nota final soma <b>100 pontos em quatro partes iguais</b>: o certificado das aulas, o certificado do jogo, as listas no Forms e o desafio, com o pitch na final. Não há prova.</p>
+  <div class="aval-grid">
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Certificado das aulas</div>
+      <p>As 14 aulas <b>concluídas de verdade</b>: áudio ouvido até o fim (sem pular) e <b>100% no autoteste</b>. Gere o <a href="comprovante.html">certificado</a> e envie por e-mail para <code class="mail">leorrs@ufu.br</code>.</p>
+    </div>
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Certificado do jogo</div>
+      <p>Os <b>13 capítulos</b> do Chrono Bancada concluídos, das aulas 01 a 13. O <a href="comprovante.html">certificado</a> sai na mesma página e vai em outro e-mail.</p>
+    </div>
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Listas completas</div>
+      <p>Média dos acertos nas <b>14 listas de 20 questões</b> no Microsoft Forms da sua turma, uma por aula. Faça todas: lista sem resposta conta zero. Cada uma fica aberta por 14 dias.</p>
+    </div>
+    <div class="aval-card accent">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Desafio e pitch final</div>
+      <p><b>15 pontos da equipe</b>, pela rubrica da final, e <b>10 individuais</b>: 5 pelo seu Construtor do Projeto, com 14 fichas, e 5 pela avaliação dos colegas.</p>
+    </div>
+  </div>
+  <div class="aval-bar" aria-hidden="true">
+    <span style="flex:1 1 25%">Aulas · 25</span>
+    <span style="flex:1 1 25%;border-left:1px solid var(--border)">Jogo · 25</span>
+    <span style="flex:1 1 25%;border-left:1px solid var(--border)">Listas · 25</span>
+    <span class="accent" style="flex:1 1 25%">Pitch · 25</span>
+  </div>
+  <p class="aval-note">A presença na final, na semana 16, é obrigatória. Quem falta com justificativa apresenta o projeto em outra data; sem justificativa, fica com zero nos 15 pontos da rubrica. A rubrica completa está na tela 🛠️ Desafio. Quem ficar abaixo de 60 pontos, com pelo menos 75% de presença, faz uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Ela vale 100 pontos e entra em média com a nota do semestre. Na pós-graduação, vale o que está no plano de ensino. Cada certificado só vale os 25 pontos quando está completo. Se um problema de saúde, de acessibilidade ou de aparelho impedir você, avise o professor antes do último encontro: há novo prazo ou atividade equivalente.</p>
+
+  <p class="section-eyebrow">preferências</p>
+  <h2>Tema do app</h2>
+  <div class="aval-card" id="tema-card">
+    <p style="margin:0 0 .6rem">Escolha como o pack aparece <b>em todas as páginas</b> (fica salvo neste aparelho):</p>
+    <label style="display:block;margin:.25rem 0"><input type="radio" name="gp-tema" value="escuro"> ⚙️ Aço &amp; Grafite (padrão)</label>
+    <label style="display:block;margin:.25rem 0"><input type="radio" name="gp-tema" value="contraste-claro"> ☀️ Alto contraste (claro)</label>
+    <label style="display:block;margin:.25rem 0"><input type="radio" name="gp-tema" value="contraste-escuro"> 🌑 Alto contraste (escuro)</label>
+  </div>
+
+  <p class="section-eyebrow">backup</p>
+  <h2>Levar o seu progresso para outro aparelho</h2>
+  <div class="aval-card" id="backup-card">
+    <p style="margin:0 0 .2rem">O seu progresso (aulas concluídas, áudio ouvido, autotestes, simulado, banco, caderno e jogo)
+    fica salvo <b>neste navegador, neste aparelho</b>. Trocar de celular ou de navegador, limpar os
+    dados do navegador ou passar semanas sem abrir podem apagar tudo, e <b>o professor não tem como restaurar</b>.
+    Exporte de vez em quando e guarde o arquivo em lugar seguro.</p>
+
+    <div class="bk-bloco">
+      <b>1 · Exportar</b>
+      <p class="bk-nota">Guarde onde quiser: mande num e-mail para você mesmo, jogue na nuvem ou num pen drive.
+      Se o download não funcionar no seu aparelho, o <b>texto vale como backup
+      do mesmo jeito</b>, é o mesmo conteúdo.</p>
+      <div class="bk-linha">
+        <button class="btn btn-accent" type="button" id="bk-baixar">⬇️ Baixar arquivo</button>
+        <button class="btn btn-ghost" type="button" id="bk-copiar">📋 Copiar texto</button>
+      </div>
+      <label class="bk-rot" for="bk-saida">Texto do backup (pode selecionar e copiar à mão)</label>
+      <textarea id="bk-saida" class="bk-area" rows="4" readonly spellcheck="false"></textarea>
+      <div class="bk-msg" id="bk-msg-exp" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="bk-bloco">
+      <b>2 · Importar</b>
+      <p class="bk-nota">Só entra backup <b>seu</b>: se o nome e a matrícula do arquivo não baterem com a sua
+      identificação neste aparelho, o pack recusa e não altera nada. Importar <b>substitui</b> o progresso daqui,
+      então o pack pede confirmação antes.</p>
+      <div class="bk-linha">
+        <button class="btn btn-ghost" type="button" id="bk-arquivo">📂 Escolher arquivo…</button>
+        <button class="btn btn-accent" type="button" id="bk-importar">♻️ Importar</button>
+      </div>
+      <input type="file" id="bk-file" accept=".json,application/json,text/plain" style="display:none" tabindex="-1" aria-hidden="true">
+      <label class="bk-rot" for="bk-entrada">Cole aqui o texto do backup</label>
+      <textarea id="bk-entrada" class="bk-area" rows="4" spellcheck="false" placeholder="{&quot;pack&quot;:&quot;projeto-de-bancadas&quot;,…}"></textarea>
+      <div class="bk-msg" id="bk-msg-imp" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="hub-view" data-view="aulas">
+<div class="wrap">
+  <div class="progress-wrap">
+    <b>Seu progresso:</b> <span id="prog-txt">0 de 14 aulas concluídas</span>
+    <span id="prog-selos" class="prog-selos"></span>
+    <div class="progress-bar"><i id="prog-bar"></i></div>
+    <div id="prog-retomar" class="prog-retomar"></div>
+  </div>
+
+  <p class="section-eyebrow">conteúdo · 14 módulos</p>
+  <h2>As 14 aulas</h2>
+  <div class="sim-banner" style="border-left-color:var(--accent); margin-bottom:1rem">
+    <span>🧭 <b style="color:var(--ink)">Primeira vez aqui?</b> A <b>Aula 00</b> explica o contrato do curso: teoria no app, quatro aulas presenciais, um projeto em equipe, e o que a ciência da aprendizagem diz sobre isso. Não vale nota e não tranca nada, mas alinha o jogo.</span>
+    <a class="btn btn-accent" href="aulas/aula00.html">🧭 Aula 00 · Como este curso funciona</a>
+  </div>
+  <div class="sim-banner" style="border-left-color:#6fb3e8; margin-bottom:1rem">
+    <img src="assets/img/leap/leap_cor.png" alt="LEAP, Laboratório de Engenharia Pura e Aplicada" style="width:clamp(56px,9vw,86px);height:auto;flex:0 0 auto;align-self:center">
+    <span style="flex:1 1 17rem;min-width:0">🎮 <b style="color:var(--ink)">Chrono Bancada</b> faz parte do curso. São um prólogo e 13 capítulos, das máquinas de Wöhler, em 1860, à sua própria bancada. Cada aula para na véspera da decisão, e o capítulo é onde você convence quem decide a validar o que mediu. Fechar o capítulo abre a aula seguinte, e os 13 dão o certificado do jogo.</span>
+    <a class="btn btn-accent" href="jogo.html">🎮 Jogar Chrono Bancada</a>
+  </div>
+  <div class="aulas-grid" id="aulas-grid"></div>
+  <div class="sim-banner">
+    <span><b style="color:var(--ink)">Estude do seu jeito:</b> meça o ponto de partida, treine com o banco oficial e revise rápido antes das listas e da defesa.</span>
+    <span style="display:flex; gap:.6rem; flex-wrap:wrap">
+      <a class="btn btn-ghost" href="diagnostico.html">📊 Pré-teste</a>
+      <a class="btn btn-accent" href="simulado.html">🎲 Simulado</a>
+      <a class="btn btn-ghost" id="hub-forms-sim" href="simulado.html#forms-final" title="Revisão final registrada no Forms da sua turma. Não vale nota.">📝 Simulado final no Forms</a>
+      <a class="btn btn-ghost" href="banco.html">📚 Banco por aula</a>
+      <a class="btn btn-ghost" href="flashcards.html">🗂️ Flashcards</a>
+      <a class="btn btn-ghost" href="glossario.html">📖 Glossário</a>
+      <a class="btn btn-ghost" href="revisao.html">📝 Revisão</a>
+      <a class="btn btn-ghost" href="trabalho-final/meu-projeto.html">🛠️ Construtor do Projeto</a>
+    </span>
+  </div>
+  <div id="comprovante-block" style="margin-top:1.1rem"></div>
+  <div class="go-deeper">🎧 O áudio completo de cada aula (podcast) está no bloco Materiais da própria aula.</div>
+</div>
+</div>
+
+<div class="hub-view" data-view="projeto">
+<div class="wrap">
+  <p class="section-eyebrow">o arco do curso</p>
+  <h2>De onde você sai e aonde chega</h2>
+  <div class="aval-card" style="border-left-color: var(--accent); margin:1rem 0 1.4rem">
+    <svg class="mapa-cel-svg" viewBox="0 0 980 300" width="100%" role="img" aria-label="Os três arcos do curso (pergunta, tipos e requisitos; tribologia no projeto; estrutura, acionamento, instrumentação, incerteza, segurança e comissionamento) convergindo para o projeto de bancada" font-family="'IBM Plex Sans',sans-serif">
+      <defs><marker id="mseta" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8b97a6"/></marker></defs>
+      <g>
+        <!-- Tinta FIXA (as caixas têm fill="#1b2026" literal, o diagrama é escuro
+             nos três temas): o prata da disciplina de origem virou o azul-aço
+             daqui em hex, não em var(). Sobre fundo que não muda com o tema,
+             var(--ink) daria preto no alto contraste claro, 1,28:1 medido. -->
+        <!-- Arco 1 -->
+        <rect x="24" y="32" width="286" height="98" rx="12" fill="#1b2026" stroke="#6fb3e8" stroke-width="1.3"/>
+        <text x="167" y="58" text-anchor="middle" fill="#f3f5f8" font-size="13" font-weight="700">Arco 1 · Aulas 1–3</text>
+        <text x="167" y="80" text-anchor="middle" fill="#b8b9cc" font-size="12.5">pergunta, tipos de bancada</text>
+        <text x="167" y="97" text-anchor="middle" fill="#b8b9cc" font-size="12.5">e requisitos</text>
+        <text x="167" y="116" text-anchor="middle" fill="#8b8ca3" font-size="12">Wöhler · Wright · VAMAS</text>
+        <!-- Arco 2 -->
+        <rect x="347" y="32" width="286" height="98" rx="12" fill="#1b2026" stroke="#6fb3e8" stroke-width="1.3"/>
+        <text x="490" y="58" text-anchor="middle" fill="#f3f5f8" font-size="13" font-weight="700">Arco 2 · Aulas 4–6</text>
+        <text x="490" y="80" text-anchor="middle" fill="#b8b9cc" font-size="12.5">tribologia no projeto</text>
+        <text x="490" y="97" text-anchor="middle" fill="#b8b9cc" font-size="12.5">(contato, lubrificação, tribômetros)</text>
+        <text x="490" y="116" text-anchor="middle" fill="#8b8ca3" font-size="12">Bowden e Tabor · Stribeck · FZG</text>
+        <!-- Arco 3 -->
+        <rect x="670" y="32" width="286" height="98" rx="12" fill="#1b2026" stroke="#6fb3e8" stroke-width="1.3"/>
+        <text x="813" y="58" text-anchor="middle" fill="#f3f5f8" font-size="13" font-weight="700">Arco 3 · Aulas 7–14</text>
+        <text x="813" y="80" text-anchor="middle" fill="#b8b9cc" font-size="12.5">estrutura, acionamento, instrumentação,</text>
+        <text x="813" y="97" text-anchor="middle" fill="#b8b9cc" font-size="12.5">incerteza, segurança e comissionamento</text>
+        <text x="813" y="116" text-anchor="middle" fill="#8b8ca3" font-size="12">LIGO · Froude · Kistler · Hubble</text>
+        <!-- setas entre arcos -->
+        <line x1="312" y1="81" x2="345" y2="81" stroke="#8b97a6" stroke-width="1.8" marker-end="url(#mseta)"/>
+        <line x1="635" y1="81" x2="668" y2="81" stroke="#8b97a6" stroke-width="1.8" marker-end="url(#mseta)"/>
+        <!-- convergência -> projeto -->
+        <path d="M 167 130 C 167 178 380 184 468 200" fill="none" stroke="#8b97a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <path d="M 490 130 L 490 199" fill="none" stroke="#8b97a6" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mseta)"/>
+        <path d="M 813 130 C 813 178 600 184 512 200" fill="none" stroke="#8b97a6" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <!-- a final -->
+        <rect x="270" y="202" width="440" height="66" rx="13" fill="#6fb3e8"/>
+        <text x="490" y="228" text-anchor="middle" fill="#141022" font-size="16" font-weight="800">🛠️ A FINAL</text>
+        <text x="490" y="248" text-anchor="middle" fill="#141022" font-size="12.5">quatro equipes, a mesma pergunta, uma bancada para defender</text>
+        <text x="490" y="263" text-anchor="middle" fill="#141022" font-size="12">semana 16, 12 minutos por equipe; o desafio todo vale 25 pontos</text>
+      </g>
+    </svg>
+    <ol class="mapa-cel"><li><b>Arco 1 · Aulas 1–3</b>pergunta, tipos de bancada e requisitos. Wöhler · Wright · VAMAS</li><li><b>Arco 2 · Aulas 4–6</b>tribologia no projeto (contato, lubrificação, tribômetros). Bowden e Tabor · Stribeck · FZG</li><li><b>Arco 3 · Aulas 7–14</b>estrutura, acionamento, instrumentação, incerteza, segurança e comissionamento. LIGO · Froude · Kistler · Hubble</li><li><b>🛠️ A FINAL</b>quatro equipes, a mesma pergunta, uma bancada para defender. Semana 16, 12 minutos por equipe. O desafio inteiro vale 25 pontos</li></ol>
+  </div>
+
+  <div class="final-block">
+    <span class="pill">Quatro equipes, um problema</span>
+    <h2>O desafio do semestre</h2>
+    <p>Na aula 1, a turma recebe um resultado de bancada, o dossiê e as lacunas. As quatro equipes respondem à <b>mesma pergunta</b>: esse número sustenta a decisão? Se não sustenta, que bancada sustentaria? O professor conduz as quatro primeiras semanas. Depois, <b>a equipe conduz</b> e usa os encontros para orientação e correção.</p>
+    <p>No caminho há duas entregas de uma página: o <b>pedido de ensaio</b>, na semana 7, e a <b>decisão preliminar</b>, na semana 12. Na <b>final</b>, cada equipe defende o projeto por 12 minutos. Cada aula do aplicativo rende uma das 14 fichas do seu <a href="trabalho-final/meu-projeto.html" style="color:inherit;text-decoration:underline;text-underline-offset:.18em">Construtor do Projeto</a>, que é individual e vira memorial.</p>
+    <p style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.7rem"><a class="btn btn-accent" href="trabalho-final/briefing.html">📋 Entregas, final e rubrica</a><a class="btn btn-ghost" href="trabalho-final/roteiros-encontros.html">🗓 O semestre, semana a semana</a><a class="btn btn-ghost" href="trabalho-final/meu-projeto.html">🛠️ Construtor do Projeto</a></p>
+  </div>
+</div>
+</div>
+
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+
+<script src="assets/js/instrumentos.js"></script>
+<script>
+/* A planta da abertura: a célula gira θ e passa a ler μ' = μ·cos θ + sen θ. O giro do desenho está ampliado quatro vezes; o alvo
+   tem um anel a cada 12 % de erro. Os dez tiros são sempre os mesmos: a dispersão não muda, a média sai do lugar. */
+(function () {
+  var giro = document.getElementById("pl-giro"); if (!giro || !window.PBInstr) return;
+  var NS = "http://www.w3.org/2000/svg", alvo = document.getElementById("pl-tiros"), cel = document.getElementById("pl-celula"), tiros = [];
+  var D = [[-5, 2], [3, -6], [6, 3], [-2, -4], [1, 6], [-7, -3], [5, -2], [-4, 7], [0, 0], [8, 6]];
+  D.forEach(function () { var c = document.createElementNS(NS, "circle"); c.setAttribute("r", 4.2); c.setAttribute("fill", "#ef6b5e"); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", ".9"); alvo.appendChild(c); tiros.push(c); });
+  function n(v, c) { return v.toFixed(c).replace(".", ","); }
+  function desenha(g) {
+    var r = PBInstr.celula(g, .2, 10), d = r.erro_pct * 1.75;
+    tiros.forEach(function (c, i) { c.setAttribute("cx", (354 + d * .82 + D[i][0]).toFixed(1)); c.setAttribute("cy", (142 - d * .57 + D[i][1]).toFixed(1)); });
+    cel.setAttribute("transform", "rotate(" + (-4 * g).toFixed(1) + " 132 134)");
+    document.getElementById("pl-graus").textContent = n(g, 1) + "°"; document.getElementById("pl-mu").textContent = n(r.mu_lido, 3);
+    return r;
+  }
+  function diz(g, r) {
+    var p = Math.round(r.erro_pct);
+    document.getElementById("pl-fala").textContent = g < .05 ? "Com a célula alinhada, os dez tiros caem no centro: o número publicado é o verdadeiro."
+      : "Com " + n(g, 1) + "° de giro, a célula soma parte da carga ao atrito. As dez corridas continuam concordando entre si, e todas erram " + (p < 1 ? "menos de 1" : p) + " %" + (p >= 15 ? ". Repetir mais vezes não mostraria isso." : ".");
+    giro.setAttribute("aria-valuetext", n(g, 1) + " graus, erro de " + p + " por cento");
+  }
+  giro.addEventListener("input", function () { t0 = null; diz(+giro.value, desenha(+giro.value)); });
+  var t0 = 0, fim = +giro.value, calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calmo) { diz(fim, desenha(fim)); return; }
+  desenha(0);
+  requestAnimationFrame(function quadro(t) {
+    if (t0 === null) return; if (!t0) t0 = t + 700;
+    var f = Math.max(0, Math.min(1, (t - t0) / 1800)); f = f * f * (3 - 2 * f); var r = desenha(fim * f);
+    if (f < 1) requestAnimationFrame(quadro); else diz(fim, r);
+  });
+})();
+</script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/aluno.js"></script>
+<script>
+/* ====== Grade das aulas (temas e instrumentos) ======
+   Os links do Forms vêm de assets/js/config.js (preencha lá, uma vez só). */
+var AULAS = [
+  { n:1,  pronta:true,  tema:"A bancada como instrumento da pergunta científica", tool:"Wöhler · viés × ruído" },
+  { n:2,  pronta:true,  tema:"Tipos de bancadas, semelhança, escala e ensaio acelerado", tool:"Wright · Reynolds e Froude" },
+  { n:3,  pronta:true,  tema:"Da pergunta aos requisitos",                        tool:"ASTM G99 · VAMAS · DoE" },
+  { n:4,  pronta:true, tema:"Tribologia I: contato, atrito e desgaste",          tool:"Bowden e Tabor · Hertz · Archard" },
+  { n:5,  pronta:true, tema:"Tribologia II: lubrificação, mancais e vedações",   tool:"Stribeck · EHL · L10" },
+  { n:6,  pronta:true, tema:"Bancadas tribológicas: os tribômetros",             tool:"FZG · pirâmide de ensaios" },
+  { n:7,  pronta:true, tema:"Estrutura, rigidez e dinâmica",                     tool:"LIGO · laço de força · isolamento" },
+  { n:8,  pronta:true, tema:"Acionamento, aplicação de carga e controle",        tool:"Froude · motores · PID" },
+  { n:9,  pronta:true, tema:"Instrumentação I, sensores e cadeia de medição",    tool:"Kistler · Wheatstone" },
+  { n:10, pronta:true, tema:"Instrumentação II, aquisição, ruído e software",    tool:"OPERA · Nyquist · aterramento" },
+  { n:11, pronta:true, tema:"Calibração, incerteza, validação e comissionamento", tool:"Hubble · GUM" },
+  { n:12, pronta:true, tema:"Segurança, NR-12 e apreciação de risco",            tool:"ISO 12100 · intertravamentos" },
+  /* Era "HardwareX · comissionamento", e o HardwareX aqui prometia o que a
+     busca da fase 1 não achou: nenhum tribômetro de código aberto publicado
+     naquela revista (~15 buscas no Crossref restritas a ela, mais busca ampla
+     e na web; está registrado em artigos-por-aula.md). Ela é destino possível
+     de publicação, não fonte de exemplo existente. O tribômetro de código
+     aberto da aula 13 saiu na Tribology International. Mesma correção já feita
+     no mapa do curso da aula 01. */
+  { n:13, pronta:true, tema:"Do projeto ao laboratório",                         tool:"Tribômetro de código aberto · publicação" },
+  { n:14, pronta:true, tema:"Documentação, manutenção e reprodutibilidade", tool:"Dossiê as-built · manutenção · dados FAIR" }
+];
+/* links do Forms vêm de assets/js/config.js, escolhidos pela turma do aluno */
+function formsHref(n){ return (window.GP_CONFIG && GP_CONFIG.formsLink(n)) || ""; }
+
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function done(n){ return GPProgress.isComplete(n); }
+function quizFull(n){
+  var v = null; try { v = localStorage.getItem("pb_quiz_a" + n); } catch(e) {}
+  if (!v) return false;
+  var p = v.split("/");
+  return p.length === 2 && p[0] === p[1] && +p[1] > 0;
+}
+function audioFull(n){ try { return localStorage.getItem("pb_audio_done_a" + n) === "1"; } catch(e) { return false; } }
+
+var grid = document.getElementById("aulas-grid");
+AULAS.forEach(function(a){
+  var formsLink = formsHref(a.n) || "#";
+  var aulaLink  = "aulas/aula" + pad(a.n) + ".html";
+  /* o link do Forms falta por DUAS razões diferentes, e antes as duas diziam
+     "identifique-se": ou o aluno não escolheu a turma, e a culpa é dele, ou o
+     professor ainda não criou o questionário e pôs o ID no config.js, e a culpa
+     não é dele. O aluno já identificado lia uma instrução que já tinha cumprido. */
+  var jaTemTurma = !!(window.GP_CONFIG && GP_CONFIG.discKey());
+  var disF = formsHref(a.n) ? "" : (jaTemTurma
+    ? "title='O questionário desta aula ainda não foi publicado pelo professor; a aula e o autoteste funcionam sem ele'"
+    : "title='Identifique-se (graduação/pós) para liberar o link do Forms'");
+  var el = document.createElement("div");
+  el.className = "aula-card";
+  el.id = "card-" + a.n;
+  /* aula ainda em construção: card sem botões e sem a linha de conclusão */
+  var acts = a.pronta
+    ? '<a class="btn open-link" href="'+aulaLink+'">📖 Abrir aula</a>'+
+      '<a class="btn btn-accent lista-link" '+disF+' href="'+formsLink+'" target="_blank">📝 Lista</a>'
+    : '<span class="btn" style="opacity:.55;pointer-events:none" title="Esta aula ainda está sendo escrita">🚧 Em construção</span>';
+  var done = a.pronta
+    ? '<label class="done-row"><input type="checkbox" data-aula="'+a.n+'"> Marcar aula como concluída'+
+      '<span class="quiz-chip" data-quiz="'+a.n+'"></span></label>'
+    : '';
+  el.innerHTML =
+    '<div class="top"><div class="nbox">'+pad(a.n)+'</div>'+
+      '<div><div class="tema">'+a.tema+'</div>'+
+      '<div style="margin-top:.4rem"><span class="tool-tag">🔬 '+a.tool+'</span></div></div></div>'+
+    '<div class="acts">'+acts+'</div>'+ done;
+  grid.appendChild(el);
+});
+
+/* trava de sequência: aula N só abre após a N-1 concluída e o capítulo N-1 do jogo (corrente de liberação) */
+function capFeito(n){ return !!(window.MCAluno && MCAluno.capDone && MCAluno.capDone(n)); }
+function applyLocks(){
+  AULAS.forEach(function(a){
+    var card = document.getElementById("card-"+a.n); if(!card) return;
+    /* a 01 é livre (e o prólogo também); da 02 em diante, a aula N exige a N-1 e o capítulo N-1; quem já concluiu a aula N segue livre */
+    var prev = a.n-1;
+    var faltaAula = prev>0 && !done(prev), faltaCap = prev>0 && !capFeito(prev);
+    var locked = !done(a.n) && (faltaAula || faltaCap);
+    var open = card.querySelector(".open-link"), lista = card.querySelector(".lista-link"), nbox = card.querySelector(".nbox");
+    if (!open || !lista) return;      /* card em construção não tem botão para travar */
+    if(locked){
+      open.style.pointerEvents="none"; open.style.opacity=".5"; open.textContent="🔒 Bloqueada";
+      open.title = faltaAula ? "Conclua a Aula "+pad(prev)+" para liberar"
+                             : "Conclua o capítulo "+pad(prev)+" do Chrono Bancada para liberar";
+      lista.style.pointerEvents="none"; lista.style.opacity=".5"; lista.title = faltaAula ? "Conclua a aula anterior" : "Conclua o capítulo anterior do jogo";
+      nbox.textContent="🔒";
+    } else {
+      open.style.pointerEvents=""; open.style.opacity=""; open.textContent="📖 Abrir aula"; open.title="";
+      lista.style.pointerEvents=""; lista.style.opacity="";
+      nbox.textContent=pad(a.n);
+    }
+  });
+}
+
+/* chips: áudio ouvido + placar do autoteste */
+function updateChips(){
+  AULAS.forEach(function(a){
+    var chip = document.querySelector('[data-quiz="'+a.n+'"]'); if(!chip) return;
+    var q=null; try{ q=localStorage.getItem("pb_quiz_a"+a.n); }catch(e){}
+    var s=[]; if(audioFull(a.n)) s.push("🎧✓"); if(q) s.push("🧠 "+q);
+    chip.textContent = s.join(" · ");
+  });
+}
+
+/* bloco dos certificados: o das aulas pede as 14 aulas, o do jogo pede os capítulos; um não depende do outro */
+function renderComprovante(){
+  var el = document.getElementById("comprovante-block"); if(!el) return;
+  var feitas=0; for(var i=1;i<=14;i++) if(done(i)) feitas++;
+  var capsFalta = (window.MCAluno && MCAluno.capsFaltando) ? MCAluno.capsFaltando().length : 0;
+  var aulasOk=feitas===14, jogoOk=capsFalta===0;
+  function linha(ok, nome, falta){
+    return (ok ? '🎓 ' : '🔒 ')+'<b style="color:var(--ink)">'+nome+'</b> (25 pontos): '+(ok ? 'pronto para gerar e enviar.' : 'falta '+falta+'.');
+  }
+  el.innerHTML='<div class="sim-banner"'+(aulasOk||jogoOk ? ' style="border-left-color:var(--accent)"' : '')+'>'+
+    '<span>'+linha(aulasOk,'Certificado das aulas',(14-feitas)+' aula(s)')+'<br>'+linha(jogoOk,'Certificado do jogo',capsFalta+' capítulo(s) do jogo')+'</span>'+
+    (aulasOk||jogoOk ? '<a class="btn btn-accent" href="comprovante.html">🎓 Gerar certificado</a>' : '<a class="btn btn-ghost" href="comprovante.html">Ver o que falta</a>')+'</div>';
+}
+
+function refreshProgress(){
+  var done = AULAS.filter(function(a){ return a.n >= 1 && GPProgress.isComplete(a.n); }).length;      /* a aula 00 não entra na conta das 14 */
+  var txt = document.getElementById("prog-txt");
+  if (done >= AULAS.length) txt.innerHTML = '🎉 <b>14 de 14: curso concluído!</b> Agora é a final: <a href="revisao.html">revise em 1 página</a>, confira o <a href="trabalho-final/briefing.html#t-checklist">seu Construtor com as 14 fichas</a> e ensaie com a equipe, no cronômetro.';
+  else txt.textContent = done + " de 14 aulas concluídas";
+  document.getElementById("prog-bar").style.width = Math.round(done/AULAS.length*100) + "%";
+
+  /* selos: um por arco do curso + medalha do simulado (>=80%) */
+  function arcoOk(ini, fim){ for (var i = ini; i <= fim; i++) if (!GPProgress.isComplete(i)) return false; return true; }
+  var sim = null; try { sim = JSON.parse(localStorage.getItem("pb_simulado_v1")) || {}; } catch(e) { sim = {}; }
+  var selos = [
+    { e:"🧭", on: arcoOk(1,3),   t:"Arco 1 · pergunta, tipos de bancada e requisitos (aulas 1–3)" },
+    { e:"⚙️", on: arcoOk(4,6),   t:"Arco 2 · tribologia no projeto (aulas 4–6)" },
+    { e:"🔧", on: arcoOk(7,AULAS.length),  t:"Arco 3 · estrutura, acionamento, instrumentação, incerteza, segurança, comissionamento e documentação (aulas 7–14)" },
+    { e:"🏅", on: (sim.best || 0) >= 80, t:"Simulado geral com 80% ou mais" }
+  ];
+  document.getElementById("prog-selos").innerHTML = selos.map(function(s){
+    return '<span class="' + (s.on ? "" : "off") + '" title="' + s.t + '">' + s.e + "</span>";
+  }).join(" ");
+
+  /* retomar de onde parou (última seção visitada numa aula) */
+  var ret = document.getElementById("prog-retomar");
+  var last = null;
+  try { last = (JSON.parse(localStorage.getItem("pb_lastsec_v1")) || {}).__last || null; } catch(e) {}
+  if (last && last.a !== undefined && last.a !== null) {
+    var nn = last.a < 10 ? "0" + last.a : "" + last.a;
+    ret.innerHTML = '▶ <a href="aulas/aula' + nn + '.html#' + last.sec + '">Retomar de onde parou: Aula ' + nn + '</a>';
+  } else ret.innerHTML = "";
+
+  applyLocks(); updateChips(); renderComprovante();
+}
+/* simulado final do Forms (não vale nota): com a turma definida o botão abre o
+   questionário direto, como os "📝 Lista" dos cards; sem turma ele cai na
+   página do simulado, que explica e traz o aviso de login */
+(function () {
+  var a = document.getElementById("hub-forms-sim"), u = formsHref("sim");
+  if (a && u) {
+    a.href = u; a.target = "_blank"; a.rel = "noopener";
+    a.title = "Abre no navegador: entre com o e-mail institucional @ufu.br. Revisão final registrada, não vale nota.";
+  }
+})();
+document.querySelectorAll('input[data-aula]').forEach(function(cb){
+  var n = cb.getAttribute("data-aula");
+  cb.checked = GPProgress.isComplete(n);
+  function gate(){
+    var livre = GPProgress.isComplete(n) || (quizFull(n) && audioFull(n));
+    cb.disabled = !livre;
+    var row = cb.closest(".done-row");
+    row.style.opacity = livre ? "" : ".62";
+    row.title = livre ? "" : "🔒 Ouça o áudio até o fim (sem pular) e faça o autoteste 100% na própria aula";
+  }
+  gate();
+  cb.addEventListener("change", function(){
+    cb.checked ? GPProgress.markComplete(n) : GPProgress.unmark(n);
+    gate(); refreshProgress();
+  });
+});
+refreshProgress();
+</script>
+
+<script>
+/* ====== Backup do progresso: exportar e importar ======
+   O motor (empacotar as chaves pb_*, código de verificação, conferência de
+   identidade e confirmação) mora no aluno.js; aqui é só a interface.
+   Duas saídas de propósito: o download por blob é inerte em parte dos WebView
+   e em file://, e nesses casos o texto copiável é o único caminho que resta. */
+(function () {
+  var card = document.getElementById("backup-card");
+  if (!card || !window.MCAluno || !MCAluno.backupTexto) return;
+  function el(id) { return document.getElementById(id); }
+  var saida = el("bk-saida"), entrada = el("bk-entrada");
+  var msgE = el("bk-msg-exp"), msgI = el("bk-msg-imp");
+  function diz(no, txt, erro) { no.textContent = txt; no.className = "bk-msg" + (erro ? " erro" : ""); }
+
+  /* o texto nasce pronto na caixa: se a área de transferência e o download
+     falharem os dois, selecionar e copiar à mão ainda salva o aluno */
+  function encher() {
+    var t = "";
+    try { t = MCAluno.backupTexto(); } catch (e) { t = ""; }
+    saida.value = t;
+    var o = null; try { o = JSON.parse(t); } catch (e) { o = null; }
+    if (o) diz(msgE, "Backup pronto · código de verificação " + o.codigo +
+                     " · " + Object.keys(o.dados).length + " itens salvos.", false);
+  }
+  encher();
+
+  el("bk-baixar").addEventListener("click", function () {
+    var t = saida.value, nome = MCAluno.backupNome();
+    try {
+      var url = URL.createObjectURL(new Blob([t], { type: "application/json" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = nome;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      diz(msgE, "✓ arquivo " + nome + " gerado. Se nada apareceu nos downloads, use o Copiar texto.", false);
+    } catch (e) {
+      diz(msgE, "Este aparelho não deixou baixar o arquivo. Use o Copiar texto, ou selecione o conteúdo da caixa abaixo e copie à mão.", true);
+    }
+  });
+
+  el("bk-copiar").addEventListener("click", function () {
+    var t = saida.value;
+    var copiar = window.GPCopiar;
+    if (!copiar) { saida.focus(); saida.select(); diz(msgE, "Selecione o texto da caixa e copie à mão (Ctrl+C).", true); return; }
+    copiar(t, function () {
+      diz(msgE, "✓ backup copiado. Cole num e-mail para você mesmo, ou num bloco de notas, e guarde.", false);
+    }, function () {
+      saida.focus(); saida.select();
+      diz(msgE, "Não consegui copiar sozinho. O texto já está selecionado: copie à mão (Ctrl+C, ou segure o dedo e toque em Copiar).", true);
+    });
+  });
+
+  el("bk-arquivo").addEventListener("click", function () { el("bk-file").click(); });
+  el("bk-file").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    this.value = "";                      /* deixa reescolher o MESMO arquivo depois */
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { entrada.value = String(r.result || ""); aplicar(); };
+    r.onerror = function () { diz(msgI, "Não consegui ler o arquivo. Abra-o num bloco de notas e cole o texto na caixa.", true); };
+    try { r.readAsText(f); } catch (e) { diz(msgI, "Não consegui ler o arquivo neste aparelho. Cole o texto na caixa.", true); }
+  });
+  el("bk-importar").addEventListener("click", aplicar);
+
+  function aplicar() {
+    var t = (entrada.value || "").trim();
+    if (!t) { diz(msgI, "Cole o texto do backup (ou escolha o arquivo) antes de importar.", true); return; }
+    var r = MCAluno.backupImportar(t);
+    diz(msgI, (r.ok ? "✓ " : "") + r.msg, !r.ok);
+    if (r.ok) setTimeout(function () { location.reload(); }, 900);
+  }
+})();
+</script>
+
+<script src="assets/js/chatbot.js"></script>
+<script>
+/* Assistente do curso: como estudar e o que cada ferramenta faz (offline, sem API) */
+GPChatbot.init({
+  aula:0, titulo:"Como estudar este curso",
+  intro:"Olá! Sou o assistente do curso de Projeto de Bancadas Experimentais. Pergunte como estudar, por onde começar, como funciona a avaliação, o que é o Construtor do Projeto ou o que cada ferramenta faz (narração, flashcards, simulado, jogo).",
+  sections:[
+    { title:"Como estudar este curso", keywords:"estudar comecar ordem roteiro plano metodo passo sequencia aula 00 aula00 abertura", text:"O caminho recomendado: 1) abra a Aula 00, que explica o contrato do curso; 2) faça o pré-teste diagnóstico; 3) estude as aulas na ordem (elas abrem em sequência), com a narração ligada; 4) feche cada aula ouvindo o áudio até o fim, sem pular, e acertando 100% no autoteste; 5) jogue o capítulo dela no Chrono Bancada, que abre a aula seguinte; 6) preencha a ficha da aula no Construtor do Projeto; 7) nos dias seguintes, revise com os flashcards; 8) responda a lista no Forms da sua turma; 9) antes da final, releia a revisão e treine com o simulado; ao fechar as 14 aulas e os 13 capítulos, gere os dois certificados." },
+    { title:"Quanto tempo reservar", keywords:"tempo duracao sessao horas minutos quanto demora", text:"Reserve de 60 a 90 minutos por aula, incluindo o autoteste e a ficha do projeto. Duas visitas curtas funcionam melhor que uma maratona: o espaçamento fortalece a memória." },
+    { title:"Trava de conclusão", keywords:"trava concluir conclusao marcar aula destravar 100 autoteste audio bloqueado sequencia capitulo", text:"Uma aula só é concluída com as duas etapas: narração ouvida até o fim, sem pular, e 100% no autoteste (pode refazer; a melhor nota fica salva). A aula seguinte abre com a anterior concluída e o capítulo dela fechado no jogo. As 14 aulas dão um certificado de 25 pontos, e os 13 capítulos dão outro." },
+    { title:"Avaliação em 4 partes", keywords:"avaliacao nota prova forms lista peso media projeto pitch comprovante certificado quatro recuperacao defesa oral pontos", text:"São 100 pontos em quatro partes iguais: 25 pelo certificado das aulas (áudio até o fim e autoteste 100% nas 14); 25 pelo certificado do jogo (os 13 capítulos do Chrono Bancada); 25 pela média dos acertos nas 14 listas do Forms da sua turma, em que lista sem resposta conta zero; e 25 pelo desafio, com o pitch na final. Não há prova, e a recuperação é uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Dos 25 do desafio, 15 vêm da rubrica da equipe, 5 do seu Construtor do Projeto, com 14 fichas, e 5 da avaliação dos colegas." },
+    { title:"O desafio do semestre", keywords:"projeto final trabalho bancada construtor ficha memorial briefing defesa pitch rubrica desafio equipe entrega", text:"Quatro equipes recebem o mesmo problema na aula 1: um resultado de bancada que alguém quer usar para decidir. Cada equipe diz se ele sustenta a decisão e projeta a bancada que sustentaria. Há três entregas: pedido de ensaio (semana 7), decisão preliminar (semana 12) e entrega final (quarta-feira da semana 15). Na semana 16, cada equipe apresenta por 12 minutos e responde ao professor e a uma equipe rival. A cada aula, preencha uma ficha do seu Construtor do Projeto." },
+    { title:"Aulas presenciais e orientação", keywords:"encontro presencial duvida professor aula ao vivo pauta grupo orientacao plantao horario correcao rubrica", text:"Nas semanas 1 a 4, o professor dá as aulas de abertura e apresenta o problema do semestre. Da semana 5 à 15, o encontro é de orientação: cada equipe marca um horário e leva o requisito de hoje, a conta aberta, a premissa mais fraca e uma pergunta. O professor corrige conta, método, evidência e apresentação, mas não escolhe a decisão pela equipe. A página O semestre, semana a semana mostra o que estudar e o que levar em cada uma." },
+    { title:"Narração, atalhos e podcast", keywords:"narracao audio ouvir player atalho teclado podcast mp3 baixar voz velocidade", text:"Cada aula tem narração com voz de estúdio: aperte o ▶ do player, a barrinha fixa no canto inferior esquerdo, ou a tecla K. Setas trocam de trecho. A narração retoma de onde você parou. Dá para baixar o podcast completo da aula na seção de materiais." },
+    { title:"Internet e progresso salvo", keywords:"offline internet navegador progresso salvar perder zerar localstorage outro computador backup", text:"Estude no navegador do computador, do tablet ou do celular. O que você já abriu costuma ficar guardado, mas conte com a internet. Seu progresso fica salvo no navegador deste aparelho. Use o backup do hub (exportar e importar) para levar o progresso a outro aparelho." },
+    { title:"Selos e progresso no hub", keywords:"selo arco medalha progresso barra retomar celebracao", text:"O hub mostra a barra de progresso, o placar de cada autoteste, selos por arco e a medalha do simulado (80% ou mais). São 3 arcos: pergunta, tipos e requisitos (1 a 3); tribologia no projeto (4 a 6); estrutura, acionamento, instrumentação, incerteza, segurança, comissionamento e documentação (7 a 14)." },
+    { title:"Chrono Bancada", keywords:"jogo rpg chrono bancada epoch missao capitulo portao do tempo", text:"O jogo da disciplina faz parte do curso: você viaja ao instante em que uma bancada de referência foi projetada ou lida e convence quem decide a validá-la. A aula para na véspera; o capítulo mostra o desfecho e abre a aula seguinte. São um prólogo e 13 capítulos, e os 13 dão o certificado do jogo." }
+  ],
+  faq:[
+    { q:"Por onde eu começo?", a:"Pela Aula 00, que explica como o curso funciona (não vale nota e não tranca nada). Depois faça o pré-teste diagnóstico (sem nota) e abra a Aula 01; então preencha a ficha 1 do Construtor do Projeto: a pergunta que a bancada vai responder." },
+    { q:"Preciso seguir a ordem das aulas?", a:"Sim: a próxima só libera quando você conclui a anterior (áudio até o fim e autoteste 100%) e fecha o capítulo dela no jogo. São 3 arcos: pergunta, tipos e requisitos (1 a 3); tribologia (4 a 6); estrutura, acionamento, instrumentação, incerteza, segurança, comissionamento e documentação (7 a 14)." },
+    { q:"Como destravo a conclusão da aula?", a:"Ouça a narração até o fim, sem pular, e acerte 100% do autoteste. Aí o botão Marcar aula como concluída libera. Errou? O feedback traz um link Releia para a tela exata." },
+    { q:"Onde está o link da lista do Forms?", a:"No fim de cada aula, na seção de materiais, apontando para o Forms da sua turma. Cada lista tem 20 questões. Faça as 14: a média dos acertos vale 25 pontos, e lista sem resposta conta zero." },
+    { q:"Como são os encontros presenciais?", a:"Nas semanas 1 a 4, o professor dá quatro aulas de abertura: o problema do semestre e três casos para decidir em sala. Da semana 5 à 15, cada equipe marca um horário de orientação e leva o trabalho em andamento. Na semana 16 é a final." },
+    { q:"Como me preparo para a final?", a:"Leia o projeto comentado e a rubrica na página do desafio, marque com a equipe em que nível vocês estão e ensaiem no cronômetro: são 12 minutos. A decisão vem na primeira lâmina, e todos precisam saber responder, porque o professor escolhe quem fala." },
+    { q:"O que é o Construtor do Projeto?", a:"É a página com 14 fichas, uma por aula: pergunta, tipo e escala, requisitos, contato, lubrificação, configuração, estrutura, acionamento, sensores, aquisição, incerteza, segurança, orçamento e documentação. Você preenche para a bancada da equipe, e o memorial sai pronto. É individual e vale 5 pontos." },
+    { q:"O que é a bancada de referência?", a:"É a bancada real da história da engenharia que cada aula usa para ancorar o conceito: as máquinas de Wöhler, o túnel dos Wright, o mancal de Stribeck, o isolamento do LIGO. A aula para na véspera da decisão; o que validou a bancada abre quando você fecha o capítulo dela no jogo." },
+    { q:"Perdi meu progresso, e agora?", a:"O progresso fica no navegador deste aparelho. Se você exportou o backup, importe o arquivo aqui na página inicial. Sem ele, as aulas podem ser refeitas." },
+    { q:"O que é o simulado final no Forms?", a:"Um questionário no Forms da sua turma com 20 questões exclusivas que revisam as 14 aulas. Não vale nota e não mexe nos certificados: é a revisão final registrada." }
+  ],
+  glossary:[
+    { term:"Pré-teste (diagnóstico)", def:"Questões antes da Aula 01, sem nota, para registrar seu ponto de partida. Página diagnostico.html." },
+    { term:"Autoteste", def:"Quiz ao final de cada aula, com feedback imediato e link Releia. Com o áudio ouvido até o fim, 100% no autoteste destrava a conclusão." },
+    { term:"Flashcards", def:"Os termos do curso em repetição espaçada (caixas de Leitner), com filtro por aula. Página flashcards.html." },
+    { term:"Glossário", def:"Os termos do curso com busca instantânea e link para a aula de origem. Página glossario.html." },
+    { term:"Revisão em uma página", def:"Os resumos do curso numa única página imprimível. Página revisao.html." },
+    { term:"Resumo de 1 página", def:"Cada aula tem uma folha imprimível com o essencial, as equações, os erros clássicos e os termos em inglês." },
+    { term:"Simulado", def:"20 questões sorteadas do banco oficial, no máximo 2 por aula. 80% ou mais vale a medalha no hub. É treino e não vale nota. Página simulado.html." },
+    { term:"Construtor do Projeto", def:"14 fichas individuais, uma por aula, que viram o memorial da bancada da equipe. Em trabalho-final/meu-projeto.html." },
+    { term:"Briefing", def:"A página do desafio do semestre: a equipe, as três entregas, um projeto comentado, a final, a rubrica e as 14 fichas. Em trabalho-final/briefing.html." },
+    { term:"Podcast da aula", def:"O áudio completo de cada aula num único MP3, para ouvir no celular. Link na seção de materiais." },
+    { term:"Monitor da aula", def:"O chatbot de cada aula, que responde sobre o conteúdo dela, 100% offline." }
+  ],
+  suggestions:["Por onde eu começo?","Como funciona a avaliação?","O que é o Construtor do Projeto?","Como são os encontros presenciais?","O que é a bancada de referência?"]
+});
+</script>
+<script>
+/* ====== 3 telas do hub (Início · Aulas · Projeto) ====== */
+(function () {
+  var VIEWS = ["inicio", "aulas", "projeto"];
+  var TABKEY = "pb_hubtab_v1";
+  function showView(id, push) {
+    if (VIEWS.indexOf(id) < 0) return;
+    VIEWS.forEach(function (v) {
+      var el = document.querySelector('.hub-view[data-view="' + v + '"]');
+      if (el) el.classList.toggle("active", v === id);
+      var btn = document.querySelector('.hub-nav [data-nav="' + v + '"]');
+      if (btn) { if (v === id) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current"); }
+    });
+    try { localStorage.setItem(TABKEY, id); } catch (e) {}
+    if (push && "#" + id !== location.hash) {
+      try { history.pushState({ view: id }, "", "#" + id); } catch (e) { location.hash = id; }
+    }
+    window.scrollTo(0, 0);
+    if (push) { // leitor de tela: anuncia a tela nova movendo o foco ao título dela
+      var tit = document.querySelector('.hub-view[data-view="' + id + '"] h1, .hub-view[data-view="' + id + '"] h2');
+      if (tit) {
+        tit.setAttribute("tabindex", "-1");
+        try { tit.focus({ preventScroll: true }); } catch (e) { tit.focus(); }
+      }
+    }
+  }
+  document.querySelectorAll(".hub-nav [data-nav]").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.getAttribute("data-nav"), true); });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").slice(1);
+    if (VIEWS.indexOf(h) >= 0) showView(h, false);
+  });
+  window.addEventListener("popstate", function (e) {
+    // a view de cada entrada do histórico vive em history.state; hash vazio/
+    // desconhecido SEM state (ex.: entrada criada pelo href="#" do Forms sem
+    // identificação) não força tela nenhuma (conserto vindo do pack GP)
+    var v = (e.state && e.state.view) || null;
+    if (!v) {
+      var h = (location.hash || "").slice(1);
+      if (VIEWS.indexOf(h) >= 0) v = h;
+    }
+    if (v) showView(v, false);
+  });
+  var inicial = (location.hash || "").slice(1);
+  if (VIEWS.indexOf(inicial) < 0) {
+    inicial = "inicio";
+    try { inicial = localStorage.getItem(TABKEY) || "inicio"; } catch (e) {}
+    if (VIEWS.indexOf(inicial) < 0) inicial = "inicio";
+  }
+  showView(inicial, false);
+  try { history.replaceState({ view: inicial }, "", location.href); } catch (e) {}
+})();
+
+/* ====== seletor de tema (tela Início) ====== */
+(function () {
+  var atual = (window.GPTheme && GPTheme.get()) || "escuro";
+  var radios = document.querySelectorAll('#tema-card input[name="gp-tema"]');
+  Array.prototype.forEach.call(radios, function (r) {
+    r.checked = (r.value === atual);
+    r.addEventListener("change", function () {
+      if (!window.GPTheme) return;
+      GPTheme.set(r.value);
+      location.reload(); // re-renderiza gráficos/overrides no tema novo
+    });
+  });
+})();
+</script>
+</body>
+</html>

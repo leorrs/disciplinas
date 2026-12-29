@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Construtor do Plano de Integridade | Integridade Estrutural e Inspeção — UFU</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .mp-hero { padding: 2.2rem 0 .6rem; }
+  .mp-bar { height: 10px; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; margin: .5rem 0 .2rem; }
+  .mp-bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); transition: width .4s; }
+  .mp-marcos { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: .7rem; margin: 1rem 0 1.4rem; }
+  .mp-marco { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem .9rem; font-size: .85rem; }
+  .mp-marco b { color: var(--ink); display: block; }
+  .mp-marco .ok { color: var(--success); } .mp-marco .pend { color: var(--text-dim); }
+  .mp-sec { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: .9rem 0; }
+  .mp-sec h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+  .mp-sec .de { font-size: .84rem; color: var(--text-light); font-family: var(--mono); }
+  .mp-sec label { display: block; font-size: .92rem; color: var(--text-light); margin: .7rem 0 .25rem; }
+  /* 1rem = 16 px é o piso de todo campo de texto: abaixo disso o Safari do
+     iPhone amplia a página ao focar e não volta sozinho. */
+  .mp-sec input[type=text], .mp-sec textarea, .mp-sec select {
+    width: 100%; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-alt); color: var(--text); font-family: var(--font); font-size: 1rem; }
+  .mp-sec textarea { min-height: 74px; resize: vertical; }
+  .mp-3col { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: .7rem; }
+  .mp-rub { display: grid; gap: .6rem; }
+  .mp-rub .linha { display: grid; grid-template-columns: 1fr 130px 44px; gap: .8rem; align-items: center; font-size: .9rem; }
+  .mp-rub input[type=range] { width: 100%; accent-color: var(--accent); }
+  .mp-rub .val { font-family: var(--mono); font-weight: 700; color: var(--accent-light); text-align: right; }
+  .mp-nota { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; flex-wrap: wrap; }
+  .mp-nota .n { font-family: var(--mono); font-size: 2rem; font-weight: 800; color: var(--accent-light); }
+  .mp-out textarea { width: 100%; min-height: 220px; font-family: var(--mono); font-size: .8rem; }
+  @media (max-width: 1024px) { .mp-out textarea { font-size: 1rem; } }
+  .mp-acts { display: flex; gap: .7rem; flex-wrap: wrap; margin: .8rem 0; }
+  .mp-arco { font-family: var(--mono); font-size: .84rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 1.6rem 0 .2rem; }
+  @media print { .mp-acts, .badge, .mp-bar, .mp-marcos { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mp-hero">
+    <a class="badge" href="briefing.html">← O desafio</a>
+    <h1>📐 Construtor do Plano de Integridade</h1>
+    <p class="muted">Este é o seu caderno individual, que vale 5 pontos: uma peça por aula, quatorze ao todo, para o <b>ativo do desafio</b>. O navegador guarda tudo. No fim, o botão <b>Gerar texto</b> monta o caderno, para copiar, baixar ou imprimir. Os marcos dizem se você está no ritmo.</p>
+    <div class="mp-bar"><i id="mp-bar"></i></div>
+    <p class="muted" id="mp-pct" style="margin:.2rem 0 0">0% preenchido</p>
+  </div>
+
+  <div class="mp-marcos">
+    <div class="mp-marco"><b>Marco 1 · até a semana 4</b><span id="mk1" class="pend">ativo descrito, dano e detecção definidos (peças 1 a 4)</span></div>
+    <div class="mp-marco"><b>Marco 2 · até a semana 9</b><span id="mk2" class="pend">intervalos, vida remanescente e aptidão ao serviço (peças 5 a 9)</span></div>
+    <div class="mp-marco"><b>Marco 3 · até o congelamento</b><span id="mk3" class="pend">risco, monitoramento, governança e roteiro ensaiado (peças 10 a 14)</span></div>
+  </div>
+
+  <p class="mp-arco">// arco 1 · fundamentos e detecção</p>
+
+  <div class="mp-sec"><h3>1. O ativo</h3><span class="de">Aula 01 · semana 1</span>
+    <label>Ativo: nome, função e onde opera (planta, aeronave, via, laboratório)</label><input type="text" data-k="ativo">
+    <label>Consequência da falha: segurança, ambiente, produção, reputação</label><textarea data-k="consequencia"></textarea>
+    <div class="mp-3col">
+      <div><label>Filosofia de projeto vigente</label><select data-k="filosofia"><option value=""></option><option>Safe-life (retirada por tempo)</option><option>Fail-safe (redundância)</option><option>Tolerância ao dano (inspeção programada)</option><option>Não definida (é o que vou definir)</option></select></div>
+    </div>
+    <label>Histórico: idade, inspeções, reparos e modificações já feitas</label><textarea data-k="historico"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>2. Dano e defeito crítico</h3><span class="de">Aula 02 · semana 2</span>
+    <label>Mecanismos de dano ativos e por quê (material, carregamento, ambiente)</label><textarea data-k="mecanismos"></textarea>
+    <label>Tamanho crítico de defeito e como foi estimado (K_IC, tensão, diagrama FAD, vazamento antes da ruptura)</label><input type="text" data-k="acrit">
+  </div>
+
+  <div class="mp-sec"><h3>3. Detecção de superfície</h3><span class="de">Aula 03 · semana 3</span>
+    <div class="mp-3col">
+      <div><label>Método de END de superfície</label><select data-k="end_sup"><option value=""></option><option>Visual (VT)</option><option>Líquido penetrante (PT)</option><option>Partículas magnéticas (MT)</option><option>Correntes parasitas (ET)</option><option>Nenhum: justificar</option></select></div>
+      <div><label>a90/95 assumido e fonte</label><input type="text" data-k="pod_sup"></div>
+      <div><label>Tamanho detectável adotado (a_det)</label><input type="text" data-k="adet"></div>
+    </div>
+  </div>
+
+  <div class="mp-sec"><h3>4. Detecção volumétrica</h3><span class="de">Aula 04 · semana 4</span>
+    <div class="mp-3col">
+      <div><label>Método volumétrico</label><select data-k="end_vol"><option value=""></option><option>Ultrassom convencional (UT)</option><option>Phased array (PAUT)</option><option>TOFD</option><option>Radiografia (RT)</option><option>Emissão acústica (EA)</option><option>Nenhum: justificar</option></select></div>
+      <div><label>Cobertura e acesso (malha, pontos, o que não se alcança)</label><input type="text" data-k="cobertura"></div>
+    </div>
+    <label>Registros de fabricação a recuperar (material, soldas, tratamentos, teste hidrostático)</label><textarea data-k="registros"></textarea>
+  </div>
+
+  <p class="mp-arco">// arco 2 · vida remanescente e avaliação</p>
+
+  <div class="mp-sec"><h3>5. Intervalo por tolerância ao dano</h3><span class="de">Aula 05 · semana 5</span>
+    <label>Parâmetros de Paris adotados (C, m) e faixa de tensão Δσ, com fonte</label><input type="text" data-k="paris">
+    <label>Ciclos de a_det a a_crit e intervalo de inspeção com fator de segurança</label><input type="text" data-k="intervalo_td">
+  </div>
+
+  <div class="mp-sec"><h3>6. Reparo e modificação</h3><span class="de">Aula 06 · semana 6</span>
+    <label>Política de reparo: o que se repara, por qual critério de aceitação, e o que exige reavaliação do plano</label><textarea data-k="reparo"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>7. Corrosão</h3><span class="de">Aula 07 · semana 7</span>
+    <div class="mp-3col">
+      <div><label>Taxa de corrosão e origem do dado</label><input type="text" data-k="taxa"></div>
+      <div><label>Espessura mínima e critério (código, Barlow)</label><input type="text" data-k="tmin"></div>
+      <div><label>Vida remanescente e próximo intervalo (meia-vida)</label><input type="text" data-k="rl_corr"></div>
+    </div>
+  </div>
+
+  <div class="mp-sec"><h3>8. Alta temperatura</h3><span class="de">Aula 08 · semana 8</span>
+    <label>Fluência ou corrosão acelerada por fluxo aplicáveis? Fração de vida consumida, ou justificativa de não aplicável</label><textarea data-k="altaT"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>9. Aptidão ao serviço</h3><span class="de">Aula 09 · semana 9</span>
+    <div class="mp-3col">
+      <div><label>Nível de avaliação</label><select data-k="ffs"><option value=""></option><option>Nível 1 (triagem)</option><option>Nível 2 (engenharia)</option><option>Nível 3 (análise avançada)</option><option>Não aplicável: justificar</option></select></div>
+      <div><label>Critério de aceitação e gatilho de re-rating</label><input type="text" data-k="criterio_ffs"></div>
+    </div>
+  </div>
+
+  <p class="mp-arco">// arco 3 · risco e governança</p>
+
+  <div class="mp-sec"><h3>10. Risco</h3><span class="de">Aula 10 · semana 10</span>
+    <div class="mp-3col">
+      <div><label>Probabilidade de falha (1 a 5)</label><select data-k="pof"><option value=""></option><option>1 · remota</option><option>2 · baixa</option><option>3 · média</option><option>4 · alta</option><option>5 · muito alta</option></select></div>
+      <div><label>Consequência (A a E)</label><select data-k="cof"><option value=""></option><option>A · desprezível</option><option>B · menor</option><option>C · moderada</option><option>D · grave</option><option>E · catastrófica</option></select></div>
+      <div><label>Posição na matriz e prioridade de inspeção</label><input type="text" data-k="prioridade"></div>
+    </div>
+  </div>
+
+  <div class="mp-sec"><h3>11. Monitoramento</h3><span class="de">Aula 11 · semana 11</span>
+    <label>Plano de monitoramento: grandeza, sensor, frequência, limite de alarme e ação prevista</label><textarea data-k="monit"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>12. Dados de campo</h3><span class="de">Aula 12 · semana 12</span>
+    <label>Dados disponíveis (histórico, frota, garantia); ajuste de Weibull ou justificativa; critério de decisão de frota</label><textarea data-k="campo"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>13. Governança</h3><span class="de">Aula 13 · semana 13</span>
+    <label>Quem assina o plano e com que qualificação (PH, ART, certificação)</label><input type="text" data-k="assina">
+    <label>Verificação independente, registro e prontuário</label><textarea data-k="independencia"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>14. Durabilidade do concreto</h3><span class="de">Aula 14 · semana 14</span>
+    <label>Elemento e exposição, evidência a colher, gatilho e responsável. Para outro material, verifique a interface com o concreto ou justifique a inaplicabilidade.</label><textarea data-k="durabilidade"></textarea>
+  </div>
+
+  <div class="mp-sec"><h3>🎤 Sua fala na final</h3><span class="de">a equipe tem 12 min · todos respondem</span>
+    <label>A decisão e o que está em jogo (~2,5 min)</label><input type="text" data-k="p1">
+    <label>O dano e o que foi medido (~4 min)</label><textarea data-k="p2"></textarea>
+    <label>A conta, as condições e os gatilhos (~4 min)</label><textarea data-k="p3"></textarea>
+    <label>Custo, alternativa e fecho (~1,5 min)</label><input type="text" data-k="p4">
+    <label>A última frase da equipe</label><input type="text" data-k="frasefinal">
+    <label>Tempo do último ensaio cronometrado (limite: 12 min)</label><input type="text" data-k="ensaio">
+  </div>
+
+  <div class="mp-sec"><h3>🎯 Autorrubrica (seja a sua própria banca)</h3><span class="de">os 7 critérios da rubrica, com os pesos</span>
+    <p class="muted" style="margin:.5rem 0 .8rem">Dê a nota que o professor daria à equipe <em>hoje</em>, de 0 a 10 em cada critério. Os níveis estão descritos na <a href="briefing.html#t-rubrica">rubrica</a>.</p>
+    <div class="mp-rub">
+      <div class="linha"><span>Robustez técnica · 30</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q1" data-p="30" aria-label="Robustez técnica, de 0 a 10"><span class="val" id="v-q1">5,0</span></div>
+      <div class="linha"><span>Viabilidade · 20</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q2" data-p="20" aria-label="Viabilidade, de 0 a 10"><span class="val" id="v-q2">5,0</span></div>
+      <div class="linha"><span>Decisão e governança · 15</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q3" data-p="15" aria-label="Decisão e governança, de 0 a 10"><span class="val" id="v-q3">5,0</span></div>
+      <div class="linha"><span>Criatividade · 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q4" data-p="10" aria-label="Criatividade, de 0 a 10"><span class="val" id="v-q4">5,0</span></div>
+      <div class="linha"><span>Apresentação dos resultados · 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q5" data-p="10" aria-label="Apresentação dos resultados, de 0 a 10"><span class="val" id="v-q5">5,0</span></div>
+      <div class="linha"><span>Defesa · 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q6" data-p="10" aria-label="Defesa, de 0 a 10"><span class="val" id="v-q6">5,0</span></div>
+      <div class="linha"><span>Pergunta feita · 5</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q7" data-p="5" aria-label="Pergunta feita, de 0 a 10"><span class="val" id="v-q7">5,0</span></div>
+    </div>
+    <div class="mp-nota"><span class="muted">Nota simulada da equipe, de 100:</span><span class="n" id="mp-nota">50</span><span class="muted" id="mp-nota-dica"></span></div>
+  </div>
+
+  <div class="mp-sec mp-out"><h3>📦 Exportar o roteiro do plano</h3>
+    <div class="mp-acts">
+      <button class="btn btn-accent" id="mp-gerar">Gerar texto</button>
+      <button class="btn" id="mp-copiar">Copiar</button>
+      <button class="btn" id="mp-baixar">Baixar .txt</button>
+      <button class="btn" id="mp-imprimir">🖨 Imprimir</button>
+      <button class="btn" id="mp-limpar" style="margin-left:auto">🗑 Limpar tudo</button>
+    </div>
+    <p class="muted" id="mp-msg" role="status" aria-live="polite" style="margin:.2rem 0 .5rem;min-height:1.2em"></p>
+    <textarea id="mp-saida" aria-label="Roteiro do plano gerado" placeholder="Clique em Gerar texto: as 14 peças e a sua fala na final saem aqui."></textarea>
+  </div>
+</div>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  var KEY = "ie_meu_plano_v1";
+  var dados = {};
+  try { dados = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  if (Array.isArray(dados) || typeof dados !== "object" || dados === null) dados = {};
+  var campos = document.querySelectorAll("[data-k]");
+  var ranges = document.querySelectorAll("[data-r]");
+
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch (e) {} }
+  function fmt(v) { return (+v).toFixed(1).replace(".", ","); }
+
+  var MK1 = ["ativo","consequencia","filosofia","historico","mecanismos","acrit","end_sup","pod_sup","adet","end_vol","cobertura","registros"];
+  var MK2 = ["paris","intervalo_td","reparo","taxa","tmin","rl_corr","altaT","ffs","criterio_ffs"];
+  var MK3 = ["pof","cof","prioridade","monit","campo","assina","independencia","durabilidade","p1","p2","p3","p4","frasefinal","ensaio"];
+
+  function progresso() {
+    var tot = campos.length, ok = 0;
+    campos.forEach(function (c) { if ((dados[c.getAttribute("data-k")] || "").trim()) ok++; });
+    var pct = Math.round(ok / tot * 100);
+    document.getElementById("mp-bar").style.width = pct + "%";
+    document.getElementById("mp-pct").textContent = pct + "% preenchido (" + ok + " de " + tot + " campos)";
+    function marco(el, ks) {
+      var falta = ks.filter(function (k) { return !(dados[k] || "").trim(); });
+      el.className = falta.length ? "pend" : "ok";
+      el.textContent = falta.length ? ("faltam " + falta.length + " campo(s)") : "completo ✓";
+    }
+    marco(document.getElementById("mk1"), MK1);
+    marco(document.getElementById("mk2"), MK2);
+    marco(document.getElementById("mk3"), MK3);
+  }
+
+  campos.forEach(function (c) {
+    var k = c.getAttribute("data-k");
+    if (dados[k]) c.value = dados[k];
+    c.addEventListener("input", function () { dados[k] = c.value; salvar(); progresso(); });
+    c.addEventListener("change", function () { dados[k] = c.value; salvar(); progresso(); });
+  });
+
+  function nota() {
+    var soma = 0;
+    ranges.forEach(function (r) {
+      var k = r.getAttribute("data-r");
+      var v = +(dados[k] != null ? dados[k] : r.value);
+      r.value = v;
+      document.getElementById("v-" + k).textContent = fmt(v);
+      soma += v / 10 * r.getAttribute("data-p");
+    });
+    var n = soma / 10;   /* os pesos somam 100 */
+    document.getElementById("mp-nota").textContent = String(Math.round(soma));
+    document.getElementById("mp-nota-dica").textContent =
+      n >= 9 ? "🏆 no topo da rubrica: ensaiem e mantenham" :
+      n >= 7 ? "✅ sólido: ataquem o critério mais baixo" :
+               "⚠️ reforce as peças dos critérios baixos antes do ensaio";
+  }
+  ranges.forEach(function (r) {
+    r.addEventListener("input", function () { dados[r.getAttribute("data-r")] = r.value; salvar(); nota(); });
+  });
+
+  function gerar() {
+    function g(k) { return (dados[k] || "").trim() || "(pendente)"; }
+    var t = [];
+    t.push("CADERNO INDIVIDUAL, PLANO DE INTEGRIDADE");
+    t.push("");
+    t.push("1. O ATIVO");
+    t.push("Ativo e função: " + g("ativo"));
+    t.push("Consequência da falha: " + g("consequencia"));
+    t.push("Filosofia vigente: " + g("filosofia"));
+    t.push("Histórico: " + g("historico"));
+    t.push("");
+    t.push("2. DANO E DEFEITO CRÍTICO");
+    t.push("Mecanismos de dano: " + g("mecanismos"));
+    t.push("Defeito crítico (método): " + g("acrit"));
+    t.push("");
+    t.push("3. DETECÇÃO DE SUPERFÍCIE");
+    t.push("Método: " + g("end_sup") + " · a90/95: " + g("pod_sup") + " · a_det: " + g("adet"));
+    t.push("");
+    t.push("4. DETECÇÃO VOLUMÉTRICA");
+    t.push("Método: " + g("end_vol") + " · cobertura: " + g("cobertura"));
+    t.push("Registros a recuperar: " + g("registros"));
+    t.push("");
+    t.push("5. INTERVALO POR TOLERÂNCIA AO DANO");
+    t.push("Paris (C, m, Δσ): " + g("paris"));
+    t.push("Ciclos e intervalo: " + g("intervalo_td"));
+    t.push("");
+    t.push("6. REPARO E MODIFICAÇÃO");
+    t.push(g("reparo"));
+    t.push("");
+    t.push("7. CORROSÃO");
+    t.push("Taxa: " + g("taxa") + " · t_min: " + g("tmin") + " · vida remanescente e intervalo: " + g("rl_corr"));
+    t.push("");
+    t.push("8. ALTA TEMPERATURA");
+    t.push(g("altaT"));
+    t.push("");
+    t.push("9. APTIDÃO AO SERVIÇO");
+    t.push("Nível: " + g("ffs") + " · critério e gatilho de re-rating: " + g("criterio_ffs"));
+    t.push("");
+    t.push("10. RISCO");
+    t.push("PoF: " + g("pof") + " · CoF: " + g("cof") + " · matriz e prioridade: " + g("prioridade"));
+    t.push("");
+    t.push("11. MONITORAMENTO");
+    t.push(g("monit"));
+    t.push("");
+    t.push("12. DADOS DE CAMPO");
+    t.push(g("campo"));
+    t.push("");
+    t.push("13. GOVERNANÇA");
+    t.push("Quem assina: " + g("assina"));
+    t.push("Verificação independente e registro: " + g("independencia"));
+    t.push("");
+    t.push("14. DURABILIDADE DO CONCRETO");
+    t.push(g("durabilidade"));
+    t.push("");
+    t.push("MINHA FALA NA FINAL (a equipe tem 12 min)");
+    t.push("[~2,5 min] A decisão e o que está em jogo: " + g("p1"));
+    t.push("[~4 min] O dano e o que foi medido: " + g("p2"));
+    t.push("[~4 min] A conta, as condições e os gatilhos: " + g("p3"));
+    t.push("[~1,5 min] Custo, alternativa e fecho: " + g("p4"));
+    t.push("Última frase da equipe: " + g("frasefinal"));
+    t.push("Último ensaio cronometrado: " + g("ensaio"));
+    var out = t.join("\n");
+    document.getElementById("mp-saida").value = out;
+    return out;
+  }
+  document.getElementById("mp-gerar").addEventListener("click", gerar);
+
+  /* Copiar e baixar avisam o que aconteceu: em file:// e no WebView do APK o
+     navigator.clipboard não existe, e o GPCopiar (common.js) cai para o
+     textarea + execCommand, que funciona no pack instalado. */
+  var msgEl = document.getElementById("mp-msg");
+  function diz(t) { if (msgEl) msgEl.textContent = t; }
+  document.getElementById("mp-copiar").addEventListener("click", function () {
+    var out = gerar(), saida = document.getElementById("mp-saida");
+    function ok() { diz("✓ roteiro copiado para a área de transferência."); }
+    function nao() {
+      saida.focus(); saida.select();
+      diz("Não consegui copiar sozinho. O texto já está selecionado: copie à mão (Ctrl+C, ou segure o dedo e toque em Copiar).");
+    }
+    if (window.GPCopiar) window.GPCopiar(out, ok, nao); else nao();
+  });
+  document.getElementById("mp-baixar").addEventListener("click", function () {
+    var texto = gerar();
+    try {
+      var url = URL.createObjectURL(new Blob([texto], { type: "text/plain;charset=utf-8" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "roteiro-plano.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      diz("✓ arquivo roteiro-plano.txt gerado. Se nada apareceu nos downloads, use o Copiar.");
+    } catch (e) {
+      diz("Este aparelho não deixou baixar o arquivo. Use o Copiar, ou selecione o texto da caixa e copie à mão.");
+    }
+  });
+  document.getElementById("mp-imprimir").addEventListener("click", function () { gerar(); window.print(); });
+
+  /* limpar em dois toques, sem confirm(): o primeiro arma, o segundo apaga */
+  var limpar = document.getElementById("mp-limpar"), armado = null;
+  limpar.addEventListener("click", function () {
+    if (!armado) {
+      limpar.textContent = "Confirmar: apagar tudo?";
+      diz("Toque de novo em até 6 segundos para apagar as 14 peças e o roteiro deste aparelho.");
+      armado = setTimeout(function () { limpar.textContent = "🗑 Limpar tudo"; armado = null; diz(""); }, 6000);
+      return;
+    }
+    clearTimeout(armado); armado = null;
+    dados = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    campos.forEach(function (c) { c.value = ""; });
+    ranges.forEach(function (r) { r.value = 5; });
+    document.getElementById("mp-saida").value = "";
+    limpar.textContent = "🗑 Limpar tudo";
+    progresso(); nota(); diz("Tudo apagado neste aparelho.");
+  });
+
+  progresso(); nota();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado geral | Gestão da Produção</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="exercicios/questoes.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 2.2rem clamp(1.2rem,5vw,3rem) 4rem; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+  .topbar a.back { color: var(--text-light); font-size:.9rem; }
+  .topbar a.back:hover { color: var(--accent-light); }
+  .painel { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding:1.3rem 1.4rem; box-shadow: var(--shadow-md); }
+  .painel .controls { display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin-top:.8rem; }
+  .painel label { display:block; font-size:.74rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.3rem; }
+  .painel select { padding:.55rem .65rem; border:1px solid var(--border); border-radius: var(--radius-sm); font-size:.95rem; color:var(--ink); background:var(--bg); min-width:130px; }
+  .nota { color: var(--text-dim); font-size:.85rem; margin-top:.8rem; }
+  #sim { margin-top: 1.6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="index.html">← Voltar ao pack</a>
+    <span class="badge accent">Treino: não vale nota</span>
+  </div>
+
+  <h1>🎲 Simulado geral</h1>
+  <p style="color:var(--text-light); max-width:680px">Questões sorteadas do banco oficial das 14 aulas, com as <b>alternativas embaralhadas</b> e correção na hora. Use para revisar antes das listas e da reta final. Só o <b>simulado completo</b> (todas as aulas, 20 questões ou mais) grava o melhor resultado, e 80% vale a medalha do hub. Ele é treino: não vale nota e não trava nada.</p>
+
+  <div class="painel">
+    <b style="color:var(--ink)">Monte o seu simulado</b>
+    <div class="controls">
+      <div><label for="f-aula">Aulas</label>
+        <select id="f-aula"><option value="0">Todas as aulas</option></select></div>
+      <div><label for="f-qtd">Questões</label>
+        <select id="f-qtd"><option>10</option><option selected>20</option><option>40</option></select></div>
+      <div><button class="btn btn-accent" id="btn-gerar">🎲 Gerar simulado</button></div>
+    </div>
+    <div class="nota" id="banco-info"></div>
+  </div>
+
+  <div id="sim"></div>
+
+  <footer class="aula-footer">
+    <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+    <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var BANCO = window.GP_QUESTOES || [];
+  var selAula = document.getElementById("f-aula");
+  var selQtd  = document.getElementById("f-qtd");
+  var info    = document.getElementById("banco-info");
+
+  /* popula o filtro de aulas */
+  var aulas = {};
+  BANCO.forEach(function(q){ aulas[q.aula] = (aulas[q.aula]||0)+1; });
+  Object.keys(aulas).sort(function(a,b){return a-b;}).forEach(function(n){
+    var o = document.createElement("option");
+    o.value = n; o.textContent = "Aula " + (n<10?"0":"")+n + " (" + aulas[n] + " questões)";
+    selAula.appendChild(o);
+  });
+  info.textContent = BANCO.length ? ("Banco carregado: " + BANCO.length + " questões oficiais.") :
+    "Banco não encontrado. Rode python gerar_forms.py --somente-banco para gerar exercicios/questoes.js.";
+
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  /* embaralha as alternativas, remapeando o índice da correta */
+  function shuffleOpts(q){
+    var idx = shuffle([0,1,2,3]);
+    return {
+      q: "[Aula " + q.aula + "] " + q.q,
+      opts: idx.map(function(i){ return q.opts[i]; }),
+      correct: idx.indexOf(q.correct),
+      explain: q.explain
+    };
+  }
+  function gerar(){
+    if (!BANCO.length) return;
+    var aula = +selAula.value, qtd = +selQtd.value;
+    var pool = aula ? BANCO.filter(function(q){ return q.aula === aula; }) : BANCO.slice();
+    shuffle(pool);
+    var selecionadas = pool.slice(0, qtd);
+    if (!aula && qtd >= 20) {
+      var presentes = new Set();
+      var porAula = pool.filter(function(q){
+        if (presentes.has(q.aula)) return false;
+        presentes.add(q.aula);
+        return true;
+      });
+      var outras = pool.filter(function(q){ return !porAula.includes(q); });
+      selecionadas = shuffle(porAula.concat(outras.slice(0, qtd - porAula.length)));
+    }
+    var qs = selecionadas.map(shuffleOpts);
+    /* completo = todas as aulas e 20 questões ou mais: só ele grava o melhor
+       resultado (medalha do hub, ver quiz.js) */
+    var full = (aula === 0 && qs.length >= 20);
+    GPQuiz.init("#sim", { title: "Simulado " + (full ? "completo" : "de treino") + " (" + qs.length + " questões)", questions: qs, full: full });
+    document.getElementById("sim").scrollIntoView({ behavior:"smooth" });
+  }
+  document.getElementById("btn-gerar").addEventListener("click", gerar);
+  var solicitada = new URLSearchParams(location.search).get("aula");
+  if (solicitada && aulas[solicitada]) {
+    selAula.value = solicitada;
+    gerar();
+  }
+})();
+</script>
+<script src="assets/js/aluno.js"></script>
+</body>
+</html>

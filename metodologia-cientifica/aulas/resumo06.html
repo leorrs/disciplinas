@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo · Aula 06: Análise e interpretação de dados | Metodologia Científica</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --text:#23233a; --muted:#555566; --dim:#8b8ca3;
+    --accent:#a8862a; --accent-deep:#7d641f; --gold-bg:#fdf8e8;
+    --danger:#c0392b; --danger-bg:#fbeceb; --steel:#5a5a66; --steel-bg:#f0f0f5;
+    --border:#d8d8e0; --border-soft:#e7e7ee; --card-bg:#ffffff; --bg:#f4f4f8;
+    --radius:10px; --mono:"Cascadia Code","JetBrains Mono","Consolas",ui-monospace,monospace;
+    --font:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.55;font-size:14.5px;-webkit-font-smoothing:antialiased;}
+  .sheet{max-width:820px;margin:1.4rem auto;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:2.2rem 2.4rem;box-shadow:0 2px 14px rgba(0,0,0,.06);}
+  .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-deep);font-weight:700;}
+  h1{font-size:1.55rem;margin:.2rem 0 .1rem;color:var(--ink);line-height:1.2;}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 .2rem;}
+  .print-hint{font-size:.78rem;color:var(--dim);margin:.35rem 0 0;}
+  .print-hint a{color:var(--accent-deep);}
+  h2{font-size:1.04rem;margin:1.5rem 0 .55rem;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:.25rem;display:inline-block;}
+  ul{margin:.3rem 0 .3rem;padding-left:1.2rem;}
+  li{margin:.22rem 0;}
+  b,strong{color:var(--ink);}
+  .box{border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;margin:.6rem 0;background:var(--card-bg);}
+  .box h3{margin:0 0 .45rem;font-size:.95rem;color:var(--ink);}
+  .box.danger{background:var(--danger-bg);border-color:#e8c0bb;}
+  .box.danger h3{color:var(--danger);}
+  .box.steel{background:var(--steel-bg);border-color:var(--border);}
+  .box.accent{border-left:4px solid var(--accent);background:var(--gold-bg);}
+  .eq{font-family:var(--mono);background:#1a1a2e;color:#edeef6;border-radius:8px;padding:.6rem .85rem;margin:.45rem 0;display:block;font-size:.9rem;}
+  .eq .v{color:#e8c84a;}
+  .eq .note{display:block;color:#b8b9cc;font-size:.78rem;margin-top:.25rem;font-family:var(--font);}
+  table.simple{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.9rem;}
+  table.simple th{background:#1a1a2e;color:#e8c84a;text-align:left;padding:.5rem .7rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;}
+  table.simple td{padding:.42rem .7rem;border-top:1px solid var(--border-soft);}
+  table.simple tr:nth-child(even) td{background:var(--bg);}
+  .foot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem;}
+  .foot a{color:var(--accent-deep);}
+  .foot .reprod{font-style:italic;color:var(--dim);margin-top:.2rem;}
+  @media print{
+    body{background:#fff;font-size:12px;}
+    .sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:.4cm 1cm;border-radius:0;}
+    .print-hint{display:none;}
+    .eq{background:#1a1a2e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    table.simple th{background:#1a1a2e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .box.danger,.box.steel,.box.accent{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    h2{page-break-after:avoid;}
+    .box{page-break-inside:avoid;}
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; }
+    body { font-size: 13.4px; line-height: 1.34; padding: 0; }
+    body .wrap, body .resumo-wrap, body .sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; columns: 2; column-gap: 1.5rem; }
+    body .wrap > *, body .resumo-wrap > *, body .sheet > * { margin-top: 0; margin-bottom: .55rem; }
+    body h1, body .res-hero, body .resumo-head, body .resumo-actions, body .eyebrow, body h1 + p, body .sheet > header { column-span: all; }
+    body h1 { font-size: 1.45rem; margin: 0 0 .25rem; }
+    body h1 + p { margin-bottom: .5rem; }
+    body .res-hero { padding: 0 0 .4rem; margin: 0 0 .5rem; }
+    body h2, body h3 { font-size: 1.05rem; margin: .1rem 0 .25rem; padding-bottom: .1rem; break-after: avoid; }
+    body p, body li, body td, body th { font-size: 1em; line-height: 1.34; }
+    body p, body ul, body ol { margin-top: .15rem; margin-bottom: .2rem; }
+    body ul, body ol { padding-left: 1.1rem; }
+    body li { margin: .06rem 0; }
+    body .card, body .box, body .callout { padding: .5rem .7rem; break-inside: avoid; }
+    body .grid2, body .resumo-grid { display: block; }
+    body .grid2 > *, body .resumo-grid > * { margin-bottom: .5rem; }
+    body .equation, body .eq { margin: .2rem 0; padding: .2rem .5rem; font-size: 1em; }
+    body table.simple { margin: .2rem 0; }
+    body table.simple td, body table.simple th { padding: .14rem .4rem; }
+    body .site-footer { padding: .3rem 0 0; margin: .4rem 0 0; font-size: .82em; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <p class="eyebrow">Metodologia Científica · Aula 06 · Resumo de 1 página</p>
+    <h1>Análise e interpretação de dados</h1>
+    <p class="sub">Estatística descritiva · curva normal · gráficos honestos · p-valor · intervalo de confiança · correlação ≠ causa · p-hacking · incerteza</p>
+    <p class="print-hint">📄 Imprima esta página (Ctrl+P) ou volte para a <a href="aula06.html">aula completa</a>.</p>
+
+    <h2>O essencial</h2>
+    <ul>
+      <li>Antes da estatística vem a <b>faxina</b>: limpar, codificar e documentar, sem sobrescrever o original.</li>
+      <li><b>Descritiva</b>: centro (média, mediana, moda) e dispersão (desvio padrão, IQR). A média sozinha esconde a variabilidade.</li>
+      <li><b>Curva normal</b>: definida por μ e σ; regra 68–95–99,7. O desvio padrão é a régua da dispersão.</li>
+      <li><b>Gráficos enganam</b> com eixo cortado e cherry-picking. Olhe o eixo antes da curva.</li>
+      <li><b>p-valor</b> NÃO é a probabilidade de H0; depende de n; deve vir com tamanho de efeito e IC.</li>
+      <li><b>Correlação ≠ causa</b>: cuidado com variáveis de confusão; é o experimento controlado que melhor sustenta a causa.</li>
+      <li><b>P-hacking</b> nasce dos graus de liberdade + incentivo a publicar só o positivo. Defesa: pré-registro e dados abertos.</li>
+      <li>Em engenharia, toda medida vem com <b>incerteza</b> (GUM): valor ± incerteza, com unidade.</li>
+    </ul>
+
+    <h2>Equações</h2>
+    <span class="eq">IC<sub>95%</sub> = <span class="v">x̄</span> ± <span class="v">z</span> · <span class="v">σ</span>/√<span class="v">n</span>
+      <span class="note">z = 1,96 para 95%, com σ conhecido. Mais n estreita o intervalo; mais σ ou mais confiança o alargam.</span></span>
+    <span class="eq">Regra 68–95–99,7 (curva normal)
+      <span class="note">μ ± 1σ → 68% dos valores · μ ± 2σ → 95% · μ ± 3σ → 99,7%.</span></span>
+
+    <h2>⚠️ O que costuma dar errado</h2>
+    <div class="box danger">
+      <ul style="margin:0">
+        <li>Reportar a <b>média sem o desvio padrão</b>, escondendo a variabilidade que mais importa.</li>
+        <li>Cortar o eixo vertical "sem querer" e transformar uma diferença mínima num abismo visual.</li>
+        <li>Tratar <b>p &lt; 0,05 como prova</b> de que a descoberta é real, ignorando o tamanho de efeito.</li>
+        <li>Ver duas variáveis subirem juntas e <b>chamar correlação de causa</b>, sem checar variáveis de confusão.</li>
+      </ul>
+    </div>
+
+    <h2>🇧🇷↔🇬🇧 Termos em inglês</h2>
+    <div class="box steel">
+      <div class="tabela-rolagem" style="overflow-x:auto;max-width:100%"><table class="simple">
+        <thead><tr><th>Português</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>desvio padrão</td><td>standard deviation</td></tr>
+          <tr><td>intervalo de confiança</td><td>confidence interval</td></tr>
+          <tr><td>valor-p</td><td>p-value</td></tr>
+          <tr><td>variável de confusão</td><td>confounder</td></tr>
+          <tr><td>significância</td><td>significance</td></tr>
+          <tr><td>incerteza de medição</td><td>measurement uncertainty</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <h2>🛩️ No projeto-exemplo</h2>
+    <div class="box accent">
+      <ul style="margin:0">
+        <li>Ciclos até a falha de cada corpo, por grupo, em <b>escala logarítmica</b>, com o plano de análise definido antes do primeiro ensaio.</li>
+        <li>Médias de ciclos com <b>intervalo de confiança de 95%</b>: se os intervalos de como-impresso e jateado se sobrepõem, o resultado é publicado assim mesmo.</li>
+        <li>Comparação entre grupos com <b>ANOVA</b>; a incerteza da célula de carga entra no relatório.</li>
+        <li>O corpo <b>CP-11</b> é o caso de teste de honestidade: calcule o ganho com ele dentro e fora da análise e veja quanto um critério de exclusão muda a conclusão.</li>
+      </ul>
+    </div>
+
+    <div class="foot">
+      <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+      <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+    </div>
+  </div>
+</body>
+</html>

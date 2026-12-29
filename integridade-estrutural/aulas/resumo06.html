@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 06 — Reparos e modificações | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula06.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 06 · Resumo de 1 página</div>
+    <h1>Reparos e modificações</h1>
+    <div class="sub">O reparo como ativo novo, trajetória de carga, a conta da junta rebitada, dano de múltiplos sítios, programas de avaliação e o caso do JAL 123.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>O reparo é um ativo novo</h2>
+      <ul>
+        <li>Cria <b>geometria</b> nova (furos, degraus, bordas), <b>interface</b> nova (material antigo com novo) e <b>trajetória de carga</b> nova.</li>
+        <li>Restaura <b>resistência estática</b> com folga; <b>não restaura vida em fadiga</b> sozinho.</li>
+        <li>A pergunta do plano muda: não é "quando inspeciono o componente", é <b>"quando e onde inspeciono este reparo"</b>. Quase sempre o intervalo é mais curto.</li>
+        <li>Quanto melhor o reparo é para o desempenho, mais difícil ele costuma ser de inspecionar. Não existe reparo sem custo escondido, só reparo com o custo escondido <b>declarado</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>A conta da junta</h2>
+      <ul>
+        <li><span class="eq">σ<sub>bruta</sub> = P/(w·t)</span> ; <span class="eq">σ<sub>líq</sub> = P/[(w−d)·t]</span> ; <span class="eq">σ<sub>furo</sub> ≈ σ<sub>líq</sub>·(1 + 2λ)</span>.</li>
+        <li><b>λ</b> é a fração de carga <b>transferida</b> naquele furo: 0,40 na fileira crítica de uma junta de 3 fileiras, no exemplo da aula, e 1 numa junta de fileira única.</li>
+        <li>Vida do detalhe: <b>N ∝ (σ<sub>furo</sub>)<sup>−m</sup></b>, com m entre 3 e 5 para juntas rebitadas.</li>
+        <li>Exemplo: w = 25 mm, t = 1,8 mm, d = 4,8 mm, P = 8 kN → σ<sub>líq</sub> = 220 MPa; 3 fileiras dão 396 MPa e 1 fileira dá 660 MPa. Razão 1,67, e com m = 4 a vida cai para <b>13%</b>.</li>
+        <li>Em fadiga, <b>fileiras custam barato e valem caro</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Onde a trinca nasce</h2>
+      <ul>
+        <li>A carga entra no reforço pelas <b>fileiras externas</b>, que transferem quase tudo. As do meio transferem pouco.</li>
+        <li>A trinca aparece na <b>pele, sob a primeira fileira</b> do doubler, e não no doubler nem no meio dele.</li>
+        <li>Por isso inspeção visual externa de reparo é quase inútil para fadiga: o ponto crítico está <b>sob a chapa</b> instalada para consertar o problema.</li>
+        <li><b>Dano de múltiplos sítios:</b> furos iguais, carga igual, idade igual; trincas nascem juntas e se <b>ligam</b> quando o ligamento encurta. Inspecione <b>padrão</b>, não peça.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Governança do reparo</h2>
+      <ul>
+        <li><b>Manual de reparo estrutural:</b> catálogo pré-aprovado com desenho, material, fileiras e critério. Fora dele é <b>projeto</b>, não assinatura.</li>
+        <li><b>Programa de avaliação de reparos:</b> localizar, catalogar e avaliar cada reparo existente, com regime próprio de inspeção.</li>
+        <li>Na indústria: <b>procedimento qualificado</b> e <b>levantamento de alterações</b>, a tarefa mais barata e mais adiada da integridade.</li>
+        <li>Registre <b>o que foi executado</b>, não o que foi autorizado. É o erro documental mais comum e o mais caro.</li>
+        <li>Assimetria de incentivo: quem executa entrega a estrutura funcionando; quem paga a conta é a equipe de dez ou vinte anos depois.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>✈️ Caso da aula — JAL 123, Boeing 747 (12/08/1985, 520 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Em <b>2 de junho de 1978</b> a aeronave bateu a cauda no pouso em Osaka. O reparo previsto para a <b>antepara de pressão traseira</b> era uma chapa de emenda <b>contínua</b> unida por <b>três fileiras</b> de rebites. Foram instaladas <b>duas chapas separadas</b>, o que cancelou o efeito de uma fileira na região da junta e deixou o trecho reparado com cerca de <b>70%</b> da resistência que teria com o reparo correto.</p>
+    <span class="tag">previsão do fabricante: ~10.000 ciclos</span>
+    <span class="tag">falha no ciclo 12.219</span>
+    <span class="tag">sete anos de inspeções aprovadas</span>
+    <span class="tag">520 de 524 ocupantes</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Reconstrução didática:</b> com λ passando de 0,40 para 1, a tensão no furo crítico sobe 67% e, com m = 4, a vida cai para cerca de um oitavo. <b>Pela tríade:</b> dano de fadiga acelerado por uma junta que transferia carga demais em fileiras de menos; detecção inexistente, porque o item crítico ficou sob a chapa e sem regime próprio; decisão errada tomada em 1978, na oficina, e nunca revisitada. <b>Lição:</b> um plano executado com disciplina exemplar pode não olhar o item que vai falhar, porque ele nunca entrou na lista.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 6</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Inventário</b> dos reparos e modificações conhecidos, com data, tipo e registro existente.</li>
+      <li><b>Pré-aprovados:</b> que reparos podem ser executados por procedimento, sem análise nova.</li>
+      <li><b>Fora do envelope:</b> o que exige projeto, análise e aprovação, e de quem.</li>
+      <li><b>Inspeção do reparo:</b> onde olhar, com que método, e com que intervalo próprio.</li>
+      <li><b>Gatilho de reavaliação:</b> alteração de carga, temperatura, geometria ou material que obriga a refazer as peças 2, 5 e 9.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Schijve (2009) · Niu (1999) · Anderson (2017) · API 579-1/ASME FFS-1 (2016) · Suresh (1998) · FAA, JA8119 (2015) · FAA, B-18255 (2015) · BS 7910 (2019) · NR-13 (2022) · Wanhill (2002).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Chrono Método | Metodologia Científica, UFU</title>
+<link rel="stylesheet" href="assets/vendor/fonts.css">
+<style>
+  :root{
+    --bg:#12121f; --card:#1d1d33; --card2:#171729; --borda:#2c2c48;
+    --prata:#b0b0b8; --ink:#f5f2e6; --texto:#edeef6; --dim:#8b8ca3;
+    --ouro:#d4af37; --ouro2:#e8c84a; --verm:#ef6b5e; --verde:#34d07f; --azul:#5a96dd;
+    /* tema "16 bits de viagem no tempo": caixas azul-profundo com borda clara */
+    --ct-a:#3444ac; --ct-b:#1c2670; --ct-c:#111845; --ct-borda:#e8ebf5; --ct-int:#5a6ac8;
+    /* ÁREA SEGURA. O <head> pede viewport-fit=cover, então a página se estende
+       por baixo do entalhe e da barra de status: sem este respiro, no iPhone
+       instalado em retrato os chips do HUD e o aviso "gire o aparelho" nascem
+       debaixo do relógio do sistema. O respiro entra como padding do corpo,
+       que empurra o palco INTEIRO para dentro da área segura, e sai da conta
+       da altura útil, senão o palco deixaria de caber e voltaria a barra de
+       rolagem, que aqui não pode existir. */
+    --sa-t: env(safe-area-inset-top, 0px);
+    --sa-d: env(safe-area-inset-right, 0px);
+    --sa-b: env(safe-area-inset-bottom, 0px);
+    --sa-e: env(safe-area-inset-left, 0px);
+    /* 58px = padding do corpo (6+6) + gap (6) + rodapé (40) */
+    --alt-util: calc(100dvh - 58px - var(--sa-t) - var(--sa-b));
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  /* NADA de barra de rolagem: a página é exatamente a altura da janela e o
+     palco 16:9 é dimensionado a partir do que sobra depois do rodapé. */
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--bg);color:var(--texto);font-family:'IBM Plex Sans',system-ui,sans-serif;
+       height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       gap:6px;padding:calc(6px + var(--sa-t)) calc(6px + var(--sa-d))
+                       calc(6px + var(--sa-b)) calc(6px + var(--sa-e))}
+  /* O palco não tem mais teto de 960 px: o buffer do canvas segue o tamanho
+     real na tela (ver ESCALA no nucleo.js), então numa janela Full HD ele
+     enche a largura com 1920×1080 de verdade. E o #tela deixa de ser
+     "pixelated": como o buffer nunca é menor que a tela, a única reamostragem
+     é uma redução leve, e vizinho mais próximo numa redução come pixel; a
+     bilinear do compositor é o certo aqui. */
+  .palco{position:relative;flex:0 1 auto;
+         width:min(100%, calc(var(--alt-util) * 16 / 9));aspect-ratio:16/9;
+         background:#000;border:1px solid var(--borda);border-radius:8px;overflow:hidden;
+         box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  #tela{width:100%;height:100%;display:block;transform-origin:0 50%;image-rendering:auto;touch-action:none}
+  /* Tela alta (celular em pé, tablet): o palco ocupa a altura toda e o canvas
+     16:9 fica centrado, com tarja. Sem isso as janelas não teriam onde caber e
+     voltaria a rolagem, que é justamente o que não pode existir. */
+  @media (max-aspect-ratio: 5/4){
+    .palco{aspect-ratio:auto;width:100%;height:var(--alt-util);
+           display:flex;align-items:center}
+    #tela{height:auto;aspect-ratio:16/9}
+  }
+  /* ---- tela cheia (chip ⛶) ----
+     O navegador impõe `width:100% !important; height:100% !important` ao
+     elemento em tela cheia, e declaração !important de UA vence a do autor:
+     não adianta brigar pelo tamanho do palco. Então o palco vira a moldura
+     preta e quem passa a guardar o 16:9 é o canvas, com tarja dos dois lados,
+     exatamente como já acontece em tela alta. Sem isto, num celular deitado
+     (19,5:9) o jogo inteiro estica na horizontal. */
+  .palco:fullscreen{border:0;border-radius:0;box-shadow:none;background:#000;
+                    display:flex;align-items:center;justify-content:center}
+  .palco:fullscreen::backdrop{background:#000}
+  .palco:fullscreen #tela{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9}
+  @media (min-aspect-ratio:16/9){ .palco:fullscreen #tela{height:100%;width:auto} }
+  @media (max-aspect-ratio:16/9){ .palco:fullscreen #tela{width:100%;height:auto} }
+  /* em tela cheia o palco É a tela do aparelho e o padding do corpo deixa de
+     valer: o respiro do entalhe passa para a camada de overlays */
+  .palco:fullscreen #ui{inset:var(--sa-t) var(--sa-d) var(--sa-b) var(--sa-e)}
+
+  /* ---- overlays ---- */
+  #ui{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,1.8vmin,16px)}
+  #ui>*{pointer-events:auto}
+  .titulo-pixel{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.14em;
+                color:var(--ouro);text-shadow:2px 2px 0 #000,4px 4px 0 rgba(212,175,55,.25)}
+  /* menu / telas modais (caixa azul de RPG 16 bits) */
+  /* ---- ORDEM DE EMPILHAMENTO ----
+     O d-pad e o botão A nasceram com z-index:4 e todo o resto com z-index
+     automático, então os controles de toque ficavam POR CIMA da caixa de
+     diálogo (cobrindo o retrato e o fim da fala em celular deitado) e por cima
+     dos painéis. A régua agora é explícita:
+       3 = crachá do local · 4 = controles de toque · 5 = HUD e aviso de girar
+       6 = diálogo · 7 = escolhas · 9 = painéis (menu) · 10 = toasts          */
+  #menu{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+        background:rgba(6,8,10,.7);padding:2%;z-index:9}
+  #menu.aberto{display:flex}
+  #menu .tela{background:linear-gradient(180deg,var(--ct-a) 0%,var(--ct-b) 55%,var(--ct-c) 100%);
+              border:2px solid var(--ct-borda);border-radius:10px;
+              box-shadow:inset 0 0 0 2px var(--ct-int),0 8px 30px rgba(0,0,0,.55);
+              padding:clamp(10px,2.4vmin,24px);max-width:94%;max-height:100%;overflow:auto;
+              text-align:center;color:#eef1fa;text-shadow:1px 1px 0 rgba(0,0,0,.55);
+              scrollbar-width:thin}
+  #menu .tela .muted{color:#b9c2e6}
+  /* ---- paginador: telas altas viram várias telas, nunca rolagem ---- */
+  #menu .pag{display:flex;flex-direction:column;gap:6px;max-height:100%;min-height:0}
+  #menu .pag-tit{font-size:clamp(1em,2.6vmin,1.25em);text-align:center;margin:0}
+  #menu .pag-sub{font-size:.85em;text-align:center;margin:0 0 2px}
+  #menu .pag-corpo{flex:1 1 auto;min-height:0;text-align:left}
+  /* aviso e referências, usados pela bancada */
+  #menu .laudo-aviso{font-size:.74em;color:var(--muted,#9aa3ad);font-style:italic;margin:0}
+  #menu .laudo-refs{font-size:.72em;color:var(--muted,#9aa3ad);margin:0}
+  @media (max-height:520px){ #menu .laudo-aviso,#menu .laudo-refs{font-size:.62em;line-height:1.2} }
+  /* bancada de análise: moldura do jogo, foto realista (sem pixelado) ou régua; nunca rola */
+  #menu.menu-bancada .tela{width:min(94%,1500px)}
+  #menu .bc-corpo{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;text-align:left}
+  #menu .bc-cena{display:block;width:100%;flex:0 1 auto;min-height:0;max-height:44vh;background:#0b0d10;
+    border:1px solid var(--ouro);border-radius:6px;overflow:hidden}
+  #menu svg.bc-cena{cursor:crosshair;touch-action:manipulation}
+  #menu svg.bc-cena[role=img]{cursor:default}
+  #menu svg.bc-cena:focus-visible,#bc-cursor:focus-visible{outline:3px solid var(--ouro2);outline-offset:1px}
+  #bc-marcas circle{fill:none;stroke-width:6}
+  #bc-marcas .erro{stroke:#ff8a7a;stroke-dasharray:12 8} #bc-marcas .certo{stroke:#7be39a}
+  #bc-mira{fill:none;stroke:#ffe08a;stroke-width:4;pointer-events:none}
+  #menu .bc-regua svg{display:block;width:100%;max-height:34vh}
+  #menu .bc-regua text{fill:#dfe5f5;font:15px 'IBM Plex Sans',sans-serif;text-shadow:none}
+  #menu .bc-regua .g-f{fill:#0f1626} #menu .bc-regua .g-g{stroke:#2b3654;fill:none}
+  #menu .bc-regua .g-r{fill:#2f6f97} #menu .bc-regua .g-v{fill:#fff;font-weight:700} #menu .bc-regua .g-c{stroke:#6fd3e8;stroke-width:3.5;fill:none} #menu .bc-regua .g-l{stroke:#ff9d8a;stroke-width:2.5;stroke-dasharray:8 6}
+  #menu .bc-regua .g-lt{fill:#ffb3a4;font-weight:700} #menu .bc-regua .g-p{stroke:#f0c463;stroke-width:2;stroke-dasharray:4 4}
+  #menu .bc-regua .g-b{fill:#f0c463;stroke:#161006;stroke-width:2}
+  #menu .bc-leit{margin:0;padding:3px 8px 6px;text-align:center;color:var(--ouro2);font-weight:700}
+  #menu .bc-lado{min-width:0}
+  @media (min-height:600px){ #menu .bc .laudo-aviso{font-size:.84em;color:#c3cad6} }
+  #menu .bc-instr{margin:0 0 4px;font-weight:700;line-height:1.35;color:#fff}
+  #menu .bc-ajuda{margin:0;font-size:.85em}
+  #menu .bc-linha{display:flex;gap:10px;align-items:center} #bc-cursor{flex:1;min-width:0;height:36px;accent-color:#f0c463}
+  #menu .bc-ok{padding:6px 14px;min-height:38px;font-size:.95em}
+  #menu .bc-ret{margin:6px 0 0;line-height:1.4;min-height:1.4em}
+  #menu .bc-corpo{position:relative}
+  #menu .bc-zoom{position:absolute;left:5px;top:5px;min-width:44px;min-height:34px;padding:2px 8px;border:2px solid #f0c463;background:rgba(8,12,30,.86);color:#fff;font:700 15px 'IBM Plex Sans',sans-serif;cursor:pointer}
+  #menu .bc-zoom:focus-visible,#menu .bc-refazer:focus-visible{outline:3px solid var(--ouro2);outline-offset:1px}
+  #menu svg.bc-cena[role=img]{cursor:zoom-in} #menu svg.bc-perto{touch-action:none} #menu svg.bc-perto[role=img]{cursor:grab}
+  #menu .bc-instr.bc-volta{color:var(--ouro2);font-weight:600}
+  #menu .bc-duvidas{list-style:none;margin:6px 0;padding:0}
+  #menu .bc-duvidas li{border:1px solid var(--borda);border-left:3px solid var(--ouro);border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.45}
+  @media (max-height:480px){#menu .bc-duvidas br{display:none}#menu .bc-duvidas li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 10px;margin:4px 0}}
+  #menu .bc-refazer{min-height:28px;margin-left:6px;padding:2px 10px;border:1px solid var(--ouro);background:transparent;color:var(--ouro2);font:600 1em 'IBM Plex Sans',sans-serif;cursor:pointer}
+  #menu .bc-ret.certo{color:#9af0b4} #menu .bc-ret.erro{color:#ffb3a4} #menu .bc-ret.nota{color:var(--ouro2)}
+  #menu .bc .item{margin:3px 0;padding:8px 11px}
+  #menu .bc-certo{border-color:#7be39a!important} #menu .bc-errado{border-color:#ff8a7a!important} #menu .bc-sel{border-color:var(--ouro2)!important}
+  #menu .cad-reg{color:var(--ouro2);font-size:.88em}
+  @media (min-aspect-ratio:5/4){
+    #menu .bc-corpo:not(.bc-sem){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+    #menu .bc-cena{max-height:62vh} #menu .bc-regua svg{max-height:52vh}
+  }
+  @media (max-height:520px){
+    #menu .bc{font-size:.86em} #menu .bc .item{padding:5px 8px;margin:2px 0;line-height:1.25} #menu .bc-instr,#menu .bc-ret{line-height:1.25}
+  }
+  #menu .pag-nav{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:center;
+                 flex-wrap:wrap;padding-top:4px}
+  #menu .pag-n{font-family:'IBM Plex Mono',monospace;font-size:.85em;color:#b9c2e6;
+               min-width:3.6em;text-align:center}
+  #menu .pag-seta{padding:8px 14px;min-height:38px;font-size:1em}
+  /* passos (editor, tabuleiro): trilha de bolinhas em vez de rolar */
+  #menu .passos{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:2px}
+  #menu .passos i{width:8px;height:8px;border-radius:50%;background:rgba(232,235,245,.28);
+                  display:block;transition:.2s}
+  #menu .passos i.on{background:var(--ouro2);box-shadow:0 0 6px var(--ouro)}
+  /* listas de item (missões, evidências, caderno) em telas curtas */
+  #menu .item{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 13px;
+              font-size:.92em;min-height:0;line-height:1.4}
+  /* janela baixa (celular deitado): tudo encolhe para continuar cabendo */
+  @media (max-height:560px){
+    #menu{padding:1%}
+    #menu .tela{padding:8px 12px}
+    #menu .pag{gap:3px}
+    #menu .pag-sub{display:none}
+    #menu .pag-tit{font-size:1em}
+    #menu .item{padding:6px 10px;margin:3px 0;font-size:.88em}
+    .btn-j{padding:8px 14px;min-height:36px;font-size:.95em}
+    #menu .pag-seta{padding:6px 11px;min-height:32px;font-size:.9em}
+  }
+  @media (max-height:430px){
+    #menu .tela{padding:6px 10px}
+    #menu .pag{gap:2px}
+  }
+  /* tela de título: só os botões, o logotipo vive no canvas */
+  #menu.titulo{background:transparent;align-items:flex-end;padding-bottom:5%}
+  #menu.titulo .tela{background:transparent;border:0;box-shadow:none;text-shadow:none}
+  /* portal de viagem (o "portão do tempo" dos cartões de época) */
+  .portal-ct{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;
+             border:3px solid #7fd4ff;box-shadow:0 0 18px #2e9fe6,inset 0 0 14px #2e9fe6;
+             background:radial-gradient(circle,#0b2a4a 30%,#123f6e 60%,#061626 100%);
+             animation:portal 1.6s linear infinite}
+  @keyframes portal{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.92)}
+                    100%{transform:rotate(360deg) scale(1)}}
+  /* hud */
+  #hud{position:absolute;top:8px;right:8px;display:none;gap:8px;z-index:5}
+  #hud.aberto{display:flex}
+  .chip{background:rgba(13,16,19,.85);border:1px solid var(--borda);border-radius:8px;
+        color:var(--ink);padding:6px 10px;font-size:.95em;cursor:pointer;user-select:none;
+        touch-action:manipulation}
+  .chip:hover{border-color:var(--ouro)}
+  .chip:focus-visible{outline:2px solid var(--ouro2);outline-offset:2px}
+  /* celular em pé: o palco 16:9 fica baixo; sugerir paisagem sem bloquear */
+  #gira-aviso{display:none;position:absolute;left:50%;top:4px;transform:translateX(-50%);
+        background:rgba(13,16,19,.9);border:1px solid var(--ouro);border-radius:8px;
+        color:var(--ouro2);padding:4px 10px;font-size:.8em;z-index:5;text-align:center;
+        max-width:calc(100% - 16px);line-height:1.3;
+        pointer-events:none;animation:sobe 6s forwards}
+  @media (orientation: portrait) and (max-width: 720px){ #gira-aviso{display:block;top:auto;bottom:4px} }
+  /* ---- controles de toque (d-pad + ação) ---- */
+  #dpad{position:absolute;left:12px;bottom:12px;display:none;z-index:4;
+        grid-template-areas:". cima ." "esq . dir" ". baixo .";
+        grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;gap:2px;
+        opacity:.82}
+  #dpad .dp{background:rgba(20,26,32,.75);border:2px solid rgba(232,235,245,.5);
+        border-radius:10px;color:#e6ebf1;font-size:20px;cursor:pointer;
+        touch-action:none;user-select:none;-webkit-user-select:none}
+  #dpad .dp:active{background:rgba(212,175,55,.65);border-color:var(--ouro2)}
+  #btn-acao{position:absolute;right:14px;bottom:26px;display:none;z-index:4;
+        width:72px;height:72px;border-radius:50%;opacity:.88;
+        background:radial-gradient(circle at 35% 30%,var(--ouro2),var(--ouro) 60%,#8a6420);
+        border:3px solid #f6e2a8;border-bottom-color:#5c430f;color:#161006;
+        font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #5c430f;
+        touch-action:none;user-select:none;-webkit-user-select:none}
+  #btn-acao:active{transform:translateY(3px);box-shadow:0 1px 0 #5c430f}
+  /* aparecem nas cenas de mapa (body.jogando) em telas de toque (body.touchou,
+     marcado no 1º toque) ou quando forçados pelo chip 🎮 (body.forcar-controles) */
+  body.touchou.jogando #dpad, body.forcar-controles.jogando #dpad{display:grid}
+  body.touchou.jogando #btn-acao, body.forcar-controles.jogando #btn-acao{display:block}
+  /* ...e SOMEM enquanto a caixa de fala está aberta (body.falando, ligado pelo
+     dialogo.js): em celular deitado eles caíam bem em cima do retrato e da
+     última linha do texto. Durante a fala não há para onde andar, e tocar na
+     própria caixa avança, que é o gesto do gênero. */
+  body.falando #dpad, body.falando #btn-acao{display:none !important}
+  #hud-local{position:absolute;top:8px;left:8px;display:none;
+             background:linear-gradient(180deg,var(--ct-a),var(--ct-c));
+             border:2px solid var(--ct-borda);box-shadow:inset 0 0 0 1px var(--ct-int);
+             border-radius:8px;padding:6px 10px;color:#dfe5f5;font-size:.9em;
+             text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  #hud-local.aberto{display:block}
+  #hud-local{z-index:3}
+  /* LINHA DE OBJETIVO, logo abaixo do lugar. Existe porque a faixa de cima diz
+     ONDE o aluno está e nunca dizia O QUE fazer: ele juntava evidência sem
+     saber quantas faltavam nem para quem levar, e a saída da fase não era
+     anunciada em lugar nenhum. Fica presa ao topo, com o mesmo desenho da
+     faixa de lugar, e o alvo da vez aparece em dourado. */
+  /* Borda dourada à esquerda, e não a mesma moldura clara do crachá de lugar:
+     são duas informações diferentes (ONDE eu estou × O QUE eu faço) e, com o
+     mesmo desenho, a segunda linha lia como continuação da primeira. */
+  #hud-obj{position:absolute;top:46px;left:8px;max-width:min(64%,560px);display:none;
+           background:linear-gradient(180deg,rgba(20,26,46,.96),rgba(12,16,30,.96));
+           border:2px solid var(--ct-borda);border-left:5px solid var(--ouro);
+           box-shadow:inset 0 0 0 1px var(--ct-int),0 3px 12px rgba(0,0,0,.45);
+           border-radius:8px;padding:6px 11px;color:#dfe5f5;font-size:.88em;
+           line-height:1.35;text-shadow:1px 1px 0 rgba(0,0,0,.6);z-index:3}
+  #hud-obj.aberto{display:block}
+  #hud-obj b{color:var(--ouro,#f0c463)}
+  #hud-obj i{font-style:normal;color:#6fd3e8}
+  @media (max-width:560px){ #hud-obj{font-size:.76em;max-width:70%;top:40px} }
+  /* diálogo (caixa azul clássica) */
+  #dialogo{position:absolute;left:2%;right:2%;bottom:2%;display:none;gap:10px;z-index:6;
+           background:linear-gradient(180deg,var(--ct-a) 0%,var(--ct-b) 55%,var(--ct-c) 100%);
+           border:2px solid var(--ct-borda);
+           box-shadow:inset 0 0 0 2px var(--ct-int),0 6px 22px rgba(0,0,0,.5);
+           border-radius:10px;padding:10px;min-height:22%;align-items:flex-start;cursor:pointer}
+  #dialogo.aberto{display:flex}
+  #dialogo.comunicador{border-color:#8fd8ff;box-shadow:inset 0 0 0 2px #2e6f9e,0 6px 22px rgba(0,0,0,.5)}
+  #dialogo .retrato{flex:0 0 auto;width:clamp(64px,14vmin,112px);
+                    border:2px solid var(--ct-int);border-radius:8px;background:#0a0c0e}
+  #dialogo .corpo{flex:1;text-align:left}
+  #dialogo .nome{color:var(--ouro2);font-weight:700;margin-bottom:4px;font-size:.95em;
+                 text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  #dialogo .nome .tag{color:#b9c2e6;font-weight:400;font-size:.85em}
+  #dialogo .texto{color:#f2f4fc;line-height:1.5;white-space:pre-wrap;min-height:2.6em;
+                  text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+  #dialogo .avancar{position:absolute;right:12px;bottom:8px;color:var(--dim);animation:pisca 1s infinite}
+  @keyframes pisca{50%{opacity:.2}}
+  #escolhas{position:absolute;left:8%;right:8%;bottom:26%;display:none;flex-direction:column;gap:8px;
+            z-index:7}
+  #escolhas.aberto{display:flex}
+  /* botões */
+  .btn-j{display:inline-block;background:linear-gradient(180deg,var(--ouro2),var(--ouro) 55%,#a87c26);
+         color:#161006;border:2px solid #f6e2a8;border-bottom-color:#6b4e14;border-right-color:#6b4e14;
+         border-radius:9px;box-shadow:0 3px 0 #5c430f,0 5px 10px rgba(0,0,0,.35);
+         padding:12px 22px;font-family:inherit;font-size:1.05em;font-weight:700;cursor:pointer;min-height:44px}
+  .btn-j{touch-action:manipulation}
+  .btn-j:hover{filter:brightness(1.08)}
+  .btn-j:active{transform:translateY(2px);box-shadow:0 1px 0 #5c430f}
+  .btn-j.fantasma{background:linear-gradient(180deg,rgba(90,106,200,.35),rgba(28,38,112,.5));
+         color:var(--ink);border:2px solid var(--ct-int);border-bottom-color:#141b4a;border-right-color:#141b4a;
+         box-shadow:0 2px 0 #0d1233;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+  .btn-j.fantasma:hover{border-color:var(--ct-borda);filter:none}
+  .btn-j.perigo{background:transparent;color:var(--verm);border:1px solid var(--verm)}
+  .btn-j:disabled{opacity:.4;cursor:default}
+  /* toasts */
+  #toasts{position:absolute;top:10%;left:50%;transform:translateX(-50%);display:flex;
+          flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:10}
+  .toast{background:rgba(20,26,20,.95);border:1px solid var(--verde);color:var(--ink);
+         border-radius:9px;padding:8px 16px;animation:sobe 2.6s forwards}
+  @keyframes sobe{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}
+                  80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+  .muted{color:var(--dim)} .dourado{color:var(--ouro)}
+  a{color:var(--azul)}
+  .rodape-jogo{flex:0 0 auto;font-size:.78rem;line-height:1.35;color:var(--dim);text-align:center;
+               max-height:40px;overflow:hidden;padding:0 8px}
+  @media (max-height:520px){ .rodape-jogo{display:none} }
+  /* impressão do relatório final: só o dossiê vai para o papel */
+  #impressao{display:none}
+  @media print{
+    /* html,body vivem com `height:100%;overflow:hidden` porque o jogo não pode
+       ter barra de rolagem em tela. No papel isso RECORTAVA o relatório de
+       missão na primeira página: o que passasse da altura da janela
+       simplesmente não era impresso. Aqui a página volta a fluir. */
+    html,body{height:auto !important;min-height:0 !important;overflow:visible !important}
+    body{background:#fff;color:#111;display:block;padding:0;gap:0}
+    .palco,.rodape-jogo{display:none !important}
+    #impressao{display:block;max-width:none}
+    #impressao *{color:#111 !important;text-shadow:none !important}
+    #impressao .muted{color:#555 !important}
+    #impressao .dourado,#impressao b{color:#7a5a1a !important}
+    #impressao [style*="border"]{border-color:#bbb !important}
+  }
+  /* ============================================================
+     MOLDURA RETRÔ (25/12/2026). Painel, caixa de fala, botão e etiqueta usam o mesmo canto em degrau de pixel,
+     feito com sombra (não ocupa espaço e não corta). Fica por último para valer sobre as regras de cima.
+     ============================================================ */
+  :root{--px:3px;--pad:clamp(8px,2.2vmin,22px)}
+  #ui{font-size:clamp(11px,2.05vmin,21px)}
+  #menu{background:radial-gradient(ellipse at center,rgba(6,9,20,.58),rgba(3,5,12,.84))}
+  #menu .tela,#dialogo{border:0;border-radius:0;
+    background:linear-gradient(180deg,#2b3a94 0%,#1b2569 60%,#121a4a 100%);
+    box-shadow:0 0 0 var(--px) #080c1e,
+      0 calc(-2*var(--px)) 0 0 var(--ouro),0 calc(2*var(--px)) 0 0 #6e4d12,
+      calc(-2*var(--px)) 0 0 0 var(--ouro),calc(2*var(--px)) 0 0 0 #6e4d12,
+      inset 0 0 0 1px rgba(220,232,255,.12),0 14px 34px rgba(0,0,0,.6)}
+  #menu .tela{padding:var(--pad);max-width:calc(94% - 12px);max-height:calc(100% - 12px)}
+  #menu .tela:has(>.pag:not(.bc)){width:min(92%,46em)}
+  #menu.menu-bancada .tela{width:min(94%,1500px)}
+  #menu .pag-tit{margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 6px;padding:.5em var(--pad);
+    background:linear-gradient(180deg,#3a4cb8,#25307c);border-bottom:var(--px) solid #080c1e;
+    color:#ffe9b8;letter-spacing:.09em;text-shadow:2px 2px 0 #1d1209;font-size:clamp(1em,2.5vmin,1.2em)}
+  #menu .tela img:not(.retrato){box-shadow:0 0 0 var(--px) #080c1e}
+  #dialogo{left:calc(2% + 6px);right:calc(2% + 6px);bottom:calc(2% + 6px);padding:12px 14px;gap:14px}
+  #dialogo.comunicador{border:0;box-shadow:0 0 0 var(--px) #0d1420,
+      0 calc(-2*var(--px)) 0 0 #7aa7c7,0 calc(2*var(--px)) 0 0 #2f4d6b,
+      calc(-2*var(--px)) 0 0 0 #7aa7c7,calc(2*var(--px)) 0 0 0 #2f4d6b,0 14px 34px rgba(0,0,0,.6)}
+  #dialogo .retrato{border:0;border-radius:0;width:clamp(64px,16vmin,150px);box-shadow:0 0 0 2px #080c1e,0 0 0 4px #c9a35a}
+  #dialogo .nome{font-size:1.05em;letter-spacing:.02em}
+  #dialogo .avancar{color:var(--ouro2);font-size:1.15em}
+  .btn-j,.btn-j.fantasma{border:0;border-radius:0;margin:3px}
+  .btn-j{background:linear-gradient(180deg,#ffdc92,#ecb950 60%,#c98f2c);
+    box-shadow:0 -2px 0 0 #080c1e,0 2px 0 0 #080c1e,-2px 0 0 0 #080c1e,2px 0 0 0 #080c1e,
+      inset 0 2px 0 #fff1cf,inset 0 -3px 0 #8d6114}
+  .btn-j.fantasma{background:linear-gradient(180deg,#3b4aa6,#27327e);color:var(--ink);
+    box-shadow:0 -2px 0 0 #080c1e,0 2px 0 0 #080c1e,-2px 0 0 0 #080c1e,2px 0 0 0 #080c1e,
+      inset 0 1px 0 #7485dc,inset 0 -2px 0 #182055}
+  .btn-j.fantasma:hover:not(:disabled){background:linear-gradient(180deg,#4d5ec4,#33409a)}
+  .btn-j:active:not(:disabled){transform:translateY(2px);filter:brightness(.94)}
+  .btn-j:focus-visible,#menu .item:focus-visible{outline:3px solid #ffe6b0;outline-offset:3px}
+  #menu .item{margin:5px 0;padding:.62em .9em;font-weight:600}
+  #menu .item[style*="border-left"]{border-left-width:6px!important}
+  #menu .bc-certo{box-shadow:0 0 0 2px #080c1e,0 0 0 4px #7be39a!important}
+  #menu .bc-errado{box-shadow:0 0 0 2px #080c1e,0 0 0 4px #ff8a7a!important}
+  #menu .bc-sel{box-shadow:0 0 0 2px #080c1e,0 0 0 4px var(--ouro2)!important}
+  #hud{gap:9px;top:10px;right:10px}
+  .chip,#hud-local,#hud-obj{border:0;border-radius:0;background:#1b2569;
+    box-shadow:0 -2px 0 0 #c9a35a,0 2px 0 0 #6e4d12,-2px 0 0 0 #c9a35a,2px 0 0 0 #6e4d12,0 5px 12px rgba(0,0,0,.45)}
+  .chip{display:inline-flex;align-items:center;gap:.35em}
+  .chip:hover{background:#33409a}
+  #hud-local{top:10px;left:10px;font-weight:600}
+  #hud-obj{top:calc(20px + 2.6em);left:10px}
+  #menu .il-img{max-height:48vh}
+  .ico{width:1.15em;height:1.15em;fill:currentColor;shape-rendering:crispEdges;vertical-align:-.18em}
+  @media (max-width:640px) and (orientation:portrait){#hud-local{top:50px} #hud-obj{top:88px;max-width:calc(100% - 20px);font-size:.88em}}
+  /* a tela de título: os botões ganham uma base, em vez de sumirem sobre o prédio */
+  #menu.titulo{background:transparent;padding-bottom:5.5%}
+  #menu.titulo .tela,#menu.titulo .tela:has(>.pag){width:auto;padding:0;background:none;box-shadow:none}
+  @media (max-height:560px){
+    :root{--px:2px;--pad:9px}
+    #menu .pag-tit{padding:.22em var(--pad);margin-bottom:3px}
+    #menu .item{margin:3px 0;padding:5px 10px}
+    #menu .il-img{max-height:36vh}
+    #menu .bc-regua svg{max-height:48vh} #menu .bc{gap:1px} #menu .bc .item{margin:1px 0;padding:4px 8px} #menu .bc .pag-nav{padding-top:0}
+    #menu .bc .pag-tit{padding:.1em var(--pad);margin-bottom:1px}
+    .btn-j,.btn-j.fantasma{margin:2px}
+    #menu .tela{max-height:calc(100% - 8px)}
+  }
+  /* celular deitado: o nome do lugar para antes dos botões, e a tela de título cabe em uma linha */
+  @media (max-height:499.98px) and (orientation:landscape){
+    #hud-local{max-width:calc(100% - 292px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #menu.titulo p:has(+ #bt-continuar){position:absolute;left:0;right:0;bottom:3px;margin:0!important;text-align:center}
+    #bt-vinheta,#bt-mudo,#bt-fs,#menu .btn-j:has(~ #bt-vinheta){padding:6px 9px;font-size:.88em}
+  }
+</style>
+</head>
+<body>
+<div class="palco">
+  <canvas id="tela" width="960" height="540"></canvas>
+  <div id="ui">
+    <div id="hud-local"></div>
+    <div id="hud-obj" role="status" aria-live="polite"></div>
+    <div id="hud">
+      <span class="chip" id="chip-caderno" role="button" tabindex="0"
+            aria-label="Abrir o caderno do perito">📓 Caderno <b id="caderno-n">0</b></span>
+      <span class="chip" id="chip-mudo" role="button" tabindex="0"
+            aria-label="Ligar ou desligar o som">🔊</span>
+      <span class="chip" id="chip-pad" role="button" tabindex="0" title="Controles na tela"
+            aria-label="Mostrar ou esconder os controles na tela">🎮</span>
+      <span class="chip" id="chip-fs" role="button" tabindex="0" title="Tela cheia"
+            aria-label="Tela cheia">⛶</span>
+      <span class="chip" id="chip-sair" role="button" tabindex="0"
+            aria-label="Voltar à tela de título">🏠</span>
+    </div>
+    <div id="gira-aviso" role="status">📱 melhor em paisagem, gire o aparelho (ou toque em ⛶)</div>
+    <div id="dpad" role="group" aria-label="Direcional">
+      <button class="dp" data-dp="0,-1" style="grid-area:cima" aria-label="Andar para cima">▲</button>
+      <button class="dp" data-dp="-1,0" style="grid-area:esq" aria-label="Andar para a esquerda">◀</button>
+      <button class="dp" data-dp="1,0" style="grid-area:dir" aria-label="Andar para a direita">▶</button>
+      <button class="dp" data-dp="0,1" style="grid-area:baixo" aria-label="Andar para baixo">▼</button>
+    </div>
+    <button id="btn-acao" aria-label="Ação: interagir e avançar a fala">A</button>
+    <div id="toasts"></div>
+    <div id="escolhas"></div>
+    <div id="dialogo">
+      <img class="retrato" id="dlg-retrato" alt="">
+      <div class="corpo">
+        <div class="nome" id="dlg-nome"></div>
+        <div class="texto" id="dlg-texto"></div>
+      </div>
+      <span class="avancar">▼</span>
+    </div>
+    <div id="menu"></div>
+  </div>
+</div>
+<div class="rodape-jogo">CHRONO MÉTODO · pack Metodologia Científica · Prof. Leonardo R. R. da Silva · LEAP · campus Glória, UFU ·
+  <a href="index.html">← voltar ao pack</a></div>
+<script src="assets/js/jogo/nucleo.js"></script>
+<script src="assets/js/jogo/audio.js"></script>
+<script src="assets/js/jogo/arte.js"></script>
+<script src="assets/js/jogo/arte_personagens.js"></script>
+<script src="assets/js/jogo/trajes.js"></script>
+<script src="assets/js/jogo/arte_trajes.js"></script>
+<script src="assets/js/jogo/arte_cenario.js"></script>
+<script src="assets/js/jogo/corpo.js"></script>
+<script src="assets/js/jogo/cenario.js"></script>
+<script src="assets/js/jogo/luz.js"></script>
+<script src="assets/js/jogo/sprites.js"></script>
+<script src="assets/js/jogo/prof_arte.js"></script>
+<script src="assets/js/jogo/mapa.js"></script>
+<script src="assets/js/jogo/dialogo.js"></script>
+<script src="assets/js/jogo/arte_abertura.js"></script>
+<script src="assets/js/jogo/abertura.js"></script>
+<script src="assets/js/jogo/editor.js"></script>
+<script src="assets/js/jogo/investigacao.js"></script>
+<script src="assets/js/jogo/bancada.js"></script>
+<script src="assets/js/jogo/bancada_desenhos.js"></script>
+<script src="assets/js/jogo/campanha.js"></script>
+<script src="assets/js/jogo/viagem.js"></script>
+<script src="assets/js/jogo/final.js"></script>
+<script src="assets/js/jogo/sala_aula.js"></script>
+<script src="assets/js/jogo/capitulo.js"></script>
+<script src="assets/js/jogo/refs_aulas.js"></script>
+<script src="assets/js/jogo/conteudo_prologo.js"></script>
+<script src="assets/js/jogo/conteudo_cap01.js"></script>
+<script src="assets/js/jogo/conteudo_cap02.js"></script>
+<script src="assets/js/jogo/conteudo_cap03.js"></script>
+<script src="assets/js/jogo/conteudo_cap04.js"></script>
+<script src="assets/js/jogo/conteudo_cap05.js"></script>
+<script src="assets/js/jogo/conteudo_cap06.js"></script>
+<script src="assets/js/jogo/conteudo_cap07.js"></script>
+<script src="assets/js/jogo/conteudo_cap08.js"></script>
+<script src="assets/js/jogo/conteudo_cap09.js"></script>
+<script src="assets/js/jogo/conteudo_cap10.js"></script>
+<script src="assets/js/jogo/conteudo_cap11.js"></script>
+<script src="assets/js/jogo/conteudo_cap12.js"></script>
+</body>
+</html>

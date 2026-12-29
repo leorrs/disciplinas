@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Banco de questões | Projeto de Bancadas Experimentais — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="exercicios/questoes.js"></script>
+<style>
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .bq-hero { padding: 2.4rem 0 .6rem; }
+  .bq-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .5rem; margin: 1rem 0 .4rem; }
+  .bq-aula { display: flex; align-items: center; gap: .55rem; text-align: left; background: var(--card-bg); color: var(--text);
+             border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .55rem .7rem; cursor: pointer;
+             font-size: .88rem; line-height: 1.3; transition: border-color .12s, background .12s; }
+  .bq-aula:hover { border-color: var(--accent); background: var(--bg-alt); }
+  .bq-aula[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .bq-aula .n { font-family: var(--mono); font-weight: 700; color: var(--accent-light); flex: 0 0 auto; }
+  .bq-aula .sc { margin-left: auto; font-family: var(--mono); font-size: .78rem; color: var(--text-dim); flex: 0 0 auto; }
+  .bq-bar { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+  .bq-bar label { display: flex; align-items: center; gap: .4rem; font-size: .88rem; color: var(--text-light); cursor: pointer; }
+  .bq-vazio { color: var(--text-dim); font-style: italic; padding: 1.4rem 0; }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bq-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📚 Banco de questões por aula</h1>
+    <p class="muted">As <b>20 questões oficiais de cada aula</b>, as mesmas que alimentam a lista do Forms e o simulado. Cada alternativa tem <b>justificativa própria com a referência</b>: ao errar, você lê por que a <i>sua</i> escolha falhou, e não só qual era a certa. Treinar aqui não conta nota e não interfere no autoteste da aula.</p>
+  </div>
+
+  <div class="bq-picker" id="bq-picker"></div>
+
+  <div class="bq-bar">
+    <label><input type="checkbox" id="bq-shuffle" checked> Embaralhar as alternativas</label>
+    <label><input type="checkbox" id="bq-ordem"> Embaralhar a ordem das questões</label>
+    <button class="btn btn-accent" id="bq-refazer" hidden>🔁 Refazer esta aula</button>
+    <a class="btn btn-ghost" id="bq-ir" hidden>📖 Abrir a aula</a>
+  </div>
+
+  <div id="bq-quiz"><p class="bq-vazio">Escolha uma aula acima para começar.</p></div>
+
+  <div class="callout tip"><span class="label">Como usar</span> Estude a aula, feche, e só então venha treinar. Errar aqui é barato: cada erro vem com a explicação e a fonte. Quando gabaritar as 20 de uma aula, o número fica marcado no botão dela.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  /* Os 14 títulos oficiais da disciplina (fonte: exercicios/forms_comum.py,
+     dicionário TITULOS). Mudou lá, muda aqui, no comprovante.html e no
+     gerar_forms_docx.py, que os lê de lá. */
+  var TEMAS = {
+    1: "A bancada como instrumento da pergunta científica",
+    2: "Tipos de bancadas, semelhança, escala e ensaio acelerado",
+    3: "Da pergunta aos requisitos",
+    4: "Tribologia I: contato, atrito e desgaste",
+    5: "Tribologia II: lubrificação, mancais e vedações",
+    6: "Bancadas tribológicas: os tribômetros",
+    7: "Estrutura, rigidez e dinâmica",
+    8: "Acionamento, aplicação de carga e controle",
+    9: "Instrumentação I, sensores e cadeia de medição",
+    10: "Instrumentação II, aquisição, ruído e software",
+    11: "Calibração, incerteza, validação e comissionamento",
+    12: "Segurança, NR-12 e apreciação de risco",
+    13: "Do projeto ao laboratório",
+    14: "Documentação, manutenção e reprodutibilidade"
+  };
+  var KEY = "pb_banco_v1";           // placar do treino, separado do autoteste
+  var atual = null;
+
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function shuffle(a) {
+    for (var k = a.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = a[k]; a[k] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function placar() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function guardar(n, score, total) {
+    var p = placar(), a = p[n] || {};
+    if (!a.best || score > a.best) a.best = score;
+    a.total = total;
+    p[n] = a;
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+  }
+
+  var picker = document.getElementById("bq-picker");
+  var elQuiz = document.getElementById("bq-quiz");
+  var btRef = document.getElementById("bq-refazer");
+  var lkAula = document.getElementById("bq-ir");
+  var ckAlt = document.getElementById("bq-shuffle");
+  var ckOrd = document.getElementById("bq-ordem");
+
+  function pintarPlacar() {
+    var p = placar();
+    for (var n = 1; n <= 14; n++) {
+      var el = document.querySelector('[data-aula="' + n + '"] .sc');
+      if (!el) continue;
+      var a = p[n];
+      el.textContent = a && a.best ? (a.best === a.total ? "✓ " : "") + a.best + "/" + a.total : "";
+    }
+  }
+
+  function montarPicker() {
+    var html = "";
+    for (var n = 1; n <= 14; n++) {
+      html += '<button class="bq-aula" data-aula="' + n + '" aria-pressed="false">' +
+        '<span class="n">' + pad(n) + '</span><span class="t">' + TEMAS[n] + '</span>' +
+        '<span class="sc"></span></button>';
+    }
+    picker.innerHTML = html;
+    picker.addEventListener("click", function (e) {
+      var b = e.target.closest(".bq-aula");
+      if (b) abrir(+b.getAttribute("data-aula"));
+    });
+    pintarPlacar();
+  }
+
+  function abrir(n) {
+    atual = n;
+    document.querySelectorAll(".bq-aula").forEach(function (b) {
+      b.setAttribute("aria-pressed", +b.getAttribute("data-aula") === n ? "true" : "false");
+    });
+    var banco = (window.MC_QUESTOES || []).filter(function (q) { return q.aula === n; });
+    if (!banco.length) {
+      /* Duas causas MUITO diferentes, e antes as duas diziam a mesma frase de
+         desenvolvedor: (a) o arquivo de questões sumiu, que é defeito do pack;
+         (b) a aula ainda não foi escrita, que é o caso das aulas em construção
+         enquanto a fase 3 não termina. O aluno que clicava numa aula em
+         construção lia "Banco não encontrado (exercicios/questoes.js)" e
+         concluía que o aplicativo estava quebrado. A mensagem de defeito fica,
+         para quem constrói; o aluno passa a ler o que de fato acontece. */
+      var temArquivo = !!(window.MC_QUESTOES && window.MC_QUESTOES.length);
+      elQuiz.innerHTML = temArquivo
+        ? "<p class='bq-vazio'>🚧 <b>Aula " + pad(n) + " em construção.</b> " +
+          "O banco de uma aula entra no pack junto com ela. " +
+          "Treine com as aulas já publicadas.</p>"
+        : "<p class='bq-vazio'>Banco não encontrado (exercicios/questoes.js).</p>";
+      return;
+    }
+    if (ckOrd.checked) shuffle(banco);
+
+    var questions = banco.map(function (q) {
+      if (!ckAlt.checked) {
+        return { q: q.q, opts: q.opts.slice(), correct: q.correct,
+                 explain: q.explain, just: q.just ? q.just.slice() : null, revAula: q.aula };
+      }
+      /* embaralha as alternativas e leva junto a justificativa de cada uma */
+      var ordem = shuffle([0, 1, 2, 3]);
+      return {
+        q: q.q,
+        opts: ordem.map(function (i) { return q.opts[i]; }),
+        correct: ordem.indexOf(q.correct),
+        explain: q.explain,
+        just: q.just ? ordem.map(function (i) { return q.just[i]; }) : null,
+        revAula: q.aula
+      };
+    });
+
+    GPQuiz.init("#bq-quiz", { title: "Aula " + pad(n) + " · " + questions.length + " questões", questions: questions });
+    btRef.hidden = false;
+    lkAula.hidden = false;
+    lkAula.href = "aulas/aula" + pad(n) + ".html";
+    lkAula.textContent = "📖 Abrir a Aula " + pad(n);
+    elQuiz.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.addEventListener("mc-quiz-final", function (e) {
+    if (atual) { guardar(atual, e.detail.score, e.detail.total); pintarPlacar(); }
+  });
+  btRef.addEventListener("click", function () { if (atual) abrir(atual); });
+  ckAlt.addEventListener("change", function () { if (atual) abrir(atual); });
+  ckOrd.addEventListener("change", function () { if (atual) abrir(atual); });
+
+  montarPicker();
+  /* deep link: banco.html?aula=9 vem do botão dentro da aula */
+  var m = (location.search || "").match(/[?&]aula=(\d{1,2})/);
+  if (m && +m[1] >= 1 && +m[1] <= 14) abrir(+m[1]);
+})();
+</script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/aluno.js"></script>
+</body>
+</html>

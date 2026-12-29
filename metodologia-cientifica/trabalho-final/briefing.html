@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>O projeto e o pitch | Metodologia Científica</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+  .pitch-bar { height: 10px; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; }
+  .pitch-bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); transition: width .4s cubic-bezier(.2,.7,.2,1); }
+  .pitch-list { display: grid; gap: .4rem; }
+  .pitch-item { display: flex; align-items: baseline; gap: .6rem; padding: .5rem .7rem; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent; }
+  .pitch-item:hover { background: var(--bg-alt); }
+  .pitch-item input { accent-color: var(--accent); }
+  .pitch-item .pa { font-family: var(--mono); font-size: .72rem; color: var(--accent-light); flex: 0 0 58px; }
+  .pitch-item.feita { border-color: var(--border-soft); }
+  .pitch-item.feita span.pt { color: var(--text-dim); text-decoration: line-through; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="back" href="../index.html">← Voltar ao pack</a>
+    <div class="brand">O projeto e o pitch<small>Individual, semanas 15 e 16</small></div>
+    <nav>
+      <a data-section="t-oque">O desafio</a>
+      <a data-section="t-formato">Formato e prazos</a>
+      <a data-section="t-paradas">As três paradas</a>
+      <a data-section="t-tema">Escolha do tema</a>
+      <a data-section="t-temas">20 ideias de tema</a>
+      <a data-section="t-entregas">O que entregar</a>
+      <a data-section="t-pitch">O pitch (5 a 10 min)</a>
+      <a data-section="t-apresentar">Como apresentar</a>
+      <a data-section="t-nota">Como a nota é composta</a>
+      <a data-section="t-rubrica">Rubrica do pitch</a>
+      <a data-section="t-exemplo">Exemplo anotado</a>
+      <a data-section="t-checklist">Checklist das 14 peças</a>
+      <a data-section="t-mapa">Onde cada aula ajuda</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <section id="t-oque">
+            <h1>Seu projeto de pesquisa</h1>
+      <p>Este é o ponto de chegada do curso. <strong>Individualmente</strong>, você vai <strong>elaborar um projeto de pesquisa</strong> aplicado à sua área e defendê-lo num <strong>pitch de 5 a 10 minutos</strong>, como um pesquisador defende uma proposta diante de uma agência de fomento. Cada aula prepara uma peça, o professor corrige três vezes no caminho, e nas semanas 15 e 16 a turma apresenta os pitches presenciais.</p>
+      <div class="callout"><span class="label">A pergunta que você responde</span> "Que pergunta vale a pena responder, como vou respondê-la com método, e por que este projeto merece tempo e recursos?"</div>
+    </section>
+
+    <section id="t-formato">
+      <h2>Formato e prazos</h2>
+      <ul>
+        <li><b>Trabalho individual</b>, cada aluno desenvolve o próprio projeto e apresenta sozinho.</li>
+        <li>O conteúdo das 14 aulas é assíncrono, leia, ouça e responda no seu ritmo.</li>
+        <li>Nas <b>semanas 1 a 4</b>, o professor conduz quatro aulas de abertura, cada uma com um caso para decidir em sala.</li>
+        <li>Da <b>semana 5 à 14</b>, o encontro é plantão: você toca o projeto, e o professor orienta e corrige o que você traz. Leve a <a href="ficha-encontro.html">folha do plantão</a> preenchida.</li>
+        <li>Na <b>semana 14</b>, você escreve o parecer da página de um colega e também recebe um parecer.</li>
+        <li>A presença é necessária no dia do seu <b>pitch</b>, nas semanas 15 e 16. A apresentação vale 15 dos 100 pontos.</li>
+      </ul>
+    <div class="callout tip"><span class="label">Como aproveitar seu orientador</span> Reuniões curtas e regulares vencem maratonas raras. Leve sempre <b>um problema + a sua tentativa</b> (nunca só o problema), saia com as decisões anotadas em 5 linhas (o quê, quem, até quando) e envie depois por mensagem: vira a memória do projeto. Orientador orienta quem se move.</div>
+    </section>
+
+    <section id="t-paradas">
+      <h2>As três paradas de correção</h2>
+      <p>Corrigir cedo custa uma frase. Corrigir na semana 15 custa o projeto. Por isso, em três momentos, as peças prontas viram <b>uma página</b>, que o professor lê e devolve com uma decisão: segue, ajusta ou recorta.</p>
+      <table class="simple">
+        <tr><th>Quando</th><th>O que vai na página</th><th>O que o professor procura</th></tr>
+        <tr><td><b>Semana 6</b></td><td>Peças 1 a 3: tema, minirrevisão, problema e hipótese</td><td>Uma pergunta que cabe no prazo e uma hipótese, ou leitura, que um resultado possa derrubar.</td></tr>
+        <tr><td><b>Semana 10</b></td><td>Peças 4 a 8: cronograma, método, análise, ética e dados</td><td>Um método que responda a essa pergunta, e não a uma parecida.</td></tr>
+        <tr><td><b>Semana 13</b></td><td>Peças 9 a 13: roteiro, título, resumo, uso de IA e figura</td><td>Uma fala que se entende da última fila, dentro do tempo.</td></tr>
+      </table>
+      <p>O <a href="meu-projeto.html">Construtor do Pitch</a> monta e imprime cada página. Junto com ela vão a sua dúvida e o que você já tentou. As paradas não valem nota: valem a correção. O calendário completo está em <a href="roteiros-encontros.html">O semestre, semana a semana</a>.</p>
+    </section>
+
+    <section id="t-tema">
+      <h2>Escolha do tema</h2>
+      <p>Escolha um tema <em>concreto e delimitado</em>. Pode ser:</p>
+      <div class="two-col">
+        <div class="card"><b>Problema da sua área</b><br>uma lacuna técnica que você conheça (ex.: fadiga em um componente, otimização de um processo de fabricação, caracterização de um material, eficiência de um sistema).</div>
+        <div class="card"><b>Pesquisa que você já vive</b><br>o seu TCC, iniciação científica ou estágio, formulado com rigor: problema, hipótese, método e plano.</div>
+      </div>
+      <div class="callout tip"><span class="label">Dica</span> Pergunta pequena e bem formulada vale mais que tema gigante e genérico. Foque em <b>uma pergunta</b> e construa o método para respondê-la bem.</div>
+    </section>
+
+    <section id="t-temas">
+      <h2>Travou? 20 ideias de tema (com a pergunta exemplo)</h2>
+      <p>Use como ponto de partida, ajuste à sua realidade (laboratório, estágio, TCC). O que importa é a <em>pergunta</em>, delimitada, que um resultado possa responder.</p>
+      <div class="grid-auto">
+        <div class="card"><b>Usinagem com MQL</b><p class="muted mb0">O MQL alcança rugosidade equivalente à refrigeração abundante no fresamento de Ti-6Al-4V?</p></div>
+        <div class="card"><b>Porosidade em solda TIG</b><p class="muted mb0">Qual vazão de argônio minimiza a porosidade na solda TIG da liga 5052?</p></div>
+        <div class="card"><b>Umidade em compósitos</b><p class="muted mb0">Quanto a absorção de umidade reduz a resistência interlaminar de laminados carbono/epóxi?</p></div>
+        <div class="card"><b>Orientação de impressão 3D</b><p class="muted mb0">Qual orientação de impressão maximiza a resistência à tração de peças em PETG?</p></div>
+        <div class="card"><b>Shot peening em eixos</b><p class="muted mb0">O jateamento com granalha aumenta em quanto a vida em fadiga de eixos com entalhe?</p></div>
+        <div class="card"><b>Desbalanceamento por vibração</b><p class="muted mb0">A análise espectral detecta desbalanceamento de rotores antes do limite da norma?</p></div>
+        <div class="card"><b>Termografia preditiva</b><p class="muted mb0">Com quantas semanas de antecedência a termografia indica falha de rolamento em motores?</p></div>
+        <div class="card"><b>Revestimento DLC</b><p class="muted mb0">Quanto o DLC reduz o coeficiente de atrito de pares aço-aço em deslizamento a seco?</p></div>
+        <div class="card"><b>Carenagem de VANT</b><p class="muted mb0">Qual geometria de carenagem minimiza o arrasto de um VANT a 20 m/s (CFD + túnel)?</p></div>
+        <div class="card"><b>Ângulo de painéis solares</b><p class="muted mb0">Qual inclinação fixa maximiza a geração anual de um painel em Uberlândia?</p></div>
+        <div class="card"><b>Nanofluidos em trocadores</b><p class="muted mb0">Nanofluido de Al₂O₃ melhora em quanto o coeficiente global de um trocador compacto?</p></div>
+        <div class="card"><b>Winglets em aeromodelo</b><p class="muted mb0">Winglets aumentam a razão sustentação/arrasto de uma asa em túnel de vento subsônico?</p></div>
+        <div class="card"><b>Tratamento criogênico</b><p class="muted mb0">O tratamento criogênico profundo prolonga a vida de ferramentas de corte de aço rápido?</p></div>
+        <div class="card"><b>PID × fuzzy</b><p class="muted mb0">Controle fuzzy supera PID em tempo de acomodação num pêndulo invertido didático?</p></div>
+        <div class="card"><b>FEM × ensaio modal</b><p class="muted mb0">O modelo em elementos finitos prevê as frequências naturais de uma viga com erro menor que 5%?</p></div>
+        <div class="card"><b>Temperatura de vazamento</b><p class="muted mb0">Qual temperatura de vazamento minimiza a porosidade em peças fundidas de alumínio?</p></div>
+        <div class="card"><b>CEP no torneamento</b><p class="muted mb0">O processo de torneamento estudado é estatisticamente capaz (Cpk ≥ 1,33) para a tolerância atual?</p></div>
+        <div class="card"><b>Órteses impressas</b><p class="muted mb0">Qual percentual de preenchimento equilibra rigidez e massa em órteses de PLA?</p></div>
+        <div class="card"><b>Defletores aerodinâmicos</b><p class="muted mb0">Defletores de cabine reduzem em quanto o arrasto de um caminhão em escala no túnel?</p></div>
+        <div class="card"><b>Absorção acústica com resíduos</b><p class="muted mb0">Painéis de fibra de coco atingem coeficiente de absorção comparável ao da lã de rocha?</p></div>
+      </div>
+      <div class="callout tip"><span class="label">Dica</span> Escolheu? Volte à Aula 01 e classifique nas 3 dimensões; depois escreva a hipótese e passe-a pela régua de Popper da Aula 03.</div>
+    </section>
+
+    <section id="t-entregas">
+      <h2>O que entregar</h2>
+      <ol>
+        <li><b>Problema e justificativa:</b> qual é a lacuna, por que importa, com evidência da literatura (suas fontes da minirrevisão).</li>
+        <li><b>Hipótese e objetivos:</b> uma hipótese falseável (na qualitativa, a pergunta e o que contaria contra a leitura proposta) e objetivos geral e específicos precisos.</li>
+        <li><b>Método:</b> abordagem (qualitativa, quantitativa ou mista), materiais e procedimentos, e como os dados serão analisados.</li>
+        <li><b>Viabilidade e ética:</b> cronograma, recursos, riscos, gestão dos dados e uso declarado de IA.</li>
+        <li><b>Pitch:</b> apresentação individual de 5 a 10 min. Os slides são livres; a sugestão é de 6 a 8.</li>
+      </ol>
+    </section>
+
+    <section id="t-pitch">
+      <h2>O pitch de 5 a 10 minutos</h2>
+      <p>Apresentação <b>individual e presencial</b>. Estrutura sugerida (ajuste ao tema):</p>
+      <table class="simple">
+        <tr><th>Bloco</th><th>Tempo</th><th>Conteúdo</th></tr>
+        <tr><td>Problema e justificativa</td><td>~2 min</td><td>A lacuna e por que importa, com evidência da literatura.</td></tr>
+        <tr><td>Hipótese e objetivos</td><td>~1 min</td><td>O que você afirma e o que pretende alcançar.</td></tr>
+        <tr><td>Método</td><td>~3 min</td><td>Como vai responder à pergunta: abordagem, materiais, análise.</td></tr>
+        <tr><td>Viabilidade e ética</td><td>~1 min</td><td>Cronograma, recursos, riscos, dados e IA.</td></tr>
+        <tr><td>Perguntas</td><td>~1 a 2 min</td><td>Defesa rápida.</td></tr>
+      </table>
+      <div class="callout tip"><span class="label">Atenção ao tempo</span> As quatro partes da fala somam cerca de 7 minutos. Com 1 de folga, são 8, e as perguntas ainda cabem na janela de 5 a 10 min. Ensaie: estourar o tempo conta na nota.</div>
+    </section>
+
+    <section id="t-apresentar">
+      <h2>Como apresentar: a técnica do pitch</h2>
+      <p>A rubrica avalia o conteúdo; a banca, inevitavelmente, sente a forma. Apresentar bem não é dom, é <b>técnica ensaiável</b>. Três frentes:</p>
+      <div class="three-col">
+        <div class="card"><h4>🖼️ Slides</h4><ul class="mb0">
+          <li><b>1 ideia por slide</b>, 6 a 8 no total.</li>
+          <li>Texto mínimo: o slide é apoio, não roteiro. <b>Nunca leia.</b></li>
+          <li>Prefira gráfico a tabela, e número grande a parágrafo.</li>
+          <li>Último slide: a frase que a banca deve levar para casa.</li></ul></div>
+        <div class="card"><h4>🗣️ Voz e corpo</h4><ul class="mb0">
+          <li>Fale com a banca, não com a tela.</li>
+          <li>Pausa vale mais que "ééé": 2 segundos de silêncio soam como domínio.</li>
+          <li>Desacelere nos números; são eles que a banca anota.</li>
+          <li>Termine as frases; não as deixe morrer no ar.</li></ul></div>
+        <div class="card"><h4>⏱️ Ensaio</h4><ul class="mb0">
+          <li>Ensaie <b>3 vezes</b>: sozinho, gravado (e assista!), e com plateia.</li>
+          <li>Cronometre: fala em ~7 min, 1 de folga, e então as perguntas.</li>
+          <li>Decida de antemão o que cortar se o tempo apertar.</li></ul></div>
+      </div>
+      <h3>As perguntas da banca (e como responder)</h3>
+      <p>A arguição é o peer review do pitch: crítica que fortalece. Técnica em 3 passos: <b>reconheça</b> a pergunta, <b>responda direto</b> primeiro, <b>conecte</b> de volta ao projeto. Não sabe? <em>"Não medi isso, mas investigaria assim."</em> vale muito mais que rodeio. Veja no projeto-exemplo:</p>
+      <table class="simple">
+        <tr><th>Pergunta típica</th><th>Resposta forte (SUP-3D)</th></tr>
+        <tr><td>"Por que n=8 por grupo?"</td><td>"A ASTM E466 orienta o ensaio; o número sai da conta. Com dispersão esperada de 27% de um corpo para outro e 95% de confiança, 8 por grupo dão 96% de chance de ver um ganho de 50%. Um ganho de 25% passaria despercebido em mais da metade das vezes, e declaro isso como limitação."</td></tr>
+        <tr><td>"E se o jateamento não der os 50%?"</td><td>"O resultado responde à pergunta do mesmo jeito: reporto o ganho real com intervalo de confiança. Hipótese refutada também orienta o projetista."</td></tr>
+        <tr><td>"Por que não simular em elementos finitos?"</td><td>"A simulação não captura a rugosidade real da superfície como-impressa, que é exatamente a variável em estudo; ela entra como etapa futura, calibrada pelos ensaios."</td></tr>
+        <tr><td>"Isso já não foi feito?"</td><td>"Há estudos com a liga, mas nenhuma das fontes da minirrevisão, buscada em duas bases, quantifica o efeito do jateamento nesta condição. É a lacuna que o projeto ataca."</td></tr>
+      </table>
+      <div class="callout"><span class="label">O que derruba um pitch</span> Ler os slides; estourar o tempo; hipótese sem número, ou leitura qualitativa que nada poderia contrariar; método "a definir"; responder à banca com irritação ou com três minutos de rodeio. Tudo treinável, tudo evitável.</div>
+    </section>
+
+    <section id="t-nota">
+      <h2>Como a nota final é composta</h2>
+      <p>São <strong>quatro partes iguais</strong>, de 25 pontos cada uma. Não há prova.</p>
+      <div class="two-col">
+        <div class="card"><b>25 pontos: Certificado das aulas</b><br>As 14 aulas concluídas de verdade: áudio ouvido até o fim, sem pular, e 100% no autoteste de cada uma. O aplicativo gera o certificado, e você o envia por e-mail até o último encontro.</div>
+        <div class="card"><b>25 pontos: Certificado do jogo</b><br>Os 12 capítulos do Chrono Método concluídos. O envio é igual ao do outro certificado, e um não depende do outro. O simulado é treino e não vale nota.</div>
+        <div class="card"><b>25 pontos: Listas completas</b><br>Média dos acertos nas 12 listas de 20 questões do Microsoft Forms, das aulas 1 a 12. Cada uma fica aberta por 14 dias, e lista sem resposta conta zero.</div>
+        <div class="card"><b>25 pontos: Projeto e pitch</b><br>15 pela apresentação individual de 5 a 10 minutos, presencial, avaliada pela rubrica abaixo; 5 pelo Construtor do Pitch com as 14 peças preenchidas; 5 pela qualidade do parecer que você escreve na semana 14.</div>
+      </div>
+      <div class="callout"><span class="label">Em resumo</span> Nota final = 25 do certificado das aulas + 25 do certificado do jogo + 25 das listas + 25 do projeto. Falta ao pitch com justificativa ganha nova data; sem justificativa, os 15 pontos da apresentação ficam com zero. Quem ficar abaixo de 60 pontos, com pelo menos 75% de presença, faz uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Ela vale 100 pontos e entra em média com a nota do semestre. Na pós-graduação, vale o que está no plano de ensino. Cada parte da nota é arredondada uma vez, para o número inteiro mais próximo.</div>
+    </section>
+
+    <section id="t-rubrica">
+      <h2>Rubrica da apresentação (15 pontos)</h2>
+      <p>Os cinco critérios têm peso igual: cada um vale 3 dos 15 pontos da apresentação. (Professor: <a href="ficha-avaliacao.html">ficha de avaliação imprimível</a>, com nota calculada ao vivo.)</p>
+      <table class="simple">
+        <tr><th>Critério</th><th>Peso</th><th>O que avaliamos</th></tr>
+        <tr><td>Problema e justificativa</td><td>20%</td><td>A lacuna é real, bem delimitada e ancorada na literatura? (aulas 1–3)</td></tr>
+        <tr><td>Hipótese e objetivos</td><td>20%</td><td>A hipótese é precisa e falseável? Na qualitativa, o que contaria contra a leitura proposta? Os objetivos são alcançáveis? (aula 3)</td></tr>
+        <tr><td>Método e plano</td><td>20%</td><td>O método responde à pergunta? O cronograma é exequível? A análise está prevista? (aulas 4–6)</td></tr>
+        <tr><td>Ética, dados e IA</td><td>20%</td><td>Riscos tratados, gestão de dados planejada, uso de IA declarado? (aulas 7, 8 e 11)</td></tr>
+        <tr><td>Comunicação</td><td>20%</td><td>Apresentação clara e estruturada, dentro de 5 a 10 min, com boa defesa nas perguntas. (aulas 9, 10, 12 e 13)</td></tr>
+      </table>
+    </section>
+
+    <section id="t-exemplo">
+      <h2>Exemplo anotado: o projeto SUP-3D, do tema ao pitch</h2>
+      <p>É o <b>projeto-exemplo que acompanha as 14 aulas</b> (procure a tela "A decisão de hoje no SUP-3D" em cada uma). Aqui está o conjunto montado: primeiro o pré-projeto em uma página, depois o pitch de 8 minutos comentado pela rubrica.</p>
+
+      <div class="card card-accent">
+        <h4 class="mt0">Pré-projeto em uma página: "SUP-3D"</h4>
+        <p><b>Título:</b> Efeito do jateamento na vida em fadiga de suportes aeronáuticos de AlSi10Mg fabricados por fusão a laser em leito de pó.</p>
+        <p><b>Problema e justificativa:</b> a manufatura aditiva permite suportes até 40% mais leves, mas a superfície como-impressa degrada a vida em fadiga; a literatura não quantifica quanto o jateamento recupera, e sem esse número o projetista não pode usar a peça impressa com segurança.</p>
+        <p><b>Hipótese (direcional, falseável):</b> a 150 MPa, corpos jateados suportam, em média, pelo menos 50% mais ciclos que corpos como-impressos.</p>
+        <p><b>Método:</b> experimento controlado, 3 grupos (como-impresso, jateado, usinado de referência) × 8 corpos de prova, ASTM E466, ordem de ensaio aleatorizada; mesmas condições de impressão e mesmo lote de pó.</p>
+        <p><b>Análise prevista:</b> vida em ciclos por grupo em escala logarítmica, IC de 95% por grupo, ANOVA entre grupos, incerteza da célula de carga reportada.</p>
+        <p><b>Viabilidade:</b> 6 etapas em 20 semanas, com 2 de escrita durante os ensaios: soma de 18,3 e folga de 1,7; gargalo nos ensaios (PERT: TE ≈ 6,3 semanas); risco da fila da impressora com plano B em parceria.</p>
+        <p><b>Ética e dados:</b> sem CEP (não há humanos); todos os corpos reportados; PGD com .csv, scripts versionados, backup 3-2-1 e Zenodo; Uso de IA declarado na triagem, na revisão do texto e na geração do código de análise, revisado linha a linha.</p>
+        <p class="mb0"><b>Próximo passo:</b> ensaios no semestre seguinte, preprint no engrXiv e submissão a congresso da área.</p>
+      </div>
+
+      <h3>O pitch de 8 minutos, slide a slide, pelos olhos da banca</h3>
+      <table class="simple">
+        <tr><th>Slide · tempo</th><th>O que ele mostra</th><th>Onde ganha (ou perde) ponto na rubrica</th></tr>
+        <tr><td><b>1.</b> Contexto e lacuna · 1,5 min</td><td>Suportes impressos podem ser até 40% mais leves, MAS a fadiga é a barreira; mostra a lacuna com 2 citações.</td><td><b>Problema e justificativa (20%)</b>: lacuna real e ancorada na literatura. Perderia ponto se abrisse com "desde os primórdios a humanidade voa".</td></tr>
+        <tr><td><b>2.</b> Pergunta e hipótese · 1 min</td><td>A pergunta numa frase e a hipótese com o número: "≥ 50% mais ciclos".</td><td><b>Hipótese e objetivos (20%)</b>: direcional, mensurável, falseável. Hipótese sem número ("melhora a fadiga") perderia metade do critério.</td></tr>
+        <tr><td><b>3–4.</b> Método · 3 min</td><td>Os 3 grupos, n=8 por grupo, norma ASTM E466, aleatorização, e o que será medido; análise prevista (vida a 150 MPa, IC 95%, ANOVA).</td><td><b>Método e plano (20%)</b>: o método responde exatamente à pergunta; prever a análise antes de coletar mostra que não vai pescar resultado.</td></tr>
+        <tr><td><b>5.</b> Cronograma, riscos, ética e dados · 1 min</td><td>6 etapas/20 semanas, gargalo com PERT, folga de 1,7 semana, plano B da impressora; sem CEP, dados abertos, IA declarada.</td><td><b>Ética, dados e IA (20%)</b> + metade da viabilidade: plano B por escrito e PGD citado em 20 segundos transmitem maturidade.</td></tr>
+        <tr><td><b>6.</b> Impacto e próximo passo · 1 min</td><td>O que o número permite projetar; preprint + congresso como destino.</td><td><b>Comunicação (20%)</b>: fecha o arco e devolve à motivação. Sobram ~30 s de folga: o tempo é parte da nota.</td></tr>
+      </table>
+      <h3>O mesmo projeto, no pitch que reprova</h3>
+      <p>Para calibrar o olhar, o <b>contraexemplo</b>: o mesmo SUP-3D, apresentado mal. Cada linha é um erro real de banca:</p>
+      <table class="simple">
+        <tr><th>O que o aluno fez</th><th>Onde a rubrica cobra</th></tr>
+        <tr><td>Slide 1: "Desde os primórdios, a humanidade sonha em voar…" (3 min de história da aviação)</td><td><b>Problema (20%)</b>: a lacuna só aparece no minuto 4; a banca já decidiu que falta foco.</td></tr>
+        <tr><td>Hipótese: "o jateamento <em>melhora</em> a fadiga"</td><td><b>Hipótese (20%)</b>: sem número não há critério de sucesso; impossível saber se o projeto deu certo.</td></tr>
+        <tr><td>Método: "faremos ensaios e análises estatísticas"</td><td><b>Método (20%)</b>: quantos corpos? que norma? que análise? "A definir" lê-se como "não pensei".</td></tr>
+        <tr><td>Nenhuma palavra sobre cronograma, riscos ou dados</td><td><b>Ética, dados e viabilidade (20%)</b>: critério inteiro zerado por omissão.</td></tr>
+        <tr><td>14 slides lidos de costas para a banca, fechando aos 12 minutos</td><td><b>Comunicação (20%)</b>: ler ≠ apresentar, e estourar o tempo é descontado na hora.</td></tr>
+        <tr><td>Pergunta da banca: "por que n=8?" → "foi o que deu para fazer…"</td><td>A arguição existe para defender escolhas; sem justificativa, a escolha vira chute.</td></tr>
+      </table>
+      <div class="callout"><span class="label">O contraste ensina</span> Compare linha a linha com a tabela do pitch bom acima: é o mesmo conteúdo técnico, separado apenas por preparo. A rubrica pune cada deslize, e a banca já viu todos.</div>
+    </section>
+
+    <section id="t-checklist">
+      <h2>Checklist: as 14 peças do seu pitch</h2>
+      <p>Cada aula entrega uma peça. Marque o que já está pronto: o navegador lembra.</p>
+      <div class="card card-accent">
+        <div class="pitch-bar"><i id="pc-bar"></i></div>
+        <p class="muted" id="pc-txt" style="margin:.45rem 0 1rem">0 de 14 peças prontas</p>
+        <div class="pitch-list" id="pc-list"></div>
+      </div>
+      <div class="callout tip"><span class="label">Como usar</span> Termine a aula, faça a peça no <a href="meu-projeto.html"><b>Construtor do Pitch</b></a> (guiado, salva no navegador e exporta o pré-projeto pronto), volte aqui e marque. Chegou em 14/14? Ensaie em dupla com a <a href="avaliacao-pares.html">folha de ensaio</a> antes da banca.</div>
+    </section>
+
+    <section id="t-mapa">
+      <h2>Onde cada aula ajuda o trabalho</h2>
+      <div class="grid-auto">
+        <div class="card"><b>Aulas 1–3</b><br>Definir o tipo de pesquisa, revisar a literatura e formular problema e hipótese.</div>
+        <div class="card"><b>Aulas 4–6</b><br>Montar o plano, escolher o método e prever a análise dos dados.</div>
+        <div class="card"><b>Aulas 7–8</b><br>Tratar ética, integridade e gestão de dados do projeto.</div>
+        <div class="card"><b>Aulas 9–14</b><br>Estruturar o artigo, declarar o uso de IA, ensaiar o pitch e planejar a submissão.</div>
+      </div>
+    <div class="callout"><span class="label">🚀 E depois do pitch?</span> O seu pré-projeto é, pronto, uma candidatura de <b>iniciação científica</b>. Procure os editais PIBIC/PIVIC na Pró-Reitoria de Pesquisa da UFU, as <a href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener">bolsas do CNPq</a> e as chamadas da <a href="https://www.fapemig.br/" target="_blank" rel="noopener">FAPEMIG</a>. O caminho natural: IC → congresso → primeiro artigo, exatamente a trilha da Aula 12.</div>
+    </section>
+
+    <footer class="aula-footer">
+      <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+      <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/js/common.js"></script>
+<script>
+/* checklist das 14 peças do pitch (persistido em localStorage) */
+(function () {
+  var PECAS = [
+    { a: 1,  t: "Tema escrito em 1 parágrafo e classificado nas 3 dimensões (objetivo, abordagem, natureza)" },
+    { a: 2,  t: "Minirrevisão pronta: 5–8 fontes que ancoram o projeto, fichadas" },
+    { a: 3,  t: "Problema formulado e hipótese falseável (ou pergunta qualitativa e o que contaria contra a leitura), com objetivos geral e específicos" },
+    { a: 4,  t: "Cronograma com marcos, folgas e plano B para os riscos" },
+    { a: 5,  t: "Método escolhido e justificado (técnica, amostra, controles, validade)" },
+    { a: 6,  t: "Plano de análise definido: estatística prevista, gráficos, tratamento da incerteza" },
+    { a: 7,  t: "Riscos éticos mapeados (CEP? conflitos? autoria? rastreabilidade?)" },
+    { a: 8,  t: "Plano de gestão de dados: onde armazena, como protege, o que compartilha" },
+    { a: 9,  t: "Material do pitch estruturado na lógica IMRaD, citações e referências em ABNT" },
+    { a: 10, t: "Título, resumo (5–8 linhas) e 3 mensagens-chave escritos com clareza" },
+    { a: 11, t: "Uso de IA definido e declarado (onde usa, como verifica)" },
+    { a: 12, t: "Pitch fechado em IMRaD, ensaiado no tempo (5–10 min), próximo passo definido" },
+    { a: 13, t: "Roteiro curto cronometrado e figura testada à distância" },
+    { a: 14, t: "Periódico justificado, plano de depósito e resposta a um parecer" }
+  ];
+  var KEY = "mc_pitch_v1";
+  var lista = document.getElementById("pc-list");
+  var bar = document.getElementById("pc-bar"), txt = document.getElementById("pc-txt");
+  if (!lista) return;
+  var marcas = [];
+  try { marcas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(marcas)); } catch (e) {} }
+  function pintar() {
+    var n = marcas.filter(Boolean).length;
+    bar.style.width = Math.round(n / PECAS.length * 100) + "%";
+    txt.textContent = n + " de " + PECAS.length + " peças prontas" + (n === PECAS.length ? ". Pronto para o pitch! 🎤" : "");
+  }
+  PECAS.forEach(function (p, i) {
+    var lb = document.createElement("label");
+    lb.className = "pitch-item" + (marcas[i] ? " feita" : "");
+    lb.innerHTML = '<input type="checkbox"' + (marcas[i] ? " checked" : "") + '>' +
+      '<span class="pa">Aula ' + (p.a < 10 ? "0" + p.a : p.a) + '</span><span class="pt">' + p.t + "</span>";
+    lb.querySelector("input").addEventListener("change", function (e) {
+      marcas[i] = e.target.checked;
+      lb.classList.toggle("feita", e.target.checked);
+      salvar(); pintar();
+    });
+    lista.appendChild(lb);
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>

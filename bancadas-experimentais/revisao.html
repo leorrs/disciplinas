@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Revisão do curso | Projeto de Bancadas Experimentais — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .rev-hero { padding: 2.6rem 0 1.2rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem; }
+  .rev-card { break-inside: avoid; }
+  .rev-card h3 a { color: var(--accent-light); }
+  .rev-hint { color: var(--text-light); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+  /* IMPRESSAO, medida na PAGINA e nao no cartao. O defeito que estas regras
+     consertam: so o .rev-card tinha break-inside, entao o cabecalho, o aviso e
+     o rodape podiam partir em qualquer lugar -- e o aviso partia no meio da
+     frase no formato Carta. Medido no Chromium com media=print e a margem
+     PADRAO DO NAVEGADOR (0,4 pol), que e a que o aluno pega no Ctrl+P: a
+     pagina tinha 1220 px contra 1046 uteis no A4 e 979 no Carta, saia em DUAS
+     folhas, e no A4 a segunda folha tinha so o rodape.
+     O que muda: o botao de voltar (controle de navegacao, inutil no papel)
+     nao imprime; o cabecalho e o rodape perdem o respiro de TELA, que no papel
+     so gasta folha; e todo bloco ganha regra de quebra. Refazer a medida da
+     PAGINA INTEIRA, nos dois formatos, ao mexer aqui ou no texto. */
+  @media print {
+    .rev-card h3 a { color: #000 !important; }
+    .rev-hero, .rev-card, .callout, .site-footer { break-inside: avoid; }
+    .rev-hero .badge { display: none !important; }
+    .rev-hero { padding: .2rem 0 .5rem; margin-bottom: .6rem; }
+    .rev-hero h1 { font-size: 1.55rem; margin: .1rem 0 .3rem; }
+    .rev-hint { font-size: .9rem; line-height: 1.42; }
+    .callout { padding: .7rem .9rem; }
+    .callout { margin: .6rem 0; }
+    .site-footer { margin-top: .9rem; padding: .7rem 0 0; font-size: .8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rev-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📝 Revisão do curso em uma página</h1>
+    <p class="rev-hint">Uma ficha por aula. Da 01 à 03, ela traz o conceito e a <b>bancada de referência</b> que o ancora. Da 04 em diante, traz perguntas: responda de memória e depois confira. Todas levam à aula completa e ao resumo de 1 página. Imprima se quiser, que o <b>Ctrl+P já sai limpo</b>.</p>
+  </div>
+  
+  <!-- RESUMOS:INICIO -->
+  <!-- MOLDE DAS OUTRAS DOZE, e por isso o tamanho e requisito. Uma ficha tem de
+       caber INTEIRA numa folha junto com as vizinhas: senao o
+       `break-inside:avoid` do .rev-card nao tem como ser honrado e a folha sai
+       com a ficha partida ao meio. Medido no Chromium com media=print e
+       viewport de 688 px, as fichas da disciplina de origem ficam entre 442 e
+       562 px; a primeira versao desta tinha 1221 px e punha o arquivo em TRES
+       folhas, a primeira com 364 caracteres. Uma ideia por linha; o
+       desenvolvimento fica no resumo de 1 pagina, que e o documento longo, e o
+       cabecalho leva aos dois. Ao escrever a ficha 02, medir do mesmo jeito. -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula01.html">Aula 01</a> — A bancada como instrumento da pergunta científica (Wöhler) · <a href="aulas/resumo01.html">resumo</a></h3>
+    <ul>
+      <li><b>Bancada</b> = sistema físico + instrumentação + procedimento a serviço de uma <b>pergunta</b>; sem ela, coleção de sensores.</li>
+      <li>Cadeia <b>pergunta → grandeza → medição → incerteza → decisão</b>; comparar dois valores exige a <b>incerteza expandida da diferença</b>: raiz da soma dos quadrados, ou <b>1,41 vez</b> se as duas forem iguais e independentes.</li>
+      <li>Erro <b>aleatório</b> encolhe com a média (<b>SE = σ/√n</b>); o <b>viés</b> não encolhe com mais réplicas: célula a <b>5°</b> dá μ = <b>0,286</b>, e não 0,200.</li>
+      <li>Réplicas iguais provam <b>repetibilidade</b> (mesmo sistema, mesmo operador, curto intervalo), não exatidão; é a <b>reprodutibilidade</b> (outro sistema, outro operador, outro laboratório) que pode expor o viés.</li>
+      <li><b>Sete fases</b>, dos requisitos ao descomissionamento; os fatores <b>0,1 · 1 · 3</b> multiplicam o <b>retrabalho</b>, e o <b>total</b> sobe bem menos.</li>
+      <li><b>Wöhler (1858 a 1870):</b> mediu a carga real na via <b>antes</b> da máquina; abaixo de certa amplitude os eixos venciam todos os ciclos aplicáveis, e o <b>limite de fadiga</b> é <b>patamar prático</b>, não vida infinita.</li>
+    </ul>
+  </div>
+  <!-- Ficha 02, escrita no molde acima e MEDIDA do mesmo jeito: memória de
+       recuperação, uma ideia por linha, e não um segundo resumo (o
+       desenvolvimento fica no resumo de 1 página, que o cabeçalho linka).
+       Medida no Chromium, media=print, viewport de 688 px: 537 px de altura,
+       dentro da faixa das fichas do pack (442 a 562 px; a da aula 01 mede 557
+       no mesmo instrumento, que é o valor já registrado acima e o que autoriza
+       confiar nesta medida). Ficha que passe disso não cabe inteira numa folha
+       ao lado das vizinhas, e o break-inside:avoid do .rev-card deixa de poder
+       ser honrado.
+       A PÁGINA, medida com a margem padrão do navegador (0,4 pol) e contada no
+       PDF gerado: com duas fichas o arquivo tem 1509 px e sai em DUAS folhas
+       nos dois formatos (1046 úteis no A4, 979 no Carta), com a ficha 01
+       inteira na primeira e a ficha 02, o aviso e o rodapé inteiros na segunda.
+       Nada parte no meio, que é o que estas regras existem para garantir; o
+       número de folhas cresce com as aulas e não é o critério. -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula02.html">Aula 02</a> — Tipos de bancadas, semelhança, escala e ensaio acelerado (Wright) · <a href="aulas/resumo02.html">resumo</a></h3>
+    <ul>
+      <li><b>Cinco eixos:</b> finalidade, física, controle, escala, ambiente. <b>Malha aberta</b> aplica e torce, então <b>meça a carga que chegou</b>.</li>
+      <li><b>Buckingham:</b> <b>n − k</b> grupos. Uma matriz de <b>625</b> condições vira <b>uma curva</b>; a forma da função quem descobre é a bancada.</li>
+      <li>Três semelhanças: geométrica → cinemática → <b>dinâmica</b>. Só a dinâmica transfere o coeficiente, e custa <b>todos os π iguais</b>.</li>
+      <li><b>Re pede mais rápido, Fr pede mais devagar</b>, e a razão entre as duas exigências é <b>N<sup>3/2</sup></b> (a 1:25, <b>125×</b>): escolha quem domina e <b>escreva o que ficou de fora</b>.</li>
+      <li><b>Hertz:</b> manter p₀ com <i>R</i>/4 exige <b>F/16</b>, e o volume solicitado cai <b>64×</b>. <b>Efeito de tamanho:</b> k<sub>b</sub> = 1 em 7,62 mm e <b>0,66</b> em 200 mm: levar o valor do corpo de prova à peça grande é <b>otimista</b>.</li>
+      <li><b>Aceleração:</b> AF = exp[(E<sub>a</sub>/k)(1/T<sub>uso</sub> − 1/T<sub>ensaio</sub>)], <b>T em kelvin</b>. Vale enquanto o <b>modo de falha</b> for o do serviço.</li>
+    </ul>
+  </div>
+  <!-- Ficha 03, no mesmo molde e MEDIDA do mesmo jeito: memória de recuperação,
+       uma ideia por linha, e não um segundo resumo (o desenvolvimento fica no
+       resumo de 1 página, que o cabeçalho linka).
+       Medida no Chromium, media=print, viewport de 688 px: 528 px de altura,
+       dentro da faixa das fichas do pack (442 a 562 px; a da aula 01 mede 557 e
+       a da aula 02 mede 537 no mesmo instrumento, e é essa reprodução que
+       autoriza confiar nesta medida). A PRIMEIRA versão desta ficha media
+       615 px, FORA da faixa, e o que a trouxe para dentro foi encurtar o título
+       e cortar uma linha de cada item.
+       A PÁGINA, medida com a margem padrão do navegador (0,4 pol) e contada no
+       PDF gerado: com três fichas o arquivo tem 2.024 px no A4 (1046 úteis) e
+       1.995 px no Carta (979 úteis) — a diferença é a largura, que muda a
+       quebra de linha — e sai em TRÊS folhas nos dois formatos, com uma ficha
+       INTEIRA por folha e o aviso mais o rodapé inteiros na terceira. Conferido
+       extraindo o texto de cada folha do PDF, e não por estimativa.
+       O número de folhas cresce com as aulas e não é o critério; o critério é
+       nada partir, e isso é o que o break-inside:avoid de cada bloco garante. -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula03.html">Aula 03</a> — Da pergunta aos requisitos (G99 no round-robin do VAMAS) · <a href="aulas/resumo03.html">resumo</a></h3>
+    <ul>
+      <li><b>A régua:</b> requisito só existe se alguém disser, <b>sem perguntar ao autor</b>, com que <b>ensaio</b> ele é verificado e qual <b>número</b> o aprova.</li>
+      <li>Campos: grandeza · valor e tolerância · condição · prioridade · <b>verificação</b> · <b>aceite</b>. <b>Verificar</b> confere o construído; <b>validar</b>, o documento.</li>
+      <li>Variáveis: <b>controlada, medida, mantida constante, perturbadora</b>. <b>Mantida constante sem registro é perturbadora com nome bonito.</b></li>
+      <li><b>De trás para frente:</b> Δ → <b>U &lt; Δ/1,41</b> por média, se forem iguais e independentes → s e n. E <b>V ∝ d⁴</b>: erro pequeno no diâmetro chega <b>cerca de 4×</b> maior ao volume.</li>
+      <li><b>Norma é método, não especificação:</b> na G99, carga, velocidade, distância e atmosfera só são <b>declaradas</b>.</li>
+      <li><b>Round-robin:</b> marca <b>2,11 mm</b>, limite de <b>0,37 mm</b> dentro do laboratório e <b>0,81 mm</b> entre eles — fator <b>4,7</b> em volume.</li>
+    </ul>
+  </div>
+  <div id="ficha-04" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula04.html">Aula 04</a> · Contato, atrito e desgaste · <a href="aulas/resumo04.html">resumo</a></h3>
+<ul><li>Se a carga na esfera cresce oito vezes, como variam a, p₀ e δ?</li>
+<li>Como a resistência elétrica ajudou a investigar a área real?</li>
+<li>Que medição separa sulcamento de remoção líquida?</li>
+<li>Qual unidade distingue K da taxa específica?</li>
+<li>Em que intervalo da pista estimar a taxa após o amaciamento?</li>
+<li>Que mudança de mecanismo invalidaria o K da sua ficha 4?</li></ul>
+  </div>
+  <div id="ficha-05" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula05.html">Aula 05</a> · Lubrificação, mancais e vedações · <a href="aulas/resumo05.html">resumo</a></h3>
+<ul><li>Que velocidade entra em Hersey e qual entra em Hamrock e Dowson?</li>
+<li>Onde procurar o filme mínimo na bucha excêntrica?</li>
+<li>Que dois dados de superfície entram em λ?</li>
+<li>Qual parcela da população define L₁₀?</li>
+<li>O que acontece à vida em horas ao dobrar a rotação?</li>
+<li>Como medir a parcela de torque do retentor na ficha 5?</li></ul>
+  </div>
+  <div id="ficha-06" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula06.html">Aula 06</a> · Tribômetros e pirâmide de ensaios · <a href="aulas/resumo06.html">resumo</a></h3>
+<ul><li>Qual raio converte voltas do disco em distância?</li>
+<li>Que variável diferencia cicatriz e soldagem em quatro esferas?</li>
+<li>Como distinguir resposta de escoriação de resposta de fadiga?</li>
+<li>Qual torque dimensiona os eixos do circuito FZG?</li>
+<li>Por que multiplicar as eficiências das duas caixas?</li>
+<li>Que marca em serviço autorizaria subir um nível na ficha 6?</li></ul>
+  </div>
+<div id="ficha-07" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula07.html">Aula 07</a> · Estrutura, rigidez e dinâmica · <a href="aulas/resumo07.html">resumo</a></h3>
+<ul><li>Onde a reação fecha o laço de força?</li><li>Que junta domina a deflexão em série?</li><li>Como o afastamento da régua transforma giro em erro?</li><li>Por que o nó de um modo importa ao instrumentar?</li><li>Em que razão de frequências começa o isolamento?</li><li>Que duas leituras distinguem deformação interna de movimento do piso?</li></ul></div>
+<div id="ficha-08" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula08.html">Aula 08</a> · Acionamento, aplicação de carga e controle · <a href="aulas/resumo08.html">resumo</a></h3>
+<ul><li>Em qual eixo estão J, α e o torque resistente?</li><li>Por que a inércia se reflete com i²?</li><li>Que limite se compara ao pico e qual ao torque eficaz?</li><li>Que duas medidas fecham a potência no freio de Froude?</li><li>O que acontece ao integrador quando falta autoridade?</li><li>Como comprovar posição depois de uma reversão com folga?</li></ul></div>
+<div id="ficha-09" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula09.html">Aula 09</a> · Instrumentação I, sensores e cadeia de medição · <a href="aulas/resumo09.html">resumo</a></h3>
+<ul><li>Qual unidade distingue sensibilidade nominal de tensão de saída?</li><li>Onde entram tração e compressão na meia ponte?</li><li>Como testar histerese à mesma carga?</li><li>Quando a constante de descarga compromete o patamar?</li><li>Que ensaio separa momento de força tangencial?</li><li>Quais três limites devem aprovar um canal de força?</li></ul></div>
+<div id="ficha-10" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula10.html">Aula 10</a> · Instrumentação II, aquisição, ruído e software · <a href="aulas/resumo10.html">resumo</a></h3>
+<ul><li>Que tom aparece quando f excede fs/2?</li><li>Onde o filtro deve atuar para evitar dobramento?</li><li>Qual extensão entra no passo de uma faixa bipolar?</li><li>Como medir a defasagem entre dois canais?</li><li>Que caminho pode conduzir corrente entre chassis?</li><li>Que campo revela amostras perdidas no arquivo?</li></ul></div>
+<div id="ficha-11" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula11.html">Aula 11</a> · Calibração, incerteza, validação e comissionamento · <a href="aulas/resumo11.html">resumo</a></h3>
+<ul><li>Qual sinal tem a correção quando a célula indica acima da referência?</li><li>Como se converte uma incerteza expandida em padrão?</li><li>Que parcela diminui ao quadruplicar réplicas independentes?</li><li>Onde entra a covariância no orçamento da razão entre forças?</li><li>O que tornava independentes as verificações do corretor nulo?</li><li>Que evidência autoriza passar da calibração à corrida válida?</li></ul></div>
+<div id="ficha-12" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula12.html">Aula 12</a> · Segurança, NR-12 e apreciação de risco · <a href="aulas/resumo12.html">resumo</a></h3>
+<ul><li>Quem se aproxima da zona de perigo durante a limpeza?</li><li>Que medida de concepção elimina a necessidade de acesso?</li><li>O que o bloqueio acrescenta ao intertravamento de porta?</li><li>Qual intervalo físico termina a medida do tempo de parada?</li><li>Qual dado distingue o desempenho requerido do alcançado?</li><li>Como se verifica o isolamento de uma energia armazenada?</li></ul></div>
+<div id="ficha-13" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula13.html">Aula 13</a> · Do projeto ao laboratório · <a href="aulas/resumo13.html">resumo</a></h3>
+<ul><li>Que face do suporte serve também de referência para a inspeção?</li><li>Que dado autoriza substituir um item comprado?</li><li>Quando o custo fixo se dilui a favor da fabricação?</li><li>Qual ramificação controla o início da integração?</li><li>Qual medição demonstra o batimento especificado?</li><li>Que versão dos arquivos sustenta a figura publicada?</li></ul></div>
+<div id="ficha-14" class="card card-accent rev-card"><h3 class="mt0"><a href="aulas/aula14.html">Aula 14</a> · Documentação, manutenção e reprodutibilidade · <a href="aulas/resumo14.html">resumo</a></h3>
+<ul><li>Que registro distingue duas células do mesmo modelo?</li><li>Como recuperar a versão instalada durante uma corrida antiga?</li><li>Qual leitura anterior ao ajuste informa sobre as corridas passadas?</li><li>Quem decide intervir quando um indicador cruza o limite?</li><li>Qual metadado autoriza outra equipe a reutilizar os dados?</li><li>Que termo muda a incerteza da diferença com referência comum?</li></ul></div>
+  <!-- RESUMOS:FIM -->
+  <!-- O briefing já é o desta disciplina: a lista do memorial fica na aba "Entrega final", em #t-entregas. -->
+  <div class="callout tip"><span class="label">Antes da defesa</span> Releia esta página, mantenha as <b>fichas do Construtor do Projeto</b> em dia e ensaie com o cronômetro: são <b>12 minutos</b> de apresentação e mais 8 de perguntas. O que o <b>memorial de cálculo</b> precisa ter está no <a href="trabalho-final/briefing.html#t-entregas">briefing</a>, na entrega final. Termo esquecido? <a href="glossario.html">Glossário</a>.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</body>
+</html>

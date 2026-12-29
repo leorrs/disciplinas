@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Pré-teste diagnóstico | Integridade Estrutural e Inspeção — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/chatbot.js"></script><!-- só pela GPSimbolos: C_m vira C com m subscrito -->
+<script src="assets/js/quiz.js"></script>
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .dg-hero { padding: 2.4rem 0 .6rem; }
+  .dg-last { color: var(--accent-light); font-family: var(--mono); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dg-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📊 Pré-teste: onde você está começando?</h1>
+    <p class="muted">10 perguntas conceituais, <b>antes da Aula 01</b>. Não vale nota e errar aqui é ótimo: você vai medir o próprio progresso comparando com o simulado do fim do curso. Responda de primeira, sem pesquisar.</p>
+    <p id="dg-anterior" class="dg-last" style="display:none"></p>
+  </div>
+  <div id="diagnostico"></div>
+  <div class="callout tip"><span class="label">Depois do teste</span> Anote o seu resultado. Ao terminar as 14 aulas, faça o <a href="simulado.html"><b>simulado</b></a> (20 questões) e compare as porcentagens de acerto: a distância entre elas é o curso fazendo efeito.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* guarda o resultado do diagnóstico (a página de aula não usa esta chave) */
+document.addEventListener("mc-quiz-final", function (e) {
+  try { localStorage.setItem("ie_diag", e.detail.score + "/" + e.detail.total); } catch (err) {}
+});
+(function () {
+  var v = null; try { v = localStorage.getItem("ie_diag"); } catch (e) {}
+  if (v) {
+    var p = document.getElementById("dg-anterior");
+    p.textContent = "Seu último resultado: " + v + ". Refazer substitui.";
+    p.style.display = "";
+  }
+})();
+
+GPQuiz.init("#diagnostico", { title: "Pré-teste diagnóstico", questions: [
+  { q: "O que significa dizer que uma estrutura é projetada como fail-safe?", opts: ["Que ela nunca falha.", "Que uma falha parcial não leva ao colapso, porque há caminho de carga alternativo.", "Que ela é substituída antes de qualquer trinca aparecer.", "Que todos os defeitos são detectados na fabricação."], correct: 1, explain: "Fail-safe é redundância: um elemento pode falhar sem derrubar a estrutura, e a inspeção precisa achar a falha antes que o segundo elemento vá junto (Aula 01)." },
+  { q: "Uma inspeção \"não detectou trincas\". O que isso prova?", opts: ["Que não há trincas.", "Que uma trinca maior que o tamanho detectável pelo método dificilmente teria passado.", "Que a peça pode operar até o fim da vida.", "Que o inspetor foi negligente."], correct: 1, explain: "Toda inspeção tem uma probabilidade de detecção que depende do tamanho do defeito: resultado negativo limita o defeito ao que o método não vê, e só (Aula 03)." },
+  { q: "O que é a90/95 numa curva de probabilidade de detecção?", opts: ["O tamanho de defeito detectado em 90% das vezes, com 95% de confiança.", "A confiabilidade do equipamento de ensaio.", "O percentual de peças aprovadas.", "O tempo de inspeção em minutos."], correct: 0, explain: "a90/95 é o tamanho de defeito para o qual a probabilidade de detecção é 90%, com 95% de confiança estatística; é o número que entra no cálculo do intervalo de inspeção (Aulas 03 e 05)." },
+  { q: "O fator de intensidade de tensão K cresce com:", opts: ["A tenacidade do material.", "A temperatura apenas.", "A tensão aplicada e a raiz quadrada do tamanho da trinca.", "A espessura da chapa apenas."], correct: 2, explain: "K = Y·σ·√(πa): a trinca fica crítica quando K alcança a tenacidade K_IC do material (Aula 02)." },
+  { q: "Um vaso de pressão perdeu espessura por corrosão a uma taxa constante. A vida remanescente é:", opts: ["A espessura atual dividida pela taxa.", "A espessura atual menos a mínima exigida, dividida pela taxa.", "A espessura nominal dividida pela taxa.", "Indeterminável sem ensaio destrutivo."], correct: 1, explain: "Só a espessura acima da mínima exigida pelo código é consumível: vida remanescente = (t_atual − t_min)/taxa, e o próximo intervalo é metade disso, no máximo 10 anos (Aula 07)." },
+  { q: "Tolerância ao dano, como filosofia de projeto, assume que:", opts: ["Defeitos existem e crescem, e a inspeção deve encontrá-los antes do tamanho crítico.", "Defeitos não existem em peças novas.", "A peça é retirada por tempo, sem inspeção.", "A carga nunca supera a de projeto."], correct: 0, explain: "Tolerância ao dano aceita que há defeitos e calcula quanto tempo o detectável leva para virar crítico; o intervalo de inspeção sai dessa conta (Aula 05)." },
+  { q: "Na inspeção baseada em risco, o risco de um equipamento é:", opts: ["A idade do equipamento.", "O custo da inspeção.", "A probabilidade de falha combinada com a consequência da falha.", "A pressão de operação."], correct: 2, explain: "Risco = probabilidade de falha × consequência; a matriz de risco é o que prioriza onde e quando inspecionar (Aula 10)." },
+  { q: "Fluência é um mecanismo de dano que depende principalmente de:", opts: ["Frequência de carga cíclica.", "Umidade do ambiente.", "Tensão, temperatura e tempo.", "Dureza superficial."], correct: 2, explain: "Fluência é deformação lenta sob tensão em alta temperatura; a vida consumida cresce com o tempo e dispara com poucos graus a mais (Aula 08)." },
+  { q: "Um alarme de vibração acima do limite foi registrado por semanas sem ação. Isso é um problema de:", opts: ["Sensor.", "Projeto mecânico.", "Material.", "Decisão e governança: monitorar sem decidir."], correct: 3, explain: "Monitoramento só protege quando a medida vira ação; alarme sem decisão é o padrão de Sayano-Shushenskaya (Aulas 11 e 13)." },
+  { q: "Na distribuição de Weibull, um parâmetro de forma β maior que 1 indica:", opts: ["Falhas aleatórias.", "Mortalidade infantil.", "Ausência de desgaste.", "Taxa de falha crescente com o tempo (desgaste)."], correct: 3, explain: "β < 1 é mortalidade infantil, β ≈ 1 é falha aleatória e β > 1 é desgaste, com taxa de falha crescendo com a idade (Aula 12)." }
+]});
+</script>
+</body>
+</html>

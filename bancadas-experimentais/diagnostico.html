@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Pré-teste diagnóstico | Projeto de Bancadas Experimentais — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/quiz.js"></script>
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .dg-hero { padding: 2.4rem 0 .6rem; }
+  .dg-last { color: var(--accent-light); font-family: var(--mono); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dg-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📊 Pré-teste: onde você está começando?</h1>
+    <p class="muted">10 questões, <b>antes da Aula 01</b>, sobre o que esta disciplina assume que você já sabe e sobre o que ela vai ensinar. Não vale nota: o resultado serve para você comparar com o simulado no fim do curso. Responda de primeira, sem pesquisar.</p>
+    <p id="dg-anterior" class="dg-last" style="display:none"></p>
+  </div>
+  <div id="diagnostico"></div>
+  <div class="callout tip"><span class="label">Depois do teste</span> Anote o seu resultado, que fica no <b>alto do teste</b>, ao lado do título "Pré-teste diagnóstico". Ao terminar as 14 aulas, faça o <a href="simulado.html"><b>simulado</b></a> (20 questões) e compare as porcentagens de acerto. As provas são diferentes, então leia a distância entre elas como um sinal do seu avanço.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* guarda o resultado do diagnóstico (a página de aula não usa esta chave) */
+document.addEventListener("mc-quiz-final", function (e) {
+  try { localStorage.setItem("pb_diag", e.detail.score + "/" + e.detail.total); } catch (err) {}
+});
+(function () {
+  var v = null; try { v = localStorage.getItem("pb_diag"); } catch (e) {}
+  if (v) {
+    var p = document.getElementById("dg-anterior");
+    p.textContent = "Seu último resultado: " + v + ". Refazer substitui.";
+    p.style.display = "";
+  }
+})();
+
+GPQuiz.init("#diagnostico", { title: "Pré-teste diagnóstico", questions: [
+  { q: "O que é uma bancada experimental?", opts: ["Um conjunto de sensores ligados a um computador, que grava e mostra as leituras durante o ensaio.", "Um sistema físico, com instrumentação e procedimento, montado para responder a uma pergunta sob condições controladas.", "Qualquer máquina disponível no laboratório, desde que sirva de algum modo para o ensaio do dia.", "Um protótipo do produto final, construído em escala reduzida para uso em alguns testes preliminares da fase de projeto."], correct: 1, explain: "Bancada experimental é o sistema físico com sua instrumentação e procedimento, montado para responder a uma pergunta sob condições controladas, não qualquer máquina do laboratório (Aula 01)." },
+  { q: "Dez réplicas do mesmo ensaio deram exatamente o mesmo valor. Isso prova o quê?", opts: ["Que houve repetibilidade, não exatidão, pois um erro sistemático afeta igualmente todas as réplicas e fica escondido.", "Que a bancada está bem calibrada, já que uma grandeza calibrada não deveria variar de uma repetição para a outra.", "Que o valor obtido é exatamente o valor verdadeiro da grandeza medida, sem qualquer parcela de erro nesse resultado.", "Que a incerteza associada a essa medição é desprezível e pode, por isso, ser ignorada no resultado final relatado."], correct: 0, explain: "Repetir o valor mostra repetibilidade, não exatidão, porque um erro sistemático se repete igual em todas as réplicas e não aparece na dispersão dos resultados (Aula 01)." },
+  { q: "O erro-padrão da média cai com:", opts: ["O número de réplicas, caindo de forma diretamente proporcional a cada repetição adicional feita.", "O quadrado do número de réplicas, caindo muito rápido já nas primeiras repetições do ensaio.", "Nada: o erro-padrão da média é constante e não depende de quantas réplicas forem feitas.", "A raiz quadrada do número de réplicas, então quadruplicar as repetições só reduz o erro pela metade."], correct: 3, explain: "O erro-padrão da média é o desvio-padrão dividido pela raiz do número de réplicas, então reduzi-lo à metade exige quadruplicar as repetições (Aula 01)." },
+  { q: "Dois ensaios em escalas físicas diferentes representam o mesmo escoamento quando:", opts: ["As velocidades do escoamento forem numericamente iguais nos dois ensaios, qualquer que seja a escala.", "A geometria for proporcional e os grupos adimensionais do fenômeno, como Reynolds, forem iguais.", "Os tamanhos físicos dos dois modelos forem mantidos exatamente proporcionais entre si nos ensaios.", "Os materiais usados na construção dos dois modelos de ensaio forem exatamente os mesmos entre si."], correct: 1, explain: "A semelhança geométrica, isto é, tamanhos proporcionais entre os modelos, é necessária mas não basta, pois a semelhança física só se fecha quando os grupos adimensionais que governam o fenômeno, como o número de Reynolds, são iguais nos dois ensaios (Aula 02)." },
+  { q: "Pela lei de Archard, o volume de material desgastado é:", opts: ["Proporcional apenas à carga aplicada, sem depender de nenhuma outra variável do contato entre as peças.", "Proporcional à área aparente de contato entre as duas superfícies que estão em movimento relativo.", "Proporcional à carga e à distância de deslizamento, e inversamente proporcional à dureza da superfície.", "Independente da distância percorrida, dependendo apenas da dureza dos dois materiais que estão em contato entre si."], correct: 2, explain: "Pela lei de Archard, o volume desgastado cresce com a carga e com a distância deslizada, e cai com a dureza da superfície mais mole (Aula 04)." },
+  { q: "Na curva de Stribeck, o coeficiente de atrito passa por um mínimo quando:", opts: ["A carga aplicada sobre o mancal atinge o seu valor máximo dentro da faixa que está sendo ensaiada.", "O filme passa a separar por completo as superfícies, na transição do regime misto para o hidrodinâmico.", "A viscosidade do lubrificante cai ao seu valor mínimo, chegando perto da viscosidade da própria água.", "A rugosidade das duas superfícies em contato atinge o maior valor possível dentro do ensaio realizado em bancada."], correct: 1, explain: "O mínimo de atrito na curva de Stribeck marca a transição do regime misto para o hidrodinâmico, quando o filme de lubrificante passa a separar por completo as superfícies (Aula 05)." },
+  { q: "A primeira frequência natural da estrutura de uma bancada importa porque:", opts: ["Ela define, sozinha, qual é a carga máxima que a estrutura completa da bancada consegue suportar durante o ensaio.", "Ela evita que o sinal medido em qualquer ensaio estático sofra algum tipo de distorção causada por vibração externa.", "Ela garante que qualquer máquina rotativa, como motores e turbinas, gira sempre sem nenhuma vibração perceptível.", "Ela faz uma força pequena nessa frequência virar um deslocamento grande, e o ensaio passa a medir a bancada, não o fenômeno."], correct: 3, explain: "Perto da frequência natural, uma força pequena excita um deslocamento grande, por ressonância, e o ensaio passa a medir a resposta da bancada, não do fenômeno (Aula 07)." },
+  { q: "Amostrar um sinal a uma taxa menor que o dobro da maior frequência nele presente produz:", opts: ["Aliasing, uma frequência falsa e mais baixa, que aparece no sinal amostrado sem nunca ter existido nele.", "Apenas perda de resolução na amplitude do sinal medido, sem qualquer alteração nas frequências registradas.", "Ruído branco somado ao sinal, com energia distribuída de forma igual entre todas as frequências.", "Um atraso de fase constante entre o sinal original e o sinal que foi amostrado pelo sistema."], correct: 0, explain: "Amostrar abaixo do dobro da maior frequência do sinal, o critério de Nyquist, produz aliasing: uma frequência falsa e mais baixa aparece nos dados (Aula 10)." },
+  { q: "A incerteza expandida de um resultado de medição serve para:", opts: ["Corrigir automaticamente o erro sistemático que está presente no instrumento usado na medição.", "Substituir a calibração do instrumento, dispensando assim a rastreabilidade metrológica do ensaio.", "Indicar a faixa em que o valor verdadeiro está, com uma probabilidade declarada, e comparar medições.", "Indicar apenas quantas casas decimais devem ser escritas no resultado final que será relatado."], correct: 2, explain: "A incerteza expandida delimita a faixa em que o valor verdadeiro provavelmente está, com uma probabilidade declarada, e é o que permite dizer se dois resultados diferem de fato (Aula 11)." },
+  { q: "Ao projetar uma bancada com partes móveis expostas, a primeira medida de segurança é:", opts: ["Instalar uma placa de advertência bem visível, alertando todos sobre o risco das partes móveis.", "Exigir o uso de equipamento de proteção individual de qualquer pessoa que se aproximar da bancada.", "Eliminar ou reduzir o perigo pelo próprio projeto, antes de pensar em proteção ou em aviso.", "Treinar o operador para que ele reconheça o risco e mantenha distância das partes móveis."], correct: 2, explain: "Na hierarquia de controle de riscos, eliminar ou reduzir o perigo no próprio projeto vem antes de proteção, aviso ou treinamento do operador (Aula 12)." }
+]});
+</script>
+</body>
+</html>

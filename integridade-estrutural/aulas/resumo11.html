@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 11 — Monitoramento de condição e SHM | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula11.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 11 · Resumo de 1 página</div>
+    <h1>Monitoramento de condição e SHM</h1>
+    <div class="sub">A cadeia de sete elos, a grandeza certa, vibração e os dois critérios, tempo até o limite, limites com dono, gêmeo digital e o caso de Sayano-Shushenskaya.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Inspeção, monitoramento e a cadeia</h2>
+      <ul>
+        <li>A inspeção é <b>evento</b> e mede o estado; o monitoramento é <b>fluxo</b> e mostra a tendência. Entre duas inspeções, o que se sabe é extrapolação.</li>
+        <li>A troca escondida: a inspeção entrega <b>medida direta</b> do dano; o monitoramento entrega um <b>sintoma</b>. Vibração não é trinca, temperatura não é perda de espessura.</li>
+        <li><b>Sete elos:</b> grandeza · sensor · aquisição · indicador · tendência · <b>limite</b> · <b>ação com dono</b>. O orçamento vai para os primeiros; a corrente arrebenta nos dois últimos.</li>
+        <li>Os cinco primeiros produzem <b>informação</b>; só os dois últimos produzem <b>decisão</b>. Sem eles, o sistema produz um arquivo, que depois vira a prova de que dava para saber.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Grandeza e vibração</h2>
+      <ul>
+        <li>A grandeza tem de <b>responder ao mecanismo</b>: vibração para mancal, folga e alinhamento; emissão acústica para <b>evento</b> (trinca crescendo, vazamento); deformação para carregamento e fadiga; temperatura para fluência e desvio; espessura por sensor fixo para perda de metal.</li>
+        <li>A antecedência necessária vem da <b>logística da ação</b>, não da física do dano.</li>
+        <li><b>Zonas:</b> A recém-comissionada · B aceitável para longo prazo · C insatisfatória para longo prazo, com operação limitada até oportunidade de correção · D severa o bastante para causar dano.</li>
+        <li><b>Dois critérios:</b> magnitude e <b>variação</b>. Mudança acima de <b>25% da fronteira B/C</b> é significativa e dispara investigação, mesmo em zona aceitável. Ex.: base 2,0 → 3,4 mm/s, com B/C 4,5, dá 1,4 &gt; 1,125 mm/s.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tempo até o limite</h2>
+      <ul>
+        <li><span class="eq">t<sub>limite</sub> = (limite − atual) ÷ taxa</span> ; <span class="eq">margem = t<sub>limite</sub> − intervalo − efeito da incerteza</span></li>
+        <li>Exemplo: atual 4,5; limite 11,2; taxa 0,35/mês → <b>19,1 meses</b>. Com incerteza de ±20% na leitura, cai para <b>16,6</b>; com medição semestral, a margem real é <b>10,6 meses</b>.</li>
+        <li><b>45% do prazo aparente</b> desaparece sem que nada aconteça com o equipamento: é escolha de programa, e é a parte mais barata de mudar.</li>
+        <li>Relatar o <b>valor</b> diz onde a máquina está; relatar o <b>tempo até o limite</b> diz quanto tempo existe para agir. É o segundo que quem decide precisa ouvir.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Limites, dono e gêmeo digital</h2>
+      <ul>
+        <li>Limite vira barreira com <b>três coisas escritas</b>: o que acontece, quem tem autoridade, em quanto tempo.</li>
+        <li><b>Alerta ≠ ação:</b> o alerta abre investigação, o de ação interrompe. Com um limite só, a descoberta chega sem tempo de escolher a resposta.</li>
+        <li>O elo mais frágil é a <b>autoridade</b>: quem vê a tendência costuma ter menos poder de parar do que quem responde pela produção.</li>
+        <li><b>Gêmeo digital:</b> estima onde não há sensor e separa efeito de operação de efeito de degradação. Não descobre mecanismo fora do modelo nem corrige premissa errada, e mostra os dois casos com a mesma aparência de precisão.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>💥 Caso da aula — usina de Sayano-Shushenskaya, Sibéria (17/08/2009, 75 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Às 8h13, a unidade geradora 2, de <b>640 MW</b>, comissionada em <b>1978</b>, foi arrancada do seu assento; a água inundou o salão de máquinas, parte do telhado desabou e nove das dez unidades foram destruídas ou danificadas. A vibração era medida <b>semanalmente</b>: entre abril e agosto de 2009 aumentou por um fator de <b>quatro</b>, ficou acima de <b>600 µm</b> por período prolongado e chegou a <b>840 µm</b> na falha, contra um máximo aceitável de <b>160 µm</b>, enquanto as unidades irmãs não passavam de <b>200 µm</b>. O relatório oficial, de 03/10/2009, atribuiu a causa à vibração intensa que, com práticas frouxas de manutenção e inspeção, levou à <b>falha por fadiga dos prisioneiros</b> da tampa da turbina: o dano cobria em média <b>65% da seção</b>, e algumas porcas <b>nunca haviam sido instaladas</b>. A unidade tinha faixa muito estreita de potência recomendada, e um incêndio em outra usina, na véspera, fez com que ela passasse a regular a carga do sistema.</p>
+    <span class="tag">medição semanal registrada</span>
+    <span class="tag">mais de 3,75× o aceitável por semanas</span>
+    <span class="tag">irmãs em 200 µm</span>
+    <span class="tag">nenhuma ação vinculada à ultrapassagem</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Pela tríade:</b> o <b>dano</b> era fadiga nos elementos de fixação, alimentada pela vibração; a <b>detecção</b> existia, era semanal e mostrava a tendência com meses de antecedência; e a <b>decisão</b> nunca foi tomada, porque não havia ação com dono e prazo vinculada à ultrapassagem. <b>Lição:</b> tendência sem ação vinculada é documentação, e documentação, depois do acidente, vira a prova de que dava para saber.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 11</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Grandeza</b> monitorada e o mecanismo a que ela responde, dito explicitamente.</li>
+      <li><b>Sensor</b>, ponto de instalação e incerteza da leitura.</li>
+      <li><b>Intervalo</b> entre medições, e quanto de margem ele consome.</li>
+      <li><b>Limite de alerta</b> e <b>limite de ação</b>, com a origem de cada um.</li>
+      <li><b>Ação</b> com dono por cargo, prazo, e quem decide na ausência do dono.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: ISO 20816-1 (2016) · ISO 20816-5 (2018) · Rostekhnadzor (2009) · NTSB/AAR-02/01 (2003) · Randall (2021) · Farrar e Worden (2013) · Sohn et al. (2004) · Hill e Meltz (1997) · ASTM E1316 (2022) · NR-13 (2022) · API 670 (2014).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

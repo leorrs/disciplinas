@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 10 — Inspeção baseada em risco | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula10.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 10 · Resumo de 1 página</div>
+    <h1>Inspeção baseada em risco</h1>
+    <div class="sub">Probabilidade, consequência, a matriz, efetividade de inspeção, o ponto cego do plano, janelas operacionais e o caso da refinaria de Richmond.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Probabilidade de falha</h2>
+      <ul>
+        <li><span class="eq">PoF = frequência genérica × fator de dano × fator de gestão</span></li>
+        <li><b>Frequência genérica:</b> do banco de dados da indústria para aquele tipo de equipamento; igual para todos os vasos, ou todos os trocadores.</li>
+        <li><b>Fator de dano:</b> mecanismos ativos, quanto já progrediram e a efetividade da inspeção. É o único bloco em que a inspeção age.</li>
+        <li><b>Fator de gestão:</b> qualidade do sistema de gestão, normalmente único para toda a planta.</li>
+        <li>A inspeção <b>não reduz a corrosão, reduz a incerteza</b> sobre ela. Por isso inspecionar melhor o que já se conhece bem rende pouco.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Consequência e matriz</h2>
+      <ul>
+        <li><b>Por área:</b> região afetada por uma liberação, em m², a partir de inventário, fluido e modo de liberação. Simples de comunicar, boa para risco a pessoas.</li>
+        <li><b>Financeira:</b> produção, reparo, dano a vizinhos, ambiente e multa. Mais completa e <b>mais fácil de manipular</b>.</li>
+        <li>Ambas capturam mal o <b>efeito dominó</b>, a presença <b>temporária</b> de gente em partidas e paradas, e a licença de operar.</li>
+        <li>A matriz <b>5 × 5</b> não diz se o equipamento é seguro: define a <b>ordem</b> e a <b>profundidade</b> da atenção. Precisa ser desenhada <b>antes</b> de posicionar os equipamentos.</li>
+        <li>Faixa alta <b>por consequência</b> não se resolve com inspeção: reduza inventário, afaste pessoas ou mude o fluido.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Efetividade e ponto cego</h2>
+      <ul>
+        <li>Cinco níveis, de <b>altamente eficaz</b> a <b>nenhuma</b>, entrando no modelo como redução do fator de dano.</li>
+        <li>Alta efetividade = método que <b>alcança o mecanismo</b>, cobertura suficiente, probabilidade de detecção conhecida. Não é medida de esforço, é de <b>adequação</b>.</li>
+        <li>Exemplo: fg 3 × 10⁻⁵, fd 200, fm 1,0. Com efetividade média (sobram 45% do fator de dano) → <b>2,7 × 10⁻³/ano</b>; com alta (sobram 10%) → <b>6,0 × 10⁻⁴/ano</b>, 4,5 vezes menos e uma faixa abaixo.</li>
+        <li><b>Ponto cego:</b> mecanismo fora da lista não gera fator de dano. Um esquecido com fd 400 leva a PoF a <b>1,5 × 10⁻²/ano</b>, 5,4 vezes a conta com efetividade média e uma faixa acima, e o erro aparece como <b>confiança</b>, não como incerteza.</li>
+        <li>Auditoria da <b>lista de mecanismos</b> vale mais que refinamento de cálculo.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Janelas operacionais e Brasil</h2>
+      <ul>
+        <li>Para cada variável de processo que alimenta um mecanismo, a <b>faixa em que a taxa suposta continua válida</b>, com limite de alerta e de ação: temperatura, enxofre, cloreto, pH, velocidade, ponto de orvalho.</li>
+        <li>A janela transforma a mudança de condição em <b>evento com dono</b>: a integridade descobre quando acontece, não anos depois.</li>
+        <li>A <b>NR-13</b> admite extensão de prazos para estabelecimentos com <b>serviço próprio de inspeção</b> e programas estruturados.</li>
+        <li><b>Teste de sanidade:</b> uma análise de risco que funciona também <b>encurta</b> intervalos e amplia escopo. Se ela só afrouxa, virou negociação com aparência técnica.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>💥 Caso da aula — refinaria de Richmond, Califórnia (06/08/2012)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Uma tubulação de <b>8 polegadas</b> rompeu na unidade de destilação; o gasóleo quente formou uma nuvem que se incendiou. Dezenove trabalhadores escaparam por pouco e cerca de <b>15 mil pessoas</b> da região procuraram atendimento médico. O trecho, instalado em <b>1976</b>, afinou por <b>corrosão por sulfetação</b> acelerada pelo <b>baixo teor de silício</b> daquele componente específico, num circuito em que os vizinhos, com o mesmo fluido e a mesma temperatura, corroíam muito mais devagar. Na época, a prática recomendada da indústria não exigia inspeção de <b>100% dos componentes</b> nem recomendava substituir circuitos de alto risco por ligas mais resistentes; um <b>relatório interno da própria empresa</b> recomendava essa inspeção de 100%, e o programa não fora implementado naquela refinaria.</p>
+    <span class="tag">sulfetação acelerada por baixo silício</span>
+    <span class="tag">circuito suposto homogêneo</span>
+    <span class="tag">o componente que rompeu não era ponto de medição</span>
+    <span class="tag">recomendação interna sem prazo nem dono</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Pela tríade:</b> o <b>dano</b> era conhecido, com prática recomendada própria; a <b>detecção</b> existia e era barata, mas a amostragem por pontos supunha um circuito homogêneo que não era homogêneo; e a <b>decisão</b> de inspecionar cem por cento já estava tomada no papel, dentro da empresa, e não virou prática ali. Não é ponto cego de mecanismo: é <b>ponto cego de amostragem</b>. <b>Lição:</b> recomendação sem prazo, dono e verificação é documento, não barreira.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 10</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Mecanismos ativos</b> considerados, e a lista dos <b>descartados com justificativa</b>.</li>
+      <li><b>Probabilidade</b>: as três camadas explicitadas, e de onde veio cada uma.</li>
+      <li><b>Consequência</b>: por área ou financeira, com inventário e ocupação em volta.</li>
+      <li><b>Posição na matriz</b>, com a prioridade e o intervalo que decorrem dela.</li>
+      <li><b>Ponto cego declarado</b> e a <b>janela operacional</b> que avisaria se a base do plano mudasse.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: API RP 581 (2016) · API RP 580 (2016) · API 571 (2020) · API RP 584 (2020) · API 579-1/ASME FFS-1 (2016) · CSB, Chevron Richmond (2015) · CSB, Tesoro Anacortes (2014) · API 510 (2022) · NR-13 (2022) · CCPS (2007).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

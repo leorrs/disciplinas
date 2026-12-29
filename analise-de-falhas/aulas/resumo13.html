@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 13: Falhas sistêmicas e fatores humanos</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula13.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 13 · Resumo de 1 página</div>
+    <h1>Falhas sistêmicas e fatores humanos</h1>
+    <div class="sub">Queijo suíço de Reason, normalização do desvio, erro humano, redundância e o caso Challenger — a aula que amarra o curso.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>A falha é sistêmica</h2>
+      <ul>
+        <li>Acidente grave <b>raramente tem causa única</b>: é um fenômeno do sistema.</li>
+        <li>Os mecanismos das Aulas 1-12 são o <b>"buraco" técnico</b>; em volta há o <b>"queijo" organizacional</b>.</li>
+        <li>Pergunta madura: <b>por que as defesas não funcionaram?</b> (não "qual peça falhou").</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Queijo suíço (Reason)</h2>
+      <ul>
+        <li>Defesas = fatias com <b>buracos</b>; acidente = buracos <b>alinhados</b>, do perigo à perda.</li>
+        <li><b>Latente:</b> decisão antiga de projeto/gestão, dormente (domina os grandes acidentes).</li>
+        <li><b>Ativa:</b> erro/violação na ponta, imediato (o último buraco).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Causa-raiz × fatores</h2>
+      <ul>
+        <li><b>Causa-raiz:</b> falha latente profunda (pode haver mais de uma); <b>fatores contribuintes:</b> demais camadas furadas.</li>
+        <li><b>Defesa em profundidade:</b> barreiras independentes empilhadas.</li>
+        <li>Inimigos: <b>modo comum</b> (1 causa fura várias) e <b>cascata</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Cultura e erro humano</h2>
+      <ul>
+        <li><b>Normalização do desvio</b> (Vaughan): aceitar o anormal porque "ainda não deu nada".</li>
+        <li>Antídoto: cultura de segurança — <b>"prove que é seguro"</b>.</li>
+        <li><b>Erro</b> (deslize, lapso, engano) × <b>violação</b> (deliberada): o sistema induz (SRK / HFACS).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Métodos de sistema</h2>
+      <ul>
+        <li><b>FMEA</b> (de baixo p/ cima), <b>FTA</b> (evento de topo, portas E/OU), <b>bowtie</b> (ameaças–evento–consequências + barreiras).</li>
+        <li>Confiabilidade: <span class="eq">R<sub>série</sub> = Rⁿ</span> e <span class="eq">R<sub>paralelo</sub> = 1−(1−R)ⁿ</span>.</li>
+        <li>Vale para <b>falhas independentes</b>; a <b>causa comum</b> põe um teto.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Mecatrônica / software</h2>
+      <ul>
+        <li><b>Therac-25:</b> condição de corrida + sem intertravamento. <b>Ariane 5:</b> overflow 64→16 bits.</li>
+        <li><b>737 MAX (MCAS):</b> sensor único de AoA = ponto único de falha (346 mortes).</li>
+        <li>Regra: <b>redundância + votação + autoridade limitada + sobreposição</b> do operador.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🚀 Caso notório — Challenger (28/jan/1986, STS-51L)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">O ônibus espacial desintegrou-se aos ~73 s, matando os 7 tripulantes. <b>Buraco técnico:</b> o O-ring da junta do propulsor direito, enrijecido pelo frio (~−2 °C), não acompanhou a rotação da junta e deixou passar gases quentes (<b>blow-by</b>). <b>Causa-raiz (organizacional):</b></p>
+    <span class="tag">desvio normalizado (erosão "aceita")</span>
+    <span class="tag">alerta da Thiokol revertido</span>
+    <span class="tag">pressão de cronograma</span>
+    <span class="tag">comunicação falha (Comissão Rogers)</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Feynman</b> mostrou o O-ring perdendo elasticidade num copo de água gelada: "a Natureza não pode ser enganada". A lição de dados (Tufte): com <b>todos</b> os voos plotados, o risco no frio é gritante, e lançar a −2 °C era <b>extrapolar</b> (mais frio testado: 53 °F = 11,7 °C). <b>Columbia</b> (2003) repetiu a mesma gestão com a espuma.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist FINAL do curso</h3>
+    <ul style="margin:.2rem 0">
+      <li>Foi <b>além da causa técnica imediata</b> ou parou na peça quebrada?</li>
+      <li>Identificou <b>falhas latentes / organizacionais</b> (especificação, projeto, gestão, cultura)?</li>
+      <li>Mapeou as <b>defesas que falharam</b> (queijo suíço) e por quê?</li>
+      <li>Considerou <b>fatores humanos e de cultura</b> (normalização do desvio, prazo, comunicação)?</li>
+      <li>A recomendação <b>corrige o sistema</b> (não só a peça) e há <b>redundância / defesa em profundidade</b>?</li>
+    </ul>
+    <p style="margin:.2rem 0 0;font-size:.86rem"><b>Amarra:</b> conecte o "buraco" técnico do seu caso (fratura, fadiga, corrosão, fluência, desgaste, fragilização, defeito) ao contexto sistêmico que o deixou passar.</p>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Reason, BMJ 320:768 (2000) · Vaughan, <i>The Challenger Launch Decision</i> (1996) · Rogers Commission + Feynman App. F (1986) · CAIB (2003) · Dalal, Fowlkes &amp; Hoadley, JASA (1989).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

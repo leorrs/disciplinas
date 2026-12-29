@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo · Aula 08: Ética no tratamento de dados | Metodologia Científica</title>
+<style>
+  :root{
+    --bg:#12121f; --card:#1d1d33; --ink:#f5f2e6; --text:#edeef6; --muted:#b8b9cc;
+    --accent:#d4af37; --accent-light:#e8c84a; --steel:#b0b0b8; --danger:#ef6b5e;
+    --success:#34d07f; --border:#2c2c48; --primary:#1a1a2e; --primary-dark:#0d0d18;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+    line-height:1.5; font-size:14px;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .sheet{max-width:920px; margin:0 auto; padding:28px 32px 40px}
+  header{border-bottom:2px solid var(--accent); padding-bottom:14px; margin-bottom:18px}
+  .eyebrow{font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent-light); font-weight:700}
+  h1{font-size:1.55rem; margin:.25rem 0 .15rem; color:var(--ink); line-height:1.2}
+  .sub{color:var(--muted); font-size:.92rem; margin:0}
+  .print-hint{float:right; font-size:.78rem; color:var(--muted); border:1px solid var(--border); border-radius:8px; padding:.35rem .6rem; cursor:pointer; background:transparent; color:var(--accent-light)}
+  h2{font-size:1.05rem; color:var(--accent-light); margin:1.4rem 0 .5rem; border-left:3px solid var(--accent); padding-left:.55rem}
+  ul{margin:.3rem 0 .3rem; padding-left:1.2rem}
+  li{margin:.28rem 0}
+  b,strong{color:var(--ink)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:.9rem 1.1rem}
+  .card.accent{border-left:3px solid var(--accent)}
+  .card.danger{border-left:3px solid var(--danger)}
+  .card.steel{border-left:3px solid var(--steel)}
+  .card h3{margin:.1rem 0 .5rem; font-size:.95rem; color:var(--ink)}
+  .eq{font-family:'IBM Plex Mono',ui-monospace,monospace; background:var(--primary-dark); color:#dbe6f0; border:1px solid var(--border); border-radius:8px; padding:.6rem .8rem; display:block; margin:.4rem 0; font-variant-numeric:tabular-nums}
+  .eq .v{color:var(--accent-light)}
+  table{width:100%; border-collapse:collapse; margin:.3rem 0; font-size:.88rem}
+  th{background:var(--primary); color:var(--accent-light); text-align:left; padding:.45rem .6rem; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--border)}
+  td{padding:.4rem .6rem; border-top:1px solid var(--border)}
+  tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+  .pill{display:inline-block; font-size:.7rem; background:rgba(212,175,55,.13); color:var(--accent-light); border:1px solid var(--accent); border-radius:20px; padding:.1rem .6rem; font-weight:600}
+  footer{margin-top:2rem; border-top:1px solid var(--border); padding-top:.9rem; font-size:.8rem; color:var(--muted)}
+  footer .reprod{color:var(--accent-light); margin-top:.3rem; font-style:italic}
+  a{color:var(--accent-light)}
+  @media print{
+    body{background:#fff; color:#1a1a2e; font-size:11.5px}
+    .sheet{max-width:none; padding:0 6mm}
+    .print-hint{display:none}
+    .card{background:#f4f4f8; border-color:#d8d8e0; break-inside:avoid}
+    .eq{background:#1a1a2e; color:#dbe6f0}
+    h1,b,strong,.card h3{color:#1a1a2e}
+    h2{color:#1a1a2e; border-left-color:#a8862a}
+    .eyebrow,.pill{color:#a8862a}
+    th{background:#1a1a2e; color:#e8c84a}
+    tr:nth-child(even) td{background:#ececf3}
+    footer .reprod{color:#a8862a}
+    a{color:#1a1a2e}
+  }
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; }
+    body { font-size: 13.4px; line-height: 1.34; padding: 0; }
+    body .wrap, body .resumo-wrap, body .sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; columns: 2; column-gap: 1.5rem; }
+    body .wrap > *, body .resumo-wrap > *, body .sheet > * { margin-top: 0; margin-bottom: .55rem; }
+    body h1, body .res-hero, body .resumo-head, body .resumo-actions, body .eyebrow, body h1 + p, body .sheet > header { column-span: all; }
+    body h1 { font-size: 1.45rem; margin: 0 0 .25rem; }
+    body h1 + p { margin-bottom: .5rem; }
+    body .res-hero { padding: 0 0 .4rem; margin: 0 0 .5rem; }
+    body h2, body h3 { font-size: 1.05rem; margin: .1rem 0 .25rem; padding-bottom: .1rem; break-after: avoid; }
+    body p, body li, body td, body th { font-size: 1em; line-height: 1.34; }
+    body p, body ul, body ol { margin-top: .15rem; margin-bottom: .2rem; }
+    body ul, body ol { padding-left: 1.1rem; }
+    body li { margin: .06rem 0; }
+    body .card, body .box, body .callout { padding: .5rem .7rem; break-inside: avoid; }
+    body .grid2, body .resumo-grid { display: block; }
+    body .grid2 > *, body .resumo-grid > * { margin-bottom: .5rem; }
+    body .equation, body .eq { margin: .2rem 0; padding: .2rem .5rem; font-size: 1em; }
+    body table.simple { margin: .2rem 0; }
+    body table.simple td, body table.simple th { padding: .14rem .4rem; }
+    body .site-footer { padding: .3rem 0 0; margin: .4rem 0 0; font-size: .82em; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <button class="print-hint" onclick="window.print()">🖨️ Imprimir / salvar em PDF</button>
+    <div class="eyebrow">Metodologia Científica · Aula 08 · Resumo de 1 página</div>
+    <h1>Ética no tratamento de dados e responsabilidades do pesquisador</h1>
+    <p class="sub">Ciclo de vida dos dados · PGD · LGPD · anonimização · FAIR · repositórios · backup 3-2-1</p>
+  </header>
+
+  <h2>O essencial</h2>
+  <ul>
+    <li>Os dados têm um <b>ciclo de vida</b>: coleta → armazenamento → análise → compartilhamento → preservação. A ética acompanha cada etapa.</li>
+    <li>O <b>plano de gestão de dados (PGD)</b> responde, antes de coletar: que dados, onde, como proteger, o que compartilhar e por quanto tempo. Agências (FAPESP, CNPq, CAPES) pedem, conforme o edital.</li>
+    <li>A <b>LGPD</b> permite pesquisa, mas cobra base legal, minimização, finalidade e transparência; dados sensíveis têm proteção reforçada.</li>
+    <li><b>Anonimizar</b> (sem volta por meios razoáveis, sai da LGPD) ≠ <b>pseudonimizar</b> (reversível, continua dado pessoal). O risco cresce em amostras pequenas.</li>
+    <li>Os princípios <b>FAIR</b> medem a gestão, não a abertura. Em <b>repositório</b> (Zenodo, OSF, SciELO Data), dado aberto deixa qualquer um conferir.</li>
+    <li><b>Reprodutibilidade</b> (versionar, scriptar, documentar) e <b>backup 3-2-1</b> protegem o trabalho e a confiança.</li>
+    <li>Em engenharia, integridade de dados exige <b>rastreabilidade</b>, e depende da liberdade de reportar o que se mediu.</li>
+  </ul>
+
+  <h2>Equação e regra-chave</h2>
+  <div class="grid2">
+    <div class="card accent">
+      <h3>Risco de reidentificação (k-anonimidade)</h3>
+      <span class="eq">R = 1 / <span class="v">k</span></span>
+      <p style="margin:.3rem 0 0">Cada registro se confunde com pelo menos outros <b>k − 1</b> nos quase-identificadores. R é a maior chance de um palpite, sem outra pista, acertar a pessoa. Ex.: com <b>k = 5</b> e <b>n = 200</b>, R = 1/5 = 0,20 (20%), e os acertos esperados no pior caso, com todos os grupos desse tamanho, são R × n = <b>40 de 200</b>. Quanto maior o k, menor o risco.</p>
+    </div>
+    <div class="card accent">
+      <h3>Backup: a regra 3-2-1</h3>
+      <span class="eq"><span class="v">3</span> cópias · <span class="v">2</span> mídias · <span class="v">1</span> fora</span>
+      <p style="margin:.3rem 0 0"><b>3</b> cópias dos dados, em <b>2</b> tipos de mídia diferentes, com <b>1</b> fora do local físico. Teste a restauração: backup que ninguém tentou recuperar é só uma esperança.</p>
+    </div>
+  </div>
+
+  <h2>O que costuma dar errado</h2>
+  <div class="card danger">
+    <ul style="margin:0">
+      <li>Manter os dados <b>só no notebook</b>, sem cópia: um HD que falha apaga meses de trabalho.</li>
+      <li>Chamar de <b>anonimizado</b> o que é só pseudonimizado: dado segue pessoal e dentro da LGPD.</li>
+      <li>Entregar uma <b>planilha sem dicionário de dados</b>: ninguém entende o que cada coluna significa.</li>
+      <li><b>Perder a versão exata</b> do dado e do código que gerou o gráfico: vira impossível de reproduzir.</li>
+    </ul>
+  </div>
+
+  <h2>Português ↔ inglês</h2>
+  <div class="card steel">
+    <div class="tabela-rolagem" style="overflow-x:auto;max-width:100%"><table>
+      <thead><tr><th>Português</th><th>Inglês</th></tr></thead>
+      <tbody>
+        <tr><td>plano de gestão de dados</td><td>data management plan (DMP)</td></tr>
+        <tr><td>anonimização</td><td>anonymization</td></tr>
+        <tr><td>dado pessoal</td><td>personal data</td></tr>
+        <tr><td>repositório</td><td>repository</td></tr>
+        <tr><td>metadados</td><td>metadata</td></tr>
+        <tr><td>reprodutibilidade</td><td>reproducibility</td></tr>
+        <tr><td>dicionário de dados</td><td>data dictionary</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h2>No projeto-exemplo <span class="pill">🛩️ engenharia</span></h2>
+  <div class="card">
+    <p style="margin:0">PGD do projeto-exemplo: resultados em <b>.csv com dicionário de dados</b> (uma linha por coluna, explicando unidade e significado); fotos de fractografia nomeadas por corpo de prova; scripts de análise versionados. <b>Backup 3-2-1</b>: notebook + HD do laboratório + nuvem institucional. Depósito no <b>Zenodo com DOI</b> quando o artigo sair, sob licença clara. Sem dados pessoais, a LGPD não incide; os princípios FAIR, sim.</p>
+  </div>
+
+  <footer>
+    <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+    <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Glossário do curso | Análise de Falhas — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="exercicios/questoes.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .glo-hero { padding: 2.6rem 0 1.6rem; border-bottom: 1px solid var(--border); margin-bottom: 1.4rem; }
+  .glo-hero h1 { margin: .4rem 0 .3rem; }
+  .glo-hero .sub { color: var(--text-light); }
+  /* sem "outline: none": ele apagava também o anel de foco de teclado, e quem
+     navega por Tab não via onde estava. O anel vem do blueprint.css. */
+  .glo-busca { width: 100%; padding: .85rem 1.1rem; font-size: 1.05rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--text); margin: 1rem 0 1.6rem; }
+  .glo-busca::placeholder { color: var(--text-light); opacity: 1; }
+  .glo-busca:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .glo-letra { font-family: var(--mono); color: var(--accent); font-size: 1.1rem; font-weight: 700;
+    margin: 1.6rem 0 .5rem; border-bottom: 1px dashed var(--border-soft); padding-bottom: .2rem; }
+  .glo-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: .8rem 1rem; margin: .5rem 0; display: flex; gap: .9rem; align-items: baseline; flex-wrap: wrap; }
+  .glo-item b { color: var(--ink); min-width: 160px; max-width: 100%; flex: 0 1 240px; }
+  .glo-item p { margin: 0; color: var(--text-light); flex: 1 1 280px; font-size: .95rem; }
+  .glo-item a.badge { text-decoration: none; flex: 0 0 auto; }
+  .glo-vazio { color: var(--text-dim); padding: 2rem 0; text-align: center; display: none; }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.6rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glo-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📖 Glossário do curso</h1>
+    <p class="sub"><span id="n-termos">134</span> termos das 14 aulas, em ordem alfabética. O número indica a aula em que o termo é apresentado.</p>
+    <input class="glo-busca" id="busca" type="search" aria-label="Buscar termo no glossário" placeholder="Buscar termo ou definição" autofocus>
+  </div>
+  <div id="lista"></div>
+  <p class="glo-vazio" id="vazio">Nenhum termo encontrado. Tente outra palavra, ou pergunte ao monitor dentro da aula.</p>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script src="assets/js/chatbot.js"></script><!-- só pela GPSimbolos: C_m vira C com m subscrito -->
+<script>
+/* [GERADO] termos lidos de exercicios/questoes.js (window.AF_GLOSS), em ordem alfabética */
+var TERMOS = (window.AF_GLOSS || []).map(function (g) { return { t: g.t, d: g.d, a: g.aula }; });
+TERMOS.sort(function (x, y) { return x.t.localeCompare(y.t, "pt", { sensitivity: "base" }); });
+/* a contagem do cabeçalho sai do próprio AF_GLOSS: escrita à mão, dizia 116 com 119 termos */
+document.getElementById("n-termos").textContent = TERMOS.length;
+
+/* símbolos do texto (C_m, x^2) com subscrito e expoente, como nas aulas */
+function escreve(el, s) { el.innerHTML = GPSimbolos(String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")); }
+function norm(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function pad(n){ return n < 10 ? "0" + n : "" + n; }
+
+var lista = document.getElementById("lista"), vazio = document.getElementById("vazio");
+function render(filtro){
+  var f = norm(filtro || "");
+  lista.innerHTML = "";
+  var letra = "", visiveis = 0;
+  TERMOS.forEach(function(e){
+    if (f && norm(e.t).indexOf(f) < 0 && norm(e.d).indexOf(f) < 0) return;
+    var L = norm(e.t).charAt(0).toUpperCase();
+    if (L !== letra && !f) {
+      letra = L;
+      var h = document.createElement("div"); h.className = "glo-letra"; h.textContent = L;
+      lista.appendChild(h);
+    }
+    var div = document.createElement("div"); div.className = "glo-item";
+    var b = document.createElement("b"); escreve(b, e.t);
+    var p = document.createElement("p"); escreve(p, e.d);
+    var a = document.createElement("a"); a.className = "badge accent"; a.href = "aulas/aula" + pad(e.a) + ".html";
+    a.textContent = "Aula " + pad(e.a);
+    div.appendChild(b); div.appendChild(p); div.appendChild(a);
+    lista.appendChild(div);
+    visiveis++;
+  });
+  vazio.style.display = visiveis ? "none" : "block";
+}
+document.getElementById("busca").addEventListener("input", function(e){ render(e.target.value); });
+render("");
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 04 — END volumétricos e rastreabilidade | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula04.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 04 · Resumo de 1 página</div>
+    <h1>Ensaios não destrutivos volumétricos e rastreabilidade</h1>
+    <div class="sub">Ultrassom, phased array, TOFD, radiografia, emissão acústica e pigs; registro como insumo de integridade; teste hidrostático como prova; e o caso de San Bruno.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Ultrassom e o A-scan</h2>
+      <ul>
+        <li><span class="eq">d = v·t/2</span>, com <b>v ≈ 5.900 m/s</b> (longitudinal em aço) e 3.230 m/s (transversal). A divisão por 2 existe porque o som vai e volta.</li>
+        <li>O A-scan traz três informações: <b>posição</b> (profundidade), <b>amplitude</b> (tamanho aparente) e o comportamento do <b>eco de fundo</b>.</li>
+        <li>Eco de fundo que cai ou some, sem eco isolado: confira o acoplamento e a sonda. Se estiverem certos, suspeite de dano <b>distribuído</b>, como laminação ou corrosão generalizada.</li>
+        <li>Calibrar em bloco do <b>mesmo material</b>. Velocidade errada é espessura errada com aparência de medida.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Escolher o método</h2>
+      <ul>
+        <li>Quatro perguntas, nesta ordem: <b>que defeito</b>, com que <b>orientação</b>, a que <b>profundidade</b>, de que <b>lado</b> chego. Só então, que equipamento eu tenho.</li>
+        <li><b>PAUT:</b> imagem setorial e registro digital reanalisável. <b>TOFD:</b> difração nas pontas, dimensiona <b>altura</b>, que é o dado da Aula 05.</li>
+        <li><b>RT:</b> imagem e registro permanente, ótima para volumétrico; sem profundidade e <b>cega para planar paralelo ao filme</b>.</li>
+        <li><b>AE:</b> escuta a estrutura inteira durante carregamento e dá <b>endereço</b>. <b>Pig:</b> quilômetros por corrida, MFL para perda de metal e UT para trinca.</li>
+        <li>Quinta pergunta esquecida: <b>que registro este ensaio deixa</b> para daqui a dez anos?</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Da espessura à pressão</h2>
+      <ul>
+        <li><span class="eq">P = 2·S·t·F·E·T / D</span> (Barlow, na forma dos códigos de dutos). A pressão admissível é <b>proporcional à espessura</b>.</li>
+        <li>Vale para <b>perda uniforme</b>. Defeito localizado exige aptidão ao serviço (Aula 09); defeito planar exige mecânica da fratura (Aula 02).</li>
+        <li>Uma medição isolada é fotografia. Só a <b>segunda medição no mesmo ponto</b> vira taxa, e taxa vira vida remanescente (Aula 07).</li>
+        <li><b>Teste hidrostático</b> não mede: prova. Se aguentou, todo defeito presente é menor que o crítico daquela pressão. Feito com água porque líquido não armazena energia como gás.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Rastreabilidade</h2>
+      <ul>
+        <li>Todo plano é construído sobre uma <b>descrição</b> do equipamento, e ela vem de um registro. <b>Registro errado é pior que ausente</b>: a ausência gera cautela, o erro gera confiança.</li>
+        <li>Os quatro campos que mais mentem: <b>tipo de junta longitudinal</b>, <b>grau do material</b>, <b>espessura</b> (nominal em vez de medida) e <b>histórico de reparo</b>.</li>
+        <li>Teste de duas perguntas por campo: <b>de onde veio o dado</b> e <b>quem o verificou contra o metal</b>? Quem não passa é hipótese, e entra no plano como tal.</li>
+        <li>No Brasil, isso tem nome e força de lei: <b>prontuário</b> da NR-13, com reconstituição obrigatória quando se perde.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🔥 Caso da aula — San Bruno, Califórnia (09/09/2010, 8 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Um trecho de gasoduto de <b>30 pol</b> rompeu e o gás se incendiou: <b>8 mortos</b>, <b>38 casas destruídas</b> e 70 danificadas. O cadastro descrevia <b>tubo sem costura</b> API 5L X42, parede de 0,375 pol, instalado em 1956, com fabricante desconhecido; o campo fora preenchido em 1998 a partir de uma planilha de 1977.</p>
+    <span class="tag">era montado com pedaços curtos soldados</span>
+    <span class="tag">cordões penetravam 0,073 e 0,072 pol</span>
+    <span class="tag">menos de 40% da parede soldada</span>
+    <span class="tag">MAOP 400 psig · 386 psig no dia</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>A conta que o registro impedia:</b> Barlow, com S = 42.000 psi, F = 0,50 e E = T = 1, dá 525 psi na parede de 0,375 pol. Tratando a falta de solda como perda uniforme, até 0,145 pol, a estimativa didática dá <b>203 psi</b>, cerca de metade da pressão com que a linha operava. Decidir sobre a solda pede a mecânica da fratura (Aula 02). <b>Causa provável:</b> garantia e controle de qualidade inadequados em 1956, que instalaram um trecho mal soldado com defeito visível na costura, somados a um programa de integridade que não o detectou; contribuíram as <b>isenções de teste de pressão</b> para linhas existentes. <b>Lição:</b> não se procura costura em tubo que o cadastro diz não ter costura.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 4</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Método volumétrico</b> escolhido, justificado pelo defeito, pela orientação e pelo acesso.</li>
+      <li><b>Cobertura</b> como fração: que percentual da área ou seção crítica é interrogado por ciclo, e o que fica de fora.</li>
+      <li><b>Registros que faltam</b>, com nome do documento, onde procurar, prazo e responsável.</li>
+      <li><b>Prova de resistência</b>: houve teste hidrostático? Quando, a que pressão, e o que ele ainda prova hoje?</li>
+      <li><b>Premissas declaradas</b> para cada campo do cadastro que não sobreviveu às duas perguntas.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Hellier (2020) · ASM Handbook v.17 (2018) · ASME B31.8 (2022) · API 579-1/ASME FFS-1 (2016) · ASME BPVC Seção V (2023) · NTSB PAR-11/01 (2011) · Anderson (2017) · API 570 (2023) · NR-13 (2022) · ISO 9712 (2021).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

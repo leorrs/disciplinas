@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 12: Defeitos de fabricação, solda e metalurgia</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula12.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 12 · Resumo de 1 página</div>
+    <h1>Defeitos de fabricação, solda e metalurgia</h1>
+    <div class="sub">Defeitos de processo como origem da falha: fundição, conformação, soldagem, tratamento térmico, inclusões, END e o caso United 232.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Fundição e conformação</h2>
+      <ul>
+        <li><b>Porosidade por gás:</b> bolha redonda (H/N/O dissolvido).</li>
+        <li><b>Rechupe:</b> vazio dendrítico de contração (faltou alimentação).</li>
+        <li><b>Junta fria</b> (cold shut) e <b>trinca a quente</b> (hot tear); <b>segregação</b> e <b>inclusões</b>.</li>
+        <li><b>Forjamento:</b> dobras (laps), trincas internas (bursts) e <b>linhas de fluxo mal orientadas</b> (não usinar a fibra).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Soldagem</h2>
+      <ul>
+        <li><b>LOF / LOP:</b> falta de fusão/penetração = trinca plana pré-existente (K alto).</li>
+        <li><b>Porosidade, escória, mordedura</b> (undercut), respingos.</li>
+        <li><b>Trinca a frio (H):</b> H + ZTA dura (alto CE) + tensão + frio; <b>retardada</b>. Previne: pré-aquecer, baixo H.</li>
+        <li><b>Trinca a quente:</b> filmes de S/P no metal solidificando; previne baixando S/P.</li>
+        <li><b>ZTA</b> endurece/amacia; <b>tensões residuais</b> e distorção.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tratamento térmico e inclusões</h2>
+      <ul>
+        <li><b>Descarbonetação</b> (pele mole, baixa fadiga), <b>trinca de têmpera</b>, <b>queima</b> (irreversível), <b>austenita retida</b>.</li>
+        <li><b>Inclusões</b> (óxidos/sulfetos) são a origem típica da fadiga; no Ti, o <b>alfa-duro</b>.</li>
+        <li><b>Murakami:</b> o tamanho da inclusão (√área) governa o limite de fadiga.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Equações e END</h2>
+      <ul>
+        <li>Murakami: <span class="eq">σ<sub>w</sub> = C(HV+120)/(√área)<sup>1/6</sup></span> (C=1,43 sup. / 1,56 int.; √área em µm, HV, σ<sub>w</sub> em MPa).</li>
+        <li>Fratura: <span class="eq">K = Y·σ·√(πa)</span>; <span class="eq">a<sub>c</sub> = (1/π)(K<sub>IC</sub>/Yσ)²</span>.</li>
+        <li><b>END:</b> VT, PT, MT, RT, UT, ET, AE. Nenhum é perfeito.</li>
+        <li><b>POD:</b> defeito pequeno escapa; a<sub>90</sub> = tamanho achado em 90% das vezes. Projete <b>tolerante ao dano</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>✈️ Caso notório — United 232 (Sioux City, 19/jul/1989)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">DC-10, motor traseiro nº 2 (CF6-6): o <b>disco do fan</b> de <b>titânio</b> rompeu por fadiga nucleada numa <b>inclusão de alfa-duro</b> (nitrogênio) de fabricação, presente ~18 anos e <b>não detectada</b>. A ruptura não contida cortou os <b>3 hidráulicos</b>; a tripulação pousou pilotando pelos <b>manetes</b>. <b>296 a bordo, ~111 mortes, ~185 sobreviventes</b> (números aproximados).</p>
+    <span class="tag">inclusão de alfa-duro no Ti</span>
+    <span class="tag">fadiga não detectada (FPI/UT)</span>
+    <span class="tag">ruptura não contida</span>
+    <span class="tag">3 hidráulicos cortados</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Lição tripla:</b> (1) <b>material limpo</b> (fusão tripla do Ti, menos alfa-duro); (2) <b>inspeção sensível</b> (FPI + ultrassom de discos, POD conhecida); (3) <b>projeto à prova de falhas</b> (nunca deixar um evento cortar todos os sistemas hidráulicos). Defeito não detectável não é defeito ausente.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist crítico</h3>
+    <ul style="margin:.2rem 0">
+      <li>A origem é um <b>defeito de processo</b> (poro, inclusão, falta de fusão, trinca de têmpera) ou dano de serviço?</li>
+      <li>O defeito foi <b>caracterizado</b> por tipo e tamanho (√área, comprimento de trinca)?</li>
+      <li>Era <b>detectável</b> por qual END, e com qual <b>POD</b> no tamanho que tinha?</li>
+      <li>A <b>especificação/norma</b> cobria esse defeito (critério de aceitação, CE, limpeza do aço)?</li>
+      <li>A solução melhora <b>material, processo ou inspeção</b> — e o projeto é <b>tolerante ao dano</b>?</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: NTSB AAR-90/06 (United 232) · Murakami &amp; Endo, Int. J. Fatigue (1994) · ASM Handbook v.11 e v.12 · ISO 5817/6520-1 · HSE RR454 (POD).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

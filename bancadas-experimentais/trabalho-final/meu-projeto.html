@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Projeto de Bancadas Experimentais">
+  <meta name="format-detection" content="telephone=no">
+<title>Construtor do Projeto | Projeto de Bancadas Experimentais</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .mp-hero { padding: 2.2rem 0 .6rem; }
+  .mp-bar { height: 10px; background: var(--bg); border: 1px solid var(--border-soft); border-radius: 999px; overflow: hidden; margin: .5rem 0 .2rem; }
+  .mp-bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); transition: width .4s; }
+  .mp-marcos { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: .7rem; margin: 1rem 0 1.4rem; }
+  .mp-marco { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem .9rem; font-size: .85rem; }
+  .mp-marco b { color: var(--ink); display: block; }
+  .mp-marco .ok { color: var(--success); } .mp-marco .pend { color: var(--text-dim); }
+  .mp-sec { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: .9rem 0; }
+  .content .mp-sec { padding: 1.1rem clamp(1rem,3vw,1.4rem) 1.3rem; }
+  .mp-sec h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+  .mp-sec .de { font-size: .76rem; color: var(--text-dim); font-family: var(--mono); }
+  .mp-sec label { display: block; font-size: .82rem; color: var(--text-light); margin: .7rem 0 .25rem; }
+  /* 1rem = 16 px é o piso de todo campo de texto: abaixo disso o Safari do
+     iPhone amplia a página ao focar e não volta sozinho. */
+  .mp-sec input[type=text], .mp-sec textarea, .mp-sec select {
+    width: 100%; padding: .55rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-alt); color: var(--text); font-family: var(--font); font-size: 1rem; }
+  .mp-sec textarea { min-height: 74px; resize: vertical; }
+  .mp-sec .aj { margin: 0 0 .4rem; font-size: .95rem; color: var(--text-light); max-width: 70ch; }
+  .mp-sec label { font-size: 1rem !important; font-weight: 650; color: var(--ink) !important; }
+  .mp-sec { scroll-margin-top: 1rem; }
+  .mp-ir { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; } .mp-ir a { min-width: 46px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; font-weight: 700; }
+  @media print { .mp-ir { display: none; } }
+  .mp-3col { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: .7rem; }
+  .mp-rub { display: grid; gap: .6rem; }
+  .mp-rub .linha { display: grid; grid-template-columns: 1fr 130px 44px; gap: .8rem; align-items: center; font-size: .9rem; }
+  .mp-rub input[type=range] { width: 100%; accent-color: var(--accent); }
+  .mp-rub .val { font-family: var(--mono); font-weight: 700; color: var(--accent-light); text-align: right; }
+  .mp-nota { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; flex-wrap: wrap; }
+  .mp-nota .n { font-family: var(--mono); font-size: 2rem; font-weight: 800; color: var(--accent-light); }
+  .mp-out textarea { width: 100%; min-height: 220px; font-family: var(--mono); font-size: .8rem; }
+  @media (max-width: 1024px) { .mp-out textarea { font-size: 1rem; } }
+  .mp-acts { display: flex; gap: .7rem; flex-wrap: wrap; margin: .8rem 0; }
+  .mp-arco { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 1.6rem 0 .2rem; }
+  @media print { .mp-acts, .badge, .mp-bar, .mp-marcos { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap content">
+  <div class="mp-hero">
+    <a class="badge" href="briefing.html">Voltar ao desafio</a>
+    <h1>Construtor do Projeto</h1>
+    <p class="muted">É individual e vale 5 pontos: uma ficha por aula, quatorze ao todo, para a <b>bancada da sua equipe</b>. O navegador guarda tudo, e no fim o memorial sai pronto. "Não se aplica" também é resposta, desde que com o motivo.</p>
+    <div class="mp-bar"><i id="mp-bar"></i></div>
+    <p class="muted" id="mp-pct" style="margin:.2rem 0 0">0% preenchido</p>
+  </div>
+  <div class="mp-marcos"><div class="mp-marco"><b>Marco 1 · até a semana 4</b><span id="mk1" class="pend">fichas 1 a 4</span></div><div class="mp-marco"><b>Marco 2 · até a semana 9</b><span id="mk2" class="pend">fichas 5 a 9</span></div><div class="mp-marco"><b>Marco 3 · até o congelamento</b><span id="mk3" class="pend">fichas 10 a 14</span></div></div>
+  <nav class="mp-ir" aria-label="Ir para a ficha"><a href="#ficha-01" aria-label="Ficha 1">1</a><a href="#ficha-02" aria-label="Ficha 2">2</a><a href="#ficha-03" aria-label="Ficha 3">3</a><a href="#ficha-04" aria-label="Ficha 4">4</a><a href="#ficha-05" aria-label="Ficha 5">5</a><a href="#ficha-06" aria-label="Ficha 6">6</a><a href="#ficha-07" aria-label="Ficha 7">7</a><a href="#ficha-08" aria-label="Ficha 8">8</a><a href="#ficha-09" aria-label="Ficha 9">9</a><a href="#ficha-10" aria-label="Ficha 10">10</a><a href="#ficha-11" aria-label="Ficha 11">11</a><a href="#ficha-12" aria-label="Ficha 12">12</a><a href="#ficha-13" aria-label="Ficha 13">13</a><a href="#ficha-14" aria-label="Ficha 14">14</a></nav>
+  <h2 class="mp-arco">Da pergunta ao requisito</h2><section class="mp-sec" id="ficha-01"><h3>1. Pergunta, grandezas e faixas</h3><span class="de"><a href="../aulas/aula01.html#sec-projeto">Aula 01</a>, semana 1</span><label for="f1-pergunta">A pergunta numa frase</label><p class="aj" id="aj-f1-pergunta">Com verbo comparativo e a grandeza dentro dela. Se não couber numa frase, ainda não está pronta.</p><textarea id="f1-pergunta" data-k="f1-pergunta" aria-describedby="aj-f1-pergunta"></textarea><label for="f1-grandezas">Grandeza principal e grandezas de apoio</label><p class="aj" id="aj-f1-grandezas">O que será medido, em que unidade, e o que você controla enquanto mede.</p><textarea id="f1-grandezas" data-k="f1-grandezas" aria-describedby="aj-f1-grandezas"></textarea><label for="f1-faixa">Faixa e menor diferença que interessa</label><p class="aj" id="aj-f1-faixa">De quanto a quanto, e o menor passo que a bancada precisa distinguir.</p><textarea id="f1-faixa" data-k="f1-faixa" aria-describedby="aj-f1-faixa"></textarea><label for="f1-quem">Quem opera, quem decide e o que já existe</label><p class="aj" id="aj-f1-quem">Quem roda, quem assina com o dado, e que máquina, instrumento ou oficina já está à mão.</p><textarea id="f1-quem" data-k="f1-quem" aria-describedby="aj-f1-quem"></textarea></section><section class="mp-sec" id="ficha-02"><h3>2. Tipo, escala e regime</h3><span class="de"><a href="../aulas/aula02.html#sec-projeto">Aula 02</a>, semana 2</span><label for="f2-tipo">Tipo, nos cinco eixos</label><p class="aj" id="aj-f2-tipo">Finalidade, física dominante, controle, escala e ambiente, com uma linha de motivo em cada.</p><textarea id="f2-tipo" data-k="f2-tipo" aria-describedby="aj-f2-tipo"></textarea><label for="f2-escala">Escala e semelhança</label><p class="aj" id="aj-f2-escala">O fator de escala, os números adimensionais que você preserva e os que não preserva.</p><textarea id="f2-escala" data-k="f2-escala" aria-describedby="aj-f2-escala"></textarea><label for="f2-regime">Regime e fronteiras</label><p class="aj" id="aj-f2-regime">Faixas de carga, velocidade e temperatura, e o que muda se a bancada passar delas.</p><textarea id="f2-regime" data-k="f2-regime" aria-describedby="aj-f2-regime"></textarea><label for="f2-aceleracao">Aceleração e validação</label><p class="aj" id="aj-f2-aceleracao">O que acelera, com que modelo, até onde o mecanismo é o mesmo e como conferir com a escala real.</p><textarea id="f2-aceleracao" data-k="f2-aceleracao" aria-describedby="aj-f2-aceleracao"></textarea></section><section class="mp-sec" id="ficha-03"><h3>3. Requisitos e conceito</h3><span class="de"><a href="../aulas/aula03.html#sec-projeto">Aula 03</a>, semana 3</span><label for="f3-requisitos">Tabela de requisitos</label><p class="aj" id="aj-f3-requisitos">Oito linhas ou mais: grandeza, valor e tolerância, condição, quem verifica, com que ensaio e o que conta como aceite.</p><textarea id="f3-requisitos" data-k="f3-requisitos" aria-describedby="aj-f3-requisitos"></textarea><label for="f3-norma">Norma adotada</label><p class="aj" id="aj-f3-norma">O que ela exige, o que recomenda e o que deixa para você decidir.</p><textarea id="f3-norma" data-k="f3-norma" aria-describedby="aj-f3-norma"></textarea><label for="f3-ensaio">Orçamento de ensaio</label><p class="aj" id="aj-f3-ensaio">Fatores, níveis, repetições, horas por ensaio e total em semanas.</p><textarea id="f3-ensaio" data-k="f3-ensaio" aria-describedby="aj-f3-ensaio"></textarea><label for="f3-conceito">Conceito escolhido e o que ficou de fora</label><p class="aj" id="aj-f3-conceito">Os conceitos comparados, os critérios com peso e o requisito de que você abriu mão.</p><textarea id="f3-conceito" data-k="f3-conceito" aria-describedby="aj-f3-conceito"></textarea></section><h2 class="mp-arco">O contato e o ensaio</h2><section class="mp-sec" id="ficha-04"><h3>4. Pares tribológicos críticos</h3><span class="de"><a href="../aulas/aula04.html#sec-projeto">Aula 04</a>, semana 4</span><label for="f4-par">Par e acabamento</label><p class="aj" id="aj-f4-par">Identifique os dois corpos, o material de cada um e o acabamento da superfície.</p><textarea id="f4-par" data-k="f4-par" aria-describedby="aj-f4-par"></textarea><label for="f4-condicoes">Geometria e regime</label><p class="aj" id="aj-f4-condicoes">Indique raio ou comprimento de contato, carga, velocidade, distância e ambiente.</p><textarea id="f4-condicoes" data-k="f4-condicoes" aria-describedby="aj-f4-condicoes"></textarea><label for="f4-medicao">Medição e critério</label><p class="aj" id="aj-f4-medicao">Estime a marca ou o volume esperado e explique como distinguir transferência de remoção.</p><textarea id="f4-medicao" data-k="f4-medicao" aria-describedby="aj-f4-medicao"></textarea></section><section class="mp-sec" id="ficha-05"><h3>5. Mancais, guias, lubrificação e vedação</h3><span class="de"><a href="../aulas/aula05.html#sec-projeto">Aula 05</a>, semana 5</span><label for="f5-apoio">Apoio e cargas</label><p class="aj" id="aj-f5-apoio">Identifique o tipo de apoio, as cargas radial e axial, a rotação e a folga ou pré-carga.</p><textarea id="f5-apoio" data-k="f5-apoio" aria-describedby="aj-f5-apoio"></textarea><label for="f5-estimativa">Vida ou capacidade de apoio</label><p class="aj" id="aj-f5-estimativa">Registre a relação de vida, de filme ou de PV, com os dados de entrada e suas unidades.</p><textarea id="f5-estimativa" data-k="f5-estimativa" aria-describedby="aj-f5-estimativa"></textarea><label for="f5-circuitos">Circuitos e verificação</label><p class="aj" id="aj-f5-circuitos">Descreva alimentação, vedação, contenção, temperatura e ensaio em vazio.</p><textarea id="f5-circuitos" data-k="f5-circuitos" aria-describedby="aj-f5-circuitos"></textarea></section><section class="mp-sec" id="ficha-06"><h3>6. Configuração de ensaio e nível na pirâmide</h3><span class="de"><a href="../aulas/aula06.html#sec-projeto">Aula 06</a>, semana 6</span><label for="f6-configuracao">Configuração</label><p class="aj" id="aj-f6-configuracao">Descreva a geometria, o movimento, o lubrificante e o método ou adaptação.</p><textarea id="f6-configuracao" data-k="f6-configuracao" aria-describedby="aj-f6-configuracao"></textarea><label for="f6-resposta">Resposta e encerramento</label><p class="aj" id="aj-f6-resposta">Indique a grandeza medida, a faixa, a resolução, as repetições e o critério de fim.</p><textarea id="f6-resposta" data-k="f6-resposta" aria-describedby="aj-f6-resposta"></textarea><label for="f6-transferencia">Passagem ao próximo nível</label><p class="aj" id="aj-f6-transferencia">Escolha o próximo nível e a evidência de que o mecanismo de desgaste foi preservado.</p><textarea id="f6-transferencia" data-k="f6-transferencia" aria-describedby="aj-f6-transferencia"></textarea></section><h2 class="mp-arco">A máquina e a medida</h2><section class="mp-sec" id="ficha-07"><h3>7. Concepção estrutural e laço de força</h3><span class="de"><a href="../aulas/aula07.html#sec-projeto">Aula 07</a>, semana 7</span><label for="f7-laco">Laço e referências</label><p class="aj" id="aj-f7-laco">Trace ida e retorno da carga. Identifique as pontas entre as quais o instrumento lê.</p><textarea id="f7-laco" data-k="f7-laco" aria-describedby="aj-f7-laco"></textarea><label for="f7-orcamento">Orçamento de deflexão</label><p class="aj" id="aj-f7-orcamento">Registre força, rigidez de cada trecho, parcela térmica e limite em µm.</p><textarea id="f7-orcamento" data-k="f7-orcamento" aria-describedby="aj-f7-orcamento"></textarea><label for="f7-dinamica">Dinâmica e aceitação</label><p class="aj" id="aj-f7-dinamica">Cruze rotação, modos e apoios. Indique os canais de verificação e o valor de aceitação.</p><textarea id="f7-dinamica" data-k="f7-dinamica" aria-describedby="aj-f7-dinamica"></textarea></section><section class="mp-sec" id="ficha-08"><h3>8. Acionamento e sistema de carga</h3><span class="de"><a href="../aulas/aula08.html#sec-projeto">Aula 08</a>, semana 8</span><label for="f8-eixo">Eixo, transmissão e ciclo</label><p class="aj" id="aj-f8-eixo">Declare redução, rendimento, inércia referida e duração de cada etapa.</p><textarea id="f8-eixo" data-k="f8-eixo" aria-describedby="aj-f8-eixo"></textarea><label for="f8-limites">Dimensionamento e limites</label><p class="aj" id="aj-f8-limites">Calcule torque de pico, eficaz e potência no ponto crítico. Identifique o limite do catálogo.</p><textarea id="f8-limites" data-k="f8-limites" aria-describedby="aj-f8-limites"></textarea><label for="f8-malha">Carga e controle</label><p class="aj" id="aj-f8-malha">Identifique variável controlada, sensor, saturação e critério de aceitação no degrau.</p><textarea id="f8-malha" data-k="f8-malha" aria-describedby="aj-f8-malha"></textarea></section><section class="mp-sec" id="ficha-09"><h3>9. Tabela de instrumentação</h3><span class="de"><a href="../aulas/aula09.html#sec-projeto">Aula 09</a>, semana 9</span><label for="f9-canais">Canais e requisitos</label><p class="aj" id="aj-f9-canais">Uma linha por grandeza, com unidade, faixa, menor incremento e banda útil.</p><textarea id="f9-canais" data-k="f9-canais" aria-describedby="aj-f9-canais"></textarea><label for="f9-montagem">Montagem e condicionamento</label><p class="aj" id="aj-f9-montagem">Descreva princípio, posição, orientação, alimentação e transdutor de referência.</p><textarea id="f9-montagem" data-k="f9-montagem" aria-describedby="aj-f9-montagem"></textarea><label for="f9-aceite">Verificação de cada canal</label><p class="aj" id="aj-f9-aceite">Indique cargas e eixos a aplicar, canais a observar e limites de aceite.</p><textarea id="f9-aceite" data-k="f9-aceite" aria-describedby="aj-f9-aceite"></textarea></section><section class="mp-sec" id="ficha-10"><h3>10. Cadeia de aquisição e registro</h3><span class="de"><a href="../aulas/aula10.html#sec-projeto">Aula 10</a>, semana 10</span><label for="f10-cadeia">Cadeia e banda por canal</label><p class="aj" id="aj-f10-cadeia">Descreva ganho, filtro, faixa, bits, taxa por canal e atenuação necessária.</p><textarea id="f10-cadeia" data-k="f10-cadeia" aria-describedby="aj-f10-cadeia"></textarea><label for="f10-retornos">Referências, cabos e tempo</label><p class="aj" id="aj-f10-retornos">Trace os retornos, indique a proteção, o relógio e o ensaio de defasagem.</p><textarea id="f10-retornos" data-k="f10-retornos" aria-describedby="aj-f10-retornos"></textarea><label for="f10-dados">Dicionário e aceitação</label><p class="aj" id="aj-f10-dados">Especifique unidade, escala, índice, registro de perda e teste com sinal conhecido.</p><textarea id="f10-dados" data-k="f10-dados" aria-describedby="aj-f10-dados"></textarea></section><section class="mp-sec" id="ficha-11"><h3>11. Orçamento de incerteza e plano de validação</h3><span class="de"><a href="../aulas/aula11.html#sec-projeto">Aula 11</a>, semana 11</span><label for="f11-modelo">Modelo do mensurando</label><p class="aj" id="aj-f11-modelo">Indique entradas, unidades, sensibilidades e correlações relevantes.</p><textarea id="f11-modelo" data-k="f11-modelo" aria-describedby="aj-f11-modelo"></textarea><label for="f11-parcelas">Orçamento no ponto de uso</label><p class="aj" id="aj-f11-parcelas">Registre origem, distribuição, incerteza padrão, contribuição e fator de abrangência.</p><textarea id="f11-parcelas" data-k="f11-parcelas" aria-describedby="aj-f11-parcelas"></textarea><label for="f11-validacao">Aceitação e acompanhamento</label><p class="aj" id="aj-f11-validacao">Defina referência independente, critério, resposta à deriva e responsável pela liberação.</p><textarea id="f11-validacao" data-k="f11-validacao" aria-describedby="aj-f11-validacao"></textarea></section><h2 class="mp-arco">Segurança, custo e registro</h2><section class="mp-sec" id="ficha-12"><h3>12. Apreciação de risco</h3><span class="de"><a href="../aulas/aula12.html#sec-projeto">Aula 12</a>, semana 12</span><label for="f12-tarefas">Tarefas e pessoas expostas</label><p class="aj" id="aj-f12-tarefas">Descreva operação, intervenção e energias disponíveis ou armazenadas.</p><textarea id="f12-tarefas" data-k="f12-tarefas" aria-describedby="aj-f12-tarefas"></textarea><label for="f12-medidas">Redução e risco residual</label><p class="aj" id="aj-f12-medidas">Especifique as medidas pela hierarquia e justifique o que ainda pode ocorrer.</p><textarea id="f12-medidas" data-k="f12-medidas" aria-describedby="aj-f12-medidas"></textarea><label for="f12-funcao">Função e ensaio de validação</label><p class="aj" id="aj-f12-funcao">Indique resposta segura, rearme, limite, responsável e evidência exigida.</p><textarea id="f12-funcao" data-k="f12-funcao" aria-describedby="aj-f12-funcao"></textarea></section><section class="mp-sec" id="ficha-13"><h3>13. Orçamento, cronograma e defesa</h3><span class="de"><a href="../aulas/aula13.html#sec-projeto">Aula 13</a>, semana 13</span><label for="f13-custos">Itens e critérios de recebimento</label><p class="aj" id="aj-f13-custos">Registre código, quantidade, cotação, data, revisão e inspeção prevista.</p><textarea id="f13-custos" data-k="f13-custos" aria-describedby="aj-f13-custos"></textarea><label for="f13-rede">Dependências e caminho crítico</label><p class="aj" id="aj-f13-rede">Inclua compras, oficina, integração e validação, com datas ou durações e folgas.</p><textarea id="f13-rede" data-k="f13-rede" aria-describedby="aj-f13-rede"></textarea><label for="f13-pitch">Roteiro da apresentação</label><p class="aj" id="aj-f13-pitch">Ligue pergunta, mecânica, medição, segurança e custo às evidências da defesa.</p><textarea id="f13-pitch" data-k="f13-pitch" aria-describedby="aj-f13-pitch"></textarea></section><section class="mp-sec" id="ficha-14"><h3>14. Dossiê de operação, manutenção e reprodução</h3><span class="de"><a href="../aulas/aula14.html#sec-projeto">Aula 14</a>, semana 14</span><label for="f14-config">Configuração conforme construída</label><p class="aj" id="aj-f14-config">Relacione ativo, série, desenhos, lista de materiais, firmware e desvios aceitos.</p><textarea id="f14-config" data-k="f14-config" aria-describedby="aj-f14-config"></textarea><label for="f14-servico">Manual e plano de manutenção</label><p class="aj" id="aj-f14-servico">Registre partida, uso, parada, periodicidade, responsável e limite de intervenção.</p><textarea id="f14-servico" data-k="f14-servico" aria-describedby="aj-f14-servico"></textarea><label for="f14-corrida">Registro recuperável</label><p class="aj" id="aj-f14-corrida">Ligue uma corrida identificada ao canal, certificado, dados brutos, dicionário, licença e versão do processamento.</p><textarea id="f14-corrida" data-k="f14-corrida" aria-describedby="aj-f14-corrida"></textarea><label for="f14-repro">Teste no segundo laboratório</label><p class="aj" id="aj-f14-repro">Declare mensurando, referência, incerteza da diferença, critério de compatibilidade e desvios da reprodução.</p><textarea id="f14-repro" data-k="f14-repro" aria-describedby="aj-f14-repro"></textarea></section>
+  <section class="mp-sec"><h3>Sua fala na final</h3><span class="de">a equipe tem 12 min, e todos respondem</span><label for="cad-p1">A decisão, a pergunta e o requisito (~2,5 min)</label><input type="text" id="cad-p1" data-k="p1"><label for="cad-p2">O que a bancada atual mede e por que basta, ou não (~3,5 min)</label><textarea id="cad-p2" data-k="p2"></textarea><label for="cad-p3">A conta e a bancada proposta (~4 min)</label><textarea id="cad-p3" data-k="p3"></textarea><label for="cad-p4">Condições, gatilhos, custo e fecho (~2 min)</label><input type="text" id="cad-p4" data-k="p4"><label for="cad-frasefinal">A última frase da equipe</label><input type="text" id="cad-frasefinal" data-k="frasefinal"><label for="cad-ensaio">Tempo do último ensaio cronometrado (limite: 12 min)</label><input type="text" id="cad-ensaio" data-k="ensaio"></section>
+  <section class="mp-sec"><h3>Seja a sua própria banca</h3><span class="de">os sete critérios da rubrica, com os pesos</span>
+    <p class="muted" style="margin:.5rem 0 .8rem">Dê a nota que o professor daria à equipe <em>hoje</em>, de 0 a 10 em cada critério. Os níveis estão descritos na <a href="briefing.html#t-rubrica">rubrica</a>.</p>
+    <div class="mp-rub"><div class="linha"><span>Robustez técnica, peso 30</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q1" data-p="30" aria-label="Robustez técnica, de 0 a 10"><span class="val" id="v-q1">5,0</span></div><div class="linha"><span>Viabilidade, peso 20</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q2" data-p="20" aria-label="Viabilidade, de 0 a 10"><span class="val" id="v-q2">5,0</span></div><div class="linha"><span>Decisão e governança, peso 15</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q3" data-p="15" aria-label="Decisão e governança, de 0 a 10"><span class="val" id="v-q3">5,0</span></div><div class="linha"><span>Criatividade, peso 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q4" data-p="10" aria-label="Criatividade, de 0 a 10"><span class="val" id="v-q4">5,0</span></div><div class="linha"><span>Apresentação dos resultados, peso 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q5" data-p="10" aria-label="Apresentação dos resultados, de 0 a 10"><span class="val" id="v-q5">5,0</span></div><div class="linha"><span>Defesa, peso 10</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q6" data-p="10" aria-label="Defesa, de 0 a 10"><span class="val" id="v-q6">5,0</span></div><div class="linha"><span>Pergunta feita, peso 5</span><input type="range" min="0" max="10" step="0.5" value="5" data-r="q7" data-p="5" aria-label="Pergunta feita, de 0 a 10"><span class="val" id="v-q7">5,0</span></div></div>
+    <div class="mp-nota"><span class="muted">Nota simulada da equipe, de 100:</span><span class="n" id="mp-nota">50</span><span class="muted" id="mp-nota-dica"></span></div>
+  </section>
+
+  <div class="mp-sec mp-out"><h3>📦 Gerar o memorial</h3>
+    <div class="mp-acts">
+      <button class="btn btn-accent" id="mp-gerar">Gerar texto</button>
+      <button class="btn" id="mp-copiar">Copiar</button>
+      <button class="btn" id="mp-baixar">Baixar .txt</button>
+      <button class="btn" id="mp-imprimir">🖨 Imprimir</button>
+      <button class="btn" id="mp-limpar" style="margin-left:auto">🗑 Limpar tudo</button>
+    </div>
+    <p class="muted" id="mp-msg" role="status" aria-live="polite" style="margin:.2rem 0 .5rem;min-height:1.2em"></p>
+    <textarea id="mp-saida" aria-label="Memorial gerado" placeholder="Clique em Gerar texto: as 14 fichas e a sua fala na final saem aqui."></textarea>
+  </div>
+</div>
+
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</div>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  var KEY = "pb_projeto_v1";   /* o mesmo rascunho da página antiga: as chaves f4-par… f14-repro não mudaram */
+  var PECAS = [{"t": "1. PERGUNTA, GRANDEZAS E FAIXAS", "c": [["A pergunta numa frase", "f1-pergunta"], ["Grandeza principal e grandezas de apoio", "f1-grandezas"], ["Faixa e menor diferença que interessa", "f1-faixa"], ["Quem opera, quem decide e o que já existe", "f1-quem"]]}, {"t": "2. TIPO, ESCALA E REGIME", "c": [["Tipo, nos cinco eixos", "f2-tipo"], ["Escala e semelhança", "f2-escala"], ["Regime e fronteiras", "f2-regime"], ["Aceleração e validação", "f2-aceleracao"]]}, {"t": "3. REQUISITOS E CONCEITO", "c": [["Tabela de requisitos", "f3-requisitos"], ["Norma adotada", "f3-norma"], ["Orçamento de ensaio", "f3-ensaio"], ["Conceito escolhido e o que ficou de fora", "f3-conceito"]]}, {"t": "4. PARES TRIBOLÓGICOS CRÍTICOS", "c": [["Par e acabamento", "f4-par"], ["Geometria e regime", "f4-condicoes"], ["Medição e critério", "f4-medicao"]]}, {"t": "5. MANCAIS, GUIAS, LUBRIFICAÇÃO E VEDAÇÃO", "c": [["Apoio e cargas", "f5-apoio"], ["Vida ou capacidade de apoio", "f5-estimativa"], ["Circuitos e verificação", "f5-circuitos"]]}, {"t": "6. CONFIGURAÇÃO DE ENSAIO E NÍVEL NA PIRÂMIDE", "c": [["Configuração", "f6-configuracao"], ["Resposta e encerramento", "f6-resposta"], ["Passagem ao próximo nível", "f6-transferencia"]]}, {"t": "7. CONCEPÇÃO ESTRUTURAL E LAÇO DE FORÇA", "c": [["Laço e referências", "f7-laco"], ["Orçamento de deflexão", "f7-orcamento"], ["Dinâmica e aceitação", "f7-dinamica"]]}, {"t": "8. ACIONAMENTO E SISTEMA DE CARGA", "c": [["Eixo, transmissão e ciclo", "f8-eixo"], ["Dimensionamento e limites", "f8-limites"], ["Carga e controle", "f8-malha"]]}, {"t": "9. TABELA DE INSTRUMENTAÇÃO", "c": [["Canais e requisitos", "f9-canais"], ["Montagem e condicionamento", "f9-montagem"], ["Verificação de cada canal", "f9-aceite"]]}, {"t": "10. CADEIA DE AQUISIÇÃO E REGISTRO", "c": [["Cadeia e banda por canal", "f10-cadeia"], ["Referências, cabos e tempo", "f10-retornos"], ["Dicionário e aceitação", "f10-dados"]]}, {"t": "11. ORÇAMENTO DE INCERTEZA E PLANO DE VALIDAÇÃO", "c": [["Modelo do mensurando", "f11-modelo"], ["Orçamento no ponto de uso", "f11-parcelas"], ["Aceitação e acompanhamento", "f11-validacao"]]}, {"t": "12. APRECIAÇÃO DE RISCO", "c": [["Tarefas e pessoas expostas", "f12-tarefas"], ["Redução e risco residual", "f12-medidas"], ["Função e ensaio de validação", "f12-funcao"]]}, {"t": "13. ORÇAMENTO, CRONOGRAMA E DEFESA", "c": [["Itens e critérios de recebimento", "f13-custos"], ["Dependências e caminho crítico", "f13-rede"], ["Roteiro da apresentação", "f13-pitch"]]}, {"t": "14. DOSSIÊ DE OPERAÇÃO, MANUTENÇÃO E REPRODUÇÃO", "c": [["Configuração conforme construída", "f14-config"], ["Manual e plano de manutenção", "f14-servico"], ["Registro recuperável", "f14-corrida"], ["Teste no segundo laboratório", "f14-repro"]]}, {"t": "MINHA FALA NA FINAL (a equipe tem 12 min)", "c": [["A decisão, a pergunta e o requisito (~2,5 min)", "p1"], ["O que a bancada atual mede e por que basta, ou não (~3,5 min)", "p2"], ["A conta e a bancada proposta (~4 min)", "p3"], ["Condições, gatilhos, custo e fecho (~2 min)", "p4"], ["A última frase da equipe", "frasefinal"], ["Tempo do último ensaio cronometrado (limite: 12 min)", "ensaio"]]}];
+  var dados = {};
+  try { dados = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  if (Array.isArray(dados) || typeof dados !== "object" || dados === null) dados = {};
+  var campos = document.querySelectorAll("[data-k]");
+  var ranges = document.querySelectorAll("[data-r]");
+
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch (e) {} }
+  function fmt(v) { return (+v).toFixed(1).replace(".", ","); }
+
+  var MARCOS = [["f1-pergunta", "f1-grandezas", "f1-faixa", "f1-quem", "f2-tipo", "f2-escala", "f2-regime", "f2-aceleracao", "f3-requisitos", "f3-norma", "f3-ensaio", "f3-conceito", "f4-par", "f4-condicoes", "f4-medicao"], ["f5-apoio", "f5-estimativa", "f5-circuitos", "f6-configuracao", "f6-resposta", "f6-transferencia", "f7-laco", "f7-orcamento", "f7-dinamica", "f8-eixo", "f8-limites", "f8-malha", "f9-canais", "f9-montagem", "f9-aceite"], ["f10-cadeia", "f10-retornos", "f10-dados", "f11-modelo", "f11-parcelas", "f11-validacao", "f12-tarefas", "f12-medidas", "f12-funcao", "f13-custos", "f13-rede", "f13-pitch", "f14-config", "f14-servico", "f14-corrida", "f14-repro", "p1", "p2", "p3", "p4", "frasefinal", "ensaio"]];
+
+  function progresso() {
+    var tot = campos.length, ok = 0;
+    campos.forEach(function (c) { if ((dados[c.getAttribute("data-k")] || "").trim()) ok++; });
+    var pct = Math.round(ok / tot * 100);
+    document.getElementById("mp-bar").style.width = pct + "%";
+    document.getElementById("mp-pct").textContent = pct + "% preenchido (" + ok + " de " + tot + " campos)";
+    function marco(el, ks) {
+      var falta = ks.filter(function (k) { return !(dados[k] || "").trim(); });
+      el.className = falta.length ? "pend" : "ok";
+      el.textContent = falta.length ? ("faltam " + falta.length + " campo(s)") : "completo ✓";
+    }
+    MARCOS.forEach(function (ks, i) { marco(document.getElementById("mk" + (i + 1)), ks); });
+  }
+
+  campos.forEach(function (c) {
+    var k = c.getAttribute("data-k");
+    if (dados[k]) c.value = dados[k];
+    c.addEventListener("input", function () { dados[k] = c.value; salvar(); progresso(); });
+    c.addEventListener("change", function () { dados[k] = c.value; salvar(); progresso(); });
+  });
+
+  function nota() {
+    var soma = 0;
+    ranges.forEach(function (r) {
+      var k = r.getAttribute("data-r");
+      var v = +(dados[k] != null ? dados[k] : r.value);
+      r.value = v;
+      document.getElementById("v-" + k).textContent = fmt(v);
+      soma += v / 10 * r.getAttribute("data-p");
+    });
+    var n = soma / 10;   /* os pesos somam 100 */
+    document.getElementById("mp-nota").textContent = String(Math.round(soma));
+    document.getElementById("mp-nota-dica").textContent =
+      n >= 9 ? "🏆 no topo da rubrica: ensaiem e mantenham" :
+      n >= 7 ? "✅ sólido: ataquem o critério mais baixo" :
+               "⚠️ reforce as fichas dos critérios baixos antes do ensaio";
+  }
+  ranges.forEach(function (r) {
+    r.addEventListener("input", function () { dados[r.getAttribute("data-r")] = r.value; salvar(); nota(); });
+  });
+
+  function gerar() {
+    function g(k) { return (dados[k] || "").trim() || "(pendente)"; }
+    var t = ["MEMORIAL DA BANCADA, CONSTRUTOR INDIVIDUAL", ""];
+    PECAS.forEach(function (p) {
+      t.push(p.t);
+      p.c.forEach(function (c) { t.push(c[0] + ": " + g(c[1])); });
+      t.push("");
+    });
+    var out = t.join("\n");
+    document.getElementById("mp-saida").value = out;
+    return out;
+  }
+  document.getElementById("mp-gerar").addEventListener("click", gerar);
+
+  /* Copiar e baixar avisam o que aconteceu: em file:// e no WebView do APK o
+     navigator.clipboard não existe, e o GPCopiar (common.js) cai para o
+     textarea + execCommand, que funciona no pack instalado. */
+  var msgEl = document.getElementById("mp-msg");
+  function diz(t) { if (msgEl) msgEl.textContent = t; }
+  document.getElementById("mp-copiar").addEventListener("click", function () {
+    var out = gerar(), saida = document.getElementById("mp-saida");
+    function ok() { diz("✓ roteiro copiado para a área de transferência."); }
+    function nao() {
+      saida.focus(); saida.select();
+      diz("Não consegui copiar sozinho. O texto já está selecionado: copie à mão (Ctrl+C, ou segure o dedo e toque em Copiar).");
+    }
+    if (window.GPCopiar) window.GPCopiar(out, ok, nao); else nao();
+  });
+  document.getElementById("mp-baixar").addEventListener("click", function () {
+    var texto = gerar();
+    try {
+      var url = URL.createObjectURL(new Blob([texto], { type: "text/plain;charset=utf-8" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "memorial-da-bancada.txt";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      diz("✓ arquivo memorial-da-bancada.txt gerado. Se nada apareceu nos downloads, use o Copiar.");
+    } catch (e) {
+      diz("Este aparelho não deixou baixar o arquivo. Use o Copiar, ou selecione o texto da caixa e copie à mão.");
+    }
+  });
+  document.getElementById("mp-imprimir").addEventListener("click", function () { gerar(); window.print(); });
+
+  /* limpar em dois toques, sem confirm(): o primeiro arma, o segundo apaga */
+  var limpar = document.getElementById("mp-limpar"), armado = null;
+  limpar.addEventListener("click", function () {
+    if (!armado) {
+      limpar.textContent = "Confirmar: apagar tudo?";
+      diz("Toque de novo em até 6 segundos para apagar as 14 fichas e o roteiro deste aparelho.");
+      armado = setTimeout(function () { limpar.textContent = "🗑 Limpar tudo"; armado = null; diz(""); }, 6000);
+      return;
+    }
+    clearTimeout(armado); armado = null;
+    dados = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    campos.forEach(function (c) { c.value = ""; });
+    ranges.forEach(function (r) { r.value = 5; });
+    document.getElementById("mp-saida").value = "";
+    limpar.textContent = "🗑 Limpar tudo";
+    progresso(); nota(); diz("Tudo apagado neste aparelho.");
+  });
+
+  progresso(); nota();
+})();
+</script>
+</body>
+</html>

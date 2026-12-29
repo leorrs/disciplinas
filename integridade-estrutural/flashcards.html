@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Flashcards | Integridade Estrutural e Inspeção — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/chatbot.js"></script><!-- só pela GPSimbolos: C_m vira C com m subscrito -->
+<script src="exercicios/questoes.js"></script>
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .fl-hero { padding: 2.4rem 0 .6rem; }
+  .fl-top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
+  /* 1rem = 16 px: sem font-size o seletor herdava os 13,3 px do navegador, e
+     abaixo de 16 px o Safari do iPhone amplia a página ao focar e não volta */
+  .fl-top select { padding: .5rem .7rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card-bg); color: var(--text); font-size: 1rem; }
+  .fl-boxes { display: flex; gap: .6rem; margin: .6rem 0 1rem; flex-wrap: wrap; }
+  .fl-box { flex: 1 1 130px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .55rem .8rem; text-align: center; }
+  .fl-box b { font-family: var(--mono); font-size: 1.25rem; color: var(--accent-light); display: block; }
+  .fl-box span { font-size: .74rem; color: var(--text-dim); }
+  .fl-card { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: var(--radius); min-height: 230px; padding: 2rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    cursor: pointer; box-shadow: var(--shadow-md); margin: .4rem 0 1rem; }
+  .fl-card .termo { font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+  .fl-card .defin { font-size: 1.02rem; color: var(--text); line-height: 1.6; }
+  .fl-card .dica { color: var(--text-dim); font-size: .8rem; margin-top: 1rem; }
+  .fl-acts { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .fl-acts button { font-size: 1rem; padding: .7rem 1.3rem; }
+  .fl-err { background: rgba(239,107,94,.14) !important; color: var(--danger) !important; border: 1px solid var(--danger) !important; }
+  .fl-ok  { background: rgba(52,208,127,.14) !important; color: var(--success) !important; border: 1px solid var(--success) !important; }
+  .fl-meta a { display: inline-block; padding: .6rem .7rem; }
+  .fl-meta { text-align: center; color: var(--text-dim); font-size: .85rem; margin-top: .8rem; }
+  .fl-done { text-align: center; padding: 3rem 1rem; color: var(--text); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fl-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>🃏 Flashcards do curso</h1>
+    <p class="muted">Repetição espaçada de verdade: cartas erradas voltam <b>hoje</b>; acertadas sobem de caixa e só voltam em <b>2</b> e depois <b>5 dias</b>. O intervalo é o que fixa, volte aqui entre as aulas.</p>
+  </div>
+
+  <div class="fl-top">
+    <label class="muted" for="fl-arc">Estudar:</label>
+    <select id="fl-arc">
+      <option value="0">Todo o curso</option>
+      <option value="1">🧭 Arco 1 · fundamentos e detecção (aulas 1–4)</option>
+      <option value="2">🔬 Arco 2 · vida remanescente e avaliação (aulas 5–9)</option>
+      <option value="3">🔧 Arco 3 · risco, governança e concreto (aulas 10–14)</option>
+    </select>
+  </div>
+
+  <div class="fl-boxes">
+    <div class="fl-box"><b id="b1">0</b><span>caixa 1 · hoje</span></div>
+    <div class="fl-box"><b id="b2">0</b><span>caixa 2 · a cada 2 dias</span></div>
+    <div class="fl-box"><b id="b3">0</b><span>caixa 3 · a cada 5 dias</span></div>
+    <div class="fl-box"><b id="bd">0</b><span>vencendo hoje</span></div>
+  </div>
+
+  <div class="fl-card" id="card">
+    <div class="termo" id="frente"></div>
+    <div class="defin" id="verso" style="display:none"></div>
+    <div class="dica" id="dica">clique para virar</div>
+  </div>
+  <div class="fl-acts" id="acts" style="visibility:hidden">
+    <button class="btn fl-err" id="errei">❌ Errei (volta hoje)</button>
+    <button class="btn fl-ok" id="acertei">✅ Acertei (sobe de caixa)</button>
+  </div>
+  <p class="fl-meta"><span id="meta"></span> · <a href="#" id="reset">recomeçar do zero</a> · <a href="glossario.html">glossário completo</a></p>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* [GERADO] flashcards lidos de exercicios/questoes.js (window.IE_FLASH) */
+var TERMOS = (window.IE_FLASH || []).map(function (g) { return { t: g.t, d: g.d, a: g.aula }; });
+document.querySelector('option[value="0"]').textContent = "Todo o curso (" + TERMOS.length + " termos)";
+var KEY = "ie_flash_v2";
+var INTERVALO = { 1: 0, 2: 2, 3: 5 };           // dias por caixa
+/* símbolos do texto (C_m, x^2) com subscrito e expoente, como nas aulas */
+function escreve(el, s) { el.innerHTML = GPSimbolos(String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")); }
+function hojeDia() { return Math.floor(Date.now() / 86400000); }
+
+var st = null;
+try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!st) {
+  st = {};
+  /* migra a v1 (só caixas, sem datas), se existir */
+  try {
+    var v1 = JSON.parse(localStorage.getItem("ie_flash_v1")) || {};
+    Object.keys(v1).forEach(function (i) { st[i] = { b: v1[i], due: hojeDia() }; });
+  } catch (e) {}
+}
+function info(i) { return st[i] || { b: 1, due: 0 }; }
+function salvar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+function arcoDe(aula) { return aula <= 4 ? 1 : aula <= 9 ? 2 : 3; }
+
+var arco = 0, fila = [], pos = 0, virada = false;
+function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+function montarFila() {
+  var hoje = hojeDia();
+  var devidas = [], futuras = [];
+  TERMOS.forEach(function (t, i) {
+    if (arco && arcoDe(t.a) !== arco) return;
+    (info(i).due <= hoje ? devidas : futuras).push(i);
+  });
+  devidas.sort(function (x, y) { return info(x).b - info(y).b; });
+  /* se nada vence hoje, oferece uma rodada leve com as mais antigas */
+  fila = devidas.length ? devidas : shuffle(futuras).slice(0, 10);
+  /* embaralha dentro de cada caixa */
+  var porCaixa = { 1: [], 2: [], 3: [] };
+  fila.forEach(function (i) { porCaixa[info(i).b].push(i); });
+  fila = shuffle(porCaixa[1]).concat(shuffle(porCaixa[2]), shuffle(porCaixa[3]));
+  pos = 0;
+}
+function pintar() {
+  var hoje = hojeDia(), n = { 1: 0, 2: 0, 3: 0 }, venc = 0;
+  TERMOS.forEach(function (t, i) {
+    if (arco && arcoDe(t.a) !== arco) return;
+    var f = info(i); n[f.b]++;
+    if (f.due <= hoje) venc++;
+  });
+  document.getElementById("b1").textContent = n[1];
+  document.getElementById("b2").textContent = n[2];
+  document.getElementById("b3").textContent = n[3];
+  document.getElementById("bd").textContent = venc;
+}
+function mostrar() {
+  pintar();
+  var card = document.getElementById("card");
+  if (pos >= fila.length) {
+    card.innerHTML = '<div class="fl-done"><h3>🎉 Rodada concluída!</h3><p class="muted">As cartas acertadas só voltam quando o intervalo vencer (2 ou 5 dias). É assim que a memória fixa: <b>volte depois da próxima aula</b>.</p></div>';
+    document.getElementById("acts").style.visibility = "hidden";
+    document.getElementById("meta").textContent = "rodada de " + fila.length + " cartas concluída";
+    return;
+  }
+  var t = TERMOS[fila[pos]];
+  virada = false;
+  escreve(document.getElementById("frente"), t.t);
+  document.getElementById("frente").style.display = "";
+  var v = document.getElementById("verso");
+  v.innerHTML = ""; v.style.display = "none";
+  document.getElementById("dica").textContent = "clique para virar · carta " + (pos + 1) + " de " + fila.length;
+  document.getElementById("acts").style.visibility = "hidden";
+  document.getElementById("meta").textContent = "caixa " + info(fila[pos]).b;
+}
+document.getElementById("card").addEventListener("click", function () {
+  if (pos >= fila.length || virada) return;
+  virada = true;
+  var t = TERMOS[fila[pos]];
+  document.getElementById("frente").style.display = "none";
+  var v = document.getElementById("verso");
+  escreve(v, t.d + " ");
+  var a = document.createElement("a");
+  a.className = "badge accent"; a.href = "aulas/aula" + pad(t.a) + ".html"; a.textContent = "Aula " + pad(t.a);
+  v.appendChild(a);
+  v.style.display = "";
+  document.getElementById("dica").textContent = "seja honesto: acertou de cabeça?";
+  document.getElementById("acts").style.visibility = "visible";
+});
+document.getElementById("errei").addEventListener("click", function () {
+  st[fila[pos]] = { b: 1, due: hojeDia() };
+  salvar();
+  fila.push(fila[pos]);   // errada volta no fim da rodada de hoje
+  pos++; mostrar();
+});
+document.getElementById("acertei").addEventListener("click", function () {
+  var f = info(fila[pos]);
+  var nb = Math.min(3, f.b + 1);
+  st[fila[pos]] = { b: nb, due: hojeDia() + INTERVALO[nb] };
+  salvar(); pos++; mostrar();
+});
+document.getElementById("fl-arc").addEventListener("change", function (e) {
+  arco = +e.target.value; montarFila(); mostrar();
+});
+document.getElementById("reset").addEventListener("click", function (e) {
+  e.preventDefault(); st = {}; salvar(); montarFila(); mostrar();
+});
+montarFila(); mostrar();
+</script>
+</body>
+</html>

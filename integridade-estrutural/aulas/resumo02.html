@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 02 — Mecânica da fratura aplicada à integridade | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula02.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 02 · Resumo de 1 página</div>
+    <h1>Mecânica da fratura aplicada à integridade</h1>
+    <div class="sub">K e tenacidade, tamanho crítico de defeito, vazamento antes da ruptura, o diagrama FAD e o caso do tanque de melaço de Boston.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>K e tenacidade</h2>
+      <ul>
+        <li><span class="eq">K<sub>I</sub> = Y·σ·√(π·a)</span>, em MPa·√m. É a <b>solicitação</b> na ponta da trinca.</li>
+        <li><b>K<sub>mat</sub></b> é a <b>propriedade</b> do material, medida na temperatura de operação. A avaliação é a comparação entre os dois.</li>
+        <li><b>Y</b> por geometria: 1,12 (trinca de borda rasa), ~1,0 (trinca central passante), 0,66 a 0,73 (semielíptica de superfície, ponto mais profundo).</li>
+        <li>Em aço ferrítico, a tenacidade <b>despenca</b> abaixo da transição dúctil-frágil. Empurram a transição para cima: aço antigo, parede espessa e carregamento rápido.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tamanho crítico</h2>
+      <ul>
+        <li><span class="eq">a<sub>crit</sub> = (1/π)·[K<sub>mat</sub>/(Y·σ)]²</span></li>
+        <li>Quadrado na tenacidade, inverso do quadrado na tensão. Metade da tenacidade dá <b>um quarto</b> do crítico.</li>
+        <li>Não é propriedade do ativo: é do trio <b>material, geometria e carga</b>, a uma temperatura. Registre sempre com as condições.</li>
+        <li>É o <b>fim da régua</b> do intervalo de inspeção. O começo é o a₉₀/₉₅ da Aula 03, e o tempo entre os dois é a Aula 05.</li>
+        <li>Reduzir a tensão em 20% aumenta o crítico em <b>56%</b>: é a medida provisória mais eficaz enquanto o dado não chega.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Vazamento antes da ruptura e FAD</h2>
+      <ul>
+        <li><b>Vaza antes de romper</b>, pelo critério simplificado, quando <span class="eq">K<sub>mat</sub> &gt; Y·σ·√(π·t)</span>, com t a espessura. É o crítico com a = t, e só vale como barreira se alguém perceber o vazamento.</li>
+        <li><b>FAD:</b> K<sub>r</sub> = K<sub>I</sub>/K<sub>mat</sub> no eixo vertical, L<sub>r</sub> = σ<sub>ref</sub>/σ<sub>y</sub> no horizontal.</li>
+        <li>Curva nível 2, opção 1: <span class="eq">K<sub>r</sub> = (1 − 0,14·L<sub>r</sub>²)·[0,3 + 0,7·exp(−0,65·L<sub>r</sub>⁶)]</span>, até <span class="eq">L<sub>r,max</sub> = (σ<sub>y</sub>+σ<sub>u</sub>)/(2σ<sub>y</sub>)</span>.</li>
+        <li>Perto do eixo vertical: fratura governa, comando é tenacidade. Perto do horizontal: colapso plástico, comando é seção remanescente.</li>
+        <li>Margem menor que ~20% é margem que a incerteza de tenacidade consome sozinha.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Níveis e erros clássicos</h2>
+      <ul>
+        <li><b>Nível 1:</b> tabelas, inspetor treinado, muito conservador. <b>Nível 2:</b> FAD, engenheiro, exige tenacidade e tensão residual. <b>Nível 3:</b> elementos finitos elastoplásticos, especialista, com revisão independente.</li>
+        <li>Erros que se repetem: tenacidade de catálogo na temperatura errada; esquecer a <b>tensão residual de solda</b>; usar tensão admissível para decidir sobre trinca conhecida; supor vazamento antes da ruptura sem a desigualdade.</li>
+        <li>Ativo <b>desmontado e remontado</b> é o pior caso: defeitos da vida anterior, danos de manuseio e primeiro enchimento em carga máxima na menor temperatura.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🥶 Caso da aula — Tanque de melaço, Boston (15/01/1919, 21 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Tanque de <b>50 pés</b> de altura e <b>90 pés</b> de diâmetro rompeu no North End, liberando cerca de <b>2,3 milhões de galões</b>. A parede tinha <b>0,67 pol</b> na base e <b>0,31 pol</b> no topo, <b>pelo menos 50% fina demais</b> mesmo pelos critérios da época. Durante quatro anos o tanque vazou tanto que foi pintado de marrom para disfarçar, e moradores recolhiam melaço com baldes.</p>
+    <span class="tag">projeto sem engenheiro habilitado</span>
+    <span class="tag">tensões admissíveis de 1913 excedidas</span>
+    <span class="tag">concentração em furo de rebite junto à escotilha</span>
+    <span class="tag">transição estimada até 15 °C, ar a ~4 °C</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>A revisão de Mayville (2015)</b> aplicou o próprio método de projeto de juntas rebitadas de 1913, mostrou que o admissível era excedido, rodou elementos finitos e localizou as tensões máximas nos furos de rebite, e caracterizou o aço como de baixa tenacidade. <b>Pela tríade:</b> dano de origem num furo altamente tensionado; detecção inexistente, mas com um sinal grosseiro ignorado, que era o vazamento crônico; decisão de <b>disfarçar o sinal</b>. <b>Lição:</b> vazamento crônico é evidência estrutural, não item de manutenção predial.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 2</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Mecanismos de dano ativos</b> no seu material, carregamento e ambiente, e onde cada um nasce.</li>
+      <li><b>Tenacidade adotada</b>, com a fonte (ensaio, certificado, correlação Charpy, literatura) e a temperatura a que se refere.</li>
+      <li><b>Tensão de trabalho</b> que abre o defeito e o <b>Y</b> da geometria real, não o do caso mais cômodo.</li>
+      <li><b>a<sub>crit</sub> calculado</b> e a verificação de vazamento antes da ruptura, quando o ativo contém fluido.</li>
+      <li><b>Nível de avaliação</b> pretendido quando aparecer um defeito, e quem tem competência para assinar.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Anderson (2017) · API 579-1/ASME FFS-1 (2016) · BS 7910 (2019) · Griffith (1921) · Irwin (1957) · Broek (1986) · Mayville (2015) · NIST, Ashland (1988) · Hertzberg et al. (2012) · NR-13 (2022).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

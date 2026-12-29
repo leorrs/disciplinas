@@ -1,0 +1,41 @@
+/* Componentes das oficinas de logística e circularidade. Cores de interface vêm do tema do pack. */
+.oficina,.maquete {margin:1.2rem 0;padding:clamp(.75rem,2vw,1.4rem);border:1px solid var(--border);border-radius:14px;background:var(--card-bg);min-width:0}
+.oficina h3,.maquete h3 {margin:.1rem 0 .5rem}
+.oficina .controles,.m3-ferramentas,.m3-indice {display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}
+.oficina .controles {margin:1rem 0 1.2rem;align-items:flex-end}
+.controles label,.m3-ferramentas label,.m3-estado {display:grid;gap:.28rem;color:var(--ink);font-weight:600;font-size:.93rem}
+.controles output,.m3-estado output {color:var(--accent-light);font-variant-numeric:tabular-nums}
+.oficina select,.maquete select,.maquete button {font:inherit;font-size:.91rem;background:var(--bg-alt);color:var(--ink);border:1px solid var(--border);border-radius:.55rem;padding:.42rem .68rem;min-height:36px}
+.oficina input,.maquete input {accent-color:var(--accent);max-width:100%}
+.oficina [class^="grafico"] {width:100%;min-width:0}
+.oficina table,.dados-aula {width:100%;border-collapse:collapse;line-height:1.4;margin:.7rem 0;font-variant-numeric:tabular-nums}
+.oficina th,.oficina td,.dados-aula td,.dados-aula th {padding:.42rem .5rem;text-align:left;border-bottom:1px solid var(--border)}
+.oficina th,.dados-aula th {color:var(--ink)}
+.legenda-fig,.m3-ajuda,.fonte-fig {color:var(--text-light);font-size:.89rem;line-height:1.55}
+.leitura-fig {border-left:3px solid var(--accent);padding:.55rem .8rem;background:var(--bg-alt);margin:.75rem 0;color:var(--ink)}
+.m3-palco {position:relative;overflow:hidden;width:100%;height:clamp(250px,38vw,405px);isolation:isolate;border:1px solid var(--border);border-radius:9px;background:radial-gradient(ellipse at 48% 46%,#333c43,#171c21 76%)}
+[data-gp-tema="contraste-claro"] .m3-palco {background:radial-gradient(ellipse at 50% 45%,#fff,#e3e9ea)}
+.m3-palco canvas {width:100%;height:100%;display:block;touch-action:none}
+.m3-palco canvas:focus-visible {outline:3px solid var(--accent);outline-offset:-4px}
+.m3-reserva {height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4f2e8}
+[data-gp-tema="contraste-claro"] .m3-reserva {color:#27343a}
+.m3-reserva svg {width:95%;height:73%}
+.m3-reserva p {margin:0;text-align:center;font-size:.85rem;padding:0 .5rem}
+.m3-pinos {position:absolute;inset:0;pointer-events:none}
+.m3-indicador {position:absolute;left:0;top:0}
+.m3-indicador i {display:block;position:absolute;height:2px;transform-origin:left;background:#ffe4a9;box-shadow:0 1px 2px #171713}
+.m3-indicador button {position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:34px;height:34px;min-height:34px;padding:0;background:#252016;color:#ffdc9b;border:2px solid #ffdc9b;font-weight:bold;pointer-events:auto}
+.m3-indicador button[aria-expanded="true"],.m3-indice button[aria-expanded="true"] {outline:3px solid var(--accent);outline-offset:2px}
+.m3-ferramentas,.m3-indice,.m3-estado {margin-top:.78rem}
+.m3-ferramentas label {display:flex;align-items:center}.m3-zoom {display:flex;gap:.3rem}
+.m3-indice {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.4rem}
+.m3-indice button {display:flex;align-items:center;gap:.55rem;text-align:left}
+.m3-indice b {min-width:1.35rem;color:var(--accent-light);font-family:"IBM Plex Mono",monospace}
+.m3-estado {grid-template-columns:auto auto 1fr;align-items:center}
+.maquete [hidden] {display:none!important}
+.schema-fluxo {display:block;width:min(100%,700px);height:auto;margin:1rem auto;color:var(--ink)}
+.schema-fluxo text {font:600 13px "IBM Plex Sans",sans-serif;fill:currentColor}
+.schema-fluxo rect {fill:var(--bg-alt);stroke:var(--accent)}
+.schema-fluxo path {fill:none;stroke:var(--accent);stroke-width:2.5}
+@media(max-width:540px){.oficina,.maquete{padding:.65rem}.m3-palco{height:250px}.m3-ferramentas{gap:.35rem}.m3-indice{grid-template-columns:1fr 1fr}.m3-indice button{font-size:.80rem}.m3-estado{grid-template-columns:auto auto}.m3-estado input{grid-column:1/-1;width:100%}.controles label{max-width:100%}.oficina .controles{gap:.7rem}.schema-fluxo text{font-size:15px}}
+@media print{.m3-palco canvas,.m3-pinos,.m3-ferramentas,.m3-estado{display:none!important}.maquete .m3-reserva[hidden]{display:flex!important}.m3-palco,.m3-reserva{background:white;color:#222}.oficina,.maquete{break-inside:avoid}}

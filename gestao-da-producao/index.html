@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão da Produção — Pack da Disciplina | UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<!-- PWA: instalável no Windows (Edge/Chrome) e Android, com ícone da disciplina -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#181614">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script src="assets/js/theme.js"></script>
+<style>
+  /* ===== Hub (sala de controle) ===== */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,4rem); }
+
+  .hub-hero { position:relative; overflow:hidden; padding: 3.6rem clamp(1.2rem,5vw,4rem) 3.2rem;
+    background:
+      radial-gradient(900px 420px at 82% -25%, rgba(201,143,79,.14), transparent 60%),
+      linear-gradient(160deg, #181614, var(--primary-dark));
+    border-bottom:1px solid var(--border); }
+  .hub-hero::after { content:""; position:absolute; inset:0; pointer-events:none;
+    background-image: linear-gradient(var(--grid-line) 1px,transparent 1px), linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+    background-size:34px 34px; -webkit-mask-image: linear-gradient(180deg,#000,transparent 72%); mask-image: linear-gradient(180deg,#000,transparent 72%); }
+  .hub-hero .wrap { position:relative; z-index:1; }
+  .hub-hero .tag { display:inline-block; font-family:var(--mono); color: var(--accent-light); font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; padding:.32rem .7rem; border:1px solid rgba(201,143,79,.3); border-radius:6px; background: var(--accent-soft); }
+  .hub-hero h1 { color:#fff; font-size: clamp(2rem, 4.6vw, 3rem); margin:.95rem 0 .5rem; font-weight:800; letter-spacing:-.02em; }
+  .hub-hero .sub { color:#c6beb0; font-size:1.12rem; max-width:660px; line-height:1.6; }
+  .hero-meta { display:flex; gap:2.4rem; flex-wrap:wrap; margin-top:1.7rem; }
+  .hero-meta .v { font-family:var(--mono); font-size:1.55rem; font-weight:700; color:#fff; line-height:1; }
+  .hero-meta .k { font-size:.7rem; color: var(--text-light); text-transform:uppercase; letter-spacing:.09em; margin-top:.3rem; }
+
+  /* A linha da Aurora no topo do hub: torres em escala (0 a 105 bikes por dia) e a saida como linha de nivel */
+  .hero-dupla { display:grid; gap:2.2rem clamp(1.6rem,4vw,3.6rem); align-items:center; }
+  @media (min-width:980px) { .hero-dupla { grid-template-columns:minmax(0,1fr) minmax(0,.92fr); } }
+  .linha-viva { --px:1.7px; color:#f1ece4; min-width:0; }
+  .lv-topo { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:.9rem; }
+  .lv-topo p { margin:0; font-size:1.18rem; font-weight:700; line-height:1.3; max-width:15ch; }
+  .lv-saida { display:flex; align-items:baseline; gap:.55rem; white-space:nowrap; color:#ffd65c; }
+  .lv-saida b { font:800 clamp(3.4rem,7vw,5.2rem)/.85 var(--mono); letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+  .lv-saida span { color:#e6d9c4; font-size:.98rem; }
+  .lv-torres { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(.35rem,1.2vw,.8rem); }
+  .lv-torres button { display:grid; grid-template-rows:calc(105 * var(--px) + 1.7rem) 1.9rem; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; min-width:0; }
+  .lv-torre { align-self:end; position:relative; height:calc(var(--cap) * var(--px)); border-radius:7px 7px 0 0; background:linear-gradient(180deg,#e2ad6c,#8f6230); transition:height .45s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .lv-torre b { position:absolute; left:0; right:0; bottom:100%; font:700 1.02rem/1.6 var(--mono); color:#f1ece4; }
+  .lv-torres button:hover .lv-torre { filter:brightness(1.14); }
+  .lv-torres button:focus-visible { outline:3px solid #ffd65c; outline-offset:4px; border-radius:7px; }
+  .lv-torres button[aria-pressed="true"] .lv-torre { background:linear-gradient(180deg,#5fe0a0,#1d7a4c); }
+  .lv-torres button.gargalo .lv-torre { background:linear-gradient(180deg,#ff8a78,#a8362a); }
+  .lv-nome { align-self:end; font-size:.86rem; color:#e6d9c4; }
+  .lv-nivel { position:absolute; left:-.4rem; right:-.4rem; bottom:calc(var(--saida) * var(--px) + 1.9rem); height:3px; margin-bottom:-2px; background:#ffd65c; box-shadow:0 0 14px rgba(255,214,92,.75); pointer-events:none; transition:bottom .45s cubic-bezier(.2,.8,.2,1); }
+  .lv-esteira { height:52px; margin-top:.55rem; border-bottom:5px solid #6d5232; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='46' fill='none' stroke='%23e2ad6c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='24' cy='32' r='11'/%3E%3Ccircle cx='62' cy='32' r='11'/%3E%3Cpath d='M24 32l9-17h20l-13 17zM33 15l7 17M53 15l9 17M53 15l-2-5h7M29 12h8'/%3E%3C/svg%3E") 0 100%/92px 46px repeat-x; animation:lv-anda calc(96s / var(--saida)) linear infinite; }
+  @keyframes lv-anda { to { background-position-x:92px; } }
+  .lv-fala { margin:.85rem 0 0; min-height:3.1em; font-size:1rem; line-height:1.5; color:#e6d9c4; }
+  html[data-gp-tema="contraste-claro"] .linha-viva { background:#14100b; border-radius:12px; padding:1.3rem 1.4rem 1rem; }
+  @media (max-width:480px) { .linha-viva { --px:1.35px; } .hero-meta { display:grid; grid-template-columns:1fr 1fr; gap:1.3rem 1rem; } .lv-nome { font-size:.67rem; letter-spacing:-.01em; } .lv-topo p { font-size:1.05rem; } }
+  @media (prefers-reduced-motion:reduce) { .lv-esteira { animation:none; } .lv-torre, .lv-nivel { transition:none; } }
+
+  .section-eyebrow { font-family:var(--mono); text-transform:uppercase; letter-spacing:.16em; font-size:.7rem; color:var(--accent); margin:2.6rem 0 .2rem; }
+
+  .progress-wrap { background:var(--card-bg); border:1px solid var(--border); border-radius: var(--radius); padding:1.05rem 1.2rem; box-shadow: var(--shadow); margin:1.2rem 0 2rem; position:relative; z-index:2; }
+  .progress-wrap b { color: var(--ink); }
+  .progress-bar { height:8px; background: var(--bg); border:1px solid var(--border-soft); border-radius:999px; overflow:hidden; margin-top:.6rem; }
+  .progress-bar > i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--accent-deep), var(--accent)); box-shadow:0 0 12px var(--accent-soft); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+
+  .howto { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1.1rem 0 1rem; }
+  .howto .step { background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding:1.1rem 1.15rem; box-shadow: var(--shadow); }
+  .howto .step b { color: var(--ink); }
+  .howto .step .n { display:inline-flex; width:28px;height:28px; background:var(--accent-soft); color:var(--accent-light); border:1px solid rgba(201,143,79,.32); border-radius:8px; align-items:center; justify-content:center; font-family:var(--mono); font-size:.85rem; font-weight:700; margin-right:.5rem; }
+
+  .aulas-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(330px,1fr)); gap:1.15rem; margin-top:1rem; }
+  .arco-head { grid-column: 1 / -1; font-family: var(--mono); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; color: var(--accent); padding: .9rem .2rem .1rem; border-bottom: 1px dashed var(--border-soft); }
+  .arco-head small { color: var(--text-dim); letter-spacing: .02em; text-transform: none; margin-left: .5rem; }
+  .aula-card { position:relative; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden; display:flex; flex-direction:column; transition: box-shadow .18s, transform .18s, border-color .18s; }
+  .aula-card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),transparent); opacity:0; transition:opacity .18s; }
+  .aula-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--accent-deep); }
+  .aula-card:hover::before { opacity:1; }
+  .aula-card .top { padding: 1rem 1.1rem .7rem; display:flex; align-items:flex-start; gap:.8rem; }
+  .aula-card .nbox { flex:0 0 auto; width:44px; height:44px; border-radius:11px; background:var(--bg); border:1px solid var(--border); color:var(--accent-light); font-family:var(--mono); font-weight:700; font-size:1.12rem; display:flex; align-items:center; justify-content:center; }
+  .aula-card .tema { font-weight:700; color: var(--ink); line-height:1.28; font-size:1.02rem; }
+  .aula-card .body { padding: 0 1.1rem .2rem; flex:1; }
+  .aula-card .acts { display:flex; gap:.4rem; flex-wrap:wrap; padding: .9rem 1.1rem; }
+  .aula-card .acts .btn { font-size:.8rem; padding:.5rem .6rem; flex:1 1 auto; text-align:center; }
+  .aula-card .done-row { display:flex; align-items:center; gap:.45rem; padding:.65rem 1.1rem; background: var(--bg); font-size:.8rem; color: var(--text-light); border-top:1px solid var(--border-soft); cursor:pointer; }
+  .aula-card .done-row input { accent-color: var(--accent); }
+  .aula-card .meta-row { display:flex; gap:.9rem; align-items:center; flex-wrap:wrap; padding:.5rem 1.1rem; font-size:.78rem; border-top:1px dashed var(--border-soft); color: var(--text-light); }
+  .aula-card .meta-row .m-teste { color: var(--success); font-weight:700; }
+  .aula-card .meta-row a { font-weight:600; }
+
+  .final-block { position:relative; overflow:hidden; background: linear-gradient(135deg, var(--surface-2), var(--primary-dark)); border:1px solid var(--border); border-left:4px solid var(--accent); color:#f1ece4; border-radius: var(--radius); padding: 2rem 2.2rem; margin: 2.6rem 0; box-shadow: var(--shadow-md); }
+  .final-block::after { content:""; position:absolute; right:-60px; top:-70px; width:260px; height:260px; background:radial-gradient(circle, rgba(201,143,79,.12), transparent 70%); pointer-events:none; }
+  .final-block h2 { color:#fff; margin:.6rem 0 .6rem; }
+  .final-block p { color:#d4ccbf; max-width:760px; }
+  .des-passos { display:grid; grid-template-columns:4fr 8fr 4fr; gap:4px; margin:1.4rem 0 .4rem; }
+  .des-passos > div { border-top:8px solid var(--c); padding:.8rem .9rem 0 0; }
+  .des-passos b { display:block; color:#fff; font-size:1.08rem; }
+  .des-passos span { color:#d4ccbf; font-size:.97rem; line-height:1.45; }
+  @media (max-width:720px) { .des-passos { grid-template-columns:1fr; gap:.9rem; } .des-passos > div { border-top:0; border-left:8px solid var(--c); padding:0 0 0 .9rem; } }
+  .final-block .pill { font-family:var(--mono); background: var(--accent-soft); color:var(--accent-light); border:1px solid rgba(201,143,79,.32); border-radius:6px; padding:.3rem .7rem; font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* ===== Avaliação (quatro partes de 25) ===== */
+  .aval-intro { color: var(--text-light); max-width: 760px; line-height:1.6; margin:.2rem 0 1rem; }
+  .aval-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap:1rem; margin:1rem 0 1.1rem; }
+  .aval-card { position:relative; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-left:4px solid var(--steel); border-radius: var(--radius); padding:1.25rem 1.35rem; box-shadow: var(--shadow); }
+  .aval-card.accent { border-left-color: var(--accent); }
+  .aval-card .aval-pct { font-family:var(--mono); font-size:2.15rem; font-weight:800; color:var(--ink); line-height:1; }
+  .aval-card .aval-tit { font-weight:700; color:var(--ink); margin:.35rem 0 .55rem; font-size:1.06rem; }
+  .aval-card p { color:var(--text-light); font-size:.92rem; line-height:1.55; margin:0; }
+  .aval-bar { display:flex; height:40px; border-radius:9px; overflow:hidden; border:1px solid var(--border); font-family:var(--mono); font-size:.78rem; font-weight:600; }
+  .aval-bar span { display:flex; align-items:center; justify-content:center; color:#cfc6b8; background:var(--surface-2); }
+  .aval-bar span.accent { background:var(--accent-soft); color:var(--accent-light); border-left:1px solid var(--border); }
+  .aval-note { color: var(--text-dim); font-size:.86rem; margin-top:.75rem; }
+
+  .sim-banner { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius: var(--radius); padding:1rem 1.3rem; margin-top:1.3rem; box-shadow: var(--shadow); color: var(--text-light); }
+
+  .mapa-wrap { background: linear-gradient(180deg,var(--surface-2),var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem .6rem; box-shadow: var(--shadow); margin-top:1rem; }
+
+  .selos { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.75rem; }
+  .selos .selo { font-size:.73rem; font-family:var(--mono); border:1px solid var(--border); border-radius:999px; padding:.24rem .7rem; color:var(--text-dim); opacity:.45; }
+  .selos .selo.on { opacity:1; color:var(--accent-light); border-color:var(--accent-deep); background:var(--accent-soft); }
+
+  .site-footer { border-top:1px solid var(--border); color: var(--text-light); padding:2.2rem; text-align:center; margin-top:3rem; font-size:.88rem; }
+  .site-footer .reprod { font-style:italic; color: var(--text-dim); margin-top:.35rem; }
+
+  /* ===== Splash de abertura (1x por sessão; some sozinho ou ao toque) ===== */
+  #gp-splash { position:fixed; inset:0; z-index:10010; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:.4rem; text-align:center; padding:2rem; cursor:pointer;
+    background:radial-gradient(ellipse at 50% 32%, #181614 0%, #121110 65%);
+    transition:opacity .55s ease; }
+  #gp-splash.out { opacity:0; pointer-events:none; }
+  #gp-splash img { width:86px; height:86px; border-radius:22px; margin-bottom:.8rem;
+    box-shadow:0 10px 36px rgba(201,143,79,.28); }
+  #gp-splash .sp-intro { color:var(--accent-light,#e8b87b); font-size:.98rem; letter-spacing:.16em; text-transform:uppercase; }
+  #gp-splash .sp-titulo { color:var(--ink,#faf8f4); font-size:2.05rem; font-weight:700; line-height:1.15; margin:.15rem 0 .7rem; }
+  #gp-splash .sp-prof { color:var(--text,#ede9e1); font-size:1.03rem; }
+  #gp-splash .sp-uni { color:var(--text-light,#bdb5a6); font-size:.92rem; }
+  #gp-splash .sp-livre { color:var(--accent,#c98f4f); font-size:.92rem; margin-top:1.2rem;
+    border:1px solid var(--border,#332d24); border-radius:999px; padding:.45rem 1rem;
+    background:rgba(201,143,79,.13); }
+  #gp-splash .sp-ver { font-family:var(--mono); color:var(--text-dim,#968d7c); font-size:.8rem; margin-top:.6rem; }
+  /* Logo do laboratório do professor, portado de Análise de Falhas em 2026-09-16.
+     No aplicativo o LEAP aparece SÓ aqui, como imagem e sem o nome escrito. O
+     PNG tem transparência, então precisa anular as três regras do ícone acima
+     (quadrado de 86px, cantos de 22px e a sombra retangular), senão o logo sai
+     esmagado num quadrado com sombra de caixa em volta. */
+  #gp-splash img.sp-leap { width:auto; height:78px; border-radius:0; box-shadow:none;
+    margin:1.3rem 0 0; filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
+
+  /* ===== Navegação das 3 telas (Início · Aulas · Desafio) ===== */
+  .hub-nav { position:sticky; top:0; z-index:80; display:flex; justify-content:center; gap:.4rem;
+    background:var(--primary-dark,#0d0c0a); border-bottom:1px solid var(--border);
+    padding:.45rem .6rem; }
+  .hub-nav [data-nav] { display:flex; align-items:center; gap:.45rem; background:none; border:none;
+    color:var(--text-light); font:inherit; font-weight:600; font-size:.95rem; padding:.5rem 1.1rem;
+    border-radius:999px; cursor:pointer; }
+  .hub-nav [data-nav] .ic { font-size:1.05rem; }
+  .hub-nav [data-nav]:hover { color:var(--ink); background:var(--primary-light); }
+  .hub-nav [data-nav][aria-current="page"] { color:var(--primary-dark); background:var(--accent); }
+  .hub-nav [data-nav]:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .hub-view { display:none; }
+  .hub-view.active { display:block; }
+  @media (max-width: 820px) {
+    body { padding-bottom: 76px; }                /* não cobrir conteúdo/rodapé */
+    .gp-cb { bottom: 86px !important; }           /* launcher do chatbot sobe um degrau */
+    .hub-nav { position:fixed; top:auto; bottom:0; left:0; right:0; border-bottom:none;
+      border-top:1px solid var(--border); padding:.3rem .4rem
+        calc(.3rem + env(safe-area-inset-bottom)); }
+    .hub-nav [data-nav] { flex:1; flex-direction:column; gap:.1rem; padding:.4rem .2rem;
+      font-size:.78rem; border-radius:12px; }
+    .hub-nav [data-nav] .ic { font-size:1.25rem; }
+  }
+  .mapa-cel { display:none; list-style:none; margin:0; padding:.2rem 0 .4rem; }
+  .mapa-cel li { position:relative; padding:0 0 1.1rem 1.5rem; border-left:2px solid var(--border); margin-left:.45rem; color:var(--ink-soft); line-height:1.45; }
+  .mapa-cel li::before { content:""; position:absolute; left:-8px; top:.35rem; width:14px; height:14px; border-radius:50%; background:var(--accent); }
+  .mapa-cel li:last-child { border-left-color:transparent; padding-bottom:0; }
+  .mapa-cel b { display:block; color:var(--ink); }
+  @media (max-width:700px) { .mapa-cel { display:block; } .mapa-cel-svg { display:none !important; } }
+  /* celular deitado: a abertura cabe inteira */
+  @media (max-height:520px) {
+    #gp-splash { overflow:auto; }
+    #gp-splash img { width:52px; height:52px; border-radius:14px; margin-bottom:.35rem; }
+    #gp-splash img.sp-leap { width:auto; height:44px; margin:.3rem 0 0; }
+    #gp-splash .sp-titulo { font-size:1.5rem; margin:.1rem 0 .3rem; }
+    #gp-splash .sp-livre { margin-top:.5rem; }
+  }
+</style>
+<script src="./assets/js/config.js"></script>
+</head>
+<body>
+
+<div id="gp-splash" role="presentation">
+  <img src="assets/icons/icon-192.png" alt="">
+  <div class="sp-intro">Pack da disciplina</div>
+  <div class="sp-titulo">Gestão da Produção</div>
+  <div class="sp-prof">Prof. Leonardo Rosa Ribeiro da Silva, PhD</div>
+  <div class="sp-uni">Universidade Federal de Uberlândia · Engenharia</div>
+  <div class="sp-livre">📖 Distribuição livre e gratuita · só o conhecimento liberta</div>
+  <img class="sp-leap" src="assets/img/leap/leap_cor.png" alt="">
+  <div class="sp-ver">v1.49</div>
+</div>
+<script>
+(function () {
+  var sp = document.getElementById("gp-splash");
+  try {
+    if (sessionStorage.getItem("gp_splash_v1")) { sp.parentNode.removeChild(sp); return; }
+    sessionStorage.setItem("gp_splash_v1", "1");
+  } catch (e) {}
+  function out() {
+    if (!sp) return;
+    sp.classList.add("out");
+    setTimeout(function () { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); sp = null; }, 650);
+  }
+  sp.addEventListener("click", out);
+  setTimeout(out, 2600);
+})();
+</script>
+
+<nav class="hub-nav" aria-label="Telas do curso">
+  <button type="button" data-nav="inicio"><span class="ic">🏠</span><span>Início</span></button>
+  <button type="button" data-nav="aulas"><span class="ic">📚</span><span>Aulas</span></button>
+  <button type="button" data-nav="pitch"><span class="ic">🎤</span><span>Desafio</span></button>
+</nav>
+
+<div class="hub-view" data-view="inicio">
+<header class="hub-hero">
+  <div class="wrap hero-dupla">
+    <div>
+    <span class="tag">Engenharia · UFU</span>
+    <h1>Gestão da Produção</h1>
+    <p class="sub">14 aulas para você sair sabendo <b>gerir a produção de uma empresa de verdade</b>. Direto ao ponto, técnico e ancorado nas ferramentas que a indústria usa hoje. Estude no seu ritmo: leia, ouça a narração, responda. Nas sextas, use o que aprendeu no desafio do semestre: oito equipes, a mesma fábrica e um plano para defender em público.</p>
+    <div class="hero-meta">
+      <div><div class="v">14</div><div class="k">aulas de conteúdo</div></div>
+      <div><div class="v">20</div><div class="k">questões por aula</div></div>
+      <div><div class="v">4 × 25</div><div class="k">pontos, sem prova</div></div>
+      <div><div class="v">8</div><div class="k">equipes, um problema</div></div>
+    </div>
+    </div>
+    <div class="linha-viva" id="linha-viva" style="--saida:55">
+      <div class="lv-topo"><p>Toque numa estação para acelerar</p><div class="lv-saida"><b id="lv-num">55</b><span>bikes por dia</span></div></div>
+      <div class="lv-torres" role="group" aria-label="Capacidade das cinco estações da Fábrica Aurora, em bikes por dia">
+        <button type="button" data-cap="80" data-nome="corte" aria-pressed="false" aria-label="Acelerar corte"><span class="lv-torre" style="--cap:80"><b>80</b></span><span class="lv-nome">Corte</span></button>
+        <button type="button" data-cap="60" data-nome="solda" aria-pressed="false" aria-label="Acelerar solda"><span class="lv-torre" style="--cap:60"><b>60</b></span><span class="lv-nome">Solda</span></button>
+        <button type="button" data-cap="75" data-nome="pintura" aria-pressed="false" aria-label="Acelerar pintura"><span class="lv-torre" style="--cap:75"><b>75</b></span><span class="lv-nome">Pintura</span></button>
+        <button type="button" data-cap="55" data-nome="montagem" aria-pressed="false" aria-label="Acelerar montagem" class="gargalo"><span class="lv-torre" style="--cap:55"><b>55</b></span><span class="lv-nome">Montagem</span></button>
+        <button type="button" data-cap="90" data-nome="embalagem" aria-pressed="false" aria-label="Acelerar embalagem"><span class="lv-torre" style="--cap:90"><b>90</b></span><span class="lv-nome">Embalagem</span></button>
+        <span class="lv-nivel" aria-hidden="true"></span>
+      </div>
+      <div class="lv-esteira" aria-hidden="true"></div>
+      <p class="lv-fala" id="lv-fala" aria-live="polite">A montagem é a mais lenta, e a fábrica inteira anda no ritmo dela.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="section-eyebrow">comece aqui</p>
+  <h2>Como usar este pack</h2>
+  <div class="howto">
+    <div class="step"><span class="n">1</span><b>Identifique-se ao abrir</b>: nome completo + matrícula, uma vez só. Eles viram a marca d'água das páginas e os dados dos certificados, confira com atenção (trocar depois zera o progresso).</div>
+    <div class="step"><span class="n">2</span><b>Estude e ouça a aula</b> até o fim, <b>sem pular</b>: o botão de avançar não passa do trecho ainda não ouvido. As aulas abrem em sequência: a próxima destrava ao concluir a anterior e o episódio dela no jogo UAI-FI.</div>
+    <div class="step"><span class="n">3</span><b>Acerte 100% no autoteste</b> (pode refazer quantas vezes quiser) e clique em <b>Concluir aula</b>. É esse clique que marca a aula no hub e abre o episódio dela no UAI-FI; fechado o episódio, a aula seguinte libera.</div>
+    <div class="step"><span class="n">4</span><b>Faça a lista</b> (20 questões) no Microsoft Forms, nas aulas 01 a 12. São 12, todas obrigatórias, e a média dos acertos vale 25 pontos. As listas das aulas 13 e 14 são extras, sem nota.</div>
+    <div class="step"><span class="n">5</span><b>Envie os dois certificados</b>: o das 14 aulas e o dos 14 episódios do UAI-FI, 25 pontos cada. Um não depende do outro. O simulado é treino e não vale nota.</div>
+    <div class="step"><span class="n">6</span><b>Trabalhe no desafio da sua equipe.</b> Nas quatro primeiras semanas, o professor conduz as aberturas e apresenta o problema. Da quinta em diante, a equipe toca o plano e marca horário na sexta para orientação e correção. Veja <a href="trabalho-final/roteiros-encontros.html">o semestre, semana a semana</a>.</div>
+    <div class="step"><span class="n">7</span><b>Defenda o plano na final</b>, na semana 15 ou 16: 12 minutos de apresentação, perguntas do professor e de uma equipe rival. O desafio vale 25 pontos.</div>
+  </div>
+
+  <p class="section-eyebrow">// avaliação</p>
+  <h2>Como você será avaliado</h2>
+  <p class="aval-intro">Sua nota final soma <b>100 pontos em quatro partes iguais</b>: o certificado das aulas, o certificado do jogo, as listas no Forms e o desafio, com o pitch na final. Não há prova.</p>
+  <div class="aval-grid">
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Certificado das aulas</div>
+      <p>As 14 aulas <b>concluídas de verdade</b>: áudio ouvido até o fim (sem pular) e <b>100% no autoteste</b>. Gere o <a href="comprovante.html">certificado</a> e envie por e-mail.</p>
+    </div>
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Certificado do jogo</div>
+      <p>Os <b>14 episódios</b> do UAI-FI fechados, um por aula. O <a href="comprovante.html">certificado</a> sai na mesma página e vai em outro e-mail.</p>
+    </div>
+    <div class="aval-card">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Listas completas</div>
+      <p>Média dos acertos nas <b>12 listas de 20 questões</b> do Microsoft Forms, das aulas 01 a 12. Faça todas: lista sem resposta conta zero. Cada uma fica aberta por 14 dias.</p>
+    </div>
+    <div class="aval-card accent">
+      <div class="aval-pct">25</div>
+      <div class="aval-tit">Desafio e pitch final</div>
+      <p>Em <b>equipe e presencial</b>: 15 pontos pela rubrica do plano e da defesa, 5 pelo seu <a href="trabalho-final/meu-projeto.html">Caderno do plano</a> e 5 pela avaliação dos colegas.</p>
+    </div>
+  </div>
+  <div class="aval-bar" aria-hidden="true">
+    <span style="flex:1 1 25%">Aulas · 25</span>
+    <span style="flex:1 1 25%;border-left:1px solid var(--border)">Jogo · 25</span>
+    <span style="flex:1 1 25%;border-left:1px solid var(--border)">Listas · 25</span>
+    <span class="accent" style="flex:1 1 25%">Pitch · 25</span>
+  </div>
+  <p class="aval-note">A presença na final da sua chave é obrigatória: com justificativa, você apresenta o projeto em outra data; sem justificativa, fica com zero nos 15 pontos da rubrica. Quem ficar abaixo de 60 pontos, com pelo menos 75% de presença, faz uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Ela vale 100 pontos e entra em média com a nota do semestre. Cada certificado só vale os 25 pontos quando está completo. Se um problema de saúde, de acessibilidade ou de aparelho impedir você, avise o professor antes do último encontro: há novo prazo ou atividade equivalente. A rubrica completa está na tela 🎤 Desafio. O progresso fica no seu navegador, então a trava de conclusão não é prova: ela dificulta burlar e pede a sua declaração de honestidade. Por isso os certificados são cruzados com os questionários e com a defesa presencial.</p>
+
+  <p class="section-eyebrow">// preferências</p>
+  <h2>Tema do app</h2>
+  <div class="card" id="tema-card">
+    <p style="margin:0 0 .6rem">Escolha como o pack aparece <b>em todas as páginas</b> (fica salvo neste aparelho):</p>
+    <label for="tema-padrao" style="display:block;margin:.25rem 0"><input type="radio" id="tema-padrao" name="gp-tema" value="padrao"> 🌙 Preto Bronze (padrão)</label>
+    <label for="tema-claro" style="display:block;margin:.25rem 0"><input type="radio" id="tema-claro" name="gp-tema" value="contraste-claro"> ☀️ Alto contraste (claro)</label>
+    <label for="tema-escuro" style="display:block;margin:.25rem 0"><input type="radio" id="tema-escuro" name="gp-tema" value="contraste-escuro"> 🌑 Alto contraste (escuro)</label>
+  </div>
+</div>
+</div>
+
+<div class="hub-view" data-view="aulas">
+<div class="wrap">
+  <div class="progress-wrap">
+    <b>Seu progresso:</b> <span id="prog-txt">0 de 14 aulas concluídas</span>
+    <div class="progress-bar"><i id="prog-bar"></i></div>
+    <div class="selos" id="selos"></div>
+  </div>
+
+  <p class="section-eyebrow">// o arco do curso</p>
+  <h2>De onde você sai e aonde chega</h2>
+  <div class="mapa-wrap" aria-hidden="false">
+    <svg class="mapa-cel-svg" viewBox="0 0 1182 150" role="img" aria-label="Mapa do curso: cinco arcos de aulas levando à final do desafio" style="width:100%; height:auto; display:block">
+      <defs>
+        <marker id="seta" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#8c6230"/>
+        </marker>
+      </defs>
+      <g font-family="IBM Plex Mono, Consolas, monospace">
+        <line x1="170" y1="62" x2="200" y2="62" stroke="#8c6230" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="372" y1="62" x2="402" y2="62" stroke="#8c6230" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="574" y1="62" x2="604" y2="62" stroke="#8c6230" stroke-width="2" marker-end="url(#seta)"/>
+        <line x1="776" y1="62" x2="806" y2="62" stroke="#8c6230" stroke-width="2" marker-end="url(#seta)"/>
+        <g>
+          <rect x="10" y="22" width="160" height="80" rx="12" fill="#1c1916" stroke="#3a322a"/>
+          <text x="90" y="52" text-anchor="middle" fill="#e8b87b" font-size="17">🔭 Enxergar</text>
+          <text x="90" y="74" text-anchor="middle" fill="#c2baab" font-size="12">aulas 1–3</text>
+          <text x="90" y="91" text-anchor="middle" fill="#968d7c" font-size="10">sistema · fluxo · puxada</text>
+        </g>
+        <g>
+          <rect x="212" y="22" width="160" height="80" rx="12" fill="#1c1916" stroke="#3a322a"/>
+          <text x="292" y="52" text-anchor="middle" fill="#e8b87b" font-size="17">📐 Planejar</text>
+          <text x="292" y="74" text-anchor="middle" fill="#c2baab" font-size="12">aulas 4–6</text>
+          <text x="292" y="91" text-anchor="middle" fill="#968d7c" font-size="10">PCP · demanda · gargalo</text>
+        </g>
+        <g>
+          <rect x="414" y="22" width="160" height="80" rx="12" fill="#1c1916" stroke="#3a322a"/>
+          <text x="494" y="52" text-anchor="middle" fill="#e8b87b" font-size="17">🛠 Garantir</text>
+          <text x="494" y="74" text-anchor="middle" fill="#c2baab" font-size="12">aulas 7–9</text>
+          <text x="494" y="91" text-anchor="middle" fill="#968d7c" font-size="10">estoque · qualidade · manutenção</text>
+        </g>
+        <g>
+          <rect x="616" y="22" width="160" height="80" rx="12" fill="#1c1916" stroke="#3a322a"/>
+          <text x="696" y="52" text-anchor="middle" fill="#e8b87b" font-size="17">🎛 Decidir</text>
+          <text x="696" y="74" text-anchor="middle" fill="#c2baab" font-size="12">aulas 10–12</text>
+          <text x="696" y="91" text-anchor="middle" fill="#968d7c" font-size="10">custos · IA · torre de controle</text>
+        </g>
+        <g transform="translate(202 0)">
+          <rect x="616" y="22" width="160" height="80" rx="12" fill="#1c1916" stroke="#3a322a"/>
+          <text x="696" y="52" text-anchor="middle" fill="#e8b87b" font-size="17">♻ Integrar</text>
+          <text x="696" y="74" text-anchor="middle" fill="#c2baab" font-size="12">aulas 13–14</text>
+          <text x="696" y="91" text-anchor="middle" fill="#968d7c" font-size="10">logística · circularidade</text>
+          <line x1="776" y1="62" x2="806" y2="62" stroke="#8c6230" stroke-width="2" marker-end="url(#seta)"/>
+        </g>
+        <g transform="translate(202 0)">
+          <rect x="818" y="14" width="152" height="96" rx="14" fill="#26211a" stroke="#c98f4f" stroke-width="1.6"/>
+          <text x="894" y="50" text-anchor="middle" fill="#f1ece4" font-size="18">🎤 Desafio</text>
+          <text x="894" y="72" text-anchor="middle" fill="#e8b87b" font-size="12">semanas 15 e 16</text>
+          <text x="894" y="90" text-anchor="middle" fill="#c2baab" font-size="10">seu modelo de gestão</text>
+        </g>
+        <text x="591" y="135" text-anchor="middle" fill="#968d7c" font-size="11">cada arco fornece peças do plano da equipe: preencha o Caderno do plano conforme avança</text>
+      </g>
+    </svg>
+    <ol class="mapa-cel"><li><b>🔭 Enxergar, aulas 1–3</b>sistema · fluxo · puxada</li><li><b>📐 Planejar, aulas 4–6</b>PCP · demanda · gargalo</li><li><b>🛠 Garantir, aulas 7–9</b>estoque · qualidade · manutenção</li><li><b>🎛 Decidir, aulas 10–12</b>custos · IA · torre de controle</li><li><b>♻ Integrar, aulas 13–14</b>logística · circularidade</li><li><b>🎤 Desafio, semanas 15 e 16</b>seu modelo de gestão</li></ol>
+  </div>
+
+  <p class="section-eyebrow">// conteúdo · 14 módulos</p>
+  <h2>As 14 aulas</h2>
+  <div class="sim-banner" style="border-left-color:var(--accent); margin-top:1rem; margin-bottom:.4rem">
+    <span>🧭 <b style="color:var(--ink)">Primeira vez aqui?</b> A <b>Aula 00</b> explica o contrato do curso:
+      por que a técnica de produção está em livro desde os anos 70 e as fábricas continuam errando, e por que
+      a teoria fica no app e a decisão fica para a sala. <b>Não vale nota e não tranca nada</b>,
+      mas alinha o jogo.</span>
+    <a class="btn btn-accent" href="aulas/aula00.html">🧭 Aula 00 · Como este curso funciona</a>
+  </div>
+  <div class="aulas-grid" id="aulas-grid"></div>
+
+  <div class="sim-banner">
+    <span><b style="color:var(--ink)">Estude do seu jeito:</b> meça o ponto de partida, treine com o banco oficial e revise rápido antes das listas e da final.</span>
+    <span style="display:flex; gap:.6rem; flex-wrap:wrap">
+      <a class="btn btn-ghost" href="diagnostico.html">📊 Pré-teste</a>
+      <a class="btn btn-accent" href="simulado.html">🎲 Simulado</a>
+      <a class="btn btn-ghost" href="flashcards.html">🗂️ Flashcards</a>
+      <a class="btn btn-ghost" href="glossario.html">📖 Glossário</a>
+      <a class="btn btn-ghost" href="revisao.html">📝 Revisão</a>
+    </span>
+  </div>
+  <div class="sim-banner" style="border-color:#c98f4f">
+    <span><b style="color:var(--ink)">🎬 UAI-FI, a série da disciplina.</b> Você é contratado como gestor de
+      produção de uma fabricante de roteadores e sensores em Uberlândia, e o chefe é o professor. São
+      <b>15 episódios, do piloto ao episódio 14</b>: visite o setor, descubra o que trava, escolha as mudanças dentro do
+      orçamento e convença quem manda. Cada episódio abre depois que você conclui a aula dele aqui no
+      aplicativo, e a aula seguinte abre quando você fecha o episódio. Os episódios 01 a 14 dão o certificado do jogo;
+      o piloto é livre.</span>
+    <span style="display:flex; gap:.6rem; flex-wrap:wrap">
+      <a class="btn btn-accent" href="jogo.html">🎬 Assistir UAI-FI</a>
+    </span>
+  </div>
+
+  <div id="comprovante-block" style="margin-top:1.1rem"></div>
+</div>
+</div>
+
+<div class="hub-view" data-view="pitch">
+<div class="wrap">
+  <div class="final-block" style="margin-top:.6rem">
+    <h2>O desafio do semestre</h2>
+    <p>Na primeira semana, a turma inteira recebe o mesmo problema de gestão da produção, com dossiê, prazos e lacunas. São <b>oito equipes</b>, em duas chaves. Cada uma decide como produzir, com que capacidade e com que estoque, e defende o plano em público.</p>
+    <div class="des-passos">
+      <div style="--c:var(--steel)"><b>Semanas 1 a 4</b><span>Quatro aberturas com o professor: o problema chega, três casos mostram como se decide, e quatro oficinas dão as ferramentas do plano.</span></div>
+      <div style="--c:var(--accent)"><b>Semanas 5 a 14</b><span>A equipe conduz. O professor orienta e corrige, com hora marcada na sexta.</span></div>
+      <div style="--c:var(--success)"><b>Semanas 15 e 16</b><span>As finais: 12 minutos de apresentação e 8 de perguntas.</span></div>
+    </div>
+    <p style="margin-top:1.2rem; display:flex; gap:.6rem; flex-wrap:wrap">
+      <a class="btn btn-accent" href="trabalho-final/briefing.html">Ver o desafio e a rubrica</a>
+      <a class="btn btn-ghost" href="trabalho-final/roteiros-encontros.html">O semestre, semana a semana</a>
+      <a class="btn btn-ghost" href="trabalho-final/oficinas.html">As quatro oficinas</a>
+      <a class="btn btn-ghost" href="trabalho-final/meu-projeto.html">Abrir o Caderno do plano</a>
+    </p>
+  </div>
+</div>
+</div>
+
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/aluno.js"></script>
+<script>
+/* ====== Grade das aulas (temas e ferramentas) ======
+   Os links de vídeo e Forms vêm de assets/js/config.js (preencha lá, uma vez só). */
+var AULAS = [
+  { n:1,  tema:"Bem-vindo ao chão de fábrica digital",      tool:"MES / dashboards",          min:13 },
+  { n:2,  tema:"Enxergando o fluxo: do post-it ao software", tool:"BPM / VSM digital",         min:13 },
+  { n:3,  tema:"Kanban de verdade: produção puxada",         tool:"Kanban digital (Jira)",     min:15 },
+  { n:4,  tema:"Planejar o que produzir",                    tool:"ERP + APS",                 min:14 },
+  { n:5,  tema:"Prever demanda sem bola de cristal",         tool:"Forecast / Power BI",       min:14 },
+  { n:6,  tema:"A corrente mais fraca",                      tool:"Capacidade · OEE · IoT",    min:14 },
+  { n:7,  tema:"Estoque é dinheiro parado",                  tool:"WMS · curva ABC",           min:15 },
+  { n:8,  tema:"Qualidade que se mede",                      tool:"CEP · visão computacional", min:13 },
+  { n:9,  tema:"Manutenção antes da quebra",                 tool:"Preditiva · CMMS",          min:15 },
+  { n:10, tema:"Os números que decidem",                     tool:"Custeio · BI",              min:13 },
+  { n:11, tema:"IA no chão de fábrica",                      tool:"Gêmeo digital",             min:18 },
+  { n:12, tema:"Juntando tudo: o gestor que decide",         tool:"Torre de controle",         min:15 },
+  { n:13, tema:"Logística e cadeia de suprimentos", tool:"Reposição e distribuição" },
+  { n:14, tema:"Produção sustentável e economia circular", tool:"ACV e remanufatura" }
+];
+/* links vêm de assets/js/config.js */
+var FORMS = (window.GP_CONFIG && GP_CONFIG.forms) || {};
+
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+
+/* progresso automático: nota do autoteste + última seção visitada (localStorage) */
+var TESTE = {}, LAST = {};
+try { TESTE = JSON.parse(localStorage.getItem("gp_autoteste_v1")) || {}; } catch(e){}
+try { LAST  = JSON.parse(localStorage.getItem("gp_lastsec_v1"))  || {}; } catch(e){}
+
+/* arcos do curso: cabeçalhos que agrupam os cards */
+var ARCOS = {
+  1:  { t: "Arco 1 · Enxergar a operação",   s: "aulas 1-3: sistema, fluxo, produção puxada" },
+  4:  { t: "Arco 2 · Planejar e dimensionar", s: "aulas 4-6: PCP, demanda, capacidade e gargalo" },
+  7:  { t: "Arco 3 · Estabilizar e garantir", s: "aulas 7-9: estoque, qualidade, manutenção" },
+  10: { t: "Arco 4 · Decidir com números",    s: "aulas 10-12: custos, IA, torre de controle" },
+  13: { t: "Arco 5 · Integrar a cadeia", s: "aulas 13-14: logística, sustentabilidade e circularidade" }
+};
+
+var grid = document.getElementById("aulas-grid");
+AULAS.forEach(function(a){
+  if (ARCOS[a.n]) {
+    var h = document.createElement("div");
+    h.className = "arco-head";
+    h.innerHTML = ARCOS[a.n].t + "<small>" + ARCOS[a.n].s + "</small>";
+    grid.appendChild(h);
+  }
+  var formsLink = FORMS[a.n] || "simulado.html?aula=" + a.n;
+  var aulaLink  = "aulas/aula" + pad(a.n) + ".html";
+  var disF = FORMS[a.n] ? "" : "title='Praticar as 20 questões no pack'";
+  var meta = a.min ? '<span title="Duração do áudio de estúdio da aula">🎧 ' + a.min + ' min</span>' : '';
+  if (TESTE[a.n]) meta += '<span class="m-teste">🧠 autoteste ' + TESTE[a.n].score + '/' + TESTE[a.n].total + '</span>';
+  if (LAST[a.n] && LAST[a.n] !== "sec-intro") meta += '<a href="' + aulaLink + '#' + LAST[a.n] + '">⏯ Retomar de onde parou</a>';
+  var el = document.createElement("div");
+  el.className = "aula-card";
+  el.id = "card-" + a.n;
+  el.innerHTML =
+    '<div class="top"><div class="nbox">'+pad(a.n)+'</div>'+
+      '<div><div class="tema">'+a.tema+'</div>'+
+      '<div style="margin-top:.4rem"><span class="tool-tag">🛠 '+a.tool+'</span></div></div></div>'+
+    '<div class="acts">'+
+      '<a class="btn open-link" href="'+aulaLink+'">📖 Abrir aula</a>'+
+      '<a class="btn btn-accent lista-link" '+disF+' href="'+formsLink+'" target="_blank">📝 Lista'+(FORMS[a.n] ? '' : ' extra, sem nota')+'</a>'+
+    '</div>'+
+    (meta ? '<div class="meta-row">'+meta+'</div>' : '')+
+    '<label class="done-row"><input type="checkbox" data-aula="'+a.n+'"> Concluída (quem marca é o botão "Concluir aula", dentro da aula)</label>';
+  grid.appendChild(el);
+});
+
+/* progresso */
+function refreshProgress(){
+  var done = GPProgress.completed();
+  var txt = document.getElementById("prog-txt");
+  if (done >= 14) txt.innerHTML = '🎉 <b>14 de 14, curso concluído!</b> Agora <a href="comprovante.html">gere e envie o certificado das aulas</a> e, com os 14 episódios fechados, o do jogo. Depois prepare a final: <a href="revisao.html">revise em 1 página</a> e ensaie com a equipe no cronômetro.';
+  else txt.textContent = done + " de 14 aulas concluídas";
+  document.getElementById("prog-bar").style.width = Math.round(done/14*100) + "%";
+  refreshSelos(); applyLocks(); syncDone(); renderComprovante();
+}
+/* conclusão de verdade (trava): 🎧 áudio até o fim, sem pular + 🧠 autoteste 100% */
+function quizFull(n){
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem("gp_autoteste_v1")) || {}; } catch(e){}
+  var q = st[n];
+  return !!(q && q.total > 0 && q.score === q.total);
+}
+function audioFull(n){
+  try { return localStorage.getItem("gp_audio_done_a" + n) === "1"; } catch(e){ return false; }
+}
+/* cadeados de sequência: aula N só abre após a N-1 concluída E o episódio N-1 do UAI-FI
+   (a regra mora no aluno.js, GPAluno.faltaPara; o piloto do jogo é livre e não tranca nada) */
+function faltaAula(n){
+  if (window.GPAluno && GPAluno.faltaPara) return GPAluno.faltaPara(n);
+  return (n > 1 && !GPProgress.isComplete(n-1) && !GPProgress.isComplete(n)) ? { tipo:"aula", n:n-1 } : null;
+}
+function applyLocks(){
+  AULAS.forEach(function(a){
+    var card = document.getElementById("card-" + a.n); if (!card) return;
+    var falta = faltaAula(a.n), locked = !!falta;
+    var open = card.querySelector(".open-link"), lista = card.querySelector(".lista-link"),
+        nbox = card.querySelector(".nbox"), metas = card.querySelectorAll(".meta-row a");
+    if (locked){
+      open.style.pointerEvents = "none"; open.style.opacity = ".5"; open.textContent = "🔒 Bloqueada";
+      open.title = falta.tipo === "aula" ? "Conclua a Aula " + pad(falta.n) + " para liberar"
+                                         : "Conclua o episódio " + pad(falta.n) + " do UAI-FI para liberar";
+      lista.style.pointerEvents = "none"; lista.style.opacity = ".5";
+      lista.title = falta.tipo === "aula" ? "Conclua a aula anterior" : "Conclua o episódio anterior do jogo";
+      nbox.textContent = "🔒";
+    } else {
+      open.style.pointerEvents = ""; open.style.opacity = ""; open.textContent = "📖 Abrir aula"; open.title = "";
+      lista.style.pointerEvents = ""; lista.style.opacity = "";
+      nbox.textContent = pad(a.n);
+    }
+    for (var i = 0; i < metas.length; i++){
+      metas[i].style.pointerEvents = locked ? "none" : "";
+      metas[i].style.opacity = locked ? ".5" : "";
+    }
+  });
+}
+/* bloco dos certificados: o das aulas pede as 14 aulas, o do jogo pede os 14 episódios do UAI-FI;
+   um não depende do outro, e o simulado é treino.
+   Limite honesto: o progresso vive no localStorage (editável) — a trava eleva o
+   custo de burlar, não é prova; por isso é cruzada com os Forms e com a defesa presencial. */
+function renderComprovante(){
+  var el = document.getElementById("comprovante-block"); if (!el) return;
+  var feitas = 0; for (var i = 1; i <= 14; i++) if (GPProgress.isComplete(i)) feitas++;
+  var epsTotal = (window.GPAluno && GPAluno.epsExigidos) ? GPAluno.epsExigidos().length : 14;
+  var epsFalta = (window.GPAluno && GPAluno.epsFaltando) ? GPAluno.epsFaltando().length : epsTotal;
+  var aulasOk = feitas === 14, jogoOk = epsFalta === 0;
+  function linha(ok, nome, falta){
+    return (ok ? '🎓 ' : '🔒 ') + '<b style="color:var(--ink)">' + nome + '</b> (25 pontos): ' + (ok ? 'pronto para gerar e enviar.' : 'falta ' + falta + '.');
+  }
+  el.innerHTML = '<div class="sim-banner"' + (aulasOk || jogoOk ? ' style="border-left-color:var(--accent)"' : '') + '>'+
+    '<span>' + linha(aulasOk, 'Certificado das aulas', (14 - feitas) + ' aula(s)') + '<br>' + linha(jogoOk, 'Certificado do jogo', epsFalta + ' episódio(s) do UAI-FI') + '</span>'+
+    (aulasOk || jogoOk ? '<a class="btn btn-accent" href="comprovante.html">🎓 Gerar certificado</a>' : '<a class="btn btn-ghost" href="comprovante.html">Ver o que falta</a>') + '</div>';
+}
+/* selos: 5 arcos concluídos + simulado com 80%+ */
+function refreshSelos(){
+  var feito = GPProgress.all();
+  var arcos = [[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14]];
+  var nomes = ["🔭 Arco 1","📐 Arco 2","🛠 Arco 3","🎛 Arco 4","♻ Arco 5"];
+  var html = "";
+  arcos.forEach(function(g, i){
+    var ok = g.every(function(n){ return !!feito[n]; });
+    html += '<span class="selo' + (ok ? ' on' : '') + '" title="Concluir as aulas ' + g.join(", ") + '">' + nomes[i] + (ok ? ' ✓' : '') + '</span>';
+  });
+  var sim = {};
+  try { sim = JSON.parse(localStorage.getItem("gp_simulado_v1")) || {}; } catch(e){}
+  var simOk = (sim.best || 0) >= 80;
+  html += '<span class="selo' + (simOk ? ' on' : '') + '" title="Acerte 80% ou mais num simulado geral">🏅 Simulado com 80% ou mais' + (simOk ? ' ✓ melhor: ' + sim.best + '%' : '') + '</span>';
+  document.getElementById("selos").innerHTML = html;
+}
+/* checkbox "Concluída" = indicador travado (padrão MC do 🔒): quem marca é o
+   botão "Concluir aula" dentro da aula (🎧 áudio sem pular + 🧠 autoteste 100%) */
+function syncDone(){
+  document.querySelectorAll('input[data-aula]').forEach(function(cb){
+    var n = cb.getAttribute("data-aula");
+    cb.disabled = true;
+    var feita = GPProgress.isComplete(n);
+    cb.checked = feita;
+    var row = cb.closest(".done-row");
+    row.style.cursor = "default";
+    row.style.opacity = feita ? "" : ".62";
+    row.title = feita
+      ? 'Concluída pelo botão "Concluir aula", dentro da aula'
+      : (quizFull(n) && audioFull(n)
+          ? '🔒 Tudo pronto: clique em "Concluir aula" dentro da aula para marcar'
+          : '🔒 Marca sozinha: ouça o áudio até o fim (sem pular), acerte 100% no autoteste e clique em "Concluir aula" dentro da aula');
+  });
+}
+refreshProgress();
+/* recalcula cadeados/progresso ao voltar para a página (bfcache ou outra aba) */
+window.addEventListener("pageshow", function(){ refreshProgress(); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshProgress(); });
+</script>
+
+<script src="assets/js/chatbot.js"></script>
+<script>
+/* Assistente do curso: como estudar e o que cada ferramenta faz (offline, sem API) */
+GPChatbot.init({
+  aula:0, titulo:"Como estudar este curso",
+  intro:"Olá! Sou o assistente do curso. Pergunte como estudar, por onde começar, como funciona a avaliação ou o que cada ferramenta faz (narração, flashcards, simulado, caderno do plano…).",
+  sections:[
+    { title:"Como estudar este curso", keywords:"estudar comecar ordem roteiro plano metodo passo sequencia caminho", text:"O caminho recomendado: 1) identifique-se com nome completo e matrícula logo na primeira tela; 2) faça o pré-teste diagnóstico para registrar seu ponto de partida; 3) estude as aulas na ordem (elas abrem em sequência), ouvindo a narração até o fim, sem pular; 4) feche cada aula com 100% no autoteste, clique em Concluir aula e jogue o episódio dela no UAI-FI, que é o que abre a aula seguinte; 5) nos dias seguintes, revise com os flashcards (repetição espaçada); 6) responda a lista da aula no Microsoft Forms; 7) antes da final, releia a página de revisão e treine com o simulado; ao fechar as 14 aulas e os 14 episódios, gere os dois certificados e envie por e-mail." },
+    { title:"Quanto tempo reservar", keywords:"tempo duracao sessao horas minutos quanto demora", text:"Reserve em torno de 60 a 90 minutos por aula, incluindo o autoteste. Nos cartões com duração, o áudio gravado tem de 13 a 18 minutos (a duração aparece no card de cada aula). Duas visitas curtas funcionam melhor que uma maratona: o espaçamento fortalece a memória, e os flashcards existem exatamente para isso." },
+    { title:"Trava de conclusão", keywords:"trava concluir conclusao marcar aula destravar 100 autoteste audio bloqueado checkbox sequencia cadeado", text:"Uma aula só é marcada como concluída quando você cumpre as duas etapas: ouvir a narração até o fim, sem pular (o botão de avançar não passa do trecho atual), e acertar 100% no autoteste (pode refazer quantas vezes quiser, e a melhor nota fica salva). Aí o botão Concluir aula libera, dentro da própria aula. As aulas abrem em sequência: a próxima destrava quando você conclui a anterior e fecha o episódio dela no jogo UAI-FI (o piloto é livre). As 14 aulas dão um certificado de 25 pontos, e os 14 episódios dão outro. Se errar no teste, o feedback mostra um link Releia apontando a seção exata que ensina aquele ponto." },
+    { title:"Identificação e certificados", keywords:"identificacao nome matricula marca dagua agua trocar aluno comprovante certificado email enviar print codigo verificacao honestidade", text:"Logo no primeiro acesso, você informa nome completo e matrícula, que viram a marca d'água das páginas e os dados dos certificados. Confira com atenção: trocar o nome ou a matrícula depois zera todo o progresso (cada aluno usa a própria identificação). As 14 aulas concluídas liberam o certificado das aulas, e os 14 episódios do UAI-FI liberam o certificado do jogo. Em cada um, confira os dados, marque a declaração de honestidade, tire um print da tela e envie por e-mail ao professor: o assunto já vem preenchido com seu nome e matrícula. Cada certificado vale 25 pontos." },
+    { title:"Avaliação em 4 partes", keywords:"avaliacao nota prova forms lista peso media pitch comprovante certificado quatro partes desafio recuperacao defesa oral", text:"São 100 pontos em quatro partes iguais: 25 pelo certificado das aulas (áudio até o fim e autoteste 100% nas 14); 25 pelo certificado do jogo (os 14 episódios do UAI-FI); 25 pela média dos acertos nas listas das aulas 01 a 12 no Microsoft Forms, com 20 questões cada, em que lista sem resposta conta zero; e 25 pelo desafio, com o pitch na final. Não há prova, e a recuperação é uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Dos 25 do desafio, 15 vêm da rubrica da equipe, 5 do seu Caderno do plano e 5 da avaliação dos colegas." },
+    { title:"O desafio do semestre", keywords:"pitch projeto final trabalho desafio equipe plano briefing apresentacao defesa entrega levantamento chave rival", text:"Oito equipes trabalham sobre o mesmo problema, entregue na abertura 1. Há três entregas: pedido de levantamento (semana 7), decisão preliminar (semana 12) e entrega final (quarta-feira da semana 15), com o plano de uma página, o memorial de cálculo, o cronograma e as lâminas. Nas semanas 15 e 16, cada equipe apresenta por 12 minutos e responde ao professor e a uma equipe rival. A cada aula, preencha uma peça do Caderno do plano." },
+    { title:"As quatro oficinas", keywords:"oficina pert cpm gantt cronograma caminho critico folga rede arranjo fisico layout duas maos amostragem aprendizagem engenharia simultanea analise valor", text:"Nas quatro primeiras sextas há uma oficina de 50 minutos: cronograma e caminho crítico; métodos e tempos; arranjo físico; engenharia simultânea e análise de valor. Não valem nota, mas o cronograma da entrega final pede o caminho crítico. A página As quatro oficinas, na tela Desafio, traz o método, exemplos resolvidos e calculadoras em que a equipe põe as próprias tarefas." },
+    { title:"O arco do curso", keywords:"arco bloco modulo sequencia mapa enxergar planejar garantir decidir", text:"As 14 aulas formam 5 arcos: Enxergar a operação (1 a 3: sistema, fluxo, produção puxada), Planejar e dimensionar (4 a 6: PCP, demanda, capacidade e gargalo), Estabilizar e garantir (7 a 9: estoque, qualidade, manutenção) e Decidir com números (10 a 12: custos, IA, torre de controle) e Integrar a cadeia (13 e 14: logística e circularidade). Cada arco fornece peças do plano da equipe." },
+    { title:"A Fábrica Aurora", keywords:"aurora marina fabrica caso exemplo bicicleta dados csv", text:"A Aurora é uma fábrica fictícia de bicicletas que atravessa o curso inteiro: os exemplos resolvidos, os simuladores e vários gráficos usam os números dela, sempre consistentes. Marina é a gestora que conduz a narrativa e os mini-games de decisão. Há também um arquivo dados-aurora.csv com 24 meses de dados para praticar no Excel ou em Python (aulas 5, 6, 8 e 10)." },
+    { title:"Narração, atalhos e podcast", keywords:"narracao audio ouvir player atalho teclado podcast mp3 baixar voz velocidade karaoke", text:"Cada aula tem narração com voz de estúdio: aperte o play no player flutuante ou a tecla K. Setas para a esquerda e para a direita trocam de trecho; a narração retoma de onde você parou e mostra a legenda da frase em curso. Dá para baixar o podcast completo da aula (link na seção de materiais) e ouvir no celular." },
+    { title:"Internet e progresso salvo", keywords:"offline internet navegador progresso salvar perder zerar localstorage outro computador", text:"Estude no navegador do computador, do tablet ou do celular. O que você já abriu costuma ficar guardado, mas conte com a internet. Seu progresso (aulas concluídas, placares, flashcards, caderno do plano) fica salvo no navegador deste aparelho. Se trocar de navegador ou de máquina, o progresso não acompanha; use sempre o mesmo navegador e não limpe os dados do site." },
+    { title:"Selos e progresso no hub", keywords:"selo arco medalha progresso barra retomar celebracao cadeado comprovante bloco", text:"A tela Aulas mostra a barra de progresso, o placar de cada autoteste, a duração do áudio de cada aula, selos por arco do curso e a medalha do simulado (80% ou mais). Os cartões têm cadeado de sequência (a aula seguinte abre quando a anterior é concluída e o episódio dela no UAI-FI é fechado) e o bloco dos certificados mostra o que falta em cada um. O link de retomar leva à última seção que você visitou. Ao concluir as 14 aulas, há uma pequena celebração apontando para o certificado das aulas." },
+    { title:"Encontros presenciais", keywords:"encontro presencial abertura orientacao correcao sexta final caso grupo professor aula ao vivo horario", text:"O conteúdo é assíncrono: estude a aula no aplicativo. Nas semanas 1 a 4, o professor conduz quatro aberturas de 60 minutos, com o problema do semestre e três casos curtos, e uma oficina de 50 minutos depois de cada uma. Nas semanas 5 a 14, a sexta serve para orientação e correção, com hora marcada: leve a decisão de hoje, a conta aberta, a premissa mais fraca e uma pergunta. Nas semanas 15 e 16 acontecem as finais das chaves A e B." }
+  ],
+  faq:[
+    { q:"Por onde eu começo?", a:"Pela Aula 00, que explica como o curso funciona e por quê: ela não vale nota, não tranca nada e leva uns 13 minutos. Depois faça o pré-teste diagnóstico (10 questões, sem nota) e abra a Aula 01. O diagnóstico registra seu ponto de partida; no fim do curso, compare com o simulado para ver o quanto avançou." },
+    { q:"O que é a Aula 00?", a:"A aula de metodologia: explica o contrato do curso, por que a teoria fica no app e a decisão fica para a sala, como a nota é composta e quais são as regras para usar IA. O argumento dela é que a técnica de gestão da produção é pública desde os anos 70 e 80 e mesmo assim as fábricas continuam errando, porque o que é escasso é decidir sob restrição. Não vale nota, não tem lista no Forms, não tem botão de concluir e não entra no progresso." },
+    { q:"Preciso seguir a ordem das aulas?", a:"Sim: as aulas abrem em sequência, a próxima só libera quando você conclui a anterior (áudio até o fim, autoteste 100% e o botão Concluir aula). Cada aula assume as anteriores, e o curso tem 5 arcos: enxergar (1 a 3), planejar (4 a 6), garantir (7 a 9) e decidir (10 a 12) e integrar a cadeia (13 e 14)." },
+    { q:"Como destravo a conclusão da aula?", a:"Cumpra as duas etapas: ouça a narração até o fim, sem pular, e acerte 100% do autoteste (pode refazer quantas vezes quiser; a melhor nota fica salva). Aí o botão Concluir aula libera, dentro da própria aula. Errou? O feedback traz um link Releia para a seção exata." },
+    { q:"Onde está o link da lista do Forms?", a:"No fim das aulas 01 a 12, na seção de materiais, e no botão Lista do card da aula na tela Aulas. Cada lista tem 20 questões. Faça as 12: a média dos acertos vale 25 pontos, e lista sem resposta conta zero. As listas das aulas 13 e 14 são extras: abrem no próprio app e não valem nota." },
+    { q:"Como me preparo para a final?", a:"Leia o plano comentado e a rubrica na página do desafio, marque com a equipe em que nível vocês estão e ensaiem no cronômetro: são 12 minutos. A decisão vem na primeira lâmina, e todos precisam saber responder, porque o professor escolhe quem fala." },
+    { q:"Perdi meu progresso, e agora?", a:"O progresso fica no navegador (localStorage). Se você limpou os dados do site, trocou de navegador ou de computador, ele não migra; trocar o nome ou a matrícula na identificação também zera tudo (é proposital, cada aluno usa a própria). As aulas podem ser refeitas; os autotestes são rápidos de refazer." },
+    { q:"Posso usar IA para estudar?", a:"Pode, com critério: use a IA para forma (resumir, explicar de outro jeito, gerar perguntas de treino), nunca para fato sem conferir (números, referências). As listas e o plano precisam ser de vocês; a Aula 11 mostra, no chão de fábrica, por que IA sem dado bom e sem verificação falha." },
+    { q:"O que é a revisão espaçada do autoteste?", a:"A partir da Aula 02, o autoteste sorteia 1 questão extra de uma aula anterior. É proposital: relembrar conteúdo antigo em intervalos espaçados é uma das técnicas de estudo mais eficazes. Os flashcards aplicam a mesma ideia aos termos." }
+  ],
+  glossary:[
+    { term:"Aula 00", def:"A aula de metodologia, fora da trava e do progresso: explica o contrato do curso, a nota, a sala invertida e as regras de IA. Não vale nota. Em aulas/aula00.html." },
+    { term:"Pré-teste (diagnóstico)", def:"10 questões antes da Aula 01, sem nota, para registrar seu ponto de partida. Página diagnostico.html." },
+    { term:"Autoteste", def:"Quiz ao final de cada aula, com feedback imediato e link Releia. Junto com o áudio ouvido até o fim (sem pular), 100% no autoteste libera o botão Concluir aula." },
+    { term:"Flashcards", def:"95 termos do curso em repetição espaçada (caixas de Leitner, intervalos de 0, 2 e 5 dias), com filtro por arco. Página flashcards.html." },
+    { term:"Glossário", def:"Os 95 termos com busca instantânea e link para a aula de origem. Página glossario.html." },
+    { term:"Revisão em uma página", def:"O essencial e as equações das 14 aulas numa única página imprimível, a cola oficial antes das listas e da final. Página revisao.html." },
+    { term:"Resumo de 1 página", def:"Cada aula tem uma folha de revisão imprimível com o essencial, as equações, os números da Aurora, os erros clássicos e os termos em inglês. Link na seção de materiais da aula." },
+    { term:"Simulado", def:"Questões sorteadas do banco oficial de 280, com alternativas embaralhadas. Só o simulado completo conta (todas as aulas, 20 questões ou mais): 80% ou mais vale a medalha no hub. É treino e não vale nota; filtrar por aula ou pedir 10 questões é treino. Página simulado.html." },
+    { term:"Identificação (nome + matrícula)", def:"Pedida uma vez, no primeiro acesso: vira a marca d'água das páginas e os dados dos certificados. Trocar o nome ou a matrícula zera o progresso." },
+    { term:"Certificados", def:"São dois, com código de verificação e declaração de honestidade: o das aulas, com as 14 concluídas, e o do jogo, com os 14 episódios do UAI-FI. Você envia cada um por e-mail ao professor. Valem 25 pontos cada. Página comprovante.html." },
+    { term:"Caderno do plano", def:"As 14 peças do plano, uma por aula, num quadro com três colunas (a fazer, fazendo e pronto). É individual, fica salvo no navegador e vale 5 pontos. Em trabalho-final/meu-projeto.html." },
+    { term:"Oficinas", def:"Quatro encontros práticos de 50 minutos, nas semanas 1 a 4, sem nota. A página trabalho-final/oficinas.html calcula rede, folgas, Gantt, amostra, curva de aprendizagem, arranjo e valor." },
+    { term:"Página do desafio", def:"A equipe, as três entregas, um plano comentado, a final, a rubrica e a composição da nota. Em trabalho-final/briefing.html." },
+    { term:"Ficha de avaliação", def:"A ficha que o professor usa na final, com os 7 critérios da rubrica e a nota calculada na hora. A equipe pode usá-la no ensaio." },
+    { term:"Podcast da aula", def:"O áudio completo de cada aula em um único MP3, para baixar e ouvir no celular. Link na seção de materiais." },
+    { term:"Monitor da aula", def:"Cada aula tem um chatbot próprio que responde sobre o conteúdo daquela aula (seções, FAQ e glossário), 100% offline." },
+    { term:"Dados da Aurora (CSV)", def:"24 meses de demanda, produção, paradas e defeitos da fábrica fictícia, para praticar no Excel ou em Python. Em exercicios/dados-aurora.csv." }
+  ],
+  suggestions:["Por onde eu começo?","Como funciona a avaliação?","Como destravo a conclusão da aula?","O que são os flashcards?","Como me preparo para a final?"]
+});
+</script>
+<script>
+/* ====== 3 telas do hub (Início · Aulas · Desafio) ====== */
+(function () {
+  var VIEWS = ["inicio", "aulas", "pitch"];
+  var TABKEY = "gp_hubtab_v1";
+  function showView(id, push) {
+    if (VIEWS.indexOf(id) < 0) return;
+    VIEWS.forEach(function (v) {
+      var el = document.querySelector('.hub-view[data-view="' + v + '"]');
+      if (el) el.classList.toggle("active", v === id);
+      var btn = document.querySelector('.hub-nav [data-nav="' + v + '"]');
+      if (btn) { if (v === id) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current"); }
+    });
+    try { localStorage.setItem(TABKEY, id); } catch (e) {}
+    if (push && "#" + id !== location.hash) {
+      // a view de cada entrada vive em history.state (upgrade vindo do MC):
+      // o Voltar restaura a tela certa mesmo sem hash legível
+      try { history.pushState({ view: id }, "", "#" + id); } catch (e) { location.hash = id; }
+    }
+    window.scrollTo(0, 0);
+    if (push) { // leitor de tela: anuncia a tela nova movendo o foco ao título dela
+      var tit = document.querySelector('.hub-view[data-view="' + id + '"] h1, .hub-view[data-view="' + id + '"] h2');
+      if (tit) {
+        tit.setAttribute("tabindex", "-1");
+        try { tit.focus({ preventScroll: true }); } catch (e) { tit.focus(); }
+      }
+    }
+  }
+  document.querySelectorAll(".hub-nav [data-nav]").forEach(function (b) {
+    b.addEventListener("click", function () { showView(b.getAttribute("data-nav"), true); });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").slice(1);
+    if (VIEWS.indexOf(h) >= 0) showView(h, false);
+  });
+  window.addEventListener("popstate", function (e) {
+    /* só age com state válido ou hash conhecido (forma do MC): o Voltar
+       restaura a tela certa (inclusive a entrada inicial, que ganha
+       replaceState na carga) e entradas espúrias (href="#", âncora perdida)
+       não forçam tela nem sobrescrevem gp_hubtab_v1 */
+    var v = e.state && e.state.view;
+    if (VIEWS.indexOf(v) >= 0) { showView(v, false); return; }
+    var h = (location.hash || "").slice(1);
+    if (VIEWS.indexOf(h) >= 0) showView(h, false);
+  });
+  var inicial = (location.hash || "").slice(1);
+  if (VIEWS.indexOf(inicial) < 0) {
+    inicial = "inicio";
+    try { inicial = localStorage.getItem(TABKEY) || "inicio"; } catch (e) {}
+    if (VIEWS.indexOf(inicial) < 0) inicial = "inicio";
+  }
+  showView(inicial, false);
+  // a entrada inicial também carrega a própria view no state
+  try { history.replaceState({ view: inicial }, "", location.href); } catch (e) {}
+})();
+
+/* ====== seletor de tema (tela Início) ====== */
+(function () {
+  var atual = (window.GPTheme && GPTheme.get()) || "padrao";
+  var radios = document.querySelectorAll('#tema-card input[name="gp-tema"]');
+  Array.prototype.forEach.call(radios, function (r) {
+    r.checked = (r.value === atual);
+    r.addEventListener("change", function () {
+      if (!window.GPTheme) return;
+      GPTheme.set(r.value);
+      location.reload(); // re-renderiza gráficos/overrides no tema novo
+    });
+  });
+})();
+</script>
+<script>
+/* a linha da Aurora no topo do hub: a saida e a menor capacidade */
+(function () {
+  var caixa = document.getElementById("linha-viva"); if (!caixa) { return; }
+  var num = document.getElementById("lv-num"), fala = document.getElementById("lv-fala"), bs = [].slice.call(caixa.querySelectorAll("button"));
+  var art = function (n) { return (n === "corte" ? "o " : "a ") + n; };
+  bs.forEach(function (b) { b.addEventListener("click", function () {
+    var antes = +num.textContent, ligou = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", ligou);
+    var cap = function (x) { return +x.dataset.cap + (x.getAttribute("aria-pressed") === "true" ? 15 : 0); };
+    var g = bs.reduce(function (m, x) { return cap(x) < cap(m) ? x : m; }), saida = cap(g), nome = art(g.dataset.nome), eu = art(b.dataset.nome);
+    bs.forEach(function (x) { var t = x.firstElementChild; t.style.setProperty("--cap", cap(x)); t.firstElementChild.textContent = cap(x); x.classList.toggle("gargalo", x === g); });
+    caixa.style.setProperty("--saida", saida); num.textContent = saida;
+    var ini = eu.charAt(0).toUpperCase() + eu.slice(1);
+    fala.textContent = saida > antes ? ini + " acelerou, e a saída subiu para " + saida + ". Agora quem dita o ritmo é " + nome + "."
+      : saida < antes ? ini + " voltou ao normal, e a saída caiu para " + saida + "."
+      : ligou ? ini + " passou a fazer " + cap(b) + ", e a saída continua em " + saida + ": quem dita o ritmo é " + nome + "."
+      : ini + " voltou ao normal, e a saída nem percebeu: continua em " + saida + ".";
+  }); });
+})();
+</script>
+</body>
+</html>

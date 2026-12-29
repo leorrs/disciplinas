@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 08 — Alta temperatura e vida remanescente | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula08.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 08 · Resumo de 1 página</div>
+    <h1>Alta temperatura e vida remanescente</h1>
+    <div class="sub">Fluência, Larson-Miller, regra de Robinson, método Omega, réplica metalográfica, corrosão acelerada por fluxo e o caso de Mihama 3.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Fluência e Larson-Miller</h2>
+      <ul>
+        <li>Fluência exige <b>tempo, temperatura e tensão juntos</b>, tipicamente acima de <b>40% da temperatura de fusão</b> em escala absoluta. Para aço-carbono, cerca de <b>435 °C</b>.</li>
+        <li>Três estágios: primário (taxa decrescente), <b>secundário</b> (taxa constante, onde o componente passa décadas) e terciário (aceleração até a ruptura).</li>
+        <li><span class="eq">LMP = T·(C + log₁₀ t<sub>r</sub>)</span>, com T em K, t<sub>r</sub> em h e C ≈ 20. Daí <span class="eq">log t<sub>r</sub> = LMP/T − C</span>.</li>
+        <li>Exemplo: 60 MPa a 540 °C → t<sub>r</sub> ≈ 68 anos. A 560 °C → ≈ 16 anos. <b>+20 °C dividem a vida por ~4,2</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Robinson e o histórico térmico</h2>
+      <ul>
+        <li><span class="eq">Σ (t<sub>i</sub>/t<sub>r,i</sub>) = 1</span> na ruptura. Planos maduros agem em torno de <b>0,5</b>.</li>
+        <li>Exemplo: 150.000 h a 540 °C dão 0,253; 30.000 h a 560 °C dão 0,211. Soma <b>0,46</b>. As horas em temperatura alta são 17% do tempo e consomem <b>45%</b> da vida gasta.</li>
+        <li><b>O erro que domina a conta:</b> usar a temperatura do <b>fluido</b> como se fosse a do <b>metal</b>. Em superaquecedor e reaquecedor, a parede fica dezenas de graus acima do vapor.</li>
+        <li>Por isso <b>excursões térmicas precisam ser registradas</b>, e não apenas evitadas.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Inspeção: réplica e deformação</h2>
+      <ul>
+        <li><b>Réplica metalográfica:</b> filme que copia a microestrutura, examinado ao microscópio à procura de <b>cavidades nos contornos de grão</b>.</li>
+        <li>Classes, com <b>ação e intervalo</b> associados: <b>A</b> íntegra; <b>B</b> cavidades isoladas; <b>C</b> cavidades orientadas; <b>D</b> microtrincas; <b>E</b> macrotrinca.</li>
+        <li>Tire a réplica onde <b>tensão e temperatura são máximas juntas</b>: solda longitudinal, zona afetada pelo calor, bocais, regiões restringidas. Não no trecho reto de acesso fácil.</li>
+        <li><b>Omega</b> estima vida a partir de <b>deformação medida</b>, que é grandeza de campo; use com Larson-Miller e compare. Divergência grande é premissa errada.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Corrosão acelerada por fluxo e escopo</h2>
+      <ul>
+        <li><b>FAC:</b> o escoamento dissolve e arrasta a camada de óxido protetora, e o metal nu volta a oxidar. Perda <b>interna, rápida e geométrica</b>.</li>
+        <li>Concentra-se a <b>jusante de orifícios, curvas, reduções e junções</b>, em água ou vapor úmido, faixa intermediária de temperatura, material sem cromo. É <b>previsível e modelável antes de medir</b>.</li>
+        <li><b>Escopo é uma lista</b>, feita por alguém, num certo momento. Três perguntas: que <b>cobertura</b> ela tem, qual é a <b>origem</b> dela, e quando foi <b>revisada</b>.</li>
+        <li>Componente fora da lista <b>não é de baixo risco</b>: é um componente sem informação, e as duas coisas são confundidas o tempo todo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>💨 Caso da aula — Mihama 3, Japão (09/08/2004, 5 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Uma tubulação do <b>sistema secundário</b>, não radioativo, rompeu liberando água quente e vapor sobre trabalhadores que preparavam uma parada programada: <b>cinco morreram e seis ficaram gravemente feridos</b>. A causa presumida foi afinamento de parede por <b>corrosão acelerada por fluxo</b>: a parede, originalmente de <b>10 mm</b> de aço-carbono, estava reduzida a cerca de <b>1,4 mm</b> na região da ruptura.</p>
+    <span class="tag">nunca ensaiado por ultrassom desde 1976</span>
+    <span class="tag">28 anos sem medição naquele sistema</span>
+    <span class="tag">o ensaio estava marcado para a semana seguinte</span>
+    <span class="tag">taxa média ordinária: ~0,31 mm/ano</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>A conta desconfortável:</b> 8,6 mm em 28 anos dão cerca de 0,31 mm/ano, apenas 1,5 vez a corrosão generalizada típica. Não houve nada de excepcional na velocidade do dano: <b>bastavam duas medições</b> para a conta da Aula 07 devolver vida remanescente curta. <b>Pela tríade:</b> o dano era mecanismo conhecido e previsível por geometria; a detecção tinha método barato e disponível, mas o ponto não estava na lista; e a decisão nunca foi tomada porque nunca houve dado. É o caso mais puro de <b>falha de escopo</b> do curso.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 8</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Aplicabilidade:</b> temperatura de operação contra o limiar de 40% da temperatura de fusão. Não aplicável é resposta legítima, <b>com o número</b>.</li>
+      <li><b>Histórico térmico:</b> temperatura de metal por regime, ou a declaração de que só existe temperatura de fluido.</li>
+      <li><b>Fração consumida</b> por Robinson, ou deformação medida e estimativa por Omega.</li>
+      <li><b>Inspeção:</b> réplica, medição de deformação e medição de espessura para FAC, com pontos escolhidos por geometria.</li>
+      <li><b>Critério de ação:</b> que classe de dano, que fração ou que espessura dispara reparo, e quem decide.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Larson e Miller (1952) · Robinson (1952) · API 579-1/ASME FFS-1 (2016) · Viswanathan (1989) · API 571 (2020) · IAEA/INIS, Mihama (2005) · Dieter (1986) · API 510 (2022) · NR-13 (2022) · ASM Handbook v.11 (2021).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

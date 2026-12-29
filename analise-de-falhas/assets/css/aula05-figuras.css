@@ -1,0 +1,118 @@
+/* Figuras da aula 05. A paleta acompanha os três temas de GPTheme. */
+:root {
+  --af-curva: var(--accent);
+  --af-carga: #f0b259;
+  --af-limite: #83d7c3;
+  --af-grade: #525e6c;
+  --af-estudio: radial-gradient(ellipse at 46% 40%, #424f5b, #27323d 57%, #182029);
+}
+[data-gp-tema="contraste-claro"] {
+  --af-curva: #243c54;
+  --af-carga: var(--accent);
+  --af-limite: #126553;
+  --af-grade: #a6a8a5;
+  --af-estudio: radial-gradient(ellipse at 46% 40%, #f8f8f5, #dce1e2 62%, #c3cbd0);
+}
+[data-gp-tema="contraste-escuro"] { --af-curva: var(--text); --af-carga: var(--accent); --af-grade: #797986; }
+#sec-fases .two-col > *, #sec-concentra .two-col > *, .af-plot, .modelo3d { min-width: 0; }
+.af-plot { margin: 0; color: var(--text); }
+.af-prancha { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: clamp(.75rem, 2vw, 1.4rem); }
+.content .af-plot figcaption { margin: 0 0 .8rem; color: var(--ink); font-size: clamp(1.12rem, 2vw, 1.38rem); font-weight: 650; line-height: 1.24; letter-spacing: -.018em; }
+.af-plot .chart { width: 100%; min-height: 0; }
+.af-plot p { margin: 0; }
+.af-eixo, .af-grandeza { color: var(--text-light); font-size: .85rem; font-weight: 550; }
+.af-eixo { text-align: center; }
+.af-plot .af-grandeza { margin-top: .75rem; }
+.af-plot .af-nota { margin: .85rem 0 .15rem; font-size: .94rem; }
+.af-legenda { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; color: var(--text); font-size: .86rem; }
+.af-legenda span { display: inline-flex; align-items: center; gap: .4em; }
+.amostra { display: inline-block; flex: none; width: 1.55em; height: 0; border-top: 3px solid currentColor; }
+.amostra.curva { color: var(--af-curva); }
+.amostra.carga { color: var(--af-carga); }
+.amostra.limite { color: var(--af-limite); }
+.amostra.bloco { height: .75em; width: .75em; background: currentColor; border: 0; }
+.amostra.tracejada { border-top-style: dashed; }
+.amostra.pontilhada { border-top-style: dotted; }
+.amostra.ponto { background: currentColor; border: 0; width: .72em; height: .72em; border-radius: 50%; }
+.af-plot details { margin: .85rem 0 .5rem; border-top: 1px solid var(--border); color: var(--text-light); font-size: .88rem; }
+.af-plot summary { padding: .45rem 0; min-height: 32px; cursor: pointer; font-weight: 550; color: var(--text); }
+.af-plot table { border-collapse: collapse; width: 100%; color: var(--text); font-variant-numeric: tabular-nums; }
+.af-plot caption { text-align: left; padding: .5rem; font-weight: 600; }
+.af-plot th, .af-plot td { border-bottom: 1px solid var(--border); text-align: left; padding: .4rem .5rem; }
+.af-plot td, .af-plot th:last-child { text-align: right; }
+.af-plot tbody th { font-weight: 400; }
+.af-plot .tabela-rolagem { max-height: 17rem; overflow: auto; }
+.af-plot .apexcharts-tooltip { max-width: 95%; white-space: normal; background: var(--card-bg) !important; color: var(--ink); border: 1px solid var(--text-light) !important; }
+.af-dica { padding: .42rem .65rem; line-height: 1.4; font-size: .85rem; }
+.af-dica strong, .af-dica span { display: block; color: var(--text); }
+.af-plot [hidden], .modelo3d [hidden] { display: none !important; }
+.af-invalido .chart { opacity: .35; }
+.af-plot:focus-within summary:focus-visible, .modelo3d :focus-visible { outline: 3px solid var(--af-carga); outline-offset: 2px; }
+#sec-sn .sim .result, #sec-media .sim .result { background: var(--bg-alt); color: var(--text); }
+#sec-sn .result .big, #sec-media .result .big { color: var(--ink); }
+#s-reg[data-estado="ok"], #gm-st[data-estado="ok"] { color: var(--success); }
+#s-reg[data-estado="atencao"] { color: var(--af-carga); }
+#s-reg[data-estado="alerta"], #gm-st[data-estado="alerta"] { color: var(--danger); }
+
+.modelo3d { margin: 1.2rem 0; color: var(--text); }
+.m3-painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, 23%); border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); overflow: hidden; }
+.m3-vista { min-width: 0; display: flex; flex-direction: column; }
+.m3-palco { position: relative; flex: auto; min-height: 300px; height: clamp(315px, 32vw, 425px); overflow: hidden; contain: layout paint; background: var(--af-estudio); }
+.m3-palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.m3-palco canvas:active { cursor: grabbing; }
+.m3-palco canvas:focus-visible { outline-offset: -4px; }
+.m3-reserva { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; color: var(--af-curva); background: var(--bg-alt); }
+.m3-reserva svg { width: min(100%, 320px); max-height: 190px; }
+.m3-reserva p { max-width: 48ch; padding: 0 .9rem; color: var(--text); text-align: center; font-size: .86rem; line-height: 1.4; }
+.m3-segunda { display: none; }
+[data-multiplas="sim"] .m3-segunda { display: inline; }
+[data-multiplas="sim"] .m3-arcos-esq { clip-path: url(#eixo-esquerda); }
+.m3-pinos { position: absolute; inset: 0; pointer-events: none; }
+.m3-indicador, .m3-indicador i { position: absolute; }
+.m3-indicador { left: 0; top: 0; }
+.m3-indicador i { top: 0; left: 0; height: 2px; transform-origin: left center; background: #fff; box-shadow: 0 0 0 1px #27323d; }
+.m3-indicador i::before { content: ""; position: absolute; left: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #27323d; }
+.modelo3d button, .modelo3d select { color: var(--text); font: inherit; font-size: .9rem; cursor: pointer; }
+.m3-pinos button { position: absolute; transform: translate(-50%, -50%); width: 32px; min-width: 32px; max-width: none; height: 32px; min-height: 32px; border-radius: 50%; border: 2px solid #fff; background: #192631; color: #fff; box-shadow: 0 0 0 1px #18212a, 0 2px 5px #151a2166; font: 600 14px var(--mono); padding: 0; pointer-events: auto; }
+.m3-pinos button[aria-expanded="true"] { background: #f5cb81; color: #202832; border-color: #202832; }
+.m3-ferramentas { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding: .45rem .7rem; border-top: 1px solid var(--border); }
+.m3-ferramentas label { display: flex; align-items: center; gap: .45rem; font-size: .84rem; color: var(--text-light); margin-right: auto; }
+.modelo3d select, .m3-ferramentas button { border: 1px solid var(--text-light); border-radius: 5px; background: var(--card-bg); min-height: 34px; padding: .22rem .52rem; }
+.m3-zoom { display: flex; gap: .25rem; }
+.m3-zoom button { width: 34px; font-family: var(--mono); font-size: 1rem; }
+.m3-opcoes { padding: .95rem; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: .9rem; }
+.m3-opcoes fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.m3-opcoes legend, .m3-origens { font-size: .84rem; font-weight: 600; color: var(--text); }
+.m3-opcoes legend { padding: 0 0 .25rem; }
+.m3-escolha { display: flex; border: 1px solid var(--text-light); border-radius: 5px; overflow: hidden; }
+.m3-escolha button { min-height: 34px; flex: 1 1 auto; padding: 0 .35rem; font-size: .86rem; line-height: 1.15; border: 0; border-radius: 0; color: var(--text); background: var(--card-bg); }
+.m3-escolha button[aria-pressed="true"] { color: var(--card-bg); background: var(--af-curva); font-weight: 700; }
+.m3-escolha button:focus-visible { outline-offset: -4px; }
+@media (max-width: 760px) { .tela .m3-escolha button { overflow-wrap: normal; padding: 0 .12rem; font-size: .8rem; } }
+.m3-origens select { display: block; margin-top: .25rem; width: 100%; }
+.m3-indice { border-top: 1px solid var(--border); padding-top: .55rem; display: grid; gap: .2rem; }
+.m3-indice button { display: flex; align-items: center; gap: .45rem; text-align: left; line-height: 1.25; border: 0; padding: .28rem .12rem; min-height: 32px; background: transparent; }
+.m3-indice b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--text-light); border-radius: 50%; font: 500 .78rem var(--mono); }
+.m3-indice button[aria-expanded="true"] b { color: var(--card-bg); border-color: var(--af-curva); background: var(--af-curva); }
+.content .m3-leitura { margin: .75rem 0 .2rem; font-size: .98rem; color: var(--text); line-height: 1.45; }
+.m3-leitura strong { margin-right: .35em; }
+.m3-ajuda { font-size: .84rem; color: var(--text-light); }
+@media (prefers-reduced-motion: reduce) {
+  .modelo3d button { transition: none; }
+}
+@media (max-width: 700px) {
+  .m3-painel { grid-template-columns: 1fr; }
+  .m3-palco { min-height: 0; flex: none; height: clamp(225px, 68vw, 335px); }
+  .m3-opcoes { border-left: 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); padding: .6rem .7rem; gap: .45rem .7rem; }
+  .m3-indice { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .14rem .7rem; }
+  .m3-indice button { font-size: .82rem; }
+  .m3-indice b { width: 1.3rem; height: 1.3rem; }
+  .m3-ferramentas { padding: .4rem .55rem; gap: .35rem; }
+  .m3-ferramentas label { gap: .25rem; }
+  #sec-sn .sim, #sec-media .sim { padding: .85rem; }
+}
+@media print {
+  .modelo3d .m3-reserva[hidden] { display: grid !important; }
+  .m3-palco canvas, .m3-pinos, .m3-ferramentas, .m3-opcoes, .m3-ajuda { display: none !important; }
+  .m3-painel { display: block; }
+}

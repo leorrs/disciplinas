@@ -1,0 +1,40 @@
+{
+  "name": "Metodologia Científica — UFU",
+  "short_name": "Metodologia",
+  "description": "Pack interativo narrado da disciplina Metodologia Científica (FEMEC43915) — Engenharia, UFU.",
+  "id": "ufu-metodologia-cientifica",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["education"],
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "browser",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#12121f",
+  "theme_color": "#1a1a2e",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/img/pwa/hub-celular.png", "sizes": "390x844", "type": "image/png",
+      "form_factor": "narrow", "label": "Portal do curso, com o progresso das 14 aulas" },
+    { "src": "assets/img/pwa/aulas-celular.png", "sizes": "390x844", "type": "image/png",
+      "form_factor": "narrow", "label": "As 14 aulas, com material de estudo, autotestes e listas de exercícios" },
+    { "src": "assets/img/pwa/hub-desktop.png", "sizes": "1280x800", "type": "image/png",
+      "form_factor": "wide", "label": "Portal do curso no computador" }
+  ],
+  "shortcuts": [
+    { "name": "Aulas", "short_name": "Aulas", "url": "index.html#aulas",
+      "description": "Ir direto para a lista de aulas",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Simulado", "short_name": "Simulado", "url": "simulado.html",
+      "description": "Treinar com 20 questões mistas, sem valer nota",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Chrono Método", "short_name": "Jogo", "url": "jogo.html",
+      "description": "O RPG da disciplina: 13 capítulos, um por aula",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

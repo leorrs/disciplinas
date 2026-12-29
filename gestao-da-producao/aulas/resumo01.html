@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 01 — Bem-vindo ao chão de fábrica digital | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula01.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 01 — Bem-vindo ao chão de fábrica digital</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Descrever uma operação como um sistema: <b>entradas → transformação → saídas</b> com valor.</li>
+    <li>Classificar o <b>tipo de produção</b> do caso (projeto, lote, massa ou contínuo).</li>
+    <li>Distinguir o <b>ERP</b> (planeja) do <b>MES</b> (executa) dentro da pirâmide da automação.</li>
+    <li>Escolher os <b>4 indicadores de partida</b>: OEE, lead time, giro e custo por peça.</li>
+    <li>Reconhecer as <b>armadilhas clássicas</b> que derrubam o gestor iniciante.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <span class="eq">OEE = Disponibilidade × Desempenho × Qualidade</span>
+  <span class="eq">Atingimento = produzido ÷ meta</span>
+  <span class="eq">Peças boas = produzido − refugo</span>
+  <span class="eq">Taxa de refugo = refugo ÷ produzido</span>
+  <span class="eq">Takt time = tempo disponível ÷ demanda</span>
+  <span class="eq">WIP = vazão × lead time (Lei de Little)</span>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>5 Ms:</b> Material, Mão de obra, Máquina, Método, Medição/Informação, as alavancas que se conectam.</li>
+      <li><b>SIPOC:</b> Fornecedores, Entradas, Processo, Saídas, Clientes, a fronteira do sistema numa linha.</li>
+      <li><b>Tipos:</b> projeto, lote, massa, contínuo, na diagonal volume × variedade.</li>
+      <li><b>Indústria 4.0:</b> máquinas, dados e pessoas em tempo real, decisão com dado que chega agora.</li>
+    </ul>
+    <ul>
+      <li><b>Pirâmide:</b> Sensores/CLP → MES → ERP, as camadas da ISA-95; o BI lê os dados de todas.</li>
+      <li><b>ERP × MES:</b> ERP planeja (semanas/meses); MES executa (minutos/segundos).</li>
+      <li><b>Gemba:</b> ir ao chão de fábrica, ver com os próprios olhos e perguntar por quê.</li>
+      <li><b>Trade-off:</b> custo, prazo e qualidade se opõem; segurança é base inegociável (NR-12).</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor hoje</th></tr></thead>
+    <tbody>
+      <tr><td>Demanda média / produção (gargalo = montagem)</td><td>1.200 bikes/mês · 55/dia</td></tr>
+      <tr><td>OEE da montagem (82% × 90% × 97%)</td><td>72% (alvo 85%)</td></tr>
+      <tr><td>Lead time do pedido à entrega</td><td>9 dias</td></tr>
+      <tr><td>Giro de estoque</td><td>6×/ano</td></tr>
+      <tr><td>Custo variável por bike</td><td>R$ 720</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>Gerir pelo relatório do mês:</b> o dado de ontem não conserta a perda de hoje.</li>
+    <li><b>Confundir ERP com MES:</b> planejar não é executar; saiba qual camada responde cada pergunta.</li>
+    <li><b>Painel de vaidade:</b> indicador que não muda uma decisão é enfeite; escolha poucos que dirigem o desempenho.</li>
+    <li><b>Gerir lote como se fosse massa:</b> o tipo de produção define a gestão; lote pede flexibilidade e foco no gargalo.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>No mercado</th></tr></thead>
+    <tbody>
+      <tr><td>Chão de fábrica</td><td>Shop floor</td></tr>
+      <tr><td>Indicador</td><td>KPI</td></tr>
+      <tr><td>Prazo do pedido à entrega</td><td>Lead time</td></tr>
+      <tr><td>Eficiência global do equipamento</td><td>OEE</td></tr>
+      <tr><td>Ordem de produção</td><td>Work order</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

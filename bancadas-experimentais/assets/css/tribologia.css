@@ -1,0 +1,57 @@
+/* Figuras e controles das aulas de tribologia. As tintas de interface vêm do tema do pack. */
+.modelo3d { margin:1rem 0; padding:clamp(.6rem,1.5vw,1.2rem); background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); }
+.m3-painel { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(10rem,1fr); gap:.85rem; align-items:center; }
+.m3-palco { position:relative; width:100%; height:clamp(250px,32vw,400px); overflow:hidden; border-radius:.6rem; border:1px solid var(--border); background:radial-gradient(ellipse at 50% 43%,var(--card-bg),var(--bg-alt) 85%); }
+.m3-palco canvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+.m3-palco canvas:active { cursor:grabbing; }
+.m3-palco canvas:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
+.m3-pinos,.m3-indicador { position:absolute; inset:0; pointer-events:none; }
+.m3-indicador { inset:0 auto auto 0; }
+.m3-indicador i { position:absolute; top:0; left:0; height:2px; background:var(--ink); transform-origin:0 50%; box-shadow:0 1px var(--bg); }
+.modelo3d button,.modelo3d select { color:var(--text); background:var(--bg-alt); border:1px solid var(--border); border-radius:.45rem; min-height:36px; padding:.3rem .6rem; font:inherit; cursor:pointer; }
+.modelo3d [data-pino],.m3-indice b { font:700 .88rem var(--mono); background:var(--ink); color:var(--bg); }
+.modelo3d [data-pino] { transform:translate(-50%,-50%); pointer-events:auto; position:absolute; border-radius:50%; min-height:30px; min-width:30px; max-width:none; width:30px; height:30px; padding:0; border:2px solid var(--bg); }
+.m3-indice { display:grid; gap:.4rem; }
+.m3-indice button { text-align:left; display:flex; align-items:center; gap:.5rem; font-size:.88rem; }
+.m3-indice b { border-radius:50%; min-width:1.45rem; line-height:1.45rem; text-align:center; }
+.modelo3d button[aria-expanded=true] { outline:2px solid var(--accent); outline-offset:1px; }
+.m3-ferramentas { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:.55rem 0; font-size:.83rem; }
+.m3-reserva { display:grid; height:100%; align-content:center; justify-items:center; }
+.m3-reserva svg { width:100%; height:clamp(160px,19vw,280px); }
+.m3-reserva p,.m3-ajuda { font-size:.84rem; color:var(--text-light); margin:.4rem .65rem; }
+.modelo3d [hidden] { display:none !important; }
+.m3-leitura { display:block; border-left:3px solid var(--accent); padding:.35rem .75rem; margin:.65rem 0; min-height:3.4rem; }
+.m3-leitura strong { display:block; color:var(--ink); }
+.tb-esquema { margin:1rem 0; }
+.tb-esquema svg { display:block; width:min(100%,520px); height:auto; margin:auto; }
+.tb-esquema figcaption,.tb-nota { color:var(--text-light); font-size:.92rem; }
+.tb-plot { width:100%; min-width:0; }
+.m3-grandeza label { text-transform:none; }
+.sim .field label { text-transform:none; font-size:.92rem; font-weight:600; line-height:1.4; }
+.sim .field[hidden] { display:none; }
+.sim .field output { margin-left:.35rem; color:var(--accent-light); font-variant-numeric:tabular-nums; }
+.tb-resultado { margin:.6rem 0; padding:.65rem .8rem; border-left:3px solid var(--accent); background:var(--bg-alt); font-variant-numeric:tabular-nums; }
+.tb-exemplo summary { color:var(--accent-light); cursor:pointer; padding:.45rem 0; }
+.tb-fichas li { margin:.3rem 0; }
+@media(max-width:740px) {
+  .m3-painel { grid-template-columns:minmax(0,1fr); }
+  .m3-indice { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .m3-palco { height:255px; }
+  .m3-ferramentas button,.m3-ferramentas select,.m3-indice button { min-height:44px; }
+  .sim { min-width:0; }
+}
+
+:root { --tb-ponto:#e5adff; }
+:root[data-gp-tema="contraste-claro"] { --tb-ponto:#582e74; }
+.tb-chave-ponto { display:flex; align-items:center; justify-content:center; gap:.35em; margin:.15rem 0 .35rem; color:var(--text); font-size:.85rem; }
+.tb-chave-ponto::before { content:""; width:.73em; height:.73em; border-radius:50%; background:var(--tb-ponto); border:2px solid var(--text); }
+/* no computador, a leitura sobe para a coluna da direita e o palco cabe na altura da tela */
+@media (min-width: 1001px) {
+  .modo-aluno .modelo3d { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(12rem,1fr); gap:.3rem 1rem; align-items:start; margin:0; }
+  .modo-aluno .modelo3d .m3-painel { display:contents; }
+  .modo-aluno .modelo3d .m3-painel > :first-child { grid-column:1; grid-row:1 / span 3; }
+  .modo-aluno .modelo3d .m3-indice { grid-column:2; grid-row:1; }
+  .modo-aluno .modelo3d .m3-leitura { grid-column:2; grid-row:2; margin:.4rem 0 0; font-size:.98rem; line-height:1.4; }
+  .modo-aluno .modelo3d .m3-ajuda { grid-column:2; grid-row:3; margin:.3rem 0 0; font-size:.8rem; }
+  .modo-aluno .modelo3d .m3-palco { height:clamp(250px, calc(100vh - 360px), 520px); }
+}

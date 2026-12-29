@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Revisão do curso | Análise de Falhas — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .rev-hero { padding: 2.6rem 0 1.2rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem; }
+  .rev-card { break-inside: avoid; }
+  .rev-card h3 a { color: var(--accent-light); }
+  .rev-hint { color: var(--text-light); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+  @media print { .rev-card h3 a { color: #000 !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rev-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📝 Revisão do curso em uma página</h1>
+    <p class="rev-hint">Os resumos das 14 aulas, na ordem: cada uma reúne um mecanismo de falha e o caso notório que o ilustra. Use antes das listas e do pitch, e imprima se quiser (Ctrl+P já sai limpo). Cada título leva à aula completa.</p>
+  </div>
+  
+  <!-- RESUMOS:INICIO -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula01.html">Aula 01</a> — Introdução à análise de falhas (Tacoma Narrows)</h3>
+    <ul>
+      <li><b>Falha = perda da função pretendida</b>, não só fratura: também distorção, vazamento, desgaste e perda de desempenho.</li>
+      <li>Analisar é achar a <b>causa-raiz</b> e <b>impedir a recorrência</b>, vai além de consertar o sintoma.</li>
+      <li>Distinga <b>modo</b> (o que se vê) × <b>mecanismo</b> (a física) × <b>causa-raiz</b> (o porquê: projeto, material, fabricação, uso ou organização).</li>
+      <li>Metodologia ASM (9 passos): <b>preserve e fotografe antes de tocar</b>; END antes dos ensaios destrutivos; do geral ao detalhe.</li>
+      <li>O custo da falha é um <b>iceberg</b>: o invisível (parada, recall, reputação, vidas) supera o visível.</li>
+      <li><b>Tacoma Narrows:</b> flutter aeroelástico (amortecimento negativo), não sobrecarga, a física dinâmica que o projeto ignorou.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula02.html">Aula 02</a> — Metodologia de investigação e fractografia (RCA, FTA, FMEA)</h3>
+    <ul>
+      <li>As <b>hipóteses vêm depois</b> das evidências; <b>mecanismo</b> (como rompeu) ≠ <b>causa-raiz</b> (por quê).</li>
+      <li>Ferramentas de causa-raiz: <b>5 Porquês</b>, <b>Ishikawa</b> (6M), <b>FTA</b> (dedutiva, portas E/OU) e <b>FMEA</b> (RPN = S×O×D).</li>
+      <li>Melhorar a <b>detecção</b> (D) derruba o RPN sem trocar a peça.</li>
+      <li>Manejo da evidência: cadeia de custódia, <b>fotografar com escala</b>, nunca escovar/lixar nem encaixar as faces.</li>
+      <li>Mapa fractográfico: <b>marcas de praia/estrias</b> = fadiga; <b>dimples</b> = sobrecarga dúctil; <b>clivagem/river</b> = frágil; <b>intergranular</b> = fragilização/SCC/fluência.</li>
+      <li>Chevron, marcas radiais e de <b>catraca</b> apontam a <b>origem</b> da trinca.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula03.html">Aula 03</a> — Fratura frágil e transição dúctil-frágil (Liberty Ships)</h3>
+    <ul>
+      <li><b>Frágil</b> (clivagem, transgranular, <i>river patterns</i>), <b>dúctil</b> (dimples), <b>intergranular</b> (<i>rock candy</i>): cada marca aponta um mecanismo.</li>
+      <li>Aços <b>CCC</b> (ferríticos) têm transição dúctil-frágil (DBTT); <b>CFC</b> (austeníticos, Al, Cu) não.</li>
+      <li>A DBTT <b>sobe</b> (pior) com C, P, espessura e taxa de deformação; <b>desce</b> (melhor) com Mn, Ni e <b>refino de grão</b>.</li>
+      <li>Mecânica da fratura: <b>K = Y·σ·√(πa)</b>; falha quando <b>K ≥ K<sub>IC</sub></b>, e o K<sub>IC</sub> despenca abaixo da DBTT.</li>
+      <li><b>Liberty Ships:</b> aço de DBTT alta + água fria + cantos quadrados de escotilha + casco soldado contínuo; Tipper provou que a falha estava no <b>aço</b>, não na solda.</li>
+      <li>Lição: a norma media a química, mas não a <b>tenacidade ao entalhe</b>, o parâmetro que governava a falha.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula04.html">Aula 04</a> — Fratura dúctil e sobrecarga (Hyatt Regency)</h3>
+    <ul>
+      <li>Fratura dúctil = <b>nucleação, crescimento e coalescência de microvazios</b> em inclusões; marca = <b>dimples</b>, alta energia.</li>
+      <li>Sinais macro: <b>estricção</b> (necking) e <b>taça-e-cone</b> com lábios a 45° (cisalhamento máximo).</li>
+      <li>Área sob a curva tensão-deformação = <b>tenacidade</b>; triaxialidade alta (centro, entalhe) reduz a ductilidade.</li>
+      <li><b>Sobrecarga</b>: falha quando a tensão aplicada supera a resistência da seção; <b>FS = capacidade/demanda</b>.</li>
+      <li><b>Hyatt Regency:</b> mudança de projeto (1 haste → 2) <b>não revisada</b> dobrou a carga na conexão, que falhou sob cerca de 31% da capacidade última prevista pelo código (o original chegaria a cerca de 60%); 114 mortos.</li>
+      <li>Lição: o aço era dúctil e na norma, falharam a <b>conexão</b> e a <b>revisão</b>; toda mudança exige recalcular o caminho da carga.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula05.html">Aula 05</a> — Fadiga: fundamentos e alto ciclo (De Havilland Comet)</h3>
+    <ul>
+      <li>Fadiga = <b>dano cumulativo</b> sob carga cíclica, mesmo <b>abaixo do escoamento</b>; ruptura súbita, sem aviso.</li>
+      <li>Três fases: <b>iniciação</b> (na superfície, num concentrador), <b>propagação estável</b> (~1 estria por ciclo) e <b>ruptura final</b>.</li>
+      <li>Ler a superfície: <b>marcas de praia</b> (macro, não uma por ciclo) e <b>estrias</b> (micro, ~1 por ciclo) curvam-se em torno da origem.</li>
+      <li>Curva <b>S-N</b> (Basquin); aços e ligas de Ti têm <b>limite de fadiga</b> (nos aços, ~0,5·σ<sub>u</sub>), alumínio não.</li>
+      <li>Concentradores (<b>K<sub>t</sub>, K<sub>f</sub></b>) e tensão média trativa (<b>Goodman</b>) reduzem a vida.</li>
+      <li><b>De Havilland Comet:</b> fadiga na fuselagem pressurizada, canto vivo de abertura + alumínio; o RAE reproduziu a falha em <b>tanque d'água</b>.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula06.html">Aula 06</a> — Fadiga: propagação e fadiga múltipla (Aloha 243)</h3>
+    <ul>
+      <li>Iniciação em <b>bandas de escorregamento persistentes</b> (intrusões/extrusões), na superfície, num concentrador.</li>
+      <li>Propagação pela <b>lei de Paris</b>: da/dN = C·ΔK<sup>m</sup>; ΔK cresce com √a, então a trinca <b>acelera</b>.</li>
+      <li>Três regiões da/dN×ΔK: <b>limiar</b> (ΔK<sub>th</sub>) → <b>Paris</b> (reta) → <b>fratura</b> (K<sub>máx</sub>→K<sub>IC</sub>).</li>
+      <li><b>Fadiga múltipla (MSD):</b> trincas em vários furos que se <b>ligam</b> (link-up); marcas de catraca = múltiplas origens.</li>
+      <li>Regra de <b>Miner</b> (Σ n<sub>i</sub>/N<sub>i</sub> = 1) ignora sequência e o retardo por sobrecarga.</li>
+      <li><b>Aloha 243:</b> MSD numa junta sobreposta + corrosão + muitos ciclos; nasceu o programa de <b>aeronaves envelhecidas</b> (WFD/LOV).</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula07.html">Aula 07</a> — Fadiga de contato e fretting (Eschede)</h3>
+    <ul>
+      <li>Contato de <b>Hertz</b>: pressão máxima p<sub>0</sub> no centro de uma pequena área.</li>
+      <li>O pico de cisalhamento é <b>subsuperficial</b> (τ<sub>máx</sub> ≈ 0,30·p<sub>0</sub> a z ≈ 0,78·a, no contato em linha), por isso a fadiga de contato costuma nascer <b>abaixo da superfície</b>.</li>
+      <li>Modos: <b>pitting</b> e <b>spalling</b> (RCF), micropitting, brinelling; <b>fretting</b> = microdeslizamento em juntas "fixas".</li>
+      <li><b>Fretting fadiga</b> derruba a vida (fator de 2 a 5) por concentração + dano superficial.</li>
+      <li>Mitigar: reduzir p<sub>0</sub>, aço limpo, <b>tensões compressivas</b> (shot peening), bom acabamento e lubrificação.</li>
+      <li><b>Eschede:</b> roda com aro de aço sobre borracha; o aro gasto flexionava a cada volta, trincou por fadiga na <b>face interna</b> e partiu; 101 mortes, a DB voltou à roda monobloco.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula08.html">Aula 08</a> — Corrosão e corrosão sob tensão (Silver Bridge)</h3>
+    <ul>
+      <li>Corrosão é <b>eletroquímica</b>: ânodo, cátodo, eletrólito e condutor; ânodo pequeno + cátodo grande = ataque profundo.</li>
+      <li>Formas (Fontana): <b>uniforme</b> (benigna) × <b>localizadas</b> (galvânica, pite, frestas, intergranular, seletiva); pite e fresta são <b>autocatalíticos</b>.</li>
+      <li><b>SCC (tripé):</b> liga suscetível + meio específico + tração mantida (até residual); trincas finas e <b>ramificadas</b> abaixo do escoamento.</li>
+      <li>Venenos clássicos: <b>inox×cloretos</b>, latão×amônia, aço×cáusticos/nitratos; cresce se <b>K &gt; K<sub>ISCC</sub></b>.</li>
+      <li><b>Silver Bridge:</b> trinca minúscula por SCC/corrosão-fadiga numa barra de olhal, aço de baixa tenacidade, <b>sem redundância</b>; 46 mortes.</li>
+      <li>Lição: o sistema vale o seu <b>elo mais fraco</b>; nasceram as inspeções obrigatórias de pontes (NBIS).</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula09.html">Aula 09</a> — Fluência e falhas em alta temperatura (pás de turbina, tubos de caldeira)</h3>
+    <ul>
+      <li>Fluência = deformação <b>dependente do tempo</b> sob tensão constante, importa acima de <b>~0,4·T<sub>m</sub></b>, em kelvin; o dano costuma nascer por dentro (vazios nos contornos).</li>
+      <li>Três fases: <b>primária</b> (taxa cai), <b>secundária</b> (taxa mínima, número-chave) e <b>terciária</b> (acelera até a ruptura, em geral intergranular).</li>
+      <li><b>Inversão do grão</b>: a baixa T grão fino fortalece; a alta T o contorno vira via de difusão, então grão grosso, DS e <b>monocristal</b> resistem mais.</li>
+      <li>Extrapolar a vida com <b>Larson-Miller</b> (LMP = T·(C + log t<sub>r</sub>), com T em kelvin e t<sub>r</sub> em horas); poucos graus a mais cortam muito a vida.</li>
+      <li>Defesas: superliga de Ni (γ'), DS/monocristal, resfriamento e <b>barreira térmica</b> (TBC).</li>
+      <li><b>Pás de turbina e tubos de superaquecedor:</b> a geometria e a microestrutura dizem se foi fluência de longo prazo ou <b>sobreaquecimento</b>.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula10.html">Aula 10</a> — Desgaste e erosão (turbinas hidráulicas)</h3>
+    <ul>
+      <li>Modos: <b>adesivo</b> (galling/seizure, pior em pares iguais), <b>abrasivo</b> (2 ou 3 corpos), fadiga de superfície, erosivo e <b>cavitação</b>.</li>
+      <li>Lei de <b>Archard</b>: V = k·W·L/H, desgaste ∝ carga × distância e ∝ <b>1/dureza</b>.</li>
+      <li>Erosão por partículas (Finnie): dúctil tem pico a <b>~20-30°</b>, frágil a <b>90°</b>; taxa ∝ v elevado a ~2-3.</li>
+      <li><b>Cavitação:</b> bolhas implodem junto à parede (microjatos), superfície esponjosa; defesa = <b>NPSH</b> e ligas resilientes.</li>
+      <li>Curva de <b>Stribeck</b> (limítrofe → mista → hidrodinâmica); controle por materiais, engenharia de superfície, lubrificação/filtragem e projeto.</li>
+      <li><b>Turbinas hidrelétricas:</b> erosão hidroabrasiva (quartzo) + cavitação derrubam a eficiência; revestir com <b>WC-HVOF</b> e desarear a montante.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula11.html">Aula 11</a> — Fragilização: hidrogênio, revenido e fases (hastes da Bay Bridge)</h3>
+    <ul>
+      <li><b>Fragilização por hidrogênio (HE):</b> H atômico difunde para a zona de alta tensão e causa <b>fratura retardada</b>; pior em aço de alta dureza (&gt;~32 HRC).</li>
+      <li><b>Triângulo da HE:</b> aço suscetível + hidrogênio + tensão; tire um e não há fratura. Fontes: decapagem, galvanização, solda úmida, H₂S.</li>
+      <li>Prevenção: <b>baking</b> (~190-220 °C), baixar a dureza, cortar a fonte de H, ficar abaixo do limiar.</li>
+      <li>Fragilização por <b>revenido</b> (P, Sn, Sb, As nos contornos, 350-575 °C, reversível) dá fratura intergranular; por <b>fases</b> (475 °C, sigma), o inox endurece e fica frágil.</li>
+      <li>Pista: muitos mecanismos de fragilização dão fratura <b>intergranular</b> ("rock candy"), o que encurta a lista de suspeitos.</li>
+      <li><b>Hastes A354 BD da Bay Bridge:</b> alta dureza + galvanização + água retida → ~32 romperam em dias; o aço passava na resistência, mas não na combinação dureza+H.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula12.html">Aula 12</a> — Defeitos de fabricação, solda e metalurgia (United 232)</h3>
+    <ul>
+      <li>Defeitos de <b>fundição/conformação</b>: porosidade por gás, rechupe, junta fria, trinca a quente, segregação, inclusões, dobras de forjamento.</li>
+      <li><b>Soldagem</b>: falta de fusão/penetração (trinca plana pré-existente), porosidade, trinca a frio (H + ZTA dura) e a quente (S/P), tensões residuais.</li>
+      <li><b>Inclusões</b> (óxidos/sulfetos) são a origem típica da fadiga; no Ti, o <b>alfa-duro</b>; <b>Murakami</b> liga o tamanho da inclusão ao limite de fadiga.</li>
+      <li><b>END</b> (VT, PT, MT, RT, UT, ET, AE): nenhum é perfeito; há uma <b>probabilidade de detecção (POD)</b>, então projete tolerante ao dano.</li>
+      <li><b>United 232:</b> inclusão de alfa-duro num disco de Ti, fadiga não detectada, ruptura não contida cortou os <b>3 hidráulicos</b>; ~111 mortes.</li>
+      <li>Lição tripla: <b>material limpo, inspeção sensível e projeto à prova de falhas</b>. Defeito não detectado não é defeito ausente.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula13.html">Aula 13</a> — Falhas sistêmicas e fatores humanos (Challenger)</h3>
+    <ul>
+      <li>Acidentes graves raramente têm causa única: o mecanismo técnico é o <b>"buraco"</b>, em volta há o <b>"queijo" organizacional</b> (Reason).</li>
+      <li><b>Falhas latentes</b> (decisões antigas de projeto/gestão) dominam os grandes acidentes; a falha <b>ativa</b> é o último buraco.</li>
+      <li>Pergunte <b>"por que as defesas não funcionaram?"</b>, não só "qual peça falhou"; defesa em profundidade exige barreiras independentes.</li>
+      <li><b>Normalização do desvio</b> (Vaughan): aceitar o anormal porque "ainda não deu nada"; antídoto = cultura de "prove que é seguro".</li>
+      <li>Confiabilidade: série R<sup>n</sup>, paralelo 1−(1−R)<sup>n</sup>; a conta supõe <b>falhas independentes</b>, e uma causa comum põe um teto na redundância (Therac-25, Ariane 5, 737 MAX).</li>
+      <li><b>Challenger:</b> O-ring enrijecido pelo frio (blow-by) + desvio normalizado + pressão de cronograma; Feynman e o copo de água gelada. Conecte o buraco técnico ao contexto sistêmico.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula14.html">Aula 14</a> — Falhas em polímeros, compósitos e cerâmicas</h3>
+    <ul><li><b>Polímero.</b> Sob tensão fixa, acompanhe a deformação por fluência. Sob deformação fixa, acompanhe a perda de aperto. Fibrilas, histórico térmico e controle de exposição ajudam a separar ESC, envelhecimento e fadiga.</li>
+    <li><b>Compósito.</b> Localize a separação entre lâminas, na matriz ou na interface fibra–matriz. Uma mossa discreta pode ocultar dano amplo. O C-scan mapeia indicações, e o ensaio de compressão após impacto mede resistência residual.</li>
+    <li><b>Cerâmica.</b> Rastreie a origem e identifique se o defeito está na superfície ou no volume. No modelo de Weibull volumétrico, aumentar o volume solicitado aumenta a probabilidade de falha à mesma tração. O módulo governa a dispersão.</li>
+    <li><b>Columbia.</b> A investigação ligou o impacto no painel RCC à entrada de gás quente na asa. Preserve a diferença entre carbono–carbono e carbono–epóxi. <a href="aulas/aula14.html#ref-11">Relatório CAIB</a>.</li></ul>
+  </div>
+  <!-- RESUMOS:FIM -->
+  <div class="callout tip"><span class="label">Antes do pitch</span> Releia esta página, confira o <a href="trabalho-final/briefing.html#t-checklist">checklist do pitch</a> e ensaie com o cronômetro. Termo esquecido? <a href="glossario.html">Glossário</a>.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</body>
+</html>

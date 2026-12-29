@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 04: Fratura dúctil e sobrecarga</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula04.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 04 · Resumo de 1 página</div>
+    <h1>Fratura dúctil e sobrecarga</h1>
+    <div class="sub">Microvazios e dimples, taça-e-cone, curva tensão-deformação, demanda × capacidade e o caso Hyatt Regency.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Mecanismo da fratura dúctil</h2>
+      <ul>
+        <li><b>Nucleação → crescimento → coalescência</b> de microvazios em <b>inclusões / 2ª fase</b> (MnS, óxidos, carbonetos).</li>
+        <li>Marca = <b>dimples</b> (covinhas); cada dimple é metade de um vazio aberto. <b>Alta energia</b>.</li>
+        <li><b>Equiaxiais</b> = tração normal; <b>parabólicos</b> = cisalhamento (apontam em sentidos opostos nas 2 faces).</li>
+        <li>Aço "limpo" (baixo S, desoxidado) = menos vazios = mais <b>ductilidade</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Sinais macroscópicos</h2>
+      <ul>
+        <li><b>Estricção (necking)</b>: afina a seção; cria <b>triaxialidade</b> no centro.</li>
+        <li><b>Taça-e-cone</b>: centro fibroso (modo I) + <b>lábios a 45°</b> (cisalhamento).</li>
+        <li>45° = plano de <b>cisalhamento máximo</b>, τ<sub>máx</sub>=(σ₁−σ₃)/2.</li>
+        <li><b>Frágil</b> (contraste): superfície <b>plana</b>, sem estricção nem lábios.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Curva tensão-deformação</h2>
+      <ul>
+        <li>Elástico (módulo <b>E</b>) → escoamento (<b>σ<sub>y</sub></b>) → encruamento → <b>σ<sub>u</sub></b> (início da estricção) → ruptura (<b>ε<sub>f</sub></b>).</li>
+        <li><b>Área sob a curva = tenacidade</b> (energia/volume até romper).</li>
+        <li>Resiliência: <span class="eq">U<sub>r</sub> = σ<sub>y</sub>²/(2E)</span>.</li>
+        <li>Início da estricção: <b>critério de Considère</b> (dσ<sub>v</sub>/dε<sub>v</sub> = σ<sub>v</sub>).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Sobrecarga e colapso plástico</h2>
+      <ul>
+        <li>Falha quando a <b>tensão aplicada &gt; resistência</b> da seção.</li>
+        <li><b>Dúctil</b>: colapso plástico (escoa, deforma, dimples). <b>Frágil</b>: fratura rápida.</li>
+        <li><b>Demanda × capacidade</b>: <span class="eq">FS = capacidade / demanda</span>; <b>FS &lt; 1</b> colapsa.</li>
+        <li><b>Triaxialidade ↑</b> (centro, entalhe, seção espessa) = <b>ductilidade ↓</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🏨 Caso notório — Hyatt Regency, Kansas City (17/jul/1981)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Duas passarelas suspensas (4º sobre o 2º andar) desabaram sobre um baile no átrio: <b>114 mortos, 216 feridos</b>. <b>Causa-raiz = mudança de projeto não revisada:</b></p>
+    <span class="tag">1 haste contínua → 2 hastes desencontradas</span>
+    <span class="tag">conexão do 4º andar: carga dobrou (W → 2W)</span>
+    <span class="tag">projeto original: ~60% da capacidade última prevista pelo código. Carga estimada no colapso: 31% dessa referência</span>
+    <span class="tag">porca/arruela arrancada pela viga-caixão</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem">O <b>NBS</b> (Pfrang) mostrou que a conexão não atendia ao código nem no projeto original (~60% da capacidade exigida) nem como foi construída (rompeu com ~31%). <b>Gillum e Duncan</b> perderam a licença por negligência grave. <b>Lição:</b> o <b>aço era dúctil e na norma</b> — falhou a <b>conexão</b> e a <b>revisão</b>. Toda mudança do fabricante exige <b>recalcular o caminho da carga</b>.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist crítico</h3>
+    <ul style="margin:.2rem 0">
+      <li>Há <b>dimples</b> (MEV) e sinais macro (<b>estricção, taça-e-cone, lábios a 45°</b>) documentados?</li>
+      <li>A <b>carga real</b> (demanda) foi <b>reconstruída</b> (peso, uso, eventos) ou suposta?</li>
+      <li>Houve <b>mudança de projeto / fabricação / uso</b> que <b>não foi recalculada</b>?</li>
+      <li>A <b>capacidade</b> foi comparada à <b>demanda</b> na <b>conexão certa</b> (não só na peça principal)?</li>
+      <li>Qual era o <b>fator de segurança real</b> da ligação crítica — e de quem era a responsabilidade?</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Marshall, Pfrang et al., NBS BSS 143 (1982) · Roddis, J. Struct. Eng. 119(5):1539 (1993) · Tvergaard &amp; Needleman, Acta Metall. 32(1):157 (1984) · ASM Handbook v.12 · Dieter, Mechanical Metallurgy.</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

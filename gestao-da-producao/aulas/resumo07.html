@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 07 — Estoque é dinheiro parado | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula07.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 07 — Estoque é dinheiro parado</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Estoque é <b>dinheiro parado</b>: comprado e pago, só vira caixa quando vende. Manter custa de <b>20% a 30% do valor ao ano</b> (capital imobilizado, espaço, perdas, seguro).</li>
+    <li>O estoque ideal não é o maior possível nem zero, é o <b>mínimo que sustenta o atendimento</b> sem parar a operação.</li>
+    <li>Use a <b>curva ABC</b> para concentrar atenção onde dorme o dinheiro; controle por classe, não item a item igual.</li>
+    <li>Decisão de estoque tem duas metades: <b>quanto comprar</b> (lote econômico, EOQ) e <b>quando comprar</b> (ponto de pedido).</li>
+    <li>A <b>cadeia de suprimentos não tem comandante</b>: cada elo decide por preços e pedidos. Você se coordena com ela, informação honesta reduz o estoque que precisa carregar.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <span class="eq">EOQ = √(2 · D · S ÷ H)</span>
+  <span class="eq">Ponto de pedido = (demanda diária × lead time) + estoque de segurança</span>
+  <span class="eq">Giro = CMV ÷ estoque médio · Dias de estoque = 365 ÷ giro</span>
+  <span class="eq">SS ≈ z · σ<sub>d</sub> · √LT (com prazo fixo)</span>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Curva ABC (Pareto):</b> poucos itens A (≈20%) concentram ≈80% do valor, controle rigoroso; B (≈30% itens, ≈15% valor) intermediário; C (≈50% itens, ≈5% valor) controle simples e compra em lote.</li>
+      <li><b>Nível de serviço:</b> probabilidade de não faltar. Garantir 90% é barato; subir de 99% para 99,9% custa caríssimo (a curva dispara perto de 100%). z: 90%≈1,28 · 95%≈1,64 · 99%≈2,33.</li>
+      <li><b>EOQ:</b> fundo da curva em U, onde o custo de pedir iguala o de manter. Hipóteses: demanda constante, reposição instantânea, custos fixos conhecidos. Curva chata no fundo, pode arredondar.</li>
+    </ul>
+    <ul>
+      <li><b>Dente de serra:</b> o estoque cai com o consumo, bate no ponto de pedido, dispara a compra e, após o lead time, o lote chega e repõe. O estoque de segurança é o piso.</li>
+      <li><b>Estoque de segurança:</b> colchão contra variação de demanda e atraso do fornecedor. A fórmula cobre só a demanda: se o prazo varia, some mais proteção. Dimensione por classe ABC e criticidade, não exagere.</li>
+      <li><b>Efeito chicote:</b> +5% nas vendas finais vira +40% de pedidos lá no início, cada elo arredonda para cima. Remédio: informação verdadeira fluindo entre os elos.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Como sai</th></tr></thead>
+    <tbody>
+      <tr><td>Giro de estoque</td><td>6×/ano (≈ 61 dias)</td><td>CMV R$ 10,37 mi ÷ estoque médio R$ 1,73 mi</td></tr>
+      <tr><td>Estoque médio parado</td><td>R$ 1,73 milhão</td><td>capital congelado na prateleira</td></tr>
+      <tr><td>Classe A (Pareto)</td><td>12% dos itens, 78% do valor</td><td>quadros, grupos de transmissão, motores das e-bikes Volt</td></tr>
+      <tr><td>EOQ do selim importado</td><td>≈ 620 unidades (~23 pedidos/ano)</td><td>√(2 × 14.400 × 80 ÷ 6) = √384.000</td></tr>
+      <tr><td>Ponto de pedido do selim</td><td>700 unidades</td><td>(55/dia × 10 dias) + 150 de segurança</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>EOQ com S e H chutados:</b> lixo entra, lixo sai. A fórmula só responde bem com boas estimativas de custo de pedir e de manter.</li>
+    <li><b>Mesmo nível de serviço para A e C:</b> sobra parafuso e falta motor. O nível de serviço segue a classe ABC, cruzada com a criticidade.</li>
+    <li><b>Estoque de segurança no item errado:</b> proteger o barato e abundante e expor o crítico e caro. O colchão vai para onde a falta para a linha.</li>
+    <li><b>Comprar lote gigante pelo desconto:</b> o desconto é visível, o custo de carregar (20% a 30%/ano) e a obsolescência não. Compare antes de aceitar.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>No mercado / em inglês</th></tr></thead>
+    <tbody>
+      <tr><td>Ponto de pedido</td><td>reorder point</td></tr>
+      <tr><td>Estoque de segurança</td><td>safety stock</td></tr>
+      <tr><td>Giro de estoque</td><td>inventory turnover</td></tr>
+      <tr><td>Lote econômico</td><td>EOQ (economic order quantity)</td></tr>
+      <tr><td>Ruptura (faltar produto)</td><td>stockout</td></tr>
+      <tr><td>Cadeia de suprimentos</td><td>supply chain</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

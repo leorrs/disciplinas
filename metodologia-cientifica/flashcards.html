@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Flashcards | Metodologia Científica — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .fl-hero { padding: 2.4rem 0 .6rem; }
+  .fl-top { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
+  .fl-top select { padding: .5rem .7rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card-bg); color: var(--text); }
+  .fl-boxes { display: flex; gap: .6rem; margin: .6rem 0 1rem; flex-wrap: wrap; }
+  .fl-box { flex: 1 1 130px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .55rem .8rem; text-align: center; }
+  .fl-box b { font-family: var(--mono); font-size: 1.25rem; color: var(--accent-light); display: block; }
+  .fl-box span { font-size: .74rem; color: var(--text-dim); }
+  .fl-card { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border: 1px solid var(--border);
+    border-left: 4px solid var(--accent); border-radius: var(--radius); min-height: 230px; padding: 2rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    cursor: pointer; box-shadow: var(--shadow-md); margin: .4rem 0 1rem; }
+  .fl-card .termo { font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+  .fl-card .defin { font-size: 1.02rem; color: var(--text); line-height: 1.6; }
+  .fl-card .dica { color: var(--text-dim); font-size: .8rem; margin-top: 1rem; }
+  .fl-acts { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .fl-acts button { font-size: 1rem; padding: .7rem 1.3rem; }
+  .fl-err { background: rgba(239,107,94,.14) !important; color: var(--danger) !important; border: 1px solid var(--danger) !important; }
+  .fl-ok  { background: rgba(52,208,127,.14) !important; color: var(--success) !important; border: 1px solid var(--success) !important; }
+  .fl-meta a { display: inline-block; padding: .6rem .7rem; }
+  .fl-meta { text-align: center; color: var(--text-dim); font-size: .85rem; margin-top: .8rem; }
+  .fl-done { text-align: center; padding: 3rem 1rem; color: var(--text); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="fl-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>🃏 Flashcards do curso</h1>
+    <p class="muted">Repetição espaçada de verdade: cartas erradas voltam <b>hoje</b>; acertadas sobem de caixa e só voltam em <b>2</b> e depois <b>5 dias</b>. O intervalo é o que fixa, volte aqui entre as aulas.</p>
+  </div>
+
+  <div class="fl-top">
+    <label class="muted" for="fl-arc">Estudar:</label>
+    <select id="fl-arc">
+      <option value="0">Todo o curso (117 termos)</option>
+      <option value="1">🧭 Arco 1 · fundamentos e planejamento (aulas 1–4)</option>
+      <option value="2">🔬 Arco 2 · métodos e ética (aulas 5–8)</option>
+      <option value="3">✍️ Arco 3 · escrita e publicação (aulas 9–14)</option>
+    </select>
+  </div>
+
+  <div class="fl-boxes">
+    <div class="fl-box"><b id="b1">0</b><span>caixa 1 · hoje</span></div>
+    <div class="fl-box"><b id="b2">0</b><span>caixa 2 · a cada 2 dias</span></div>
+    <div class="fl-box"><b id="b3">0</b><span>caixa 3 · a cada 5 dias</span></div>
+    <div class="fl-box"><b id="bd">0</b><span>vencendo hoje</span></div>
+  </div>
+
+  <div class="fl-card" id="card">
+    <div class="termo" id="frente"></div>
+    <div class="defin" id="verso" style="display:none"></div>
+    <div class="dica" id="dica">clique para virar</div>
+  </div>
+  <div class="fl-acts" id="acts" style="visibility:hidden">
+    <button class="btn fl-err" id="errei">❌ Errei (volta hoje)</button>
+    <button class="btn fl-ok" id="acertei">✅ Acertei (sobe de caixa)</button>
+  </div>
+  <p class="fl-meta"><span id="meta"></span> · <a href="#" id="reset">recomeçar do zero</a> · <a href="glossario.html">glossário completo</a></p>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* [GERADO] regenerado por gerar_paginas.py a partir dos glossários dos chatbots das aulas; não editar à mão */
+var TERMOS = [{"t": "Falseabilidade", "d": "Critério de Popper: uma teoria é científica se algum resultado concebível puder refutá-la.", "a": 1}, {"t": "Hipótese", "d": "Explicação provisória e testável para um problema de pesquisa.", "a": 1}, {"t": "Senso comum", "d": "Conhecimento baseado em tradição e experiência pessoal, sem verificação sistemática.", "a": 1}, {"t": "Replicação", "d": "Repetição independente de um estudo para verificar se o resultado se sustenta.", "a": 1}, {"t": "Pesquisa básica", "d": "Pesquisa que amplia o conhecimento fundamental, sem aplicação imediata (Manual Frascati).", "a": 1}, {"t": "Pesquisa aplicada", "d": "Pesquisa dirigida à solução de um problema específico, com aplicação prática.", "a": 1}, {"t": "Pseudociência", "d": "Discurso com aparência de ciência que nenhum resultado consegue derrubar.", "a": 1}, {"t": "Serviço de bancada", "d": "Ensaio que responde quanto deu, para quem já sabe o que quer medir, sem pergunta em aberto.", "a": 1}, {"t": "Fadiga", "d": "Falha por carga repetida. A vida em fadiga se conta em ciclos até a falha.", "a": 1}, {"t": "Viés de confirmação", "d": "Tendência de procurar só o resultado que confirma o que já se pensava.", "a": 1}, {"t": "String de busca", "d": "Combinação de palavras-chave e operadores booleanos usada para consultar uma base de dados.", "a": 2}, {"t": "Operador booleano", "d": "Comando lógico (AND, OR, NOT) que combina termos para refinar ou ampliar a busca.", "a": 2}, {"t": "Revisão sistemática", "d": "Revisão com protocolo documentado e critérios definidos a priori, reproduzível e auditável.", "a": 2}, {"t": "PRISMA", "d": "Diretriz e fluxograma que tornam transparente o processo de seleção de uma revisão sistemática.", "a": 2}, {"t": "Periódico predatório", "d": "Revista que cobra do autor e publica sem revisão por pares real.", "a": 2}, {"t": "Índice h", "d": "Métrica de um autor: ele tem índice h se possui h artigos com pelo menos h citações cada.", "a": 2}, {"t": "Lacuna", "d": "Pergunta que as fontes lidas e fichadas não respondem.", "a": 2}, {"t": "Matriz de síntese", "d": "Tabela com uma linha por fonte e uma coluna por pergunta, que mostra onde as fontes concordam, divergem e se calam.", "a": 2}, {"t": "Preprint", "d": "Versão de um artigo depositada antes da revisão por pares.", "a": 2}, {"t": "Fonte primária", "d": "Documento que traz o resultado original e o método com que ele foi obtido.", "a": 2}, {"t": "Problema de pesquisa", "d": "Questão central, clara e delimitada, que a pesquisa pretende responder.", "a": 3}, {"t": "FINER", "d": "Critérios de um bom problema: Factível, Interessante, Novo, Ético e Relevante.", "a": 3}, {"t": "Hipótese", "d": "Resposta provisória, testável e falseável, que expressa uma relação esperada entre variáveis.", "a": 3}, {"t": "Variável de controle", "d": "Variável mantida constante para isolar o efeito da independente sobre a dependente.", "a": 3}, {"t": "Operacionalização", "d": "Definição de como uma variável será concretamente medida ou observada.", "a": 3}, {"t": "HARKing", "d": "Formular a hipótese depois de conhecer os resultados e apresentá-la como prévia.", "a": 3}, {"t": "Hipótese nula (H0)", "d": "Afirmação que o teste tenta derrubar. Em geral, a de que não há efeito ou diferença.", "a": 3}, {"t": "Fatorial completo", "d": "Experimento que testa todas as combinações dos níveis de todos os fatores.", "a": 3}, {"t": "Réplica", "d": "Repetição do ensaio na mesma combinação, com outro corpo de prova, que permite medir a dispersão.", "a": 3}, {"t": "Imunização ad hoc", "d": "Criar uma exceção a cada dado contrário, para que a hipótese nunca seja refutada.", "a": 3}, {"t": "Plano de pesquisa", "d": "Documento que descreve as etapas da investigação antes de executá-la; também chamado de projeto de pesquisa.", "a": 4}, {"t": "Objetivo geral", "d": "Fim amplo da pesquisa, com verbo no infinitivo, ligado diretamente ao problema.", "a": 4}, {"t": "Escopo", "d": "O que entra e o que fica de fora da pesquisa: o quê, onde e até onde.", "a": 4}, {"t": "Marco", "d": "Ponto verificável no cronograma (ex.: dados coletados) que permite medir o progresso de forma objetiva.", "a": 4}, {"t": "PERT", "d": "Técnica que estima a duração de uma etapa por TE = (O + 4M + P) / 6, a partir de cenários otimista, provável e pessimista.", "a": 4}, {"t": "Desvio da etapa (σ)", "d": "Medida da incerteza da duração: (P − O) / 6. Quanto mais longe o pessimista, maior o desvio.", "a": 4}, {"t": "Folga", "d": "Tempo reservado entre a duração esperada do caminho crítico e o prazo. Vale pelo número de desvios que cobre.", "a": 4}, {"t": "Caminho crítico", "d": "Sequência de etapas dependentes que determina a duração mínima do projeto inteiro.", "a": 4}, {"t": "Plano B", "d": "Resposta definida com antecedência para um risco relevante, parte da gestão de riscos do projeto.", "a": 4}, {"t": "Aleatorização", "d": "Sorteio dos elementos entre os grupos de um experimento, ou da ordem dos ensaios, para distribuir variáveis desconhecidas.", "a": 5}, {"t": "Grupo de controle", "d": "Grupo que não recebe o tratamento, usado como linha de base para comparação.", "a": 5}, {"t": "Variável de confusão", "d": "Variável oculta que influencia ao mesmo tempo o fator medido e o resultado, criando correlação enganosa.", "a": 5}, {"t": "Interação", "d": "Quando o efeito de um fator depende do nível de outro. Só aparece se as combinações forem ensaiadas.", "a": 5}, {"t": "Validade interna", "d": "Grau em que o efeito observado pode ser atribuído ao fator manipulado, e não a outras causas.", "a": 5}, {"t": "Poder do teste", "d": "Chance de o estudo mostrar uma diferença que existe de verdade. Cresce com a amostra e com o tamanho da diferença, e cai com a dispersão.", "a": 5}, {"t": "Coeficiente de variação (CV)", "d": "Desvio-padrão dividido pela média, em porcentagem. Mede a dispersão em relação à média, de uma unidade para outra.", "a": 5}, {"t": "Triangulação", "d": "Uso de técnicas independentes sobre o mesmo fenômeno; a convergência das conclusões aumenta a confiança.", "a": 5}, {"t": "Amostragem probabilística", "d": "Seleção em que cada elemento tem chance conhecida de ser sorteado; permite generalização estatística.", "a": 5}, {"t": "Desvio-padrão", "d": "Medida de dispersão na mesma unidade dos dados; quanto maior, mais espalhados os valores em torno da média.", "a": 6}, {"t": "p-valor", "d": "Probabilidade de observar um resultado tão ou mais extremo que o seu, supondo a hipótese nula verdadeira. Não é a probabilidade de H0 ser verdadeira.", "a": 6}, {"t": "Intervalo de confiança", "d": "Faixa de valores do parâmetro compatíveis com os dados. Um método de 95% produz intervalos que contêm o valor verdadeiro em cerca de 95% das repetições do estudo.", "a": 6}, {"t": "Tamanho do efeito", "d": "Quanto a coisa muda, na unidade que importa ou em porcentagem. Responde se a diferença vale a pena, o que o p-valor não diz.", "a": 6}, {"t": "Erro tipo I e erro tipo II", "d": "Falso positivo, anunciar um efeito que não existe; e falso negativo, deixar passar um efeito que existe.", "a": 6}, {"t": "Variável de confusão", "d": "Terceira variável que afeta duas outras ao mesmo tempo, gerando correlação espúria entre elas.", "a": 6}, {"t": "P-hacking", "d": "Explorar os graus de liberdade da análise até obter um resultado estatisticamente significativo, inflando os falsos positivos.", "a": 6}, {"t": "Incerteza de medição", "d": "Parâmetro que diz quanto podem se espalhar os valores atribuídos, com boa razão, à grandeza medida; reportada como valor ± incerteza, com unidade (padrão GUM).", "a": 6}, {"t": "FFP", "d": "Fabricação, falsificação e plágio: as três más condutas graves, que a intenção de enganar separa do erro honesto.", "a": 7}, {"t": "Falsificação", "d": "Manipular dados, imagens ou condições reais para que digam o que o pesquisador queria.", "a": 7}, {"t": "Critério de exclusão", "d": "Regra, escrita antes do primeiro ensaio, que diz quando um dado sai da conta. O dado continua no relatório, com o motivo.", "a": 7}, {"t": "Salami slicing", "d": "Fatiar um único estudo em vários artigos pequenos para inflar o número de publicações.", "a": 7}, {"t": "HARKing", "d": "Formular a hipótese depois de ver os resultados e apresentá-la como se fosse a previsão original.", "a": 7}, {"t": "Conflito de interesses", "d": "Situação em que um interesse secundário pode influenciar o julgamento sobre a verdade; deve ser declarado.", "a": 7}, {"t": "Errata", "d": "Correção pública de um erro pontual, que não derruba a conclusão do artigo.", "a": 7}, {"t": "Retração", "d": "Remoção formal de um artigo da literatura por fraude ou erro grave.", "a": 7}, {"t": "CEP", "d": "Comitê de Ética em Pesquisa: avalia a pesquisa com seres humanos antes da coleta. Desde a Lei 14.874/2024, faz parte do Sistema Nacional de Ética em Pesquisa com Seres Humanos.", "a": 7}, {"t": "LGPD", "d": "Lei 13.709/2018, que regula o tratamento de dados pessoais no Brasil, inclusive na pesquisa.", "a": 8}, {"t": "Anonimização", "d": "Processo que impede identificar a pessoa por meios razoáveis, sem volta; o dado deixa de ser pessoal e sai da LGPD.", "a": 8}, {"t": "Pseudonimização", "d": "Troca de identificadores por códigos, com uma chave que permite reverter; o dado continua sendo pessoal.", "a": 8}, {"t": "FAIR", "d": "Findable, Accessible, Interoperable, Reusable: princípios de boa gestão de dados de pesquisa.", "a": 8}, {"t": "k-anonimidade", "d": "Garantia de que cada registro é indistinguível de ao menos outros k−1 quanto aos quase-identificadores.", "a": 8}, {"t": "Regra 3-2-1", "d": "Estratégia de backup: 3 cópias, em 2 tipos de mídia, com 1 fora do local físico.", "a": 8}, {"t": "Dicionário de dados", "d": "Documento que diz, para cada coluna, nome, significado, unidade, tipo e valores possíveis.", "a": 8}, {"t": "README", "d": "Arquivo que explica o que há na pasta, como instalar e em que ordem rodar a análise.", "a": 8}, {"t": "IMRaD", "d": "Estrutura padrão do artigo científico: Introdução, Métodos, Resultados e Discussão.", "a": 9}, {"t": "NBR 14724", "d": "Norma ABNT que define a estrutura e a formatação de trabalhos acadêmicos.", "a": 9}, {"t": "Citação direta", "d": "Transcrição literal de um trecho, com a página, se a fonte tiver (NBR 10520).", "a": 9}, {"t": "Citação indireta", "d": "Paráfrase: a ideia do autor reescrita com as suas palavras, sem aspas e com a fonte.", "a": 9}, {"t": "Apud", "d": "Citação de citação: cita-se um autor através de outro que o mencionou; usar só quando o original é inacessível.", "a": 9}, {"t": "Apêndice", "d": "Material pós-textual elaborado pelo próprio autor para complementar o trabalho.", "a": 9}, {"t": "Anexo", "d": "Material pós-textual não elaborado pelo autor, mas necessário para compreender o trabalho.", "a": 9}, {"t": "Hedging", "d": "Modulação da força de uma afirmação para que ela corresponda à força da evidência disponível.", "a": 10}, {"t": "Nominalização", "d": "Transformar um verbo em substantivo abstrato (decidir vira tomada de decisão), o que esconde a ação e o agente.", "a": 10}, {"t": "Frase-tópico", "d": "Frase de abertura de um parágrafo que anuncia a ideia central a ser desenvolvida.", "a": 10}, {"t": "Índice Flesch", "d": "Métrica de legibilidade baseada no tamanho das frases e das palavras; adaptada ao português por Martins e colaboradores.", "a": 10}, {"t": "Voz ativa", "d": "Construção em que o sujeito pratica a ação; mais curta e clara que a voz passiva.", "a": 10}, {"t": "Concisão", "d": "Virtude de dizer o necessário com o menor número de palavras, sem perder informação.", "a": 10}, {"t": "Adjetivo vazio", "d": "Qualidade sem medida, como “excelente” ou “muito bom”. Some quando entra o valor com unidade.", "a": 10}, {"t": "LLM", "d": "Large language model: modelo que gera texto prevendo, a cada passo, uma próxima palavra provável, ou pedaço dela (o token), a partir de padrões de treino.", "a": 11}, {"t": "Alucinação", "d": "Saída de IA que parece correta, mas é fabricada: fatos, dados ou referências inexistentes.", "a": 11}, {"t": "Risco composto", "d": "Chance de um texto ter pelo menos um erro quando cada afirmação tem uma chance pequena de estar errada.", "a": 11}, {"t": "Declaração de IA", "d": "Trecho que informa qual ferramenta foi usada, para quê, em quais etapas e como o conteúdo foi verificado, com a responsabilidade dos autores.", "a": 11}, {"t": "Papagaio estocástico", "d": "Metáfora de Bender et al. (2021): o modelo costura linguagem plausível sem compreender o significado.", "a": 11}, {"t": "Falso positivo", "d": "Erro de um detector que acusa como gerado por IA um texto que foi escrito por uma pessoa.", "a": 11}, {"t": "Confidencialidade na revisão", "d": "Dever de sigilo sobre o manuscrito inédito recebido para avaliar; subi-lo a uma IA de terceiros o viola.", "a": 11}, {"t": "IMRaD", "d": "Estrutura de artigo: Introdução, Métodos, Resultados e Discussão.", "a": 12}, {"t": "Desk reject", "d": "Rejeição na triagem editorial, antes de enviar o artigo aos revisores.", "a": 12}, {"t": "APC", "d": "Article Processing Charge: taxa de publicação cobrada por revistas de acesso aberto.", "a": 12}, {"t": "Preprint", "d": "Manuscrito aberto depositado em repositório antes da revisão por pares.", "a": 12}, {"t": "Acesso aberto diamante", "d": "Modelo gratuito para autor e leitor, sustentado por instituições.", "a": 12}, {"t": "Índice h", "d": "Métrica de Hirsch: o maior número h de artigos com ao menos h citações cada.", "a": 12}, {"t": "Rodada de revisão", "d": "Um ciclo de parecer dos revisores e resposta dos autores. É a parte do prazo que se repete.", "a": 12}, {"t": "Asserção e evidência", "d": "Slide organizado por um título afirmativo e uma evidência visual que permite verificá-lo.", "a": 13}, {"t": "Mensagem central", "d": "Frase que expressa o que o público deve compreender e recordar.", "a": 13}, {"t": "Hierarquia visual", "d": "Ordem de atenção orientada pelo tamanho, pelo contraste, pelo espaço e pela posição.", "a": 13}, {"t": "Ângulo visual", "d": "Ângulo que um objeto ocupa no campo de visão a uma dada distância.", "a": 13}, {"t": "Codificação redundante", "d": "Uso de pistas independentes, como cor e tipo de traço, para identificar a mesma categoria.", "a": 13}, {"t": "Pedido do pitch", "d": "Próxima ação concreta que o apresentador solicita à audiência.", "a": 13}, {"t": "Altura-x", "d": "Altura da letra x minúscula, da linha de base ao topo. No modelo da aula, metade do corpo nominal.", "a": 13}, {"t": "Slide de reserva", "d": "Slide guardado depois do último, com o detalhe ou a matriz de condições que responde a uma pergunta provável.", "a": 13}, {"t": "CRediT", "d": "Taxonomia de 14 papéis para descrever as contribuições de quem participou da pesquisa.", "a": 14}, {"t": "Carta de resposta", "d": "Documento que vincula cada comentário do parecer à resposta dos autores e à mudança correspondente.", "a": 14}, {"t": "Indexação", "d": "Inclusão de um periódico ou de seus documentos em uma base identificável, sob critérios e cobertura próprios.", "a": 14}, {"t": "Retratação", "d": "Aviso editorial ligado ao artigo que registra a retirada de confiança em parte essencial da publicação.", "a": 14}, {"t": "ORCID iD", "d": "Identificador digital persistente que distingue pesquisadores, inclusive homônimos.", "a": 14}, {"t": "Revisão aberta", "d": "Família de práticas que podem abrir os pareceres, as identidades ou a interação entre participantes.", "a": 14}, {"t": "Rejeição na triagem", "d": "Recusa do editor antes da revisão externa, por escopo, tipo de artigo ou contribuição.", "a": 14}, {"t": "Parecer cruzado", "d": "Atividade da semana 14: meia página sobre o projeto de um colega, sem o nome dele.", "a": 14}];
+var KEY = "mc_flash_v2";
+var INTERVALO = { 1: 0, 2: 2, 3: 5 };           // dias por caixa
+function hojeDia() { return Math.floor(Date.now() / 86400000); }
+
+var st = null;
+try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!st) {
+  st = {};
+  /* migra a v1 (só caixas, sem datas), se existir */
+  try {
+    var v1 = JSON.parse(localStorage.getItem("mc_flash_v1")) || {};
+    Object.keys(v1).forEach(function (i) { st[i] = { b: v1[i], due: hojeDia() }; });
+  } catch (e) {}
+}
+function info(i) { return st[i] || { b: 1, due: 0 }; }
+function salvar() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+function arcoDe(aula) { return aula <= 4 ? 1 : aula <= 8 ? 2 : 3; }
+
+var arco = 0, fila = [], pos = 0, virada = false;
+function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+function montarFila() {
+  var hoje = hojeDia();
+  var devidas = [], futuras = [];
+  TERMOS.forEach(function (t, i) {
+    if (arco && arcoDe(t.a) !== arco) return;
+    (info(i).due <= hoje ? devidas : futuras).push(i);
+  });
+  devidas.sort(function (x, y) { return info(x).b - info(y).b; });
+  /* se nada vence hoje, oferece uma rodada leve com as mais antigas */
+  fila = devidas.length ? devidas : shuffle(futuras).slice(0, 10);
+  /* embaralha dentro de cada caixa */
+  var porCaixa = { 1: [], 2: [], 3: [] };
+  fila.forEach(function (i) { porCaixa[info(i).b].push(i); });
+  fila = shuffle(porCaixa[1]).concat(shuffle(porCaixa[2]), shuffle(porCaixa[3]));
+  pos = 0;
+}
+function pintar() {
+  var hoje = hojeDia(), n = { 1: 0, 2: 0, 3: 0 }, venc = 0;
+  TERMOS.forEach(function (t, i) {
+    if (arco && arcoDe(t.a) !== arco) return;
+    var f = info(i); n[f.b]++;
+    if (f.due <= hoje) venc++;
+  });
+  document.getElementById("b1").textContent = n[1];
+  document.getElementById("b2").textContent = n[2];
+  document.getElementById("b3").textContent = n[3];
+  document.getElementById("bd").textContent = venc;
+}
+function mostrar() {
+  pintar();
+  var card = document.getElementById("card");
+  if (pos >= fila.length) {
+    card.innerHTML = '<div class="fl-done"><h3>🎉 Rodada concluída!</h3><p class="muted">As cartas acertadas só voltam quando o intervalo vencer (2 ou 5 dias). É assim que a memória fixa: <b>volte depois da próxima aula</b>.</p></div>';
+    document.getElementById("acts").style.visibility = "hidden";
+    document.getElementById("meta").textContent = "rodada de " + fila.length + " cartas concluída";
+    return;
+  }
+  var t = TERMOS[fila[pos]];
+  virada = false;
+  document.getElementById("frente").textContent = t.t;
+  document.getElementById("frente").style.display = "";
+  var v = document.getElementById("verso");
+  v.innerHTML = ""; v.style.display = "none";
+  document.getElementById("dica").textContent = "clique para virar · carta " + (pos + 1) + " de " + fila.length;
+  document.getElementById("acts").style.visibility = "hidden";
+  document.getElementById("meta").textContent = "caixa " + info(fila[pos]).b;
+}
+document.getElementById("card").addEventListener("click", function () {
+  if (pos >= fila.length || virada) return;
+  virada = true;
+  var t = TERMOS[fila[pos]];
+  document.getElementById("frente").style.display = "none";
+  var v = document.getElementById("verso");
+  v.textContent = t.d + " ";
+  var a = document.createElement("a");
+  a.className = "badge accent"; a.href = "aulas/aula" + pad(t.a) + ".html"; a.textContent = "Aula " + pad(t.a);
+  v.appendChild(a);
+  v.style.display = "";
+  document.getElementById("dica").textContent = "seja honesto: acertou de cabeça?";
+  document.getElementById("acts").style.visibility = "visible";
+});
+document.getElementById("errei").addEventListener("click", function () {
+  st[fila[pos]] = { b: 1, due: hojeDia() };
+  salvar();
+  fila.push(fila[pos]);   // errada volta no fim da rodada de hoje
+  pos++; mostrar();
+});
+document.getElementById("acertei").addEventListener("click", function () {
+  var f = info(fila[pos]);
+  var nb = Math.min(3, f.b + 1);
+  st[fila[pos]] = { b: nb, due: hojeDia() + INTERVALO[nb] };
+  salvar(); pos++; mostrar();
+});
+document.getElementById("fl-arc").addEventListener("change", function (e) {
+  arco = +e.target.value; montarFila(); mostrar();
+});
+document.getElementById("reset").addEventListener("click", function (e) {
+  e.preventDefault(); st = {}; salvar(); montarFila(); mostrar();
+});
+montarFila(); mostrar();
+</script>
+</body>
+</html>

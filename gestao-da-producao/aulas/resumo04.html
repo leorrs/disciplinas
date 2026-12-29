@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 04 — Planejar o que produzir | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula04.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 04 — Planejar o que produzir</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li><b>PCP</b> (Planejamento e Controle da Produção) liga a previsão de vendas ao chão de fábrica em três horizontes: <b>longo prazo</b> (capacidade), <b>médio</b> (o que e quanto, o MPS) e <b>curto</b> (sequência e máquina). Quanto mais longe o horizonte, mais a decisão depende de previsão e mais ela erra.</li>
+    <li>O planejamento é uma <b>cascata</b>: cada nível recebe o de cima e o detalha, até virar ordem na máquina. <b>Erro no topo contamina tudo embaixo</b>, por isso a capacidade é checada cedo.</li>
+    <li>O <b>MPS</b> define o que e quanto produzir sem estourar a capacidade planejada; o <b>MRP</b> explode a BOM e calcula a necessidade líquida e quando liberar a ordem.</li>
+    <li>A ferramenta calcula, o gestor decide diante da incerteza. Planejar não é prever certo, é construir um plano que <b>aguenta o erro</b> (estoque de segurança, lead time, revisão constante).</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <span class="eq">Necessidade líquida = Necessidade bruta − Estoque disponível − Recebimentos programados + Estoque de segurança</span>
+  <span class="eq">(nunca negativa: se &lt; 0, líquida = 0)</span>
+  <span class="eq">Semana de liberação da ordem = Semana da necessidade − Lead time de reposição</span>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Cascata:</b> S&amp;OP → MPS → MRP → chão de fábrica (agregado em cima, detalhado embaixo).</li>
+      <li><b>S&amp;OP:</b> acordo mensal de vendas, produção, compras e finanças por <b>famílias</b> de produto.</li>
+      <li><b>MPS</b> (Plano Mestre): quanto de cada produto final por período, sem passar da capacidade.</li>
+      <li><b>BOM</b> (lista de materiais): receita do produto em níveis, com quantidade em cada ligação.</li>
+    </ul>
+    <ul>
+      <li><b>RCCP:</b> verificação grosseira de capacidade contra carga, já no nível do MPS.</li>
+      <li><b>Período congelado:</b> perto da execução, o plano só muda em emergência. O limite dele é o <i>time fence</i>, e ele acalma o nervosismo do MRP.</li>
+      <li><b>MTS × MTO:</b> produzir para estoque (previsão, prazo curto) ou sob encomenda (item caro/customizado).</li>
+      <li><b>Lead time:</b> tempo entre liberar a ordem e o item ficar disponível (compra + fabricação).</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Demanda no verão (dez-fev, +30%)</td><td><b>1.560 bikes/mês</b> · inverno (jun-ago) 960/mês · média 1.200/mês</td></tr>
+      <tr><td>Capacidade do gargalo (montagem)</td><td><b>1.210/mês</b> (55/dia × 22 dias) → faltam 350 no pico</td></tr>
+      <tr><td>Exemplo de necessidade líquida (quadros, verão)</td><td>1.560 − 250 − 150 + 100 = <b>1.260 quadros</b>; liberar na semana 5 (8 − lead time 3)</td></tr>
+      <tr><td>BOM da bike (por unidade)</td><td>1 quadro · <b>2 rodas × 32 raios</b> (64 raios/bike) · 1 grupo de transmissão; a Volt acrescenta motor e bateria (classe A)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>1 · Capacidade infinita:</b> planejar sem checar carga (RCCP); o MPS fica lindo no papel e impossível no chão.</li>
+    <li><b>2 · Cadastro podre:</b> MRP com lead times e estoques errados cospe um plano nervoso que ninguém segue.</li>
+    <li><b>3 · Nenhum período congelado:</b> replanejar tudo todo dia destrói a fábrica; falta o período congelado.</li>
+    <li><b>4 · S&amp;OP sem dono:</b> reunião sem decisão vira leitura de números, e cada área volta à sua verdade.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Português</th><th>Mercado / EN</th></tr></thead>
+    <tbody>
+      <tr><td>Plano mestre</td><td>MPS (Master Production Schedule)</td></tr>
+      <tr><td>Lista de materiais</td><td>BOM (Bill of Materials)</td></tr>
+      <tr><td>Necessidade líquida</td><td>Net requirements</td></tr>
+      <tr><td>Planejamento de vendas e operações</td><td>S&amp;OP (Sales &amp; Operations Planning)</td></tr>
+      <tr><td>Verificação grosseira de capacidade</td><td>RCCP (Rough-Cut Capacity Planning)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

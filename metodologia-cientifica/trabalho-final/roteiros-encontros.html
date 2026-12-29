@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>O semestre, semana a semana | Metodologia Científica</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.sem{max-width:1180px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.4rem) 0}
+.sem h1{font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.04;letter-spacing:-.03em;max-width:22ch;margin:1.6rem 0 .8rem;text-wrap:balance}
+.sem h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;margin:4rem 0 .6rem}
+.sem .abre{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.volta{display:inline-flex;align-items:center;min-height:44px}
+/* a nuvem do semestre: cada ponto é uma peça do projeto, a reta é a tendência, as paradas são os pontos medidos com o professor */
+.nuvem{position:relative;margin-top:1.6rem}
+.nuvem svg{display:block;width:100%;height:auto;overflow:visible}
+.nuvem .eixo{stroke:var(--border);stroke-width:2}
+.nuvem .reta{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:10 9;opacity:.75}
+.nuvem .pt{fill:var(--steel)}.nuvem .pt.par{fill:var(--accent)}.nuvem .anel{fill:none;stroke:var(--accent);stroke-width:3}
+.nuvem text{fill:var(--ink);font:600 25px var(--font)}
+.porta{position:absolute;top:0;bottom:0;width:6.25%;left:0;background:var(--accent-soft);border-bottom:4px solid var(--accent);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.regua{display:grid;grid-template-columns:repeat(16,1fr)}
+.regua button{position:relative;border-radius:0;min-width:0;min-height:56px;border:0;border-top:6px solid var(--surface-3);background:transparent;color:var(--text-light);font:700 1.15rem var(--font);cursor:pointer;padding:.3rem 0}
+.regua button[data-fase=juntos]{border-top-color:var(--steel)}
+.regua button[data-fase=autonomia]{border-top-color:var(--accent)}
+.regua button[data-fase=final]{border-top-color:var(--success)}
+.regua button:hover{background:var(--surface-2);color:var(--ink)}
+.regua button[aria-selected=true]{background:var(--surface-3);color:var(--ink)}
+.regua .marca::after{content:"";position:absolute;left:50%;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--accent-light)}
+.fases{display:grid;grid-template-columns:4fr 8fr 4fr;margin-top:.5rem}.fases p:last-child{text-align:right;padding-right:0}
+.fases p{margin:0;padding-right:1rem;font-size:.95rem;line-height:1.45;color:var(--text-light)}
+.fases b{display:block;color:var(--ink);font-size:1.02rem}
+.semana{display:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.4rem,4vw,3.4rem);padding:2.2rem 0 1rem;border-top:1px solid var(--border);margin-top:1.6rem}
+.semana.on{display:grid}
+.semana .n{font-size:1rem;color:var(--text-light);margin:0}
+.semana h3{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:.2rem 0 .9rem}
+.semana .sexta{font-size:1.08rem;margin:0}
+.semana dl{margin:0;display:grid;gap:0}
+.semana dl>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.semana dl>div:first-child{padding-top:.2rem}
+.semana dt{font-weight:700;color:var(--accent-light)}
+.semana dd{margin:0}
+.semana .perg dd{font-size:1.16rem;line-height:1.45;color:var(--ink);font-weight:600}
+.entrega{margin-top:1.3rem;padding:1rem 1.2rem;border-left:5px solid var(--accent);background:var(--card-bg);border-radius:0 12px 12px 0}
+.entrega b{display:block;font-size:1.05rem;color:var(--ink)}
+.entrega p{margin:.3rem 0 0}
+.passa{display:flex;gap:.7rem;margin:1rem 0 0}
+.levar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:1.4rem;padding:0;list-style:none}
+.levar li{padding:1.3rem 1.2rem;border-left:1px solid var(--border);background:var(--card-bg)}
+.levar li:first-child{border-left:0}
+.levar b{display:block;font-size:1.12rem;color:var(--ink);margin-bottom:.35rem}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);margin-top:1.8rem}
+.dois h3{margin:0 0 .4rem;font-size:1.2rem}
+.dois ul{margin:0;padding:0;list-style:none}
+.dois li{padding:.6rem 0;border-bottom:1px solid var(--border)}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0 3rem}
+@media (max-width:820px){
+ .nuvem{display:none}.regua{grid-template-columns:repeat(8,1fr);gap:4px;margin-top:1.6rem}.regua button{min-height:52px}
+ .fases{grid-template-columns:1fr;gap:.7rem;margin-top:1rem}.fases p{border-left:6px solid var(--accent);padding-left:.8rem}.fases p:first-child{border-color:var(--steel)}.fases p:last-child{border-color:var(--success);text-align:left}
+ .semana{grid-template-columns:minmax(0,1fr)}.semana dl>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+ .levar{grid-template-columns:1fr 1fr}.levar li:nth-child(3){border-left:0}.levar li:nth-child(n+3){border-top:1px solid var(--border)}
+ .dois{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.levar{grid-template-columns:minmax(0,1fr)}.levar li{border-left:0;border-top:1px solid var(--border)}.levar li:first-child{border-top:0}}
+@media (prefers-reduced-motion:reduce){.porta{transition:none}}
+@media print{.nuvem,.regua,.passa,.links,.volta{display:none!important}.semana{display:grid!important;break-inside:avoid;padding:.6rem 0;margin:0}}
+</style>
+</head>
+<body>
+<main class="sem">
+<a class="volta" href="briefing.html">Voltar ao projeto</a>
+<h1>Quatro aulas juntos. Depois, o projeto é seu.</h1>
+<p class="abre">Nas quatro primeiras semanas, o professor conduz, e a sua pergunta nasce. Dali em diante você estuda no aplicativo, monta uma peça por semana e usa o encontro como plantão: o professor orienta e corrige, até você defender o projeto no pitch.</p>
+<div class="nuvem" aria-hidden="true"><svg viewBox="0 0 1600 300"><line class="eixo" x1="0" x2="1600" y1="296" y2="296"/><line class="reta" x1="20" y1="255.2" x2="1560" y2="48.7"/><circle class="pt" cx="50" cy="263" r="8"/><circle class="pt" cx="150" cy="216" r="8"/><circle class="pt" cx="250" cy="230" r="8"/><circle class="pt" cx="350" cy="231" r="8"/><circle class="pt" cx="450" cy="184" r="8"/><circle class="pt par" cx="550" cy="177" r="11"/><circle class="anel" cx="550" cy="177" r="21"/><circle class="pt" cx="650" cy="190" r="8"/><circle class="pt" cx="750" cy="138" r="8"/><circle class="pt" cx="850" cy="149" r="8"/><circle class="pt par" cx="950" cy="120" r="11"/><circle class="anel" cx="950" cy="120" r="21"/><circle class="pt" cx="1050" cy="135" r="8"/><circle class="pt" cx="1150" cy="90" r="8"/><circle class="pt par" cx="1250" cy="86" r="11"/><circle class="anel" cx="1250" cy="86" r="21"/><circle class="pt par" cx="1350" cy="87" r="11"/><text x="550" y="141" text-anchor="middle">Primeira parada</text><text x="950" y="178" text-anchor="middle">Segunda parada</text><text x="1250" y="148" text-anchor="middle">Terceira parada</text><circle class="pt par" cx="1500" cy="57" r="22"/><circle class="anel" cx="1500" cy="57" r="36"/><text x="1500" y="5" text-anchor="middle">O pitch</text></svg><i class="porta" id="porta"></i></div>
+<div class="regua" role="tablist" aria-label="Semanas do semestre"><button type="button" role="tab" id="aba1" aria-controls="s1" aria-selected="true" tabindex="0" data-fase="juntos" aria-label="Semana 1: Um resultado bom demais">1</button><button type="button" role="tab" id="aba2" aria-controls="s2" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 2: Alguém já fez isto?">2</button><button type="button" role="tab" id="aba3" aria-controls="s3" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 3: Uma estrela entre catorze medidas">3</button><button type="button" role="tab" id="aba4" aria-controls="s4" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 4: Quatro horas para o prazo">4</button><button type="button" role="tab" id="aba5" aria-controls="s5" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 5: O projeto passa a ser seu">5</button><button type="button" role="tab" id="aba6" aria-controls="s6" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 6: A primeira parada, com entrega">6</button><button type="button" role="tab" id="aba7" aria-controls="s7" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 7: O que você não vai esconder">7</button><button type="button" role="tab" id="aba8" aria-controls="s8" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 8: Os dados têm dono e endereço">8</button><button type="button" role="tab" id="aba9" aria-controls="s9" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 9: Cada parágrafo na sua seção">9</button><button type="button" role="tab" id="aba10" aria-controls="s10" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 10: A segunda parada, com entrega">10</button><button type="button" role="tab" id="aba11" aria-controls="s11" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 11: A ajuda que precisa ser conferida">11</button><button type="button" role="tab" id="aba12" aria-controls="s12" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 12: O texto inteiro de pé">12</button><button type="button" role="tab" id="aba13" aria-controls="s13" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 13: A terceira parada, com entrega">13</button><button type="button" role="tab" id="aba14" aria-controls="s14" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 14: Você no lugar do parecerista, com entrega">14</button><button type="button" role="tab" id="aba15" aria-controls="s15" aria-selected="false" tabindex="-1" data-fase="final" aria-label="Semana 15: Os primeiros pitches">15</button><button type="button" role="tab" id="aba16" aria-controls="s16" aria-selected="false" tabindex="-1" data-fase="final" aria-label="Semana 16: Os últimos pitches">16</button></div>
+<div class="fases"><p><b>Aulas de abertura</b>Semanas 1 a 4. O professor conduz. Quatro casos para decidir em sala, e a sua pergunta nascendo ao lado deles.</p><p><b>Plantão do projeto</b>Semanas 5 a 14. Você conduz. O professor orienta e corrige o que você traz.</p><p><b>Pitch</b>Semanas 15 e 16. Você apresenta, responde a perguntas e assiste aos colegas.</p></div>
+<article class="semana on" id="s1" role="tabpanel" aria-labelledby="aba1">
+  <div><p class="n">Semana 1 de 16 · Aulas de abertura</p><h3>Um resultado bom demais</h3><p class="sexta">Aula de abertura 1. Um produto economizou combustível no teste, e o contrato está na mesa. Você decide se assina, e no fim escreve a versão zero da sua pergunta.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 01: fundamentos da pesquisa científica. Repita o experimento e veja quantas vezes o acaso imita um efeito.</dd></div><div><dt>Produza</dt><dd>Peça 1: o tema em um parágrafo, a classificação e a pergunta.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Que resultado faria você abandonar essa ideia?</dd></div></dl>
+</article><article class="semana" id="s2" role="tabpanel" aria-labelledby="aba2">
+  <div><p class="n">Semana 2 de 16 · Aulas de abertura</p><h3>Alguém já fez isto?</h3><p class="sexta">Aula de abertura 2. Onze meses de trabalho, uma compra marcada e uma busca refeita com duas palavras trocadas. Leve três sinônimos do seu tema.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 02: revisão bibliográfica. Some sinônimos à busca e veja quanto da literatura ainda ficava de fora.</dd></div><div><dt>Produza</dt><dd>Peça 2: de 5 a 8 fontes que ancoram o projeto e a lacuna que elas deixam.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Que palavra outra área usa para a mesma coisa que você procura?</dd></div></dl>
+</article><article class="semana" id="s3" role="tabpanel" aria-labelledby="aba3">
+  <div><p class="n">Semana 3 de 16 · Aulas de abertura</p><h3>Uma estrela entre catorze medidas</h3><p class="sexta">Aula de abertura 3. Um laboratório achou um resultado significativo e quer contar ao jornal. Você decide o que sai amanhã.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 03: problemas e hipóteses. Acrescente fatores e veja o número de ensaios explodir.</dd></div><div><dt>Produza</dt><dd>Peça 3: o problema, a hipótese com número (ou a pergunta qualitativa) e os objetivos.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>De quanto precisa ser a diferença para mudar a decisão de alguém?</dd></div></dl>
+</article><article class="semana" id="s4" role="tabpanel" aria-labelledby="aba4">
+  <div><p class="n">Semana 4 de 16 · Aulas de abertura</p><h3>Quatro horas para o prazo</h3><p class="sexta">Aula de abertura 4. O artigo está pronto, o prazo é à meia-noite, e três problemas aparecem às oito. É a última aula conduzida pelo professor: no fim, você sai com o combinado do plantão.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 04: o plano de pesquisa. Atrase uma etapa e descubra se o prazo final sente.</dd></div><div><dt>Produza</dt><dd>Peça 4: o cronograma, a etapa incerta estimada em três cenários e o plano B.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Qual etapa, se atrasar uma semana, atrasa tudo?</dd></div></dl>
+</article><article class="semana" id="s5" role="tabpanel" aria-labelledby="aba5">
+  <div><p class="n">Semana 5 de 16 · Plantão do projeto</p><h3>O projeto passa a ser seu</h3><p class="sexta">Primeiro plantão. Traga uma dúvida e a sua tentativa de resposta. Quem ainda procura tema resolve isso aqui.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 05: métodos. Mude a dispersão e a margem de erro e veja o tamanho da amostra responder.</dd></div><div><dt>Produza</dt><dd>Peça 5: o desenho do estudo, a amostra e os controles.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Por que esse número de amostras, e não a metade ou o dobro?</dd></div></dl>
+</article><article class="semana" id="s6" role="tabpanel" aria-labelledby="aba6">
+  <div><p class="n">Semana 6 de 16 · Plantão do projeto</p><h3>A primeira parada</h3><p class="sexta">Plantão com entrega. O professor lê a sua página, corrige e devolve com uma decisão: segue, ajusta ou recorta.</p><div class="entrega"><b>Primeira parada: problema e hipótese</b><p>Uma página com as peças 1 a 3, a sua dúvida e a sua tentativa de resposta. O Construtor monta a página para você. Não vale nota: vale a correção, enquanto mudar ainda é barato.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 06: análise de dados. Meça mais corpos e veja o intervalo encolher.</dd></div><div><dt>Produza</dt><dd>Peça 6: a análise prevista, escrita antes de existir um dado.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Se o resultado vier contrário à sua hipótese, o que você publica?</dd></div></dl>
+</article><article class="semana" id="s7" role="tabpanel" aria-labelledby="aba7">
+  <div><p class="n">Semana 7 de 16 · Plantão do projeto</p><h3>O que você não vai esconder</h3><p class="sexta">Plantão. Bom momento para rever o projeto depois da correção da primeira parada.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 07: ética e integridade. Exclua um ponto e veja a média andar para onde interessa.</dd></div><div><dt>Produza</dt><dd>Peça 7: comitê de ética, conflitos, autoria e o critério de exclusão, por escrito.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Quem decide que uma medida sai da conta, e quando essa pessoa decidiu?</dd></div></dl>
+</article><article class="semana" id="s8" role="tabpanel" aria-labelledby="aba8">
+  <div><p class="n">Semana 8 de 16 · Plantão do projeto</p><h3>Os dados têm dono e endereço</h3><p class="sexta">Plantão. Traga um exemplo de como vai ficar a sua planilha, mesmo com linhas inventadas e marcadas como tal.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 08: ética no tratamento de dados. Junte colunas inocentes e veja quantas pessoas ficam reconhecíveis.</dd></div><div><dt>Produza</dt><dd>Peça 8: o que guarda, onde, com que cópias, e o que compartilha.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Outra pessoa entende a sua planilha sem você por perto?</dd></div></dl>
+</article><article class="semana" id="s9" role="tabpanel" aria-labelledby="aba9">
+  <div><p class="n">Semana 9 de 16 · Plantão do projeto</p><h3>Cada parágrafo na sua seção</h3><p class="sexta">Plantão. Traga o roteiro dos slides em frases, sem desenho ainda.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 09: estrutura e ABNT. Distribua as páginas pelas seções e veja qual engordou.</dd></div><div><dt>Produza</dt><dd>Peça 9: o roteiro de 6 a 8 slides e as referências no padrão.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Qual slide você cortaria se perdesse dois minutos?</dd></div></dl>
+</article><article class="semana" id="s10" role="tabpanel" aria-labelledby="aba10">
+  <div><p class="n">Semana 10 de 16 · Plantão do projeto</p><h3>A segunda parada</h3><p class="sexta">Plantão com entrega. É a correção mais técnica do semestre: método, amostra e análise, linha por linha.</p><div class="entrega"><b>Segunda parada: plano, método e análise</b><p>Uma página com as peças 4 a 8, a sua dúvida e a sua tentativa de resposta. Traga também o que mudou desde a primeira parada, e por quê.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 10: linguagem e estilo. Corte a frase pela metade e veja se ela ainda diz tudo.</dd></div><div><dt>Produza</dt><dd>Peça 10: título, resumo e as três frases que a banca deve lembrar.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>O seu método responde à sua pergunta ou a uma pergunta parecida?</dd></div></dl>
+</article><article class="semana" id="s11" role="tabpanel" aria-labelledby="aba11">
+  <div><p class="n">Semana 11 de 16 · Plantão do projeto</p><h3>A ajuda que precisa ser conferida</h3><p class="sexta">Plantão. Traga uma saída de IA que você usou e mostre como conferiu.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 11: inteligência artificial na pesquisa. Some etapas com erro pequeno e veja o tamanho do erro no fim.</dd></div><div><dt>Produza</dt><dd>Peça 11: onde a IA entra, como você verifica e a frase da declaração.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Dessas referências, quantas você abriu e leu?</dd></div></dl>
+</article><article class="semana" id="s12" role="tabpanel" aria-labelledby="aba12">
+  <div><p class="n">Semana 12 de 16 · Plantão do projeto</p><h3>O texto inteiro de pé</h3><p class="sexta">Plantão. Traga o resumo e a figura principal: são as duas coisas que quase todo mundo lê.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 12: artigos científicos. Escolha a revista e veja quantas semanas separam o envio da publicação.</dd></div><div><dt>Produza</dt><dd>Peça 12: o projeto fechado, o tempo do ensaio e o próximo passo depois do curso.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Se o leitor só olhar a figura, o que ele entende?</dd></div></dl>
+</article><article class="semana" id="s13" role="tabpanel" aria-labelledby="aba13">
+  <div><p class="n">Semana 13 de 16 · Plantão do projeto</p><h3>A terceira parada</h3><p class="sexta">Plantão com entrega. O professor corrige a fala, a figura e o tempo. É a última correção antes do pitch.</p><div class="entrega"><b>Terceira parada: resumo, figura e roteiro</b><p>Uma página com as peças 9 a 13: o resumo, a figura principal, o roteiro dos slides e o tempo do último ensaio.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 13: apresentação oral e pôster. Afaste a plateia e descubra o tamanho de letra que ela ainda lê.</dd></div><div><dt>Produza</dt><dd>Peça 13: a figura testada à distância e o ensaio cronometrado.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Qual é a frase que você quer que a última fila leve para casa?</dd></div></dl>
+</article><article class="semana" id="s14" role="tabpanel" aria-labelledby="aba14">
+  <div><p class="n">Semana 14 de 16 · Plantão do projeto</p><h3>Você no lugar do parecerista</h3><p class="sexta">Parecer cruzado. Cada um recebe a página de um colega, sem o nome, e escreve meia página pelas regras da aula 14. Você também recebe um parecer.</p><div class="entrega"><b>Parecer cruzado</b><p>Meia página: o que o projeto afirma, o ponto mais forte, o ponto que mais ameaça a conclusão e um pedido que dá para atender. Critique a afirmação, nunca a pessoa. O parecer vale até 5 pontos, pela pertinência, pelo fundamento e pela utilidade do pedido. Entregue ao professor com o seu nome: o colega recebe o texto sem ele.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 14: submissão e revisão por pares. Siga cem artigos pelo funil e veja onde param.</dd></div><div><dt>Produza</dt><dd>Peça 14: o periódico escolhido e a resposta, ponto a ponto, ao parecer que você recebeu.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Em que ponto o parecer tem razão?</dd></div></dl>
+</article><article class="semana" id="s15" role="tabpanel" aria-labelledby="aba15">
+  <div><p class="n">Semana 15 de 16 · Pitch</p><h3>Os primeiros pitches</h3><p class="sexta">Primeira metade da turma, na ordem combinada. Cada pitch dura de 5 a 10 minutos, com perguntas. Quem assiste também pergunta.</p></div>
+  <dl><div><dt>Estude</dt><dd>Simulado geral e revisão. Feche o que faltar no aplicativo e no jogo e envie os dois certificados.</dd></div><div><dt>Produza</dt><dd>O projeto inteiro, exportado do Construtor, e os slides testados no computador da sala.</dd></div><div class="perg"><dt>A pergunta que sempre vem</dt><dd>Qual é a maior fraqueza do seu projeto, e o que você faria com ela?</dd></div></dl>
+</article><article class="semana" id="s16" role="tabpanel" aria-labelledby="aba16">
+  <div><p class="n">Semana 16 de 16 · Pitch</p><h3>Os últimos pitches</h3><p class="sexta">Segunda metade da turma. No fim, uma conversa sobre quais projetos podem virar iniciação científica, TCC ou artigo.</p></div>
+  <dl><div><dt>Estude</dt><dd>Nada novo. Durma bem e chegue com o arquivo testado.</dd></div><div><dt>Produza</dt><dd>Uma pergunta para cada colega que apresentar, apontando um número ou uma premissa.</dd></div><div class="perg"><dt>A pergunta que sempre vem</dt><dd>O que mudaria a sua conclusão?</dd></div></dl>
+</article>
+<div class="passa"><button type="button" class="btn btn-ghost" id="ant">Semana anterior</button><button type="button" class="btn btn-accent" id="prox">Próxima semana</button></div>
+
+<section id="orientacao"><h2>O que levar ao plantão</h2>
+<p>O plantão é uma conversa curta sobre o seu projeto. Sem estes quatro itens, ela vira aula de reposição, e o projeto não anda.</p>
+<ul class="levar"><li><b>A dúvida em uma frase</b>Uma só. Se há três, escolha a que trava as outras.</li><li><b>A sua tentativa</b>O que você já fez para responder, mesmo que não tenha dado certo.</li><li><b>A peça aberta</b>O trecho do Construtor em que a dúvida mora, no celular ou impresso.</li><li><b>O que mudou</b>O que você decidiu desde a última conversa, e por quê.</li></ul>
+<div class="dois"><div><h3>O que o professor corrige</h3><ul><li>A pergunta que não cabe no prazo</li><li>A hipótese que nenhum resultado derruba</li><li>O método que responde a outra pergunta</li><li>A amostra sem conta e a análise sem plano</li><li>A frase, a figura e o tempo do pitch</li></ul></div><div><h3>O que ele não faz</h3><ul><li>Escolher o tema por você</li><li>Escrever a peça na hora</li><li>Aceitar referência que você não abriu</li><li>Prometer que a hipótese vai dar certo</li></ul></div></div></section>
+<div class="links"><a class="btn btn-accent" href="ficha-encontro.html">Imprimir a folha do plantão</a><a class="btn btn-ghost" href="meu-projeto.html">Abrir o Construtor do Pitch</a><a class="btn btn-ghost" href="briefing.html">Ver entregas e rubrica</a></div>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  var K = "mc_semana_v1", abas = [].slice.call(document.querySelectorAll(".regua button")), arts = [].slice.call(document.querySelectorAll(".semana"));
+  var porta = document.getElementById("porta"), ant = document.getElementById("ant"), prox = document.getElementById("prox"), at = 0;
+  function abrir(i, foco) {
+    at = Math.max(0, Math.min(15, i));
+    abas.forEach(function (b, k) { b.setAttribute("aria-selected", k === at ? "true" : "false"); b.tabIndex = k === at ? 0 : -1; });
+    arts.forEach(function (a, k) { a.classList.toggle("on", k === at); });
+    porta.style.transform = "translateX(" + at * 100 + "%)"; ant.disabled = at === 0; prox.disabled = at === 15;
+    if (foco) abas[at].focus();
+    try { localStorage.setItem(K, String(at + 1)); } catch (e) {}
+  }
+  abas.forEach(function (b, k) {
+    b.addEventListener("click", function () { abrir(k); });
+    b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); abrir(at + d, true); } });
+  });
+  ant.addEventListener("click", function () { abrir(at - 1); }); prox.addEventListener("click", function () { abrir(at + 1); });
+  var ini = 1; try { ini = parseInt(localStorage.getItem(K), 10) || 1; } catch (e) {}
+  abrir(ini - 1);
+})();
+</script>
+</body>
+</html>

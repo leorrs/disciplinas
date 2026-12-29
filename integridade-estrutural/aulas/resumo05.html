@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 05 — Tolerância ao dano e intervalos de inspeção | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula05.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 05 · Resumo de 1 página</div>
+    <h1>Tolerância ao dano e intervalos de inspeção</h1>
+    <div class="sub">A régua do detectável ao crítico, a integral de Paris, o fator 2 ou 3, os programas ASIP, 25.571 e MSG-3, e o caso do F-111.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>A régua e o intervalo</h2>
+      <ul>
+        <li>Ponta esquerda: <b>a₉₀/₉₅</b> da Aula 03. Ponta direita: <b>a<sub>crit</sub></b> da Aula 02. Entre elas, o tempo de travessia.</li>
+        <li><b>Intervalo = tempo de travessia ÷ fator</b> (2 ou 3). O fator é o número de <b>oportunidades de detecção</b> compradas, e não conservadorismo genérico.</li>
+        <li>As inspeções precisam ser <b>independentes</b>: mesma pessoa, mesmo procedimento e mesmo turno é o mesmo evento repetido.</li>
+        <li>Assimetria: mexer no crítico é caro (material, tensão, geometria); mexer no detectável é decisão de <b>método e qualificação</b>. Em ativo construído, a alavancagem está à esquerda.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>A integral de Paris</h2>
+      <ul>
+        <li><span class="eq">ΔK = Y·Δσ·√(π·a)</span> e <span class="eq">da/dN = C·(ΔK)<sup>m</sup></span>.</li>
+        <li>Integrando, com m ≠ 2: <span class="eq">N = [a<sub>crit</sub><sup>(1−m/2)</sup> − a<sub>det</sub><sup>(1−m/2)</sup>] / [C·(Y·Δσ·√π)<sup>m</sup>·(1 − m/2)]</span>.</li>
+        <li>Três regiões: <b>I</b> limiar, <b>II</b> reta de Paris (onde mora o cálculo), <b>III</b> instabilidade (onde se planeja parada, não inspeção).</li>
+        <li>A integral é dominada pelo <b>começo</b>: a trinca passa quase toda a vida pequena.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Sensibilidade e números</h2>
+      <ul>
+        <li>Caso base: a<sub>det</sub> 2 mm, a<sub>crit</sub> 25 mm, Δσ 120 MPa, Y 1,12, C 3×10⁻¹² m/ciclo por (MPa·√m)³, m 3 → <b>790.000 ciclos</b>, com a em metros na conta. Com 50.000 ciclos/ano: 15,8 anos; fator 2 → <b>7,9 anos</b>.</li>
+        <li>a<sub>det</sub> de 2 para 1 mm: <b>+58%</b> de ciclos. a<sub>crit</sub> de 25 para 50 mm: apenas <b>+12%</b>.</li>
+        <li>m de 3,0 para 3,5, com o mesmo número em C: N cai de 790.000 para <b>191.000</b>. Meio ponto no expoente divide por quatro. É teste de sensibilidade: a unidade de C muda com m.</li>
+        <li>Por isso <b>C e m</b> merecem ensaio e andam em par; usar literatura obriga a declarar a faixa e adotar o extremo conservador.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Programas e limites</h2>
+      <ul>
+        <li><b>ASIP:</b> integridade do berço ao túmulo, com <b>rastreamento individual de uso</b>. <b>FAR/CS 25.571:</b> requisito de certificação, exige demonstrar detecção antes da perda de resistência. <b>MSG-3:</b> converte análise em tarefas com intervalo.</li>
+        <li>Todos exigem que o intervalo saia de <b>análise</b>, seja refeito quando o uso muda, e exista em papel com autor e data.</li>
+        <li><b>Dano generalizado por fadiga:</b> trincas simultâneas em muitos detalhes iguais se ligam; a análise de trinca única não prevê. Resposta: <b>limite de validade</b>.</li>
+        <li>Na indústria isso se chama <b>degradação sistêmica</b>: um tubo furado num feixe é amostra, não evento. Caracterize a distribuição.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>✈️ Caso da aula — F-111A 67-0049, Nellis (22/12/1969)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">A aeronave foi destruída durante teste operacional de foguetes com apenas <b>107 horas</b> de voo de célula, numa manobra a cerca de <b>3,5 g</b>, menos da metade do fator de carga limite de projeto. A investigação encontrou, na placa inferior da ferragem de pivô da asa esquerda, um defeito surgido durante a <b>fabricação</b> e não detectado apesar do tamanho: <b>23,4 mm por 5,9 mm</b>. Houve crescimento limitado por fadiga antes da fratura por sobrecarga, com perda imediata da asa.</p>
+    <span class="tag">projetada por vida segura</span>
+    <span class="tag">nenhuma inspeção previa defeito de fábrica</span>
+    <span class="tag">norma de tolerância ao dano, 1974</span>
+    <span class="tag">prova de carga em baixa temperatura</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Pela tríade:</b> o dano era de fabricação e crescia por fadiga; a detecção não existia, não por limitação de método, mas porque a filosofia não previa procurar; e a decisão fora tomada anos antes, na prancheta. É o caso mais puro do curso: nenhuma das três perguntas foi mal respondida, porque nenhuma chegou a ser feita. <b>Lição:</b> a conta de fadiga anterior estava certa; errada estava a pergunta.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 5</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>a<sub>det</sub></b> com a fonte, distinguindo laboratório de campo.</li>
+      <li><b>a<sub>crit</sub></b> com tenacidade, tensão e temperatura em que foi calculado.</li>
+      <li><b>C e m</b> com a origem: ensaio próprio, literatura para o mesmo material e ambiente, ou faixa adotada.</li>
+      <li><b>N e T</b>, com a conversão de ciclos em tempo explicitada e a origem dos ciclos por ano.</li>
+      <li><b>Fator</b> aplicado, o que ele cobre, e o <b>intervalo final comparado com o praticado hoje</b>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Anderson (2017) · Paris e Erdogan (1963) · Schijve (2009) · API 579-1/ASME FFS-1 (2016) · BS 7910 (2019) · Wanhill, NLR-TP-2002-521 (2002) · Suresh (1998) · NTSB AAR-19/03 (2019) · NR-13 (2022) · Broek (1986).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

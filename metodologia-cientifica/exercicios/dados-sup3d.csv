@@ -1,0 +1,25 @@
+﻿corpo_id;condicao;tensao_MPa;ciclos_ate_falha;rugosidade_Ra_um;observacao
+CP-01;como-impresso;150;74977;11,8;
+CP-02;como-impresso;150;99467;13,5;
+CP-03;como-impresso;150;67345;12,5;
+CP-04;como-impresso;150;81999;14,6;
+CP-05;como-impresso;150;50478;12,1;
+CP-06;como-impresso;150;113879;11,8;
+CP-07;como-impresso;150;63920;13,9;
+CP-08;como-impresso;150;106667;11,5;
+CP-09;jateado;150;191592;3,1;
+CP-10;jateado;150;107323;5,3;
+CP-11;jateado;150;30821;6,9;falha na garra, excluir da análise
+CP-12;jateado;150;131074;4,9;
+CP-13;jateado;150;102497;6,7;
+CP-14;jateado;150;95580;6,4;
+CP-15;jateado;150;131032;5,5;
+CP-16;jateado;150;140250;6,5;
+CP-17;usinado;150;121972;0,9;
+CP-18;usinado;150;196824;0,9;
+CP-19;usinado;150;169675;0,9;
+CP-20;usinado;150;223359;1,1;
+CP-21;usinado;150;202067;0,9;
+CP-22;usinado;150;166213;0,7;
+CP-23;usinado;150;190359;0,5;
+CP-24;usinado;150;176998;0,6;

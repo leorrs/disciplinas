@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 07 — Corrosão e vida remanescente | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula07.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 07 · Resumo de 1 página</div>
+    <h1>Corrosão e vida remanescente</h1>
+    <div class="sub">Mecanismos, taxa, espessura mínima, vida remanescente, regra da meia-vida, corrosão sob isolamento e o caso de Davis-Besse.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>As três contas</h2>
+      <ul>
+        <li><span class="eq">CR = (t<sub>ant</sub> − t<sub>atual</sub>)/Δt</span> ; <span class="eq">RL = (t<sub>atual</sub> − t<sub>mín</sub>)/CR</span> ; <span class="eq">intervalo = mín(RL/2, teto)</span>.</li>
+        <li>Exemplo: 10,0 → 8,6 mm em 7 anos, com t<sub>mín</sub> = 6,4 mm → CR = 0,20 mm/ano, RL = 11,0 anos, intervalo = <b>5,5 anos</b>.</li>
+        <li>Calcule a taxa de <b>curto</b> e de <b>longo prazo</b> e use a <b>maior</b>. Nunca a média: ela esconde a aceleração recente.</li>
+        <li>Sem histórico, taxa estimada por mecanismo ou por cupom é <b>premissa declarada</b>, com data para virar medição.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>O alvo e as armadilhas</h2>
+      <ul>
+        <li><b>t<sub>mín</sub></b> é a menor espessura que atende ao critério <b>hoje</b>, e não a nominal nem a de compra. Reduzir a pressão de operação <b>reduz o alvo</b>: é alavanca de decisão.</li>
+        <li>Cuidado com a <b>tolerância de fabricação</b>: chapa comprada como 10 mm pode ter chegado com 9,2 mm, e a taxa absorve isso como corrosão inexistente.</li>
+        <li><b>Incerteza:</b> no pior caso, somam-se os erros máximos das duas leituras. Perda de 0,3 mm em dois anos, com ±0,2 mm por leitura, dá taxa entre <b>0 e 0,35 mm/ano</b>: ruído com aparência de dado.</li>
+        <li>Espessura que <b>aumenta</b> entre campanhas: confira a incerteza, a posição e a calibração. Se o aumento passa da soma das incertezas, a campanha inteira fica sob suspeita.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Onde o dano se concentra</h2>
+      <ul>
+        <li><b>Localizada não é pequena, é concentrada.</b> Um pite atravessa 10 mm consumindo gramas de metal: a malha de pontos não pega.</li>
+        <li><b>Corrosão sob isolamento:</b> água retida, faixa de temperatura em que ela permanece líquida, e revestimento comprometido. Procure em <b>pontos baixos, penetrações, respingo e serviço intermitente</b>.</li>
+        <li><b>Corrosão interna:</b> onde o fluido para. Pontos baixos, <b>pernas mortas</b>, drenos, trechos não varridos. O mapa é o da <b>hidráulica</b>, não o dos pontos de medição.</li>
+        <li>Escolher pontos por <b>acessibilidade</b> é o erro mais barato de corrigir e o mais caro de manter.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ordens de grandeza</h2>
+      <ul>
+        <li>Atmosférica em aço pintado: ~0,02 mm/ano. Água tratada: ~0,1. Generalizada de planta: ~0,2. Água com cloretos: ~0,8. Erosão em cotovelo: ~3.</li>
+        <li>Ácido bórico concentrado e quente, no caso da aula: da ordem de <b>38 mm/ano</b>, cerca de <b>190 vezes</b> a generalizada típica.</li>
+        <li>Cerca de duas mil vezes separam o rotineiro do fora de controle. É por isso que a taxa é do <b>par material e ambiente</b>, e não do material.</li>
+        <li><b>Depósito é evidência.</b> Limpar antes de olhar destrói a única prova disponível.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>☢️ Caso da aula — Davis-Besse, Ohio (2002, sem vítimas)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Numa parada de recarga, inspetores encontraram uma <b>cavidade</b> na tampa do vaso de pressão do reator, ao lado de um bocal de acionamento de barra de controle: cerca de <b>4 por 5 polegadas</b> e aproximadamente <b>6 polegadas de profundidade</b>. Mais de 6 polegadas de aço-carbono tinham sido consumidas por <b>ácido bórico</b> concentrado e quente, vazado por trinca no bocal, restando apenas o <b>revestimento de aço inoxidável de cerca de 0,3 polegada</b> como barreira de pressão.</p>
+    <span class="tag">despercebida por pelo menos 4 anos</span>
+    <span class="tag">taxa estimada ~38 mm/ano</span>
+    <span class="tag">programa de controle existia e não era executado</span>
+    <span class="tag">depósitos tratados como sujeira</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>A investigação</b> concluiu que a corrosão passou despercebida porque a usina não garantiu atenção adequada às questões de segurança, e porque usina, indústria e regulador não haviam revisado a experiência operacional relevante. <b>Pela tríade:</b> o dano era conhecido, tinha nome e programa próprio; a detecção falhou porque os depósitos eram tratados como sujeira de manutenção; e a decisão de investigar a fundo foi adiada por pressão de disponibilidade. <b>Lição:</b> programa sem auditoria é intenção arquivada.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 7</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Mecanismo dominante</b> e o ambiente que o alimenta, com a razão de ser ele e não outro.</li>
+      <li><b>Pontos de medição</b> escolhidos por mecanismo, com justificativa e localização documentada em centímetros.</li>
+      <li><b>t<sub>mín</sub></b> com a pressão, a temperatura e o critério que a definem, e quem calculou.</li>
+      <li><b>Taxa</b> com origem, incerteza, e a escolha entre curto e longo prazo.</li>
+      <li><b>RL e intervalo</b>, comparados com o prazo máximo legal, e a frase que resolve quando eles divergem.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: API 570 (2023) · API 510 (2022) · API 579-1/ASME FFS-1 (2016) · API 571 (2020) · Jones (1996) · NRC, Davis-Besse (2002) · NTSB PAR-03/01 (2003) · Roberge (2019) · NR-13 (2022) · ASM Handbook v.13A (2003).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 02: Tipos de bancadas, semelhança, escala e ensaio acelerado</title>
+<!-- PALETA. Esta folha é a MESMA do molde dos resumos (resumo01.html): paleta
+     CLARA e própria, inline, porque a página existe para sair na impressora.
+     Ela não carrega o blueprint.css de propósito (o blueprint é escuro, e uma
+     folha escura imprime como um borrão de toner), e por isso var(--steel) e
+     companhia não resolveriam aqui. NENHUMA tinta nova foi escrita: os valores
+     abaixo são os do molde, um a um. As duas tintas APOSENTADAS do pack (o
+     prata e o cinza claro da marca antiga, retirados na limpeza de paleta e
+     documentados no comentário da regra .btn-accent do blueprint.css) não
+     aparecem neste arquivo, e não devem voltar por aqui. -->
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  /* .98rem, e nao os .82rem do molde herdado: o item de lista tem .9rem, entao
+     o titulo de secao sairia MENOR que o texto que ele encabeca, na tela e no
+     papel. Hierarquia invertida e defeito, nao estilo. */
+  h2{ font-size:.98rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  /* IMPRESSÃO. Uma folha, e MEDIDA na PÁGINA, não no componente.
+     O `html{font-size}` é a linha que faz o bloco de impressão funcionar, e ela
+     não estava no molde herdado: lá só o `body` encolhia, mas quase todo tamanho
+     desta folha está em REM (li .9rem, h1 1.5rem, .box h3 .98rem, .tag e .refs
+     .72rem), e rem se mede na RAIZ e não no body. Sem esta linha a folha sai com
+     o corpo de 16 px de sempre e estoura para DUAS páginas.
+     MEDIDO em 08/09/2026 (Chromium, media=print, page.pdf com fundo, margem
+     14 mm), e a PÁGINA contada no PDF gerado, não o componente estimado:
+     A4 960 px de 1017 úteis, folga 57 px, UMA folha; Carta 911 px de 950 úteis,
+     folga 39 px, UMA folha. O CARTA é o pior caso, por ser 18 mm mais baixo que
+     o A4, e é ele que manda. A primeira versão deste resumo media 1059 px nos
+     dois formatos e saía em DUAS folhas: o que a trouxe para uma foi cortar
+     quatro itens de lista e encurtar os dois parágrafos das caixas.
+     O mesmo instrumento mede o resumo01 em 938/1017 e 922/950, que são os
+     números registrados no comentário DAQUELE arquivo: é essa reprodução que
+     autoriza confiar nos números acima (CLAUDE.md 8.5).
+     A altura também depende do EQUILÍBRIO das colunas: os cinco blocos têm
+     break-inside:avoid, então a folha mede pela coluna mais alta, e engordar um
+     bloco da direita custa o dobro do que parece. */
+  @media print{
+    html{ font-size:12.8px; }
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    header{ padding-bottom:6px; margin-bottom:8px; }
+    /* mesma lição do revisao.html: a caixa tinha regra de quebra e o cabeçalho
+       e o rodapé não. Hoje a folha cabe inteira e nada quebra, mas basta um
+       parágrafo a mais para o rodapé partir no meio. */
+    header, footer{ break-inside:avoid; }
+    h2{ margin:8px 0 3px; }
+    .cols{ column-gap:22px; }
+    .cols > div{ margin-bottom:4px; }
+    li{ margin:.03rem 0; }
+    ul{ margin:.12rem 0; }
+    .box h3{ margin:0 0 .25rem; }
+    .tag{ margin:0 3px 2px 0; }
+    .box{ margin:6px 0; padding:7px 12px; }
+    .eq{ padding:2px 6px; }
+    footer{ margin-top:7px; padding-top:5px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula02.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Projeto de Bancadas Experimentais · Aula 02 · Resumo de 1 página</div>
+    <h1>Tipos de bancadas, semelhança, escala e ensaio acelerado</h1>
+    <div class="sub">Os cinco eixos de classificação, análise dimensional, as três semelhanças, o conflito de escala, o efeito de tamanho e o limite de mecanismo.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Como se classifica</h2>
+      <ul>
+        <li><b>Cinco eixos:</b> finalidade, <b>física dominante</b>, <b>controle</b>, <b>escala</b> e <b>ambiente</b>. O ponto escolhido fixa <b>o que a bancada pode afirmar</b>.</li>
+        <li><b>Malha aberta</b> aplica e torce: o atrito no caminho da força vira <b>viés</b>. Regra: <b>quem carrega em malha aberta mede a carga que chegou</b>.</li>
+        <li><b>Charpy</b> e <b>pino sobre disco</b> dão número <b>comparativo</b>, não valor de projeto.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Análise dimensional</h2>
+      <ul>
+        <li><b>Buckingham:</b> <i>n</i> grandezas escritas com <i>k</i> dimensões independentes viram <b><i>n</i> − <i>k</i></b> grupos.</li>
+        <li>Arrasto, <i>F</i> = f(ρ,<i>V</i>,<i>L</i>,μ): 5 e 3, logo 2 grupos. <span class="eq">F/(ρV²L²) = g(Re)</span> Uma matriz de <b>625</b> condições vira <b>uma curva</b>.</li>
+        <li>Ela diz <b>de quantas variáveis</b> a função depende; o <b>formato</b> quem descobre é a bancada. Pontos que não caem numa curva única: <b>pode faltar grandeza na lista</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>As três semelhanças</h2>
+      <ul>
+        <li><b>Geométrica</b> (λ em tudo, inclusive rugosidade e folga) → <b>cinemática</b> → <b>dinâmica</b>. Só a dinâmica transfere o coeficiente, e custa <b>todos os π iguais</b>.</li>
+        <li><span class="eq">Re = VL/ν</span> inércia contra viscosidade · <span class="eq">Fr = V/√(gL)</span> inércia contra gravidade · <b>p₀</b> de Hertz no contato.</li>
+        <li><b>Hertz:</b> manter p₀ com o contato inteiro em 1/4 exige <b>F/16</b>, e o volume solicitado cai <b>64×</b>. <b>Semelhança preserva razões, não preserva estatística.</b></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Escala: Reynolds × Froude</h2>
+      <ul>
+        <li>Mesmo fluido: <b>V<sub>Re</sub> = V<sub>p</sub>·N</b> e <b>V<sub>Fr</sub> = V<sub>p</sub>/√N</b>; a razão é <b>N<sup>3/2</sup></b> (a <b>1:25, 125×</b>).</li>
+        <li>Casco de 120 m a 10 m/s, modelo 1:25: Froude pede <b>2,0 m/s</b>; Reynolds pediria <b>250 m/s</b>. Roda-se por Froude, e a viscosa entra por <b>correlação</b>.</li>
+        <li><b>Saídas:</b> preservar o grupo escolhido e corrigir a outra parcela por cálculo; mudar o fluido (túnel pressurizado, criogênico); mudar a gravidade (centrífuga). Violar uma semelhança é ficar com <b>hipótese em aberto</b>, e ela tem de ser escrita.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tamanho e aceleração</h2>
+      <ul>
+        <li><b>Efeito de tamanho:</b> gradiente + elo mais fraco + processo. <b>k<sub>b</sub></b> = 1 em <b>7,62 mm</b> e <b>0,66</b> em 200 mm; levar o valor do corpo de prova à peça grande é <b>otimista</b>.</li>
+        <li><b>Alavancas:</b> carga (vida de rolamento de esferas cai com o <b>cubo</b>), frequência e temperatura.</li>
+        <li><span class="eq">AF = exp[(E<sub>a</sub>/k)(1/T<sub>uso</sub> − 1/T<sub>ensaio</sub>)]</span> com <b>T em kelvin</b>. De 60 a 100 °C com E<sub>a</sub> = 0,7 eV, <b>AF ≈ 13,7</b>.</li>
+        <li><b>Limite de mecanismo:</b> se o <b>modo de falha</b> do ensaio não é o do serviço, a aceleração é inválida. Rode <b>2 ou 3 níveis</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🔧 Bancada de referência — o túnel de vento e as balanças dos Wright (Dayton, 1901)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">O planador de 1901, projetado com as <b>tabelas publicadas</b>, deu muito menos sustentação que o previsto. Em vez de acreditar no número ou de acusar a montagem, eles <b>construíram um instrumento para medir de novo</b>.</p>
+    <span class="tag">pergunta: quanto dá cada perfil de asa</span>
+    <span class="tag">mede: razões, não forças absolutas</span>
+    <span class="tag">podia mentir: Re do ensaio, parede, atrito</span>
+    <span class="tag">validou: o planador de 1902 voou como previsto</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>A decisão de projeto:</b> a balança comparava o perfil com uma <b>superfície de referência no mesmo escoamento</b>, então <b>densidade e velocidade apareciam dos dois lados e sumiam da conta</b>. <b>Meça razões, não valores absolutos.</b> <b>Cuidado factual:</b> o Reynolds do ensaio ficava <b>uma a duas ordens de grandeza abaixo</b> do de voo, e foi a <b>validação em escala real</b> que fechou o argumento.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🛠️ No seu projeto — ficha 2</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Tipo</b> nos cinco eixos, uma linha por eixo, ligada à pergunta da ficha 1.</li>
+      <li><b>Escala:</b> o fator λ, os π que você <b>preserva</b> e, em destaque, <b>os que não preserva</b>.</li>
+      <li><b>Regime:</b> faixas de carga, velocidade e temperatura, e as <b>fronteiras</b> que não podem ser cruzadas.</li>
+      <li><b>Aceleração</b>, se houver: alavanca, modelo, parâmetros e o <b>limite de mecanismo</b>.</li>
+      <li><b>A validação prevista</b>: como confrontar o modelo com a escala real ao menos uma vez.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Culick, AIAA Journal 41(6) (2003) · Buckingham, Physical Review 4(4) (1914) · White (2016) · Johnson (1985) · Budynas e Nisbett (2020) · Nelson (2004).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

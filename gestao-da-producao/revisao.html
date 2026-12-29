@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisão do curso | Gestão da Produção — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .rev-hero { padding: 2.6rem 0 1.2rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem; }
+  .rev-card { break-inside: avoid; margin: 1rem 0; }
+  .rev-card h3 a { color: var(--accent-light); }
+  .rev-hint { color: var(--text-light); }
+  .rev-eqs { margin: .5rem 0 0; }
+  .rev-eq { font-family: var(--mono); font-size: .8rem; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: .2rem .5rem; display: inline-block; margin: .15rem .3rem .15rem 0; color: var(--accent-light); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+  @media print { .rev-card h3 a { color: #000 !important; } .rev-eq { color: #000; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rev-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📝 Revisão do curso em uma página</h1>
+    <p class="rev-hint">O essencial e as equações das 14 aulas, na ordem. Use antes das listas e da final, e imprima se quiser (Ctrl+P já sai limpo). Cada título leva à aula completa; o selo leva ao resumo imprimível daquela aula.</p>
+  </div>
+<!-- [GERADO:revisao] início · regenerado por gerar_paginas.py, não editar à mão -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula01.html">Aula 01</a> — Bem-vindo ao chão de fábrica digital <a class="badge" href="aulas/resumo01.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Descrever uma operação como um sistema: <b>entradas → transformação → saídas</b> com valor.</li>
+    <li>Classificar o <b>tipo de produção</b> do caso (projeto, lote, massa ou contínuo).</li>
+    <li>Distinguir o <b>ERP</b> (planeja) do <b>MES</b> (executa) dentro da pirâmide da automação.</li>
+    <li>Escolher os <b>4 indicadores de partida</b>: OEE, lead time, giro e custo por peça.</li>
+    <li>Reconhecer as <b>armadilhas clássicas</b> que derrubam o gestor iniciante.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">OEE = Disponibilidade × Desempenho × Qualidade</span><span class="rev-eq">Atingimento = produzido ÷ meta</span><span class="rev-eq">Peças boas = produzido − refugo</span><span class="rev-eq">Taxa de refugo = refugo ÷ produzido</span><span class="rev-eq">Takt time = tempo disponível ÷ demanda</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula02.html">Aula 02</a> — Enxergando o fluxo: do post-it ao software <a class="badge" href="aulas/resumo02.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Ninguém melhora o que não enxerga; mapear reúne o conhecimento disperso num só desenho do fluxo <b>real</b> (estado atual), não o idealizado do manual.</li>
+    <li>Três níveis de mapa: <b>fluxograma</b> (etapas), <b>raias/swimlane</b> (quem faz, expõe as passagens de bastão entre setores) e <b>VSM</b> (acrescenta tempos e separa valor de espera).</li>
+    <li>O cliente só paga pela <b>transformação</b>; toda fila, transporte e espera entre as etapas ele paga sem querer, e é aí que mora a maior parte do desperdício.</li>
+    <li>Eficiência de fluxo costuma ficar <b>abaixo de 5%</b>: entregar mais rápido quase nunca é acelerar a máquina, é <b>matar a fila</b> entre as máquinas.</li>
+    <li>Comece no <b>post-it</b> em frente ao fluxo (revela o real); passe ao <b>software</b> para calcular, versionar e compartilhar. A ferramenta amplifica o diagnóstico, não o cria.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Eficiência de fluxo = Tempo de valor agregado ÷ Lead time × 100</span><span class="rev-eq">Takt time = Tempo disponível ÷ Demanda</span><span class="rev-eq">PCE = Tempo de valor agregado ÷ Lead time</span><span class="rev-eq">Lead time = Tempo de valor agregado + Tempo que não agrega (fila, transporte, inspeção)</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula03.html">Aula 03</a> — Kanban de verdade: produção puxada <a class="badge" href="aulas/resumo03.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li><b>Empurrado</b> = a previsão central manda e empurra o material para a frente; <b>puxado</b> = o consumo da etapa seguinte manda e puxa a reposição. Basta virar a seta.</li>
+    <li>O <b>cartão kanban</b> é um sinal local: cada cartão autoriza produzir ou mover uma quantidade definida. Sem cartão, não se produz.</li>
+    <li>O <b>limite de WIP</b> por coluna é a regra de ouro: encurta o lead time e faz o gargalo aparecer sozinho, em vez de escondê-lo sob estoque.</li>
+    <li>A <b>Lei de Little</b> amarra WIP, vazão e lead time. Com a vazão presa pela capacidade, reduzir o WIP é a única alavanca para entregar mais rápido.</li>
+    <li>O <b>diagrama de fluxo cumulativo (CFD)</b> mostra o WIP na vertical e o lead time na horizontal; a faixa que engorda denuncia o gargalo.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">WIP = Vazão × Lead time</span><span class="rev-eq">Lead time = WIP ÷ Vazão</span><span class="rev-eq">Aurora: 220 ÷ 55 = 4 dias de fábrica</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula04.html">Aula 04</a> — Planejar o que produzir <a class="badge" href="aulas/resumo04.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li><b>PCP</b> (Planejamento e Controle da Produção) liga a previsão de vendas ao chão de fábrica em três horizontes: <b>longo prazo</b> (capacidade), <b>médio</b> (o que e quanto, o MPS) e <b>curto</b> (sequência e máquina). Quanto mais longe o horizonte, mais a decisão depende de previsão e mais ela erra.</li>
+    <li>O planejamento é uma <b>cascata</b>: cada nível recebe o de cima e o detalha, até virar ordem na máquina. <b>Erro no topo contamina tudo embaixo</b>, por isso a capacidade é checada cedo.</li>
+    <li>O <b>MPS</b> define o que e quanto produzir sem estourar a capacidade planejada; o <b>MRP</b> explode a BOM e calcula a necessidade líquida e quando liberar a ordem.</li>
+    <li>A ferramenta calcula, o gestor decide diante da incerteza. Planejar não é prever certo, é construir um plano que <b>aguenta o erro</b> (estoque de segurança, lead time, revisão constante).</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Necessidade líquida = Necessidade bruta − Estoque disponível − Recebimentos programados + Estoque de segurança</span><span class="rev-eq">(nunca negativa: se &lt; 0, líquida = 0)</span><span class="rev-eq">Semana de liberação da ordem = Semana da necessidade − Lead time de reposição</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula05.html">Aula 05</a> — Prever demanda sem bola de cristal <a class="badge" href="aulas/resumo05.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Produzir é apostar no futuro: você compra, contrata e reserva capacidade <b>antes</b> de saber quanto o cliente vai pedir. A previsão alimenta compras, produção, escala de pessoal, estoque e caixa.</li>
+    <li>Toda previsão <b>erra</b>. O objetivo não é cravar o número, é errar menos e <b>medir o erro</b>. Errar para mais gera estoque parado; errar para menos gera falta e cliente perdido.</li>
+    <li>Previsão profissional vem sempre com duas coisas: uma <b>estimativa</b> e o <b>erro esperado</b>. Quem promete acerto cravado vende bola de cristal.</li>
+    <li>Para escolher o método, calcule o erro no histórico, MAPE ou MAD, e fique com o <b>menor</b>. Com demanda zero ou muito baixa, o MAPE explode: use o MAD.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Média móvel = (D₁ + D₂ + … + Dₙ) ÷ n</span><span class="rev-eq">MAD = média( |real − previsto| )</span><span class="rev-eq">MAPE = média( |real − previsto| ÷ real ) × 100%</span><span class="rev-eq">Suavização exp. = Anterior + α × (Real − Anterior)</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula06.html">Aula 06</a> — A corrente mais fraca <a class="badge" href="aulas/resumo06.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Uma corrente só é tão forte quanto seu <b>elo mais fraco</b>. A linha de produção também: só entrega no ritmo da estação mais <b>lenta</b>, o <b>gargalo</b> (ou restrição).</li>
+    <li>Todo sistema tem <b>pelo menos uma restrição</b> (Goldratt, <i>A Meta</i>). Gerir bem é, antes de tudo, gerir essa restrição, e não fazer cada estação produzir o máximo.</li>
+    <li>Havendo demanda, a <b>saída do sistema = capacidade do gargalo</b>, nunca a soma das estações nem a da máquina mais rápida.</li>
+    <li>Acelerar uma estação que <b>não</b> é o gargalo só gera <b>estoque parado</b> na frente dele: o efeito visível que engana (Hazlitt). Ganho real: zero.</li>
+    <li>No gargalo, <b>hora perdida é perdida para sempre</b> e uma peça defeituosa custa caríssimo (consumiu o recurso mais escasso e virou refugo). Inspecione <b>antes</b> do gargalo, e não só no fim.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Saída do sistema = capacidade da estação-gargalo (havendo demanda)</span><span class="rev-eq">OEE = Disponibilidade (D) × Desempenho (P) × Qualidade (Q)</span><span class="rev-eq">Disponibilidade = tempo operando ÷ tempo planejado</span><span class="rev-eq">Desempenho = velocidade real ÷ velocidade nominal</span><span class="rev-eq">Qualidade = peças boas ÷ peças produzidas</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula07.html">Aula 07</a> — Estoque é dinheiro parado <a class="badge" href="aulas/resumo07.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Estoque é <b>dinheiro parado</b>: comprado e pago, só vira caixa quando vende. Manter custa de <b>20% a 30% do valor ao ano</b> (capital imobilizado, espaço, perdas, seguro).</li>
+    <li>O estoque ideal não é o maior possível nem zero, é o <b>mínimo que sustenta o atendimento</b> sem parar a operação.</li>
+    <li>Use a <b>curva ABC</b> para concentrar atenção onde dorme o dinheiro; controle por classe, não item a item igual.</li>
+    <li>Decisão de estoque tem duas metades: <b>quanto comprar</b> (lote econômico, EOQ) e <b>quando comprar</b> (ponto de pedido).</li>
+    <li>A <b>cadeia de suprimentos não tem comandante</b>: cada elo decide por preços e pedidos. Você se coordena com ela, informação honesta reduz o estoque que precisa carregar.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">EOQ = √(2 · D · S ÷ H)</span><span class="rev-eq">Ponto de pedido = (demanda diária × lead time) + estoque de segurança</span><span class="rev-eq">Giro = CMV ÷ estoque médio · Dias de estoque = 365 ÷ giro</span><span class="rev-eq">SS ≈ z · σ<sub>d</sub> · √LT (com prazo fixo)</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula08.html">Aula 08</a> — Qualidade que se mede <a class="badge" href="aulas/resumo08.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Qualidade se prova com <b>número</b>, não com discurso: julgue o processo pelos resultados medidos, não pelas intenções.</li>
+    <li>Todo processo varia. O trabalho do gestor não é zerar a variação, e sim <b>saber quanta variação é normal</b> e reagir só quando ela passa do ponto.</li>
+    <li>A <b>carta de controle</b> (Shewhart, anos 1920) plota amostras no tempo entre LC, LSC e LIC: dentro dos limites e sem tendência é causa comum; ponto fora, ou tendência entre os limites, é sinal de causa especial, pare e investigue.</li>
+    <li><b>Pareto</b> mostra onde atacar (os poucos vitais); <b>Ishikawa</b> (6 Ms) organiza as causas possíveis, a confirmar com dado; <b>Cp/Cpk</b> diz se o processo é capaz.</li>
+    <li><b>DMAIC</b> (Six Sigma) é o roteiro: Definir, Medir, Analisar, Melhorar, Controlar. <b>Poka-yoke</b> evita o erro na origem.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Carta das médias de n peças: LSC = média + 3σ ÷ √n</span><span class="rev-eq">LC = média</span><span class="rev-eq">LIC = média − 3σ ÷ √n</span><span class="rev-eq">Cp = (LSE − LIE) ÷ (6σ)</span><span class="rev-eq">Cpk = mín[(LSE − média); (média − LIE)] ÷ (3σ)</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula09.html">Aula 09</a> — Manutenção antes da quebra <a class="badge" href="aulas/resumo09.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>A pergunta não é <b>se</b> a máquina vai falhar, é <b>quando</b>. A quebra surpresa custa muito mais que o reparo: a <b>parada</b> (produção perdida, atraso, ociosidade, cliente irritado) é o custo invisível, e ele <b>explode</b> nos casos extremos.</li>
+    <li>Antes de perguntar "quanto custa o conserto?", pergunte "quanto custa <b>uma hora parada?</b>". É essa segunda conta que decide a estratégia.</li>
+    <li>Três estratégias formam uma <b>escada de maturidade</b>: corretiva → preventiva → preditiva. Cada degrau acima dá mais previsibilidade em troca de mais dado, disciplina e investimento. <b>Misture</b> conforme a criticidade; ninguém é 100% preditivo.</li>
+    <li><b>Disponibilidade</b> é fator do <b>OEE</b> (Aula 06). Confiabilidade (MTBF) e velocidade de reparo (MTTR) trabalham <b>juntas</b>: às vezes baixar o MTTR rende mais que fazer a máquina quebrar menos.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Disponibilidade = MTBF ÷ (MTBF + MTTR)</span><span class="rev-eq">MTBF = Tempo em operação ÷ Nº de falhas</span><span class="rev-eq">MTTR = Tempo parado em reparo ÷ Nº de reparos</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula10.html">Aula 10</a> — Os números que decidem <a class="badge" href="aulas/resumo10.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Toda decisão de produção termina num <b>número</b>. Poucos conceitos respondem a quase tudo: custo fixo e variável, custo por peça, margem de contribuição, ponto de equilíbrio, payback e preço.</li>
+    <li><b>Custo fixo</b> existe mesmo sem produzir (aluguel, salário administrativo, depreciação); <b>custo variável</b> só nasce com a peça (matéria-prima, energia, comissão). Trocar um pelo outro é o erro de custo mais caro.</li>
+    <li><b>Margem de contribuição</b> (preço − custo variável), e não o custo por peça contábil, é o número que decide um pedido marginal: o fixo não entra nessa conta.</li>
+    <li><b>Custo por peça cai com o volume</b> porque o fixo se dilui; ele nunca cruza o piso do custo variável.</li>
+    <li>Custo é o <b>piso</b> do preço; valor percebido é o <b>teto</b>. O preço carrega a informação do que o cliente valoriza.</li>
+    <li>O <b>payback</b> é o primeiro filtro de qualquer investimento; para compras grandes complemente com VPL e TIR.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">MC = preço − custo variável unit.</span><span class="rev-eq">PE = custo fixo ÷ MC unit.</span><span class="rev-eq">custo por peça = CV unit. + (CF ÷ unidades)</span><span class="rev-eq">índice MC = MC ÷ preço</span><span class="rev-eq">payback = investimento ÷ ganho líquido mensal</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula11.html">Aula 11</a> — IA no chão de fábrica <a class="badge" href="aulas/resumo11.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Na fábrica, IA costuma ser <b>aprendizado de máquina</b>: o computador acha padrões em dados históricos para <b>prever, classificar ou recomendar</b>. Não entende o mundo, reconhece regularidades nos números.</li>
+    <li>Regra de ouro: <b>IA é apoio à decisão, não substituto do gestor</b>. Ela recomenda; quem decide e <b>responde</b> é a pessoa que conhece o contexto.</li>
+    <li>O ciclo é <b>dados → treino → modelo → decisão</b>, e o resultado real realimenta o modelo. O modelo <b>envelhece</b> (matéria-prima nova, ajuste de processo): IA tem manutenção, não é comprar e esquecer.</li>
+    <li>O <b>dado vem antes do modelo</b>: entra lixo, sai lixo. Dados ruins ou inexistentes podem inviabilizar um projeto de IA.</li>
+    <li>Comece pelo caso de uso cujo <b>dado já existe hoje</b>, não pelo mais bonito de apresentação. Prove o ganho em R$, com economia anual e payback.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Escapes/mês = peças × taxa de defeito × (1 − detecção)</span><span class="rev-eq">Economia/ano = (escapam hoje − escapam c/ IA) × custo do defeito × 12 meses</span><span class="rev-eq">Economia/ano = (20 − 2) × R$ 300 × 12 = R$ 64.800</span><span class="rev-eq">Ganho líquido (1º ano) = economia anual − investimento</span><span class="rev-eq">Payback = investimento ÷ economia anual</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula12.html">Aula 12</a> — Juntando tudo: o gestor que decide <a class="badge" href="aulas/resumo12.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+    <li>Gerir é <b>decidir</b>: o curso inteiro é munição para decidir melhor, equilibrando cinco forças que se opõem (custo, nível de serviço, estoque, qualidade, flexibilidade).</li>
+    <li>O ótimo que importa é o do <b>sistema</b>, não o da parte. Fuja do ótimo local: melhorar um setor isolado costuma empurrar o problema para o vizinho.</li>
+    <li>Decidir sob incerteza é se preparar para uma <b>faixa</b> de futuros: prefira o reversível, dê pele em jogo a quem decide e use o dado de agora, ajustando rápido.</li>
+    <li>Decisão é <b>ciclo</b> (decidir, medir, ajustar): quanto mais curto o giro, mais cedo e mais barato o erro aparece.</li>
+    <li>A <b>torre de controle</b> consolida ERP, MES e IoT numa tela e encurta o tempo entre o problema acontecer e o gestor saber. Painel bom tem <b>poucos KPIs certos</b>, cada um com dono e meta.</li>
+    <li>No <b>desafio do semestre</b>, a equipe apresenta em 12 minutos: a decisão primeiro, depois o que cede, o painel com gatilhos e o que se desfaz se der errado.</li>
+  </ul>
+    <p class="rev-eqs"><span class="rev-eq">Índice de saúde = 0,30·OEEₙ + 0,30·Serviçoₙ + 0,20·Giroₙ + 0,20·Qualidadeₙ</span><span class="rev-eq">Giroₙ = mín(100, Giro ÷ 12 × 100)</span><span class="rev-eq">Qualidadeₙ = máx(0, 100 − 10 × Retrabalho na pintura em %)</span><span class="rev-eq">Aurora, com serviço de 94% adotado como referência = 0,30·72 + 0,30·94 + 0,20·50 + 0,20·70 = 73,8 ≈ 74</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula13.html">Aula 13</a> — Logística e cadeia de suprimentos <a class="badge" href="aulas/resumo13.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+<li>Lote e gatilho resolvem decisões diferentes. Peça quando a posição alcançar a demanda no prazo mais a proteção.</li>
+<li>Meça a variância de pedidos e vendas na mesma janela. Diferencie previsão local, lotificação, promoção e rateio.</li>
+<li>Confronte o custo total da rede com o serviço ao cliente e com o tempo de recuperação das origens críticas.</li>
+</ul>
+    <p class="rev-eqs"><span class="rev-eq">Q* = √(2DS/H)</span><span class="rev-eq">Segurança = z·σd·√L</span><span class="rev-eq">PP = d·L + segurança</span><span class="rev-eq">Chicote = Var(pedidos) / Var(vendas)</span></p>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula14.html">Aula 14</a> — Produção sustentável e economia circular <a class="badge" href="aulas/resumo14.html" style="float:right">🖨 resumo completo</a></h3>
+    <ul>
+<li>Compare o serviço entregue, com durabilidade, fronteiras e regras de alocação explícitas.</li>
+<li>Use inventário físico por etapa e fatores rastreáveis. Na pegada de produto, some todas as emissões e conte cada processo uma vez só.</li>
+<li>Confronte benefício material, pegada climática e aptidão da peça. Rastreie a massa entre coleta, triagem e destino.</li>
+</ul>
+    <p class="rev-eqs"><span class="rev-eq">Emissão = atividade × fator</span><span class="rev-eq">Pegada = Σ emissões por unidade funcional</span><span class="rev-eq">MCI = máx(0, 1 − LFI·0,9/X)</span></p>
+  </div>
+<!-- [GERADO:revisao] fim -->
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script src="assets/js/aluno.js"></script>
+</body>
+</html>

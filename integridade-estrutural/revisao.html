@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Revisão do curso | Integridade Estrutural e Inspeção — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<style>
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .rev-hero { padding: 2.6rem 0 1.2rem; border-bottom: 1px solid var(--border); margin-bottom: 1.2rem; }
+  .rev-card { break-inside: avoid; }
+  .rev-card h3 a { color: var(--accent-light); }
+  .rev-hint { color: var(--text-light); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+  @media print { .rev-card h3 a { color: #000 !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rev-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📝 Revisão do curso em uma página</h1>
+    <p class="rev-hint">As fichas de revisão entram aula a aula, conforme o conteúdo é publicado. Cada ficha resume em seis pontos o mecanismo de dano, o método de detecção, o critério de decisão e o caso da aula. Use antes das listas e do pitch, e imprima se quiser (Ctrl+P já sai limpo). Cada título leva à aula completa.</p>
+  </div>
+  
+  <!-- RESUMOS:INICIO -->
+  <!-- as fichas (uma div.card.card-accent.rev-card por aula) são escritas à mão, aula a aula -->
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula01.html">Aula 01</a> — Da autópsia ao prognóstico (Ponte Morandi)</h3>
+    <ul>
+      <li><b>A pergunta do curso:</b> este componente pode continuar operando, <b>por quanto tempo</b> e <b>com que inspeção</b>? Análise de falhas trabalha com a peça rompida e produz um laudo; integridade trabalha com a peça em serviço e produz um <b>plano com intervalos e gatilhos</b>.</li>
+      <li><b>A tríade:</b> <b>dano</b> (que mecanismo, a que taxa, onde nasce), <b>detecção</b> (método, tamanho detectável, intervalo) e <b>decisão</b> (critério, gatilho, quem assina). O plano só fecha quando as três têm número e fonte.</li>
+      <li><b>Três filosofias:</b> <b>safe-life</b> retira por tempo e assume peça sem defeito de fábrica; <b>fail-safe</b> depende de a primeira falha ser <b>percebida</b>; <b>tolerância ao dano</b> assume o defeito e calcula o intervalo entre o detectável e o crítico. Sem redundância, o ativo é <b>crítico à fratura</b>.</li>
+      <li><b>A margem se move:</b> <b>FS(t) = C(t)/D(t)</b>, com a capacidade caindo e a demanda subindo. FS 2,0 com 0,8% e 1,0% ao ano cruza 1,5 em <b>16 anos</b>; com a taxa de dano dobrada, em <b>11</b>. Recapeamento entra <b>inteiro</b> na demanda permanente.</li>
+      <li><b>Mapa normativo:</b> aeronáutico (25.571, MSG-3), processo (API 510, 570, 653, 579, 580/581), geração (caldeiras e vida remanescente), civil (classificação de risco de pontes) e, no Brasil, <b>NR-13</b> com prontuário e profissional habilitado.</li>
+      <li><b>Morandi (2018, 43 mortos):</b> estais de cordoalha <b>selados em concreto</b>, alerta do projetista em <b>1979</b>, reflectometria de 2015 estimando 10–20% só nas cordoalhas alcançadas contra perdas reais de 50–100%, e reforço projetado que não chegou. <b>Inspecionabilidade é requisito de projeto</b>, e monitoramento vale pelo que <b>cobre</b>.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula02.html">Aula 02</a> — Mecânica da fratura aplicada à integridade (tanque de melaço de Boston)</h3>
+    <ul>
+      <li><b>K é solicitação, tenacidade é propriedade:</b> <b>K<sub>I</sub> = Y·σ·√(π·a)</b>, em MPa·√m, comparado com o <b>K<sub>mat</sub></b> medido na temperatura de operação. Y vale 1,12 para trinca de borda, ~1,0 para passante central e 0,66 a 0,73 para semielíptica de superfície.</li>
+      <li><b>Tamanho crítico:</b> <b>a<sub>crit</sub> = (1/π)·[K<sub>mat</sub>/(Y·σ)]²</b>. Quadrado na tenacidade, inverso do quadrado na tensão: metade da tenacidade dá <b>um quarto</b> do crítico, e 20% menos tensão dá 56% mais crítico.</li>
+      <li><b>Transição dúctil-frágil:</b> em aço ferrítico a tenacidade despenca abaixo de uma faixa de temperatura. Aço antigo, parede espessa e carregamento rápido empurram a transição para cima. Ativo velho no inverno é o pior caso do curso.</li>
+      <li><b>Vazamento antes da ruptura:</b> pelo critério simplificado, pede <b>K<sub>mat</sub> &gt; Y·σ·√(π·t)</b>, ou seja, crítico maior que a espessura. Passou nessa conta, falta mostrar que a trinca passante é estável e que o vazamento seria visto a tempo. Sem isso, detecção de vazamento não é barreira.</li>
+      <li><b>FAD:</b> K<sub>r</sub> = K<sub>I</sub>/K<sub>mat</sub> contra L<sub>r</sub> = σ<sub>ref</sub>/σ<sub>y</sub>, curva (1 − 0,14·L<sub>r</sub>²)·[0,3 + 0,7·exp(−0,65·L<sub>r</sub>⁶)] até L<sub>r,max</sub> = (σ<sub>y</sub>+σ<sub>u</sub>)/(2σ<sub>y</sub>). Margem menor que 20% é margem que a incerteza come.</li>
+      <li><b>Melaço de Boston (1919, 21 mortos):</b> parede de 0,67 pol na base, pelo menos 50% fina demais, concentração num furo de rebite junto à escotilha, aço com transição estimada até 15 °C e ar a ~4 °C. O sinal era um vazamento de quatro anos, disfarçado com pintura marrom.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula03.html">Aula 03</a> — Ensaios não destrutivos de superfície e probabilidade de detecção (Southwest 1380)</h3>
+    <ul>
+      <li><b>Quatro métodos de superfície:</b> visual, penetrante, partículas magnéticas (só ferromagnéticos) e correntes parasitas (só condutores). Todos alcançam apenas o que está <b>aberto à superfície</b> ou logo abaixo dela.</li>
+      <li><b>PoD:</b> a detecção é estatística. <b>a₅₀</b> posiciona a curva, <b>β</b> a inclina, <b>a₉₀ = a₅₀·9^(1/β)</b> e o <b>a₉₀/₉₅</b> é o tamanho detectável que entra no plano (MIL-HDBK-1823A).</li>
+      <li><b>"Não detectou" não é "não tem":</b> trinca maior que o a₉₀/₉₅ do procedimento dificilmente teria passado, naquelas condições. Sobre as menores, quase nada se sabe.</li>
+      <li><b>Pessoa e processo:</b> luz, tempo, cobertura do revelador, marcação do inspecionado e qualificação (ISO 9712, SNQC) deslocam a curva. <b>Redundância:</b> duas inspeções independentes deixam escapar (1 − p)².</li>
+      <li><b>Camadas:</b> revestimento, tinta, furo e canto barram a sonda. Se o defeito nasce sob uma camada, mude o método (UT lateral, ECI com a camada removida), não o critério.</li>
+      <li><b>Southwest 1380 (2018):</b> trinca de fadiga no dovetail <b>sob o revestimento</b>; FPI da revisão e visuais em asa não a alcançavam. Resposta: UT em asa pela face de raiz e ECI na revisão, com o intervalo caindo de 3.000 para <b>1.600 ciclos</b> dentro dos ~10.000 ciclos de crescimento.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula04.html">Aula 04</a> — Ensaios não destrutivos volumétricos e rastreabilidade (San Bruno)</h3>
+    <ul>
+      <li><b>A conta do A-scan:</b> <b>d = v·t/2</b>, com v ≈ 5.900 m/s (longitudinal em aço). A divisão por dois existe porque o som vai e volta. O A-scan dá posição, amplitude e o comportamento do <b>eco de fundo</b>, cuja queda sugere dano distribuído, com acoplamento e sonda conferidos.</li>
+      <li><b>Escolher o método, nesta ordem:</b> que defeito, com que orientação, a que profundidade, de que lado chego. Disponibilidade de equipamento é a quinta pergunta, nunca a primeira.</li>
+      <li><b>PAUT</b> dá imagem e registro reanalisável; <b>TOFD</b> mede difração nas pontas e dimensiona <b>altura</b>; <b>RT</b> dá imagem permanente mas quase não vê planar fechado ou inclinado em relação ao feixe; <b>AE</b> dá endereço na estrutura inteira; <b>pig</b> cobre quilômetros e exige duto pigável.</li>
+      <li><b>Da espessura à pressão:</b> <b>P = 2·S·t·F·E·T/D</b> (Barlow). A pressão admissível é proporcional à espessura, e vale para perda <b>uniforme</b>. Uma medição isolada é fotografia: só a segunda no mesmo ponto vira taxa.</li>
+      <li><b>Teste hidrostático</b> não mede, prova: se aguentou, todo defeito presente é menor que o crítico daquela pressão. Feito com água porque líquido não armazena energia como gás comprimido.</li>
+      <li><b>San Bruno (2010, 8 mortos):</b> o cadastro dizia tubo sem costura X42 de 0,375 pol; era montado com pedaços soldados, e na costura que rompeu os cordões penetravam 0,073 e 0,072 pol. Barlow com 0,145 pol dá <b>203 psi</b>, contra MAOP de 400 psig e 386 psig no dia. <b>Registro errado é pior que registro ausente.</b></li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula05.html">Aula 05</a> — Tolerância ao dano e intervalos de inspeção (F-111, 1969)</h3>
+    <ul>
+      <li><b>A régua:</b> do <b>a₉₀/₉₅</b> (Aula 03) ao <b>a<sub>crit</sub></b> (Aula 02). O <b>intervalo</b> é o tempo de travessia dividido por 2 ou 3, e o fator é o número de <b>oportunidades de detecção</b> compradas, não conservadorismo genérico.</li>
+      <li><b>Independência:</b> duas inspeções com o mesmo método, mesmo inspetor e mesmo turno são o mesmo evento repetido. Algo tem de mudar entre elas.</li>
+      <li><b>Paris:</b> ΔK = Y·Δσ·√(π·a) e da/dN = C·(ΔK)<sup>m</sup>; integrando, com m ≠ 2, <b>N = [a<sub>crit</sub><sup>(1−m/2)</sup> − a<sub>det</sub><sup>(1−m/2)</sup>] / [C·(Y·Δσ·√π)<sup>m</sup>·(1 − m/2)]</b>. Três regiões: limiar, reta de Paris, instabilidade.</li>
+      <li><b>Sensibilidade:</b> a integral é dominada pelo começo. a<sub>det</sub> de 2 para 1 mm dá <b>+58%</b>; a<sub>crit</sub> de 25 para 50 mm dá só <b>+12%</b>. E m de 3,0 para 3,5, com o mesmo número em C, divide N por quatro. São os números do exemplo da Aula 05.</li>
+      <li><b>Dano generalizado por fadiga:</b> trincas simultâneas em muitos detalhes iguais se ligam, e a análise de trinca única não prevê. Resposta: <b>limite de validade</b>. Na indústria: degradação sistêmica, em que um tubo furado é amostra, não evento.</li>
+      <li><b>F-111 (1969):</b> asa perdida com <b>107 horas</b> de voo, a cerca de <b>3,5 g</b>, por defeito de fabricação de <b>23,4 × 5,9 mm</b> na ferragem de pivô, nunca procurado. A norma de tolerância ao dano nasceu daí, em 1974, junto com rastreamento individual de uso e prova de carga em baixa temperatura.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula06.html">Aula 06</a> — Reparos e modificações (JAL 123, 1985)</h3>
+    <ul>
+      <li><b>O reparo é um ativo novo:</b> cria geometria, interface e trajetória de carga que não estão no desenho. Restaura <b>resistência estática</b> com folga e <b>não restaura vida em fadiga</b> sozinho.</li>
+      <li><b>Trajetória:</b> a carga entra no reforço pelas <b>fileiras externas</b>, que transferem quase tudo. A trinca nasce na <b>pele, sob a primeira fileira</b>, e não no doubler.</li>
+      <li><b>A conta:</b> σ<sub>líq</sub> = P/[(w−d)·t] e σ<sub>furo</sub> ≈ σ<sub>líq</sub>·(1 + 2λ). Passar de 3 fileiras (λ = 0,40) para 1 (λ = 1) eleva a tensão em <b>67%</b>, e com N ∝ σ<sup>−4</sup> a vida cai para <b>13%</b>.</li>
+      <li><b>Dano de múltiplos sítios:</b> furos iguais, carga igual, idade igual. As trincas nascem juntas e se <b>ligam</b>; o que decide o risco é o <b>ligamento</b> entre vizinhas, não o tamanho de uma delas.</li>
+      <li><b>Governança:</b> manual de reparo é catálogo pré-aprovado, e fora dele é <b>projeto</b>. Programa de avaliação de reparos obriga a catalogar o que já existe. Registre <b>o executado</b>, não o autorizado.</li>
+      <li><b>JAL 123 (1985, 520 mortos):</b> duas chapas separadas no lugar de uma emenda contínua cancelaram uma fileira, com perda estimada de <b>70%</b> na resistência à fadiga. Previsão de <b>10.000 ciclos</b>, falha no <b>12.219</b>, depois de sete anos de inspeções aprovadas que procuravam outra coisa em outro lugar.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula07.html">Aula 07</a> — Corrosão e vida remanescente (Davis-Besse, 2002)</h3>
+    <ul>
+      <li><b>As três contas:</b> <b>CR = (t<sub>ant</sub> − t<sub>atual</sub>)/Δt</b>; <b>RL = (t<sub>atual</sub> − t<sub>mín</sub>)/CR</b>; <b>intervalo = mín(RL/2, teto)</b>. Exemplo: 10,0 → 8,6 mm em 7 anos com t<sub>mín</sub> 6,4 dá CR 0,20 mm/ano, RL 11 anos e intervalo de <b>5,5 anos</b>.</li>
+      <li><b>A taxa é do par material e ambiente</b>, naquele ponto. Cerca de duas mil vezes separam a corrosão atmosférica (0,02 mm/ano) do ácido bórico concentrado e quente (~38 mm/ano).</li>
+      <li><b>t<sub>mín</sub></b> é a menor espessura que atende ao critério <b>hoje</b>. Reduzir a pressão de operação reduz o alvo, e é alavanca de decisão. Cuidado com a tolerância de fabricação.</li>
+      <li><b>Incerteza:</b> as duas leituras somam. Perda de 0,3 mm em dois anos, com ±0,2 mm por leitura, dá taxa entre 0 e 0,35 mm/ano. Espessura que <b>aumenta</b> além da incerteza é erro de posição ou de calibração, e põe a campanha inteira em dúvida.</li>
+      <li><b>Localizada não é pequena, é concentrada.</b> Contra ela, procure o <b>ambiente</b>: pontos baixos, pernas mortas, penetrações de isolamento, respingo, serviço intermitente. Escolher pontos por acessibilidade é o erro mais barato de corrigir.</li>
+      <li><b>Davis-Besse (2002):</b> cavidade de 4 × 5 pol e ~6 pol de profundidade na tampa do vaso do reator, restando o revestimento inox de <b>0,3 pol</b> como barreira. Despercebida por pelo menos quatro anos, com programa específico existente e não executado. <b>Depósito é evidência</b>: limpar antes de olhar destrói a prova.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula08.html">Aula 08</a> — Alta temperatura e vida remanescente (Mihama 3, 2004)</h3>
+    <ul>
+      <li><b>Fluência</b> exige tempo, temperatura e tensão juntos, acima de ~40% da temperatura de fusão em escala absoluta (para aço-carbono, ~435 °C). Três estágios, e o componente passa décadas no <b>secundário</b>.</li>
+      <li><b>Larson-Miller:</b> <b>LMP = T·(C + log₁₀ t<sub>r</sub>)</b>, com T em K, t<sub>r</sub> em h e C ≈ 20; daí <b>log t<sub>r</sub> = LMP/T − C</b>. No exemplo, 60 MPa a 540 °C dá ~68 anos e a 560 °C dá ~16: <b>+20 °C dividem a vida por ~4</b>.</li>
+      <li><b>Robinson:</b> Σ t<sub>i</sub>/t<sub>r,i</sub> = 1 na ruptura, e planos maduros agem em torno de 0,5. Campanhas curtas em temperatura alta pesam muito: 17% do tempo consumiu 45% da vida gasta.</li>
+      <li><b>O erro que domina a conta:</b> usar a temperatura do <b>fluido</b> como se fosse a do <b>metal</b>. Sem temperatura de metal, a avaliação é triagem.</li>
+      <li><b>Réplica metalográfica:</b> classes A a E, de íntegra a macrotrinca, cada uma com <b>ação e intervalo</b>. Tire onde tensão e temperatura são máximas juntas, e não no trecho reto de acesso fácil. <b>Omega</b> estima vida a partir da deformação medida.</li>
+      <li><b>Mihama 3 (2004, 5 mortos):</b> parede de 10 mm reduzida a <b>1,4 mm</b> por corrosão acelerada por fluxo, num trecho <b>nunca ensaiado desde 1976</b>, com o ensaio marcado para a semana seguinte. Taxa média ordinária: <b>componente fora da lista não é de baixo risco, é sem informação</b>.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula09.html">Aula 09</a> — Aptidão ao serviço e gestão de mudanças (Flixborough, 1974)</h3>
+    <ul>
+      <li><b>Onde entra:</b> depois que a inspeção encontrou algo e antes que alguém decida. Quatro saídas: <b>aceitar</b> com prazo, <b>reparar</b>, <b>re-ratear</b> ou <b>substituir</b>.</li>
+      <li><b>Três níveis:</b> 1 é triagem com tabelas e é conservador; 2 usa cálculo e exige engenheiro qualificado; 3 é elementos finitos com revisão independente. Sobe-se de nível quando o conservadorismo custa mais que a análise.</li>
+      <li><b>Perda local:</b> R<sub>t</sub> = t<sub>mm</sub>/t<sub>c</sub>; λ = 1,285·s/√(D·t<sub>c</sub>); M<sub>t</sub> = √(1 + 0,48·λ²); <b>RSF = R<sub>t</sub>/[1 − (1 − R<sub>t</sub>)/M<sub>t</sub>]</b>. Aceito em <b>0,90</b>; abaixo, <b>MAWP<sub>r</sub> = MAWP·RSF/0,90</b>.</li>
+      <li><b>O comprimento decide tanto quanto a profundidade:</b> a mesma perda dá RSF 0,95 com 40 mm e 0,70 com 400 mm. Relatório sem a extensão torna a avaliação impossível.</li>
+      <li><b>Re-rating</b> age em todas as contas ao mesmo tempo, é reversível e imediato. É resistido por razões organizacionais, e sem <b>gatilho escrito</b> vira negociação sob pressão de produção.</li>
+      <li><b>Flixborough (1974, 28 mortos):</b> bypass de 20 pol entre bocais de 28, com dois joelhos, em andaime, sem cálculo e com o único desenho <b>a giz no chão</b>. Fundou a <b>gestão de mudanças</b>: o que muda, que contas dependiam disso, quem verifica, o que atualizar. <b>Provisório é palavra sobre prazo, nunca sobre rigor.</b></li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula10.html">Aula 10</a> — Inspeção baseada em risco (refinaria de Richmond, 2012)</h3>
+    <ul>
+      <li><b>Por que priorizar:</b> o risco não se distribui uniformemente, e uma fração pequena dos circuitos concentra a maior parte dele. Priorizar não é economizar, é <b>redistribuir</b> o mesmo esforço.</li>
+      <li><b>Probabilidade:</b> PoF = frequência genérica × fator de dano × fator de gestão. A inspeção age <b>só no fator de dano</b>: não reduz a corrosão, reduz a <b>incerteza</b> sobre ela.</li>
+      <li><b>Consequência:</b> por área (m²) ou financeira. Captura mal o efeito dominó, a presença <b>temporária</b> de gente em partidas e paradas, e a licença de operar.</li>
+      <li><b>A matriz 5 × 5</b> decide ordem e profundidade da atenção, e precisa ser desenhada <b>antes</b> de posicionar os equipamentos. Faixa alta <b>por consequência</b> não se resolve com inspeção: reduza inventário, afaste pessoas, mude material.</li>
+      <li><b>Efetividade</b> em cinco níveis, entrando como redução do fator de dano. É medida de <b>adequação ao mecanismo</b>, não de esforço; o salto maior está na <b>primeira</b> inspeção adequada.</li>
+      <li><b>O ponto cego:</b> mecanismo fora da lista não gera fator de dano. Um esquecido com fd 400 leva a PoF de 2,7 × 10⁻³ para <b>1,5 × 10⁻² por ano</b>, uma faixa acima, e o erro aparece como <b>confiança</b>, não como incerteza.</li>
+      <li><b>Richmond (06/08/2012):</b> tubo de 8 pol de 1976 rompeu por sulfetação acelerada pelo <b>baixo teor de silício</b> daquele componente; a amostragem por pontos supunha um circuito homogêneo que não era. Recomendação interna de inspecionar 100% dos componentes existia, e não virou programa. <b>Recomendação sem prazo, dono e verificação é documento, não barreira.</b></li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula11.html">Aula 11</a> — Monitoramento de condição e SHM (Sayano-Shushenskaya, 2009)</h3>
+    <ul>
+      <li><b>Inspeção × monitoramento:</b> a inspeção é <b>evento</b> e mede o estado; o monitoramento é <b>fluxo</b> e mostra a tendência. A troca escondida: medida direta e rara por <b>sintoma</b> frequente. Vibração não é trinca.</li>
+      <li><b>Sete elos:</b> grandeza · sensor · aquisição · indicador · tendência · <b>limite</b> · <b>ação com dono</b>. Os cinco primeiros dão informação; só os dois últimos dão decisão.</li>
+      <li><b>A grandeza tem de responder ao mecanismo:</b> vibração para mancal e alinhamento; emissão acústica para <b>evento</b>; deformação para carregamento e fadiga; temperatura para fluência; espessura por sensor fixo para perda de metal. A antecedência necessária vem da <b>logística da ação</b>.</li>
+      <li><b>Vibração, dois critérios:</b> magnitude nas zonas A/B/C/D e <b>variação</b> acima de 25% da fronteira B/C, que dispara investigação mesmo em zona aceitável (base 2,0 → 3,4 mm/s com B/C 4,5: 1,4 &gt; 1,125).</li>
+      <li><b>Instrumento:</b> t<sub>limite</sub> = (limite − atual)/taxa, e <b>margem = t<sub>limite</sub> − intervalo − incerteza</b>. Exemplo: 19,1 meses viram <b>10,6</b>, ou seja, 45% do prazo some por escolhas de programa.</li>
+      <li><b>Limite vira barreira</b> com o que acontece, quem tem autoridade e em quanto tempo. Alerta ≠ ação. O elo mais frágil é a <b>autoridade</b>: sem dono, a decisão vai por gravidade para quem tem mais a perder com a parada.</li>
+      <li><b>Sayano-Shushenskaya (17/08/2009, 75 mortos):</b> vibração medida <b>semanalmente</b>, 840 µm contra 160 µm admissíveis, irmãs em 200 µm, fadiga em 65% da seção dos prisioneiros da tampa e porcas nunca instaladas. <b>Tendência sem ação vinculada é documentação.</b></li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula12.html">Aula 12</a> — Confiabilidade aplicada e dados de campo (pneus e utilitário, 2000)</h3>
+    <ul>
+      <li><b>Weibull:</b> R(t) = exp[−(t/η)<sup>β</sup>]. <b>η</b> é a vida característica, com <b>63,2%</b> já falhados, qualquer que seja β. <b>B<sub>10</sub> = η·0,10536<sup>1/β</sup></b>.</li>
+      <li><b>β decide a política:</b> β &lt; 1 mortalidade infantil (trocar por idade <b>piora</b>); β ≈ 1 aleatória (trocar por idade não adianta); 1 &lt; β &lt; 3 desgaste inicial; β &gt; 3 desgaste acentuado, idade é bom preditor.</li>
+      <li><b>Postos medianos:</b> F<sub>i</sub> = (i − 0,3)/(n + 0,4), com <b>n incluindo as suspensões</b>; x = ln t, y = ln[−ln(1 − F)] → reta de inclinação β. Exemplo: β ≈ 2,86, η ≈ 99,5 mil km, B<sub>10</sub> ≈ 45,3 mil km.</li>
+      <li><b>Dado censurado é dado:</b> descartar quem não falhou derrubaria η de 99,5 para ~76 mil km, 24% a menos, sem razão física. E <b>pontos fora da reta</b> significam mistura de modos ou de lotes: separe, não force.</li>
+      <li><b>Regra de três:</b> zero falhas em n itens → teto de 95% ≈ <b>3/n</b>. 8.000 unidades sem falha admitem até <b>3,7 × 10⁻⁴</b>; demonstrar 10⁻⁶ exigiria <b>3 milhões</b>. Taxas minúsculas nunca são medidas, são <b>modeladas</b>.</li>
+      <li><b>Dados de campo, quatro degraus:</b> falha → reclamação → banco agregado → leitura técnica → ação. A perda maior está onde o banco existe e ninguém lê. Na sua planta já existem três bases: ordens de serviço corretivas, consumo de sobressalentes e registros de garantia.</li>
+      <li><b>O caso (2000):</b> 6,5 milhões de pneus recolhidos por separação entre cintas; <b>74 mortes</b> no banco de sinistros do próprio fabricante (mar/2001) e <b>192</b> no banco do regulador (set/2001). <b>A informação não faltava: faltava o dever de olhar</b>, corrigido pela lei de 01/11/2000 que criou o reporte antecipado.</li>
+    </ul>
+  </div>
+  <div class="card card-accent rev-card">
+    <h3 class="mt0"><a href="aulas/aula13.html">Aula 13</a> — Governança da integridade (Brumadinho, 2019)</h3>
+    <ul>
+      <li><b>Cinco posições:</b> quem calcula, quem verifica, quem aprova, quem assina para fora e quem fiscaliza. A cadeia só é barreira porque cada posição pode <b>devolver</b> o trabalho à anterior; a fusão mais perigosa é <b>calcular e aprovar</b>.</li>
+      <li><b>Independência real</b> não é o crachá: é quem <b>escolhe, contrata, paga e pode substituir</b> o verificador. Exige mandato escrito para reprovar, canal que não passe pelo verificado e proteção contra substituição pelo resultado.</li>
+      <li><b>Instrumento:</b> β = (FS<sub>médio</sub> − 1)/(CV·FS<sub>médio</sub>) e P<sub>f</sub> = Φ(−β). Com CV 10%: FS 1,50 → 1 em 2.330; 1,30 → 1 em 95; <b>1,09 → 1 em 5</b>. 16% a menos de fator viram <b>20 vezes</b> mais probabilidade.</li>
+      <li><b>Reduzir dispersão vale tanto quanto aumentar o fator:</b> caracterizar material, medir carga real e verificar o modelo derrubam o CV por uma fração do custo de um reforço.</li>
+      <li><b>Causa comum:</b> P = β<sub>cc</sub>·P + (1 − β<sub>cc</sub>)·P<sup>n</sup>. Duas barreiras de 1% dão 1 em 10.000 se independentes e <b>1,09 × 10⁻³</b> com 10% de causa comum. As cinco fontes: mesma premissa, mesmo software, mesma pessoa, mesma pressão, mesmo dado de entrada.</li>
+      <li><b>Normalização do desvio:</b> aceito uma vez, depois sem justificativa, depois imperceptível. Ausência de acidente é evidência fraca sobre probabilidade e <b>nenhuma</b> sobre severidade. Escreva o gatilho antes.</li>
+      <li><b>Brumadinho (25/01/2019, 270 mortos):</b> declaração de condição de estabilidade em 01/09/2018 atestando adequação, com FS calculado de <b>1,09</b> contra mínimo de 1,3 desde novembro de 2017. <b>Não faltou cálculo, faltou consequência do cálculo.</b> A resposta foi eliminar a configuração: proibição do alteamento a montante e descaracterização.</li>
+    </ul>
+  </div>
+  <!-- RESUMOS:FIM -->
+  <div class="card rev-card">
+    <h3 class="mt0"><a href="aulas/aula14.html">Aula 14</a> — Integridade de estruturas de concreto armado e protendido</h3>
+    <ul><li><b>Dano.</b> Carbonatação e cloretos podem despassivar o aço. Nos cabos, procure os caminhos de água em juntas, vazios de injeção e ancoragens.</li>
+    <li><b>Detecção.</b> Mapeie fissuras e cobrimento. Cruze fenolftaleína, perfil de cloretos, potencial e resistividade. Localize cabos e confirme a condição interna.</li>
+    <li><b>Decisão.</b> Em Tuutti, a despassivação encerra a iniciação. Para D e teores constantes, tᵢ varia com c²/D. O cobrimento real e o acesso à zona crítica mudam a prioridade de inspeção.</li>
+    <li><a href="aulas/aula14.html#sec-caso">Ynys-y-Gwas</a> · <a href="aulas/resumo14.html">Resumo para imprimir</a> · <a href="banco.html?aula=14">Treinar as 20 questões</a></li></ul>
+  </div>
+  <div class="callout tip"><span class="label">Antes do pitch</span> Releia esta página, confira o <a href="trabalho-final/briefing.html#t-checklist">checklist do pitch</a> e ensaie com o cronômetro. Termo esquecido? <a href="glossario.html">Glossário</a>.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</body>
+</html>

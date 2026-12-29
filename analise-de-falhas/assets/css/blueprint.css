@@ -1,0 +1,689 @@
+@import url('../vendor/fonts.css'); /* IBM Plex local (offline); origem: Google Fonts */
+/* ============================================================
+   Blueprint Acadêmico — design system compartilhado (DARK)
+   Metodologia Científica (UFU) — Prof. Leonardo Rosa Ribeiro da Silva
+   Estética: "Meia-Noite Acadêmico" — navy profundo da marca MC,
+   tipografia técnica IBM Plex, acento dourado, textura sutil de
+   blueprint, profundidade em camadas. Tema ÚNICO escuro.
+   ATENÇÃO: a paleta efetiva é injetada por assets/js/theme.js
+   (variáveis MANAGED). Mantenha os dois arquivos em sincronia.
+   ============================================================ */
+
+:root {
+  /* Aço & Grafite: base grafite profunda + acento prata polida (Análise de Falhas) */
+  --bg:          #111418;   /* base: grafite quase preto */
+  --bg-alt:      #161a20;   /* alternativa / hover suave */
+  --card-bg:     #1b2026;   /* cards e painéis (elevados) */
+  --surface-2:   #232a32;   /* superfície destacada / hover de card */
+  --surface-3:   #2e3741;   /* controles, thumb de scroll */
+  --border:      #313a45;   /* borda padrão */
+  --border-soft: #1d232a;   /* divisórias muito sutis */
+
+  /* chrome (sidebar / botões) — aço escovado / grafite */
+  --primary:       #222931;
+  --primary-light: #2d3640;
+  --primary-dark:  #14181d;
+
+  /* texto */
+  --ink:        #f3f5f8;    /* títulos (branco frio) */
+  --text:       #e7eaef;    /* corpo */
+  --text-light: #aeb6c1;    /* secundário */
+  --text-dim:   #828b97;    /* eyebrows / legendas */
+
+  /* acento prata — usado com parcimônia */
+  --accent:       #c2cad6;
+  --accent-light: #e6ebf1;
+  --accent-deep:  #5f6b7a;
+  --accent-soft:  rgba(194,202,214,.13);
+
+  --steel: #9aa3af;
+  --success: #34d07f;       /* semântico (acerto) */
+  --danger:  #ef6b5e;       /* semântico (erro) */
+  --warning: #d8a23a;       /* semântico (cautela / transição) */
+
+  --grid-line: rgba(194,202,214,.03);  /* textura blueprint, prata sutil */
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow:    0 1px 2px rgba(8,11,18,.5), inset 0 1px 0 rgba(255,255,255,.03);
+  --shadow-md: 0 12px 30px -8px rgba(8,11,18,.6), inset 0 1px 0 rgba(255,255,255,.045);
+  --shadow-lg: 0 26px 60px -14px rgba(0,0,0,.62);
+
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --sidebar-w: 268px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background-color: var(--bg);
+  /* atmosfera: brilho frio no topo + leve grade de blueprint (não "chapado") */
+  background-image:
+    radial-gradient(1300px 600px at 50% -16%, rgba(176,190,205,.05), transparent 62%),
+    radial-gradient(900px 500px at 100% 0%, rgba(176,190,205,.03), transparent 55%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 36px 36px, 36px 36px;
+  background-attachment: fixed;
+  line-height: 1.65;
+  font-size: 17.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* scrollbar e seleção — acabamento */
+*::-webkit-scrollbar { width: 11px; height: 11px; }
+*::-webkit-scrollbar-track { background: var(--bg); }
+*::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 8px; border: 2px solid var(--bg); }
+*::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
+::selection { background: rgba(176,190,205,.32); color: #fff; }
+
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.18; font-weight: 700; letter-spacing: -.02em; }
+h1 { font-size: clamp(1.9rem, 3.6vw, 2.4rem); font-weight: 700; }
+h2 { font-size: 1.55rem; margin-top: 2.5rem; letter-spacing: -.015em; }
+h3 { font-size: 1.2rem; }
+a { color: var(--accent-light); text-decoration: none; transition: color .15s; }
+a:hover { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+p { margin: .7rem 0; }
+code { font-family: var(--mono); background: var(--bg-alt); padding: .12em .42em; border-radius: 5px; font-size: .88em; color: var(--accent-light); border: 1px solid var(--border-soft); }
+strong { color: var(--ink); font-weight: 650; }
+
+/* eyebrow / kicker técnico (mono, caixa-alta) */
+.eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: .18em; font-size: .68rem; color: var(--text-dim); font-weight: 600; }
+
+/* ---------- layout: sidebar + conteúdo ---------- */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  background: linear-gradient(180deg, #262e38, var(--primary-dark));
+  border-right: 1px solid var(--border);
+  color: #d7dee8;
+  position: sticky; top: 0; align-self: flex-start;
+  /* 100vh primeiro como reserva de navegador antigo; onde houver dvh ele
+     vence, e a altura acompanha a barra do navegador em vez de passar por
+     baixo dela (ver a gaveta do celular, mais abaixo). */
+  height: 100vh; height: 100dvh; overflow-y: auto;
+  padding: 1.5rem 1rem;
+}
+.sidebar .brand { font-weight: 800; font-size: 1.06rem; color: #fff; margin-bottom: .15rem; letter-spacing: -.01em; }
+.sidebar .brand small { display: block; font-weight: 500; color: var(--accent); font-size: .76rem; margin-top: .25rem; letter-spacing: .01em; }
+.sidebar nav { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 2px; }
+.sidebar nav a {
+  position: relative;
+  color: #aeb8c6;
+  padding: .52rem .7rem .52rem .95rem;
+  border-radius: var(--radius-sm);
+  font-size: .9rem;
+  border-left: 2px solid transparent;
+  transition: background .15s, color .15s, border-color .15s, padding-left .15s;
+}
+.sidebar nav a:hover { background: rgba(255,255,255,.05); color: #fff; text-decoration: none; }
+.sidebar nav a.active {
+  background: var(--accent-soft); color: #fff; font-weight: 600;
+  border-left-color: var(--accent);
+}
+.sidebar nav a.active::before {
+  content: ""; position: absolute; left: -2px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 60%; background: var(--accent); box-shadow: 0 0 10px var(--accent);
+}
+/* "Voltar ao pack": botão-pílula sempre legível — a sidebar é ilha escura fixa
+   em todos os temas, então as cores aqui são fixas claro-sobre-escuro
+   (a versão antiga usava --text-light e sumia no tema claro) */
+.sidebar .back { display:flex; align-items:center; justify-content:center; gap:.45rem;
+  margin-bottom:.9rem; padding:.55rem .8rem; border:1px solid rgba(255,255,255,.28);
+  border-radius:10px; background:rgba(255,255,255,.08); color:#edeef6;
+  font-size:.9rem; font-weight:600; }
+.sidebar .back:hover { border-color:var(--accent-light); color:var(--accent-light); background:rgba(255,255,255,.10); }
+
+.content { flex: 1; min-width: 0; padding: 2.6rem clamp(1.2rem, 4.5vw, 4rem); max-width: 1120px; }
+.content section { scroll-margin-top: 1.5rem; padding: 1.4rem 0 1.8rem; border-bottom: 1px solid var(--border-soft); }
+.content section:last-of-type { border-bottom: none; }
+/* marcador de acento antes de cada título de seção */
+.content section h2 { position: relative; padding-left: .95rem; }
+.content section h2::before {
+  content: ""; position: absolute; left: 0; top: .14em; bottom: .14em; width: 4px;
+  border-radius: 3px; background: linear-gradient(var(--accent), var(--accent-deep));
+}
+
+/* sidebar toggle (mobile) */
+.menu-toggle {
+  display: none; position: fixed; top: 14px; left: 14px; z-index: 60;
+  background: var(--primary); color:#fff; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  width: 44px; height: 44px; font-size: 1.3rem; cursor: pointer; box-shadow: var(--shadow-md);
+}
+@media (max-width: 1024px) {
+  .menu-toggle { display: block; }
+  .sidebar {
+    /* 100vh no Safari iOS e no Chrome Android é a janela SEM as barras: com
+       elas à vista os últimos itens do sumário caíam atrás da barra e não
+       davam para tocar. 100dvh acompanha a barra; o 100vh antes fica como
+       reserva para navegador que não conhece dvh. */
+    position: fixed; left: 0; top: 0; z-index: 55; height: 100vh; height: 100dvh;
+    transform: translateX(-100%); transition: transform .25s ease; box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .content { padding-top: 4rem; }
+}
+
+/* ---------- citação de abertura ---------- */
+blockquote.citacao {
+  position: relative;
+  background: linear-gradient(180deg, var(--surface-2), var(--card-bg));
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.7rem 1.5rem 2.6rem;
+  margin: 1.6rem 0;
+  box-shadow: var(--shadow);
+  font-size: 1.14rem; font-style: italic; color: var(--text);
+}
+blockquote.citacao::before {
+  content: "\201C"; position: absolute; left: .7rem; top: .3rem;
+  font-size: 2.6rem; color: var(--accent); opacity: .5; font-family: Georgia, serif;
+}
+blockquote.citacao p.autor { font-style: normal; font-weight: 700; color: var(--accent-light); margin: .6rem 0 0; text-align: right; }
+
+/* ---------- cards ---------- */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 42%), var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow);
+  margin: 1rem 0;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card:hover { border-color: var(--surface-3); box-shadow: var(--shadow-md); }
+.card-steel { background: var(--bg-alt); border-color: var(--border); }
+.card-success { background: rgba(52,208,127,.12); border-color: rgba(52,208,127,.38); }
+.card-danger { background: rgba(239,107,94,.12); border-color: rgba(239,107,94,.38); }
+.card-accent { border-left: 4px solid var(--accent); }
+.card h3:first-child, .card h4:first-child { margin-top: 0; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 1.1rem; }
+@media (max-width: 760px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+
+/* ---------- badges / highlight / callouts ---------- */
+.badge { display:inline-flex; align-items:center; background: var(--accent-soft); color: var(--accent-light); font-family: var(--mono); font-size:.7rem; font-weight:600; padding:.25rem .6rem; border-radius: 6px; letter-spacing:.06em; text-transform:uppercase; border:1px solid rgba(176,190,205,.28); }
+.badge.accent { background: var(--accent); color:#141022; border-color: transparent; }
+.badge.steel { background: var(--surface-3); color:#cfd6e0; border-color: var(--border); }
+.badge.success { background: rgba(52,208,127,.16); color: var(--success); border-color: rgba(52,208,127,.4); }
+.tool-tag { display:inline-flex; align-items:center; gap:.4rem; background: var(--bg-alt); color: var(--text); border:1px solid var(--border); font-size:.78rem; font-weight:600; padding:.28rem .7rem; border-radius:7px; }
+.highlight { background: linear-gradient(transparent 58%, rgba(176,190,205,.30) 58%); font-weight:600; padding:0 .05em; }
+
+.callout { border-radius: var(--radius); padding: 1rem 1.2rem 1rem 1.3rem; margin: 1.1rem 0; border-left: 3px solid var(--accent); background: var(--bg-alt); border-top:1px solid var(--border-soft); border-right:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
+.callout.tip { border-left-color: var(--success); background: rgba(52,208,127,.10); }
+.callout.warn { border-left-color: var(--danger); background: rgba(239,107,94,.10); }
+.callout .label { font-weight:700; display:block; margin-bottom:.25rem; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color: var(--accent-light); font-family: var(--mono); }
+.callout.tip .label { color: var(--success); }
+.callout.warn .label { color: var(--danger); }
+
+.go-deeper { font-size:.9rem; color: var(--text-light); border-top:1px dashed var(--border); margin-top:1.1rem; padding-top:.75rem; }
+.go-deeper::before { content:"↳ "; color: var(--accent); font-weight:700; }
+.go-deeper b { color: var(--accent-light); }
+
+/* ---------- KPI / métricas (tiles de dashboard) ---------- */
+.kpi-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .9rem; margin:1.1rem 0; }
+.kpi { position:relative; background: var(--card-bg); border:1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1rem; text-align:left; box-shadow: var(--shadow); overflow:hidden; transition: transform .15s, border-color .15s; }
+.kpi::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--accent), transparent); }
+.kpi:hover { transform: translateY(-2px); border-color: var(--accent-deep); }
+.kpi .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size:1.7rem; font-weight:700; color: var(--accent-light); line-height:1.1; }
+.kpi .lbl { font-size:.72rem; color: var(--text-light); margin-top:.4rem; text-transform:uppercase; letter-spacing:.04em; }
+
+/* equações */
+.equation { font-family: var(--mono); font-variant-numeric: tabular-nums; background: var(--primary-dark); color: #dbe6f0; border:1px solid var(--border); border-radius: var(--radius-sm); padding:.7rem 1rem; display:inline-block; margin:.4rem 0; }
+.equation .var { color: var(--accent-light); }
+
+/* ---------- simulador / calculadora ---------- */
+.sim { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding:1.4rem; box-shadow: var(--shadow-md); margin:1.4rem 0; }
+.sim h4 { margin-top:0; display:flex; align-items:center; gap:.5rem; font-size:1.08rem; }
+.sim .controls { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:1.1rem 0; }
+.field label { display:block; font-size:.76rem; font-weight:600; color: var(--text-light); margin-bottom:.3rem; text-transform:uppercase; letter-spacing:.03em; }
+.field input[type=number], .field input[type=range], .field select {
+  width:100%; padding:.55rem .65rem; border:1px solid var(--border); border-radius: var(--radius-sm); font-size:1rem; font-family:var(--mono); color:var(--ink); background:var(--bg); transition: border-color .15s, box-shadow .15s;
+}
+/* realce de campo focado: a borda muda de cor e um halo suave separa o campo
+   do painel. O anel de foco de verdade vem da seção "foco de teclado" abaixo,
+   por isso aqui NÃO se apaga o outline (era o que sumia com quem usa Tab). */
+.field input[type=number]:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input[type=range] { padding:0; accent-color: var(--accent); }
+.field .val { font-weight:700; color: var(--accent-light); font-family: var(--mono); }
+.sim .result { background: linear-gradient(135deg, var(--accent-deep), var(--primary-dark)); color:#eef2f6; border:1px solid var(--border); border-radius: var(--radius-sm); padding:1.1rem 1.2rem; margin-top:1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.sim .result .big { font-size:2rem; font-weight:800; color:#fff; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+button, .btn {
+  cursor:pointer; font-family: var(--font); font-size:.93rem; font-weight:600;
+  border:1px solid transparent; border-radius: var(--radius-sm); padding:.62rem 1.15rem;
+  background: var(--primary-light); color:#fff; transition: background .15s, transform .06s, box-shadow .15s, border-color .15s;
+}
+button:hover, .btn:hover { background: var(--surface-3); text-decoration:none; }
+button:active, .btn:active { transform: translateY(1px); }
+/* link com cara de botão: sem isto o texto longo quebra no celular em duas faixas soltas */
+a.btn { display: inline-block; max-width: 100%; text-align: center; }
+
+/* ---------- foco de teclado: o anel precisa APARECER ----------
+   O anel antigo era var(--accent-soft), prata a 13% de alfa: misturado com o
+   fundo dava 1,31:1, ou seja, quem navega por Tab (quiz de 20 questões,
+   acordeões, abas, banco) não enxergava onde estava, contra a WCAG 2.4.7.
+   Agora é o prata da marca, sólido, com 2 px de folga: por causa do
+   outline-offset a cor vizinha ao anel não é a do controle, é a superfície
+   por trás dele (fundo ou card), e contra ela o anel passa de 9:1 no tema
+   padrão. Os dois temas de alto contraste trocam a cor no fim do arquivo,
+   com seletor mais específico, e continuam mandando neles. */
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-accent { background: linear-gradient(180deg, #d3dae3, #aab4c1); color:#171b21; font-weight:700; box-shadow: 0 4px 16px -5px rgba(176,190,205,.40), inset 0 1px 0 rgba(255,255,255,.4); }
+.btn-accent:hover { background: linear-gradient(180deg, #e6ebf1, #c2cad6); transform: translateY(-1px); box-shadow: 0 7px 20px -5px rgba(176,190,205,.5), inset 0 1px 0 rgba(255,255,255,.5); }
+.btn-ghost { background: transparent; color: var(--accent-light); border:1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg-alt); border-color: var(--accent-deep); }
+
+/* ---------- mini-game / decisão ---------- */
+.decision { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border:1px solid var(--border); border-radius: var(--radius); padding:1.4rem; box-shadow: var(--shadow-md); margin:1.4rem 0; }
+.decision .opts { display:grid; gap:.55rem; margin:.9rem 0; }
+.decision .opt {
+  text-align:left; background:var(--bg); color:var(--text); border:1px solid var(--border);
+  padding:.8rem 1rem; border-radius: var(--radius-sm); font-weight:500; transition: border-color .15s, background .15s, transform .06s;
+}
+.decision .opt:hover { border-color: var(--accent); background:var(--bg-alt); transform: translateX(3px); }
+.decision .opt.correct { border-color: var(--success); background: rgba(52,208,127,.16); color:#eafff3; }
+.decision .opt.wrong { border-color: var(--danger); background: rgba(239,107,94,.16); color:#ffeeec; }
+.decision .feedback { margin-top:.85rem; padding:.85rem 1.1rem; border-radius: var(--radius-sm); display:none; }
+.decision .feedback.show { display:block; }
+.decision .feedback.ok { background: rgba(52,208,127,.12); border-left:3px solid var(--success); }
+.decision .feedback.no { background: rgba(239,107,94,.12); border-left:3px solid var(--danger); }
+
+/* ---------- acordeão / tabs / flip-card ---------- */
+.accordion .acc-item { border:1px solid var(--border); border-radius: var(--radius-sm); margin-bottom:.55rem; overflow:hidden; background:var(--card-bg); }
+.accordion .acc-head { width:100%; text-align:left; background:transparent; color:var(--ink); font-weight:600; padding:.9rem 1.1rem; display:flex; justify-content:space-between; align-items:center; transition: background .15s; }
+.accordion .acc-head:hover { background:var(--bg-alt); }
+.accordion .acc-head .chev { transition: transform .2s; color: var(--accent); }
+.accordion .acc-item.open .acc-head { color:#fff; }
+.accordion .acc-item.open .acc-head .chev { transform: rotate(90deg); }
+.accordion .acc-body { display:none; padding:0 1.1rem 1rem; color: var(--text-light); }
+.accordion .acc-item.open .acc-body { display:block; }
+
+.tabs { margin:1.3rem 0; }
+.tabs .tab-heads { display:flex; gap:.2rem; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+.tabs .tab-head { background:transparent; color:var(--text-light); border:none; border-bottom:2px solid transparent; margin-bottom:-1px; border-radius:0; padding:.6rem .95rem; font-weight:600; }
+.tabs .tab-head:hover { color: var(--text); }
+.tabs .tab-head.active { color:var(--accent-light); border-bottom-color: var(--accent); }
+.tabs .tab-panel { display:none; padding:1.1rem .1rem; }
+.tabs .tab-panel.active { display:block; }
+
+.flip-card { perspective: 1000px; height: 180px; }
+.flip-inner { position:relative; width:100%; height:100%; transition: transform .55s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; cursor:pointer; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position:absolute; inset:0; backface-visibility:hidden; border-radius: var(--radius); padding:1.15rem; display:flex; flex-direction:column; justify-content:center; box-shadow: var(--shadow); }
+.flip-front { background: linear-gradient(180deg, var(--surface-2), var(--card-bg)); border:1px solid var(--border); }
+.flip-back { background: linear-gradient(135deg, var(--accent-deep), var(--primary-dark)); color:#f5f0dd; transform: rotateY(180deg); border:1px solid var(--border); }
+.flip-back h4 { color: var(--accent-light); }
+
+/* ---------- tabelas (inclui overrides Tabulator) ---------- */
+table.simple { width:100%; border-collapse:collapse; margin:1.1rem 0; background:var(--card-bg); border:1px solid var(--border); border-radius: var(--radius); overflow:hidden; box-shadow: var(--shadow); }
+table.simple th { background: var(--primary); color:var(--accent-light); text-align:left; padding:.75rem .9rem; font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; border-bottom:1px solid var(--border); }
+table.simple td { padding:.7rem .9rem; border-top:1px solid var(--border-soft); }
+table.simple tr:nth-child(even) td { background:var(--bg-alt); }
+
+.tabulator { border:1px solid var(--border); border-radius: var(--radius); background:var(--card-bg); }
+.tabulator .tabulator-header { background: var(--primary) !important; border-bottom:1px solid var(--border) !important; }
+.tabulator .tabulator-header .tabulator-col { background: var(--primary) !important; color:var(--accent-light) !important; border-right:1px solid var(--border-soft); font-size:.78rem; }
+.tabulator .tabulator-cell { white-space: normal; overflow: visible; padding:10px 12px; line-height:1.5; }
+
+/* ---------- referências ---------- */
+.refs { font-size:.9rem; color: var(--text-light); }
+.refs ol { padding-left:1.2rem; }
+.refs li { margin-bottom:.45rem; }
+sup.ref { color: var(--accent-light); font-weight:700; cursor:help; }
+sup.ref:hover { text-decoration: underline dotted; text-underline-offset: 2px; }
+
+/* tooltip flutuante das referências ([n] no corpo, montado pelo common.js) */
+.gp-ref-tip { position:absolute; left:-9999px; top:0; z-index:300; max-width:400px;
+  background:var(--card-bg); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:var(--radius-sm); box-shadow:var(--shadow-md); padding:.6rem .85rem;
+  font-size:.82rem; line-height:1.5; color:var(--text-light);
+  pointer-events:none; opacity:0; transition:opacity .12s; }
+.gp-ref-tip.show { opacity:1; }
+.gp-ref-tip div + div { margin-top:.35rem; padding-top:.35rem; border-top:1px dashed var(--border-soft); }
+
+/* ---------- rodapé ---------- */
+.aula-footer { margin-top:2.6rem; padding-top:1.6rem; border-top:1px solid var(--border); color: var(--text-light); font-size:.88rem; }
+.aula-footer .reprod { font-style:italic; color: var(--text-dim); margin-top:.25rem; }
+
+/* ---------- bloco materiais & avaliação ---------- */
+.materiais { background: linear-gradient(135deg, var(--surface-2), var(--primary-dark)); border:1px solid var(--border); color:#eef3f8; border-radius: var(--radius); padding:1.7rem; margin:2rem 0; box-shadow: var(--shadow-md); }
+.materiais h3 { color: var(--accent-light); margin-top:0; }
+.materiais-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-top:1rem; }
+.material-card { background: rgba(255,255,255,.04); border:1px solid var(--border); border-radius: var(--radius-sm); padding:1rem; transition: border-color .15s, background .15s; }
+.material-card:hover { border-color: var(--accent-deep); background: rgba(176,190,205,.08); }
+.material-card a { color:#eef3f8; font-weight:600; }
+.cta-row { display:flex; align-items:center; gap:1.2rem; flex-wrap:wrap; margin-top:1.3rem; }
+
+/* contraste: texto quase-preto sobre o azul de destaque */
+.btn-accent, .badge.accent, .gp-cb-launch { color: #141022; }
+
+/* utilidades */
+.muted { color: var(--text-light); }
+.center { text-align:center; }
+.mt0{margin-top:0}.mb0{margin-bottom:0}
+.chart { width:100%; min-height: 320px; }
+
+/* botão "concluir aula" (injetado pelo common.js no bloco Materiais) */
+.gp-done-btn.is-done { background: rgba(52,208,127,.14); color: var(--success); border: 1px solid var(--success); }
+.gp-done-btn.is-locked { border: 1px dashed var(--border); color: var(--text-light); background: var(--bg-alt); cursor: pointer; }
+
+/* barra de progresso de leitura (injetada pelo common.js) */
+.gp-readbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 120;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  box-shadow: 0 0 8px var(--accent-soft); pointer-events: none; transition: width .1s linear; }
+
+/* ============================================================
+   CELULAR: nada estoura a largura, nada some no entalhe e o dedo
+   alcança o que o mouse alcançava.
+   Regra de ouro: nenhuma página pode rolar na horizontal. Quem
+   tem largura própria (tabela, mídia, campo) rola dentro de si.
+   ============================================================ */
+
+/* 1. o que costuma vazar da janela */
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+input, select, textarea, button { max-width: 100%; }
+select { text-overflow: ellipsis; }           /* opção longa não alarga o campo */
+pre, code.bloco { overflow-x: auto; }
+.content, .hub-view, main, section { min-width: 0; }  /* filho de grid encolhe */
+/* URL de referência é uma "palavra" de 300 px sem espaço: sem isto ela
+   empurra a página inteira de lado nas listas de artigos. */
+a, code, kbd, .refs, td, th { overflow-wrap: break-word; }
+a[href^="http"] { word-break: break-word; }
+
+/* 2. tabela larga rola dentro do próprio envelope (posto pelo common.js),
+   em vez de empurrar a página inteira */
+.tabela-rolagem {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  max-width: 100%; margin: 1.1rem 0;
+  border-radius: var(--radius); scrollbar-width: thin;
+}
+.tabela-rolagem > table.simple { margin: 0; }
+.tabela-rolagem::-webkit-scrollbar { height: 8px; }
+.tabela-rolagem::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
+.tabela-rolagem[data-rola="1"] { box-shadow: inset -14px 0 12px -12px rgba(0,0,0,.55); }
+
+/* 3. área segura: entalhe e barra de gestos do celular.
+   Especificidade com body porque narration.js e chatbot.js injetam
+   o <style> deles DEPOIS desta folha. */
+body .gp-narration { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: calc(18px + env(safe-area-inset-left, 0px)); }
+body .gp-n-cap     { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); left: calc(18px + env(safe-area-inset-left, 0px)); }
+body .gp-cb        { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); right: calc(18px + env(safe-area-inset-right, 0px)); }
+.menu-toggle { top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(14px + env(safe-area-inset-left, 0px)); }
+body .gp-skip-alvo { top: calc(14px + env(safe-area-inset-top, 0px)); }
+@media (max-width: 1024px) {
+  .sidebar { padding-top: env(safe-area-inset-top, 0px); }
+  .content { padding-left: max(1.1rem, env(safe-area-inset-left, 0px));
+             padding-right: max(1.1rem, env(safe-area-inset-right, 0px)); }
+}
+
+/* 4. alvo de toque: só onde o dedo age de fato. Link solto no meio de
+   uma frase fica como está (WCAG 2.5.8 isenta link em linha de texto). */
+@media (pointer: coarse) {
+  a.badge, button.badge, .badge[href], a.chip, button.chip, a.tool-tag,
+  a.troca, li > a:only-child, .hub-nav a, .cta-row a, .cta-row button {
+    min-height: 40px; display: inline-flex; align-items: center;
+    padding-top: .3rem; padding-bottom: .3rem;
+  }
+  button, select, input[type="text"], input[type="search"],
+  input[type="number"], input[type="email"] { min-height: 44px; }
+  .gp-n-btn { min-width: 44px; min-height: 44px; }
+  /* o trilho nativo tem 16 px de altura: o dedo erra. Só a caixa cresce,
+     a aparência nativa fica (mexer no thumb exige appearance:none, que
+     apaga o trilho inteiro). */
+  input[type="range"] { height: 34px; }
+  input[type="checkbox"], input[type="radio"] {
+    width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--accent);
+  }
+  label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+    display: flex; align-items: center; gap: .6rem; min-height: 40px;
+  }
+}
+
+/* 5. piso de legibilidade: rótulo miúdo (.7rem = 11 px) some no celular.
+   O seletor leva "body" de propósito: várias páginas trazem <style> próprio,
+   que vem depois desta folha e venceria um seletor de classe só. */
+
+/* 5a. campo de texto nunca abaixo de 16 px: o Safari do iPhone AMPLIA a página
+   ao focar campo com fonte menor e não volta sozinho, e o aluno fica com o
+   player e o chatbot fora da tela. max() em vez de valor fixo para não
+   encolher campo que já seja maior. Vale até o tablet, porque o iPad tem o
+   mesmo comportamento. */
+@media (max-width: 1024px) {
+  body input, body select, body textarea { font-size: max(16px, 1em); }
+}
+
+@media (max-width: 760px) {
+  body .section-eyebrow, body .tag, body .kicker, body .refs, body .label,
+  body .badge, body .gp-cb-sub, body .hero-meta .k, body figcaption,
+  body .hub-hero .tag, body .final-block .pill, body .callout .label { font-size: .84rem; }
+  blockquote.citacao { padding: 1.2rem 1.1rem 1.2rem 2rem; font-size: 1.05rem; }
+  h1 { overflow-wrap: break-word; hyphens: auto; }
+}
+
+/* 6. instalado na tela inicial: o app não deve parecer uma página web
+   com sobra em volta */
+@media (display-mode: standalone) {
+  body { padding-top: env(safe-area-inset-top, 0px); overscroll-behavior-y: none; }
+}
+
+/* ---------- impressão: papel branco, sem interativos ----------
+   theme.js injeta a paleta escura inline no <html>, então as cores de
+   impressão precisam de valores concretos com !important. */
+@media print {
+  html, body { background: #fff !important; color: #1b2026 !important; background-image: none !important; }
+  /* .menu-btn não existe no projeto (o botão é .menu-toggle, montado pelo
+     common.js): com o nome errado o ☰ ia parar no papel sempre que a janela
+     tivesse ≤1024 px. Junto dele saem os outros dois flutuantes da mesma
+     faixa de largura, o ← de voltar e a barra de identidade do aluno, mais a
+     legenda da narração e o overlay de figura ampliada. */
+  .sidebar, .gp-narration, .gp-n-cap, .gp-cb-launch, .gp-cb-panel, .gp-ref-tip,
+  .gp-readbar, .decision, .gp-done-btn, .cta-row, .gp-quiz-opt, .materiais,
+  .menu-toggle, .gp-back-fab, .mc-id-bar, .gp-skip-alvo, .gp-fig-ov { display: none !important; }
+  .tabela-rolagem { overflow: visible !important; box-shadow: none !important; }
+  .layout { display: block; }
+  .content { margin: 0 !important; padding: 0 1cm !important; max-width: none !important; }
+  h1, h2, h3, h4, strong, b { color: #000 !important; }
+  p, li, td, th, .muted, .refs { color: #222 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+  .card, .callout, .sim, .kpi, .go-deeper, .accordion, .tabs, table.simple, .equation {
+    background: #fff !important; color: #222 !important;
+    border: 1px solid #bbb !important; box-shadow: none !important; }
+  .card { break-inside: avoid; }
+  section { margin-bottom: 1.2cm; }
+  .acc-body, .tab-panel { display: block !important; }   /* conteúdo recolhido aparece no papel */
+  .flip-face.flip-back { transform: none; position: static; }
+  /* o que sobrava claro sobre papel branco: cabeçalho de tabela (fundo grafite
+     com texto forçado a #222), rótulo de callout, o [n] das referências, o
+     resultado do simulador e o verso do flip-card, todos com cor de tema
+     escuro. Aqui viram tinta preta sobre papel. */
+  table.simple th { background: #eee !important; color: #000 !important; }
+  .callout .label, sup.ref, .kpi .num, .equation .var, .go-deeper b { color: #000 !important; }
+  .sim .result, .sim .result .big, .flip-face, .flip-back, .flip-back h4 {
+    background: #fff !important; color: #000 !important; }
+  .flip-face { border: 1px solid #bbb !important; box-shadow: none !important; }
+  blockquote.citacao { border-left: 3px solid #999 !important; color: #333 !important; background: #fff !important; }
+}
+
+/* ============================================================
+   ALTO CONTRASTE (CLARO) — overrides do tema contraste-claro.
+   Os 12 tokens MANAGED vêm do theme.js; aqui entram os tokens
+   blueprint-only e tudo que o tema escuro deixa fixo em cores.
+   ============================================================ */
+[data-gp-tema="contraste-claro"] {
+  --surface-2: #e8e8e2;
+  --surface-3: #dcdcd4;
+  --border-soft: #555560;
+  --accent-deep: #4d3a00;
+  --accent-soft: rgba(107, 81, 0, .12);
+  --steel: #2e2e3e;
+  --text-dim: #333344;
+  /* semânticos: o verde e o vermelho do tema escuro nunca eram redefinidos
+     aqui e sobre branco davam 2,00:1 e 3,03:1, ou seja, "Aula concluída", o
+     rótulo de dica e o de aviso ficavam ilegíveis justo no tema que existe
+     para quem precisa de contraste. Estas versões escurecidas passam de
+     4,5:1 sobre branco e sobre os fundos com alfa (que continuam os mesmos,
+     porque são rgba() fixos e não dependem destas variáveis). */
+  --success: #0b6b3a;
+  --danger:  #a1261b;
+}
+[data-gp-tema="contraste-claro"] body { background: #ffffff; }
+[data-gp-tema="contraste-claro"] ::selection { background: #14142a; color: #ffffff; }
+[data-gp-tema="contraste-claro"] :focus-visible { outline: 3px solid #14142a; outline-offset: 2px; }
+/* marca-d'água: espelha a intenção do tema escuro ("tom do fundo, apenas mais
+   claro") — no claro vira tom do fundo apenas mais ESCURO, sem distrair; o
+   comprovante (.mc-wm-strong) continua forte por ser anti-fraude */
+[data-gp-tema="contraste-claro"] .mc-wm { opacity: .06; }
+[data-gp-tema="contraste-claro"] .mc-wm span { color: #3a3a52; }
+[data-gp-tema="contraste-claro"] .mc-wm-strong { opacity: .16; }
+[data-gp-tema="contraste-claro"] .mc-wm-strong span { color: #6b5100; }
+/* narração: trecho ativo legível sobre branco (dourado translúcido some no claro) */
+[data-gp-tema="contraste-claro"] .gp-narrate-active {
+  background: rgba(107, 81, 0, .10);
+  outline: 3px solid #6b5100;
+}
+/* lightbox de figuras: fundo claro */
+[data-gp-tema="contraste-claro"] .gp-fig-ov { background: rgba(255, 255, 255, .98); }
+[data-gp-tema="contraste-claro"] .gp-fig-wrap svg { background: #f2f2ec; }
+/* Tabulator: neutraliza o midnight (o arquivo dark continua carregado) */
+[data-gp-tema="contraste-claro"] .tabulator,
+[data-gp-tema="contraste-claro"] .tabulator .tabulator-tableholder,
+[data-gp-tema="contraste-claro"] .tabulator-row { background: #ffffff; color: #000000; }
+[data-gp-tema="contraste-claro"] .tabulator .tabulator-header,
+[data-gp-tema="contraste-claro"] .tabulator .tabulator-col {
+  background: #14142a; color: #ffffff;
+}
+[data-gp-tema="contraste-claro"] .tabulator-row.tabulator-row-even { background: #f2f2ec; }
+[data-gp-tema="contraste-claro"] .tabulator-row .tabulator-cell { border-color: #555560; }
+/* nav do hub: barra navy de marca com texto branco (no claro, --primary-dark vira #000 e
+   --text-light escurece — sem isto a barra ficaria ilegível) */
+[data-gp-tema="contraste-claro"] .hub-nav { background: #14142a; }
+[data-gp-tema="contraste-claro"] .hub-nav [data-nav] { color: #ffffff; }
+[data-gp-tema="contraste-claro"] .hub-nav [data-nav]:hover { color: #ffffff; background: #2a2a4a; }
+[data-gp-tema="contraste-claro"] .hub-nav [data-nav][aria-current="page"] { background: #ffffff; color: #14142a; }
+/* hero do hub: troca o gradiente navy fixo por superfície clara (textos do hero
+   são brancos fixos no CSS do hub — precisam escurecer junto) */
+[data-gp-tema="contraste-claro"] .hub-hero { background: #f2f2ec; border-bottom: 2px solid #000000; }
+[data-gp-tema="contraste-claro"] .hub-hero .tag { color: #6b5100; }
+[data-gp-tema="contraste-claro"] .hub-hero h1 { color: #000000; }
+[data-gp-tema="contraste-claro"] .hub-hero .sub { color: #1f1f2e; }
+[data-gp-tema="contraste-claro"] .hero-meta .v { color: #6b5100; }
+[data-gp-tema="contraste-claro"] .hero-meta .k { color: #333344; }
+/* rótulos cinza (tema escuro) dos SVGs inline ficam legíveis no branco */
+[data-gp-tema="contraste-claro"] svg text[fill="#b8b9cc"] { fill: #1f1f2e; }
+[data-gp-tema="contraste-claro"] svg text[fill="#8b8ca3"] { fill: #333344; }
+/* player de narração: glifo branco sobre o dourado escuro */
+[data-gp-tema="contraste-claro"] .gp-n-play { color: #ffffff; }
+
+/* ---- blocos que traziam cor CLARA FIXA e sumiam sobre superfície branca ----
+   O padrão que se repete: fundo em linear-gradient(--surface-2 → --primary-dark)
+   com texto quase branco. No tema claro o gradiente sai de #e8e8e2 e termina em
+   PRETO, então o texto some de um lado e o fundo some do outro. A correção é
+   sempre a mesma: superfície clara chapada + tinta escura. */
+/* só o fundo e a tinta mudam: a borda já vem de --border (preto no claro) e a
+   faixa de acento da esquerda continua dourada, que é a assinatura do bloco */
+[data-gp-tema="contraste-claro"] .materiais,
+[data-gp-tema="contraste-claro"] .final-block,
+[data-gp-tema="contraste-claro"] .fa-total,
+[data-gp-tema="contraste-claro"] .ap-sum {
+  background: #f2f2ec; color: #000000;
+}
+[data-gp-tema="contraste-claro"] .materiais h3 { color: #4d3a00; }
+[data-gp-tema="contraste-claro"] .material-card a { color: #14142a; }
+/* o véu branco a 4% do card some sobre superfície clara: inverte para um véu
+   escuro, que separa o card do bloco sem apagar o texto */
+[data-gp-tema="contraste-claro"] .material-card { background: rgba(0, 0, 0, .03); }
+[data-gp-tema="contraste-claro"] .material-card:hover { background: rgba(0, 0, 0, .07); }
+[data-gp-tema="contraste-claro"] .final-block h2 { color: #000000; }
+[data-gp-tema="contraste-claro"] .final-block p { color: #1f1f2e; }
+/* barra ⅓·⅓·⅓ da avaliação, no hub */
+[data-gp-tema="contraste-claro"] .aval-bar span { color: #14142a; }
+[data-gp-tema="contraste-claro"] .aval-bar span.accent { color: #14142a; }
+/* cabeçalho de tabela: o dourado escuro sobre o navy dava 2,89:1 */
+[data-gp-tema="contraste-claro"] table.simple th { background: #14142a; color: #ffffff; }
+/* peças com fundo no dourado escuro pedem tinta branca, não a quase-preta que
+   o tema escuro usa sobre o prata (.btn-accent fica de fora: o fundo dele é um
+   gradiente prata FIXO, e ali a tinta escura é que dá contraste) */
+[data-gp-tema="contraste-claro"] .gp-cb-launch,
+[data-gp-tema="contraste-claro"] .badge.accent,
+[data-gp-tema="contraste-claro"] .send { color: #ffffff; }
+/* mini-jogo de decisão das aulas: o "acertou"/"errou" vinha em branco-esverdeado
+   e branco-rosado sobre um véu de 16% em cima do branco (1,1:1) */
+[data-gp-tema="contraste-claro"] .decision .opt.correct,
+[data-gp-tema="contraste-claro"] .decision .opt.wrong { color: #000000; }
+
+/* ============================================================
+   ALTO CONTRASTE (ESCURO) — preto puro + branco puro + dourado
+   saturado (≥15:1). Os fixos do tema escuro padrão (marca-d'água,
+   narração, Tabulator midnight, lightbox, Apex dark) já servem;
+   só os tokens blueprint-only precisam de reforço.
+   ============================================================ */
+[data-gp-tema="contraste-escuro"] {
+  --surface-2: #1a1a1a;
+  --surface-3: #262626;
+  --border-soft: #6a6a78;
+  --accent-deep: #c9a227;
+  --accent-soft: rgba(255, 215, 94, .16);
+  --steel: #d0d0d8;
+  --text-dim: #c9c9d4;
+}
+[data-gp-tema="contraste-escuro"] :focus-visible { outline: 3px solid #ffd75e; outline-offset: 2px; }
+/* --accent-deep aqui é dourado claro (#c9a227), e o gradiente do resultado do
+   simulador e do verso do flip-card COMEÇA por ele: o texto branco fixo ficava
+   em 2,1:1 justo no canto de cima, onde está o título e o número grande.
+   Troca por preto chapado e a identidade dourada vai para a borda. */
+[data-gp-tema="contraste-escuro"] .sim .result,
+[data-gp-tema="contraste-escuro"] .flip-back {
+  background: #101010; border: 2px solid var(--accent);
+}
+
+/* 7. telas pequenas: páginas do app fora das aulas (início, comprovante, trabalho em equipe).
+   Várias trazem <style> próprio, que vem depois desta folha: daí o "body" e os !important. */
+@media screen and (max-width: 760px) {
+  body .tool-tag { font-size: .86rem; }
+  body .aval-bar { height: auto; font-size: .84rem; }
+  body .aval-bar span { padding: .5rem .3rem; text-align: center; line-height: 1.3; }
+  /* folha de orientação e fichas: na tela, letra de leitura; no papel, o tamanho compacto */
+  body .folha { font-size: 1rem; line-height: 1.5; }
+  body .folha h2 { font-size: 1.1rem; }
+  body .folha .item, body .folha .pes { grid-template-columns: minmax(0, 1fr); }
+  body .folha .item p, body .folha th, body .folha td, body .folha .pes { font-size: 1rem; }
+  body .barra span { font-size: .95rem; }
+  /* comprovante */
+  body .checkgrid div, body .honest, body .hint, body .envio-tit, body .envio-msg, body .envio-linha .rot { font-size: .9rem; }
+  body .cp-btn { min-height: 44px; font-size: .92rem; }
+  body .fl-meta, body .fl-card .dica, body .caixa small { font-size: .9rem; }
+  body .fl-box span, body .fl-top label { font-size: .88rem; }
+  body .mc-field label, body .gp-field label, body .bk-rot, body code.mail { font-size: .88rem; }
+  body table.simple th { font-size: .84rem; letter-spacing: .02em; }
+  body .folha header span, body .brand small { font-size: .88rem; }
+  body .fa-id { grid-template-columns: minmax(0, 1fr); }
+  body .fa-id label, body table.fa .guia, body .pitch-item .pa { font-size: .88rem; }
+  body .mp-arco, body .mp-marco, body .mp-sec .de, body .mp-sec label { font-size: .88rem; }
+  body .hero-meta .k { font-size: .84rem; }
+  /* o botão do assistente flutua no canto: o rodapé termina acima dele */
+  body:not(.modo-aluno) .site-footer { padding-bottom: 6rem; }
+}
+body input::placeholder, body textarea::placeholder { color: var(--text-dim); opacity: 1; }
+
+/* 27/12/2026: caixas de destaque das páginas do desafio, medidas no tema claro (o fundo escuro ficava com letra escura) */
+[data-gp-tema="contraste-claro"] .pergunta, [data-gp-tema="contraste-claro"] .foco { background: var(--surface-2); }
+[data-gp-tema="contraste-claro"] .sidebar .brand small { color: #e8c84a; }
+[data-gp-tema="contraste-claro"] .op label:has(input:checked) { color: #ffffff; }

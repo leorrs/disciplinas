@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 01 — Da autópsia ao prognóstico | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula01.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 01 · Resumo de 1 página</div>
+    <h1>Da autópsia ao prognóstico</h1>
+    <div class="sub">A pergunta que organiza o curso, as três filosofias de projeto, a margem que se move no tempo, o mapa normativo e o caso da Ponte Morandi.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>A pergunta e a tríade</h2>
+      <ul>
+        <li>Análise de falhas pergunta <b>por que quebrou</b>, com a peça na bancada. Integridade pergunta <b>pode continuar operando, por quanto tempo e com que inspeção</b>, com a peça em serviço.</li>
+        <li>Produto do laudo: uma recomendação. Produto do plano: <b>intervalos e gatilhos</b>, assinados.</li>
+        <li><b>Dano:</b> que mecanismo age, a que taxa e onde nasce. Aulas 2, 5, 7, 8.</li>
+        <li><b>Detecção:</b> método, tamanho detectável, acesso e intervalo. Aulas 3, 4, 5, 11.</li>
+        <li><b>Decisão:</b> critério, gatilho, quem assina e onde fica registrado. Aulas 9, 10, 12, 13.</li>
+        <li>Regra do curso: o plano só está completo quando as três têm resposta <b>com número e fonte</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>As três filosofias de projeto</h2>
+      <ul>
+        <li><b>Safe-life:</b> vida declarada em ciclos ou horas, retirada por tempo, com ou sem defeito. Ponto cego: assume peça <b>sem defeito ao nascer</b>, e não prevê inspeção que pegue erro de fábrica.</li>
+        <li><b>Fail-safe:</b> caminhos de carga alternativos. Ponto cego: só protege se a <b>primeira falha for percebida</b>, o que exige inspeção.</li>
+        <li><b>Tolerância ao dano:</b> defeito assumido desde o primeiro dia; o intervalo sai do tempo entre o <b>menor defeito detectável</b> e o crítico. Pede a₉₀/₉₅ (Aula 03), a<sub>crit</sub> (Aula 02) e a curva de crescimento (Aula 05).</li>
+        <li>Sem redundância, o ativo é <b>crítico à fratura</b>: exige margem e vigilância maiores, não iguais.</li>
+        <li>A filosofia decide a <b>primeira</b> pergunta do plano, não a última.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>A margem se move</h2>
+      <ul>
+        <li><span class="eq">FS(t) = C(t)/D(t)</span>: a <b>capacidade cai</b> (corrosão, trinca, degradação) e a <b>demanda sobe</b> (recapeamento, equipamento novo, operação mais agressiva).</li>
+        <li>Modelo do simulador: <span class="eq">FS(t) = C₀·(1 − r<sub>C</sub>)<sup>t</sup> / [D₀·(1 + r<sub>D</sub>)<sup>t</sup>]</span>.</li>
+        <li>Exemplo: FS 2,0 com 0,8% ao ano de perda e 1,0% de aumento cruza 1,5 em <b>16 anos</b>. Com a taxa dobrada (1,6%), em <b>11 anos</b>: a incerteza da taxa vira anos de agenda.</li>
+        <li>Recapeamento: 160/(40+25) = 2,46 cai para 160/71 = <b>2,25</b> com 6 kN/m de asfalto. O acréscimo entra <b>inteiro</b> na demanda.</li>
+        <li>O número é <b>alarme de planejamento</b>, não previsão de colapso. Rode sempre com a taxa pessimista.</li>
+        <li>Custo de intervir cresce mais que proporcionalmente: pintura, chapa, substituição, <b>parada não programada</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Quem manda: o mapa normativo</h2>
+      <ul>
+        <li><b>Aeronáutico:</b> certificação e programas de manutenção (FAR/CS 25.571, MSG-3, ASIP). Tolerância ao dano. Aulas 3, 5, 6, 11.</li>
+        <li><b>Óleo, gás e processo:</b> API 510 (vasos), 570 (tubulações), 653 (tanques), <b>579</b> (aptidão ao serviço), 580/581 (risco). Aulas 7, 9, 10.</li>
+        <li><b>Geração:</b> códigos de caldeiras e práticas de vida remanescente em alta temperatura. Aulas 8, 11.</li>
+        <li><b>Infraestrutura civil:</b> inspeção de pontes e classificação de risco. Aulas 1, 12, 13.</li>
+        <li><b>Brasil, equipamentos sob pressão:</b> <b>NR-13</b>, com prontuário, registro de segurança, profissional habilitado e prazos máximos entre exames.</li>
+        <li>A fiscalização faz sempre a mesma pergunta: <b>onde está o registro que sustenta a decisão de continuar operando?</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🌉 Caso da aula — Ponte Morandi, Gênova (14/08/2018, 43 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Viaduto do Polcevera, 56 anos, sem redundância. Os estais não eram cabos expostos: eram cordoalhas de aço protendido <b>envolvidas por casca de concreto</b>, para proteger o aço e reduzir manutenção. O efeito foi esconder o aço: a inspeção visual olhava o concreto, não o que governava a segurança. O próprio projetista alertou em <b>1979</b> sobre a degradação no ambiente marinho e industrial de Gênova; nos anos 1990 outro pilone foi reforçado, e o pilone <b>nº 9</b>, que caiu, tinha reforço <b>em projeto</b>.</p>
+    <span class="tag">dano conhecido desde 1979</span>
+    <span class="tag">reflectometria 2015: 10–20% nas cordoalhas alcançadas</span>
+    <span class="tag">perícia: 50–100% de perda em 68% do grupo interno e 85% do externo</span>
+    <span class="tag">reforço orçado e não executado</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Leitura pela tríade:</b> o <b>dano</b> era conhecido; a <b>detecção</b> falhou por <b>cobertura</b>, não por falta de método, e o resultado modesto foi lido como tranquilizador; a <b>decisão</b> existia no papel e não chegou a tempo. <b>Resposta:</b> as diretrizes italianas de <b>2020</b> exigem classificação de risco de todas as pontes e instrumentação das críticas, que é a lógica da inspeção baseada em risco (Aula 10). <b>Lição:</b> inspecionabilidade é <b>requisito de projeto</b>, e monitoramento vale pelo que <b>cobre</b>, não pelo que instala.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 1</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Ativo e função:</b> o que é, onde opera, o que ele faz.</li>
+      <li><b>Consequência da falha:</b> segurança, ambiente, produção, reputação. Específica, não genérica.</li>
+      <li><b>Filosofia vigente:</b> safe-life, fail-safe, tolerância ao dano, ou <b>"não definida"</b>, que é resposta legítima e frequente.</li>
+      <li><b>Histórico:</b> idade, inspeções, reparos, modificações, e o que mudou na <b>demanda</b> desde o projeto.</li>
+      <li>O ativo é o do <b>desafio da sua equipe</b>: comece pelo dossiê e anote o que ainda falta saber.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Nuti et al. (2020) · NTSB HAR-08/03 (2008) · API 579-1/ASME FFS-1 (2016) · Schijve (2009) · Anderson (2017) · O'Connor e Kleyner (2012) · Petroski (2012) · NR-13 (2022).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 12 — Confiabilidade aplicada e dados de campo | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula12.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 12 · Resumo de 1 página</div>
+    <h1>Confiabilidade aplicada e dados de campo</h1>
+    <div class="sub">Weibull, a curva da banheira, postos medianos, B10, dados censurados, a regra de três, o fluxo de dados de campo e o caso dos pneus e do utilitário.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Weibull: β e η</h2>
+      <ul>
+        <li><span class="eq">R(t) = exp[ −(t/η)<sup>β</sup> ]</span> ; <span class="eq">h(t) = (β/η)·(t/η)<sup>β−1</sup></span> ; <span class="eq">B<sub>10</sub> = η·0,10536<sup>1/β</sup></span></li>
+        <li><b>η</b> é a vida característica: em t = η, <b>63,2%</b> da população já falhou, qualquer que seja β.</li>
+        <li><b>β</b> é a forma, e é ele que decide a política: o expoente <b>β − 1</b> diz se a taxa sobe ou desce.</li>
+        <li><b>β &lt; 1</b> mortalidade infantil (fabricação, montagem, transporte, comissionamento). <b>β ≈ 1</b> aleatória. <b>1 &lt; β ≤ 3</b> desgaste moderado. <b>β &gt; 3</b> desgaste acentuado, idade é bom preditor.</li>
+        <li>Trocar por idade com <b>β &lt; 1 aumenta</b> a taxa de falha; com <b>β ≈ 1</b> gasta sem reduzir nada.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Postos medianos e censura</h2>
+      <ul>
+        <li><span class="eq">F<sub>i</sub> = (i − 0,3)/(n + 0,4)</span> ; <span class="eq">y = ln[−ln(1 − F)] = β·ln t − β·ln η</span></li>
+        <li>Nessas coordenadas uma população homogênea vira <b>reta</b>: inclinação = β, e η sai do intercepto. Funciona com 5 ou 6 falhas.</li>
+        <li><b>Pontos fora da reta são informação:</b> mistura de modos ou de lotes. Separe os dados; não force o ajuste.</li>
+        <li><b>Dado censurado é dado.</b> Os itens que não falharam, se passaram da última falha, entram pelo <b>n</b>, e não pelo tempo.</li>
+        <li>Exemplo: falhas em 41, 55, 62, 70, 84 e 97 mil km, com 4 suspensões além dos 97 (n = 10) → <b>β ≈ 2,86</b>, <b>η ≈ 99,5 mil km</b>, <b>B<sub>10</sub> ≈ 45,3 mil km</b>. Descartando as suspensões, η cairia para ~76 mil km, 24% a menos, sem razão física.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Zero falhas e a regra de três</h2>
+      <ul>
+        <li>Com zero falhas a conta dá <b>taxa zero</b>, e isso não prova nada. O que se tem é um teto: <span class="eq">λ<sub>sup</sub> ≈ 3/E</span> a 95%, com a exposição E em unidades, horas ou km.</li>
+        <li>Geral: <span class="eq">λ<sub>sup</sub> = χ²<sub>0,95</sub>(2k+2)/(2·E)</span>, com multiplicadores 3,00 · 4,74 · 6,30 · 7,75 para k = 0, 1, 2, 3.</li>
+        <li>8.000 unidades sem falha → até <b>3,7 × 10⁻⁴</b> por unidade. Demonstrar <b>10⁻⁶ por demanda</b> a 95% exigiria cerca de <b>3 milhões</b> de demandas independentes sem falha.</li>
+        <li>Taxas muito pequenas <b>costumam ser estimadas por modelos</b>. Diante de uma, pergunte de onde veio e qual exposição a sustenta.</li>
+        <li>Transportar histórico de item <b>parecido</b> exige demonstrar que uso e ambiente são comparáveis.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Dados de campo</h2>
+      <ul>
+        <li><b>Quatro degraus:</b> falha → reclamação → banco agregado → leitura técnica → ação. A perda maior está no penúltimo: o banco existe e ninguém lê.</li>
+        <li><b>Assimetria:</b> o fabricante vê o que registra, o operador vê o que o fornecedor conta, o regulador vê o que lhe reportam.</li>
+        <li>Três bases já existem na sua planta e não pertencem à engenharia: <b>ordens de serviço corretivas</b>, <b>consumo de sobressalentes</b> e <b>registros de garantia</b>.</li>
+        <li>O sinal mais forte que existe é a <b>diferença entre populações</b>: por lote, por fabricante, por planta, por ano de instalação.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>💥 Caso da aula — pneus com separação de banda e um utilitário esportivo (2000)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Em <b>02/05/2000</b> a agência norte-americana de segurança rodoviária abriu investigação sobre pneus que podiam sofrer <b>separação de banda de rodagem</b>: havia 90 reclamações, 33 acidentes, 27 feridos e 4 mortes. Em <b>09/08/2000</b> foi anunciado o recolhimento de <b>14,4 milhões de pneus</b> de diferentes fábricas. Cerca de 6,5 milhões ainda estavam em uso nos Estados Unidos. O modo de falha era a <b>separação entre cintas</b>: a banda se solta em movimento e, num utilitário alto, isso frequentemente termina em capotamento. As reclamações presentes no <b>banco de sinistros do próprio fabricante</b> estavam associadas a <b>74 mortes e mais de 350 feridos</b> (março de 2001). A análise de engenharia examinou mais de <b>700 reclamações</b> e, em <b>04/10/2001</b>, decidiu em caráter inicial que havia defeito relacionado à segurança. Somando todas as fontes do banco do regulador: <b>192 mortes e mais de 500 feridos</b> (setembro de 2001).</p>
+    <span class="tag">dano dependente de idade, carga e pressão: β &gt; 1</span>
+    <span class="tag">o banco existia por razão de sinistro</span>
+    <span class="tag">nenhum dever de reportar dados de campo</span>
+    <span class="tag">TREAD Act, 01/11/2000</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Pela tríade:</b> o <b>dano</b> era progressivo e dependente de uso; a <b>detecção</b> existia num banco mantido por razão de sinistro, e não de engenharia; e a <b>decisão</b> dependia de alguém ler esse banco com olhos de confiabilidade, comparando taxas entre lotes, plantas e anos. <b>Lição:</b> a informação não faltava, faltava o <b>dever de olhar</b> e o dever de reportar. A lei aprovada em 01/11/2000 criou o reporte antecipado: produção, incidentes com morte ou lesão, sinistros, reclamações, garantia e relatórios de campo.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 12</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Fontes</b> de dado de falha que já existem, com dono e formato.</li>
+      <li><b>População</b> e exposição acumulada, incluindo os itens que não falharam.</li>
+      <li><b>β e η</b> do modo dominante, ou a declaração de que os dados ainda não permitem estimá-los.</li>
+      <li><b>Política</b> de manutenção coerente com o β encontrado.</li>
+      <li><b>Exposição que sustenta</b> cada taxa usada no plano, dizendo o que é modelado.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Nelson (1982) · Abernethy (2006) · Meeker, Escobar e Pascual (2022) · NHTSA, EA00-023 (2001) · TREAD Act (2000) · NTSB/AIR-14/01 (2014) · IEC 61649 (2008) · O'Connor e Kleyner (2012) · Johnson (1964) · NR-13 (2022) · Hanley e Lippman-Hand (1983).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

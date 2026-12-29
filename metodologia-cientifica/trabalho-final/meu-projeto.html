@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Construtor do Pitch | Metodologia Científica</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.cp{max-width:1120px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.4rem) 0}
+.cp h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;letter-spacing:-.03em;margin:1.4rem 0 .7rem}
+.cp .abre{font-size:1.12rem;max-width:62ch;margin:0}
+.volta{display:inline-flex;align-items:center;min-height:44px}
+/* o trilho: um degrau por peça, agrupado pelas paradas */
+.trilho{display:grid;grid-template-columns:3fr 5fr 5fr 1.6fr;gap:1.1rem;margin:2rem 0 .6rem}
+.trilho h2{font-size:1.04rem;margin:0 0 .1rem;padding:0;line-height:1.25}.trilho h2::before{display:none!important}
+.trilho p{margin:0 0 .5rem;font-size:.93rem;color:var(--text-light)}
+.trilho .ok{color:var(--success)}
+.degraus{display:flex;gap:4px}
+.degraus a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--border);border-bottom:5px solid var(--surface-3);background:var(--card-bg);color:var(--text-light);font-weight:700;text-decoration:none;border-radius:8px 8px 3px 3px}
+.degraus a.meio{border-bottom-color:var(--accent-deep)}.degraus a.feita{background:var(--accent);border-color:var(--accent);color:#141022}
+.degraus a:hover{border-color:var(--accent-light)}
+#mp-pct{color:var(--text-light);margin:.4rem 0 0}
+.mp-bar{height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden;margin-top:1rem}.mp-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.peca{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:.4rem clamp(1.4rem,4vw,3rem);padding:2.4rem 0 2rem;border-top:1px solid var(--border);scroll-margin-top:12px}
+.peca>header{grid-column:1/-1;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.peca .num{font-size:2.3rem;font-weight:800;line-height:1;color:var(--accent);min-width:2.9rem}
+.peca h3{font-size:clamp(1.3rem,2.6vw,1.75rem);letter-spacing:-.015em;margin:0;flex:1 1 14rem}
+.peca header a{min-height:44px;display:inline-flex;align-items:center}
+.cp label{display:block;margin:.9rem 0 .3rem;font-weight:600;line-height:1.35}
+.cp input[type=text],.cp textarea,.cp select{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-alt);color:var(--text);font:inherit;font-size:1rem;min-height:46px}
+.cp textarea{min-height:104px;resize:vertical;line-height:1.5}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.peca aside{padding-top:1rem;font-size:.98rem;line-height:1.55}
+.peca aside p{margin:.2rem 0 0}
+.erro{border-left:4px solid var(--danger);padding-left:.9rem}.erro b{color:var(--ink)}
+.peca details{margin-top:1.2rem;border-left:4px solid var(--accent);padding-left:.9rem}
+.peca summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent-light)}
+.parada{background:linear-gradient(135deg,var(--surface-2),var(--primary));border:1px solid var(--border);border-radius:16px;padding:clamp(1.2rem,3vw,2rem);margin:.6rem 0 2.6rem;scroll-margin-top:12px}
+.parada h3{font-size:clamp(1.4rem,3vw,1.95rem);margin:0 0 .3rem;letter-spacing:-.02em}
+.parada p{margin:.2rem 0 0;max-width:64ch}
+.parada .duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.acts{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin:1.1rem 0 0}
+.cp .semnome{display:flex;gap:.6rem;align-items:center;min-height:44px;margin:.7rem 0 0;font-weight:400}.semnome input{width:1.5rem;height:1.5rem;accent-color:var(--accent)}
+.bloco{border-top:1px solid var(--border);padding:2.4rem 0}
+.bloco h2{font-size:clamp(1.4rem,3vw,1.95rem);letter-spacing:-.02em;margin:0 0 .3rem}
+.mp-rub{margin-top:1rem}.mp-rub .linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,260px) 3.2rem;gap:1rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--border)}
+.mp-rub .linha b{display:block}.mp-rub .linha small{font-size:.94rem;color:var(--text-light);line-height:1.4;display:block}
+.mp-rub input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
+.mp-rub .val{font-weight:800;font-size:1.2rem;color:var(--accent-light);text-align:right}
+.mp-nota{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}.mp-nota .n{font-size:2.6rem;font-weight:800;color:var(--accent-light);line-height:1}
+#mp-saida{min-height:240px}
+#folha{display:none}
+@media (max-width:860px){.trilho{grid-template-columns:3fr 5fr}.trilho>div:nth-child(3){grid-column:1}.trilho>div:nth-child(3),.trilho>div:nth-child(4){grid-column:auto}.peca{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.trilho,.tres,.parada .duo{grid-template-columns:minmax(0,1fr)}.mp-rub .linha{grid-template-columns:minmax(0,1fr) 3.2rem}.mp-rub .linha>input{grid-column:1;grid-row:2}.mp-rub .linha>.val{grid-column:2;grid-row:2}.mp-rub .linha>span:first-child{grid-column:1/-1}}
+@page{size:A4;margin:14mm}
+@media print{body.imprime-folha .cp,body.imprime-folha .aula-footer{display:none!important}body.imprime-folha{background:#fff!important}body.sem-nome .mc-wm{display:none!important}
+ body.imprime-folha #folha{display:block;color:#151a1f;font-size:10.5pt;line-height:1.42}#folha *{color:#151a1f;background:none}
+ #folha .topo{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #8a6d1c;padding-bottom:2.5mm;margin-bottom:3mm}#folha .topo b{font-size:16pt}#folha .topo span{text-align:right;font-size:9.5pt}
+ #folha h4{font-size:11pt;margin:3.2mm 0 .6mm}#folha p{margin:0 0 1mm;white-space:pre-line}#folha .duv{border:1.5px solid #8a6d1c;padding:2.5mm 3mm;margin-top:4mm;break-inside:avoid}#folha .corr{margin-top:4mm;border-top:1px solid #151a1f;padding-top:2mm}#folha .corr div{height:9mm;border-bottom:1px solid #aab4bb}}
+</style>
+</head>
+<body>
+<main class="cp">
+<a class="volta" href="briefing.html">Voltar ao projeto</a>
+<h1>Construtor do Pitch</h1>
+<p class="abre">Uma peça por aula, catorze no total. Escreva a sua antes de abrir o exemplo. Em três momentos, as peças viram uma página para o professor corrigir, e no fim o projeto inteiro sai pronto.</p>
+<div class="trilho"><div><h2>Problema e hipótese</h2><p id="mk1">Semana 6</p><div class="degraus"><a href="#ficha-01" id="d1">1</a><a href="#ficha-02" id="d2">2</a><a href="#ficha-03" id="d3">3</a></div></div><div><h2>Plano, método e análise</h2><p id="mk2">Semana 10</p><div class="degraus"><a href="#ficha-04" id="d4">4</a><a href="#ficha-05" id="d5">5</a><a href="#ficha-06" id="d6">6</a><a href="#ficha-07" id="d7">7</a><a href="#ficha-08" id="d8">8</a></div></div><div><h2>Resumo, figura e roteiro</h2><p id="mk3">Semana 13</p><div class="degraus"><a href="#ficha-09" id="d9">9</a><a href="#ficha-10" id="d10">10</a><a href="#ficha-11" id="d11">11</a><a href="#ficha-12" id="d12">12</a><a href="#ficha-13" id="d13">13</a></div></div><div><h2>Publicação</h2><p>Semana 14</p><div class="degraus"><a href="#ficha-14" id="d14">14</a></div></div></div>
+<div class="mp-bar" aria-hidden="true"><i id="mp-bar"></i></div><p id="mp-pct" aria-live="polite"></p>
+<section class="peca" id="ficha-01"><header><span class="num">1</span><h3>Tema e classificação</h3><a href="../aulas/aula01.html">Rever a aula 01</a></header>
+<div><label for="c-tema">Seu tema em um parágrafo: que fenômeno ou problema da sua área?</label><textarea id="c-tema" data-k="tema"></textarea><div class="tres"><div><label for="c-cl_obj">Objetivo</label><select id="c-cl_obj" data-k="cl_obj"><option value=""></option><option>exploratória</option><option>descritiva</option><option>explicativa</option></select></div><div><label for="c-cl_abo">Abordagem</label><select id="c-cl_abo" data-k="cl_abo"><option value=""></option><option>qualitativa</option><option>quantitativa</option><option>mista</option></select></div><div><label for="c-cl_nat">Natureza</label><select id="c-cl_nat" data-k="cl_nat"><option value=""></option><option>básica</option><option>aplicada</option></select></div></div><label for="c-pergunta">A pergunta de pesquisa. Que resultado faria você abandonar a ideia?</label><input type="text" id="c-pergunta" data-k="pergunta"></div><aside><div class="erro"><b>O erro comum</b><p>Um tema no lugar da pergunta. &quot;Fadiga em impressão 3D&quot; não termina em interrogação, e nenhum resultado o responde.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Reduzir a massa de suportes aeronáuticos com manufatura aditiva sem perder vida em fadiga, na liga AlSi10Mg impressa a laser. Objetivo explicativo, abordagem quantitativa, natureza aplicada. Pergunta: o jateamento aumenta a vida em fadiga das peças impressas em pelo menos 50%?</p></details></aside></section><section class="peca" id="ficha-02"><header><span class="num">2</span><h3>Minirrevisão</h3><a href="../aulas/aula02.html">Rever a aula 02</a></header>
+<div><label for="c-fontes">De 5 a 8 fontes que ancoram o projeto, uma por linha: autor, ano e o que ela sustenta</label><textarea id="c-fontes" data-k="fontes"></textarea><label for="c-lacuna">A lacuna que as fontes revelam</label><input type="text" id="c-lacuna" data-k="lacuna"></div><aside><div class="erro"><b>O erro comum</b><p>Listar o que cada fonte disse, sem dizer o que nenhuma respondeu. A lacuna é a frase que justifica o projeto.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Busca com (&quot;additive manufacturing&quot; OR &quot;laser powder bed fusion&quot;) AND fatigue AND AlSi10Mg, em duas bases, últimos 10 anos, sete fontes fichadas. Lacuna: faltam dados sobre quanto o jateamento recupera da vida em fadiga das peças como-impressas.</p></details></aside></section><section class="peca" id="ficha-03"><header><span class="num">3</span><h3>Problema e hipótese</h3><a href="../aulas/aula03.html">Rever a aula 03</a></header>
+<div><label for="c-problema">O problema, delimitado e viável</label><textarea id="c-problema" data-k="problema"></textarea><label for="c-hipotese">A hipótese, com direção e número (na qualitativa, a pergunta e o que contaria contra a leitura)</label><input type="text" id="c-hipotese" data-k="hipotese"><label for="c-obj_geral">Objetivo geral</label><input type="text" id="c-obj_geral" data-k="obj_geral"><label for="c-obj_esp">Objetivos específicos, um por linha, cada um com um verbo de ação</label><textarea id="c-obj_esp" data-k="obj_esp"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>&quot;O jateamento melhora a fadiga.&quot; Quanto? Sem número, qualquer ganho confirma, por menor que seja, e a hipótese arrisca pouco.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>A superfície como-impressa reduz a vida em fadiga do AlSi10Mg, e a literatura não quantifica quanto o jateamento recupera. Hipótese: a 150 MPa, corpos jateados suportam, em média, pelo menos 50% mais ciclos que os como-impressos.</p></details></aside></section><section class="parada" id="parada-1"><h3>Primeira parada, na semana 6</h3><p>As peças 1 a 3 viram uma página. Escreva a dúvida que mais trava o projeto e o que você já tentou: é por aí que a correção começa.</p>
+<div class="duo"><div><label for="x-1a">Minha dúvida, em uma frase</label><textarea id="x-1a" data-x="p6_duvida"></textarea></div><div><label for="x-1b">O que eu já tentei</label><textarea id="x-1b" data-x="p6_tentativa"></textarea></div></div>
+<label class="semnome"><input type="checkbox" id="sn1"> Sem o meu nome, para o parecer cruzado da semana 14</label>
+<div class="acts"><button type="button" class="btn btn-accent" id="im1">Montar e imprimir a página</button><button type="button" class="btn btn-ghost" id="co1">Copiar o texto</button></div></section><section class="peca" id="ficha-04"><header><span class="num">4</span><h3>Cronograma e riscos</h3><a href="../aulas/aula04.html">Rever a aula 04</a></header>
+<div><label for="c-cronograma">Etapas e semanas, uma por linha. Nas incertas, três cenários</label><textarea id="c-cronograma" data-k="cronograma"></textarea><label for="c-risco">O maior risco e o plano B</label><input type="text" id="c-risco" data-k="risco"></div><aside><div class="erro"><b>O erro comum</b><p>Somar só os cenários otimistas. Etapa que depende de máquina ou de outra pessoa pede folga e plano B.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Seis etapas: revisão (3), fabricação (4), tratamento e caracterização (2), ensaios (6), análise (2), escrita e ensaio do pitch (3). Em fila, dão as 20 semanas do prazo, sem folga. Gargalo nos ensaios: com 4, 6 e 10 semanas, a estimativa é (4 + 4 × 6 + 10) / 6 ≈ 6,3. Por isso, 2 semanas de escrita correm durante os ensaios: soma de 18,3 e folga de 1,7. Risco: fila da impressora. Plano B: parceria já combinada com outro laboratório.</p></details></aside></section><section class="peca" id="ficha-05"><header><span class="num">5</span><h3>Método</h3><a href="../aulas/aula05.html">Rever a aula 05</a></header>
+<div><label for="c-metodo">O desenho: técnica, grupos, controle, sorteio, norma. Na qualitativa, triangulação e checagem entre codificadores</label><textarea id="c-metodo" data-k="metodo"></textarea><label for="c-amostra">A amostra: quantas unidades ou pessoas, como são escolhidas e por que esse número basta</label><input type="text" id="c-amostra" data-k="amostra"></div><aside><div class="erro"><b>O erro comum</b><p>&quot;Foi o que deu para fazer&quot; como justificativa da amostra. O número sai da diferença que você quer enxergar e da dispersão que espera.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Três grupos (como-impresso, jateado, usinado de referência) com 8 corpos de prova cada: com dispersão esperada de 27% de um corpo para outro e 95% de confiança, dão 96% de chance de ver um ganho de 50%. ASTM E466, ordem dos ensaios sorteada para o desgaste da máquina não acompanhar um só grupo. Mesmo lote de pó, mesma orientação, mesma máquina.</p></details></aside></section><section class="peca" id="ficha-06"><header><span class="num">6</span><h3>Plano de análise</h3><a href="../aulas/aula06.html">Rever a aula 06</a></header>
+<div><label for="c-analise">Definido antes de coletar: estatística, gráficos e como você mostra a incerteza</label><textarea id="c-analise" data-k="analise"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Escolher o teste depois de ver os dados. Quem testa de tudo encontra alguma estrela por acaso.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Vida por grupo em escala logarítmica, média com intervalo de confiança de 95%, comparação entre grupos com ANOVA e incerteza da célula de carga no relatório. Se os intervalos se sobrepuserem, o resultado é publicado assim mesmo.</p></details></aside></section><section class="peca" id="ficha-07"><header><span class="num">7</span><h3>Ética e integridade</h3><a href="../aulas/aula07.html">Rever a aula 07</a></header>
+<div><label for="c-etica">Precisa de comitê de ética? Há conflito? Quem são os autores? Qual o critério de exclusão?</label><textarea id="c-etica" data-k="etica"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Escrever &quot;não se aplica&quot;. Mesmo sem pessoas no estudo há autoria, conflito e critério de exclusão para declarar.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Sem seres humanos, portanto sem comitê de ética. Os 24 corpos entram no relatório, inclusive o ensaio inválido, com o motivo. Os critérios de exclusão foram escritos antes do primeiro ensaio.</p></details></aside></section><section class="peca" id="ficha-08"><header><span class="num">8</span><h3>Gestão de dados</h3><a href="../aulas/aula08.html">Rever a aula 08</a></header>
+<div><label for="c-pgd">Formatos, onde guarda, cópias, o que compartilha e com que licença</label><textarea id="c-pgd" data-k="pgd"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Uma cópia só, no notebook. E planilha com colunas que só você entende.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Resultados em .csv com dicionário de dados, fotos nomeadas por corpo de prova, roteiros de análise com versão, três cópias (notebook, HD do laboratório e nuvem institucional) e depósito no Zenodo quando o artigo sair.</p></details></aside></section><section class="parada" id="parada-2"><h3>Segunda parada, na semana 10</h3><p>As peças 4 a 8 viram uma página. Escreva a dúvida que mais trava o projeto e o que você já tentou: é por aí que a correção começa.</p>
+<div class="duo"><div><label for="x-2a">Minha dúvida, em uma frase</label><textarea id="x-2a" data-x="p10_duvida"></textarea></div><div><label for="x-2b">O que eu já tentei</label><textarea id="x-2b" data-x="p10_tentativa"></textarea></div></div>
+<label class="semnome"><input type="checkbox" id="sn2"> Sem o meu nome, para o parecer cruzado da semana 14</label>
+<div class="acts"><button type="button" class="btn btn-accent" id="im2">Montar e imprimir a página</button><button type="button" class="btn btn-ghost" id="co2">Copiar o texto</button></div></section><section class="peca" id="ficha-09"><header><span class="num">9</span><h3>Estrutura do material</h3><a href="../aulas/aula09.html">Rever a aula 09</a></header>
+<div><label for="c-slides">Roteiro de 6 a 8 slides, um por linha</label><textarea id="c-slides" data-k="slides"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Começar pela história da área. A lacuna precisa aparecer nos dois primeiros minutos.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Seis slides: contexto e lacuna; problema e hipótese; método (dois slides); cronograma e riscos; resultados esperados e impacto. Citações em autor e data, lista final no padrão da NBR 6023.</p></details></aside></section><section class="peca" id="ficha-10"><header><span class="num">10</span><h3>Título, resumo e mensagens</h3><a href="../aulas/aula10.html">Rever a aula 10</a></header>
+<div><label for="c-titulo">Título, específico e sem adjetivo vazio</label><input type="text" id="c-titulo" data-k="titulo"><label for="c-resumo">Resumo, de 5 a 8 linhas</label><textarea id="c-resumo" data-k="resumo"></textarea><label for="c-mensagens">As três frases que a banca deve lembrar, uma por linha</label><textarea id="c-mensagens" data-k="mensagens"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Título que serve para cem trabalhos. Se trocar o material e nada mudar, falta especificar.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>&quot;Efeito do jateamento na vida em fadiga de suportes aeronáuticos de AlSi10Mg fabricados por fusão a laser em leito de pó&quot;. Mensagens: a peça impressa sofre pela superfície; o jateamento pode recuperar boa parte da vida; medir esse ganho, com a margem de dúvida, é o que permite decidir se vale jatear.</p></details></aside></section><section class="peca" id="ficha-11"><header><span class="num">11</span><h3>Uso de IA</h3><a href="../aulas/aula11.html">Rever a aula 11</a></header>
+<div><label for="c-ia">Onde a IA entra, como você confere e a frase da declaração</label><textarea id="c-ia" data-k="ia"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Declarar o uso e não dizer como conferiu. A responsabilidade pelo que está escrito é sua.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Triagem inicial da literatura, com cada referência conferida na fonte, revisão de texto e roteiro de análise revisado linha a linha. Declaração: &quot;Usamos [ferramenta, versão] na triagem da literatura, na revisão do texto e na geração do código de análise. Conferimos as referências na fonte e revisamos o código linha a linha. Os autores respondem pelo conteúdo&quot;.</p></details></aside></section><section class="peca" id="ficha-12"><header><span class="num">12</span><h3>Projeto fechado e próximo passo</h3><a href="../aulas/aula12.html">Rever a aula 12</a></header>
+<div><label for="c-ensaio">Tempo do último ensaio cronometrado. Mire em 8 minutos</label><input type="text" id="c-ensaio" data-k="ensaio"><label for="c-proximo">O próximo passo depois do curso</label><input type="text" id="c-proximo" data-k="proximo"></div><aside><div class="erro"><b>O erro comum</b><p>Ensaiar de cabeça, sem relógio. Na hora, o método come o tempo do fechamento.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Oito minutos: problema e lacuna (2), hipótese (1), método e viabilidade (3), resultados esperados e próximo passo (1), folga (1). Próximo passo: rodar os ensaios no semestre seguinte e submeter a um congresso da área.</p></details></aside></section><section class="peca" id="ficha-13"><header><span class="num">13</span><h3>Apresentação oral e pôster</h3><a href="../aulas/aula13.html">Rever a aula 13</a></header>
+<div><label for="c-pitch_curto">A mensagem, a figura testada à distância, o tempo do ensaio curto e o pedido</label><textarea id="c-pitch_curto" data-k="pitch_curto"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>A figura do artigo colada no slide. Teste do fundo da sala: se alguém precisa perguntar o que é o eixo, refaça.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>A pergunta é se o jateamento aumenta a vida em fadiga. O gráfico do conjunto didático mostra ganho de 56% sem o CP-11 e de 41% com ele, e os dois números aparecem identificados como exemplo simulado. O pedido: tempo de máquina para testar a hipótese.</p></details></aside></section><section class="parada" id="parada-3"><h3>Terceira parada, na semana 13</h3><p>As peças 9 a 13 viram uma página. Escreva a dúvida que mais trava o projeto e o que você já tentou: é por aí que a correção começa.</p>
+<div class="duo"><div><label for="x-3a">Minha dúvida, em uma frase</label><textarea id="x-3a" data-x="p13_duvida"></textarea></div><div><label for="x-3b">O que eu já tentei</label><textarea id="x-3b" data-x="p13_tentativa"></textarea></div></div>
+<label class="semnome"><input type="checkbox" id="sn3"> Sem o meu nome, para o parecer cruzado da semana 14</label>
+<div class="acts"><button type="button" class="btn btn-accent" id="im3">Montar e imprimir a página</button><button type="button" class="btn btn-ghost" id="co3">Copiar o texto</button></div></section><section class="peca" id="ficha-14"><header><span class="num">14</span><h3>Plano de submissão</h3><a href="../aulas/aula14.html">Rever a aula 14</a></header>
+<div><label for="c-submissao">O periódico e por que o leitor dele se interessa, a versão dos dados e a resposta a um parecer</label><textarea id="c-submissao" data-k="submissao"></textarea></div><aside><div class="erro"><b>O erro comum</b><p>Responder ao parecer defendendo tudo. Conceda onde ele tem razão, e mostre o que mudou no texto.</p></div><details><summary>Escreveu a sua? Compare com a do SUP-3D</summary><p>Uma revista de materiais, porque o controle da superfície interessa ao leitor dela. A resposta sobre o CP-11 remete ao critério escrito antes, à falha na garra e às duas estimativas. O CSV vai com o dicionário e o roteiro da análise.</p></details></aside></section>
+<section class="bloco" id="rubrica"><h2>Seja a sua própria banca</h2><p>São os cinco critérios do pitch, com peso igual. Dê a nota que a banca daria hoje.</p>
+<div class="mp-rub"><div class="linha"><span><b>Problema e justificativa</b><small>Lacuna real, delimitada, ancorada na literatura, clara nos dois primeiros minutos.</small></span><input type="range" min="0" max="10" step="0.5" value="5" data-r="r1" data-t="problema e justificativa" aria-label="Problema e justificativa"><span class="val" id="v-r1">5,0</span></div><div class="linha"><span><b>Hipótese e objetivos</b><small>Hipótese com número, que um resultado possa derrubar (na qualitativa, a pergunta e o que contaria contra a leitura proposta); objetivos que cabem no prazo.</small></span><input type="range" min="0" max="10" step="0.5" value="5" data-r="r2" data-t="hipótese e objetivos" aria-label="Hipótese e objetivos"><span class="val" id="v-r2">5,0</span></div><div class="linha"><span><b>Método e plano</b><small>O método responde à pergunta; amostra, controles e análise previstos; cronograma com plano B.</small></span><input type="range" min="0" max="10" step="0.5" value="5" data-r="r3" data-t="método e plano" aria-label="Método e plano"><span class="val" id="v-r3">5,0</span></div><div class="linha"><span><b>Ética, dados e IA</b><small>Riscos tratados, plano de gestão de dados e uso de IA declarado.</small></span><input type="range" min="0" max="10" step="0.5" value="5" data-r="r4" data-t="ética, dados e ia" aria-label="Ética, dados e IA"><span class="val" id="v-r4">5,0</span></div><div class="linha"><span><b>Comunicação</b><small>Estrutura clara, slides de apoio, tempo respeitado e respostas seguras.</small></span><input type="range" min="0" max="10" step="0.5" value="5" data-r="r5" data-t="comunicação" aria-label="Comunicação"><span class="val" id="v-r5">5,0</span></div></div><div class="mp-nota"><span>Nota de hoje</span><span class="n" id="mp-nota">5,0</span><span id="mp-nota-dica"></span></div></section>
+<section class="bloco" id="exportar"><h2>Exportar o projeto</h2><p>O texto sai na ordem do pré-projeto. O que falta aparece como pendente.</p>
+<div class="acts"><button type="button" class="btn btn-accent" id="mp-gerar">Gerar o texto</button><button type="button" class="btn btn-ghost" id="mp-copiar">Copiar</button><button type="button" class="btn btn-ghost" id="mp-baixar">Baixar em .txt</button><button type="button" class="btn btn-ghost" id="mp-limpar" style="margin-left:auto">Apagar tudo</button></div>
+<label for="mp-saida">O seu pré-projeto</label><textarea id="mp-saida" placeholder="Aperte Gerar o texto."></textarea></section>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</main>
+<article id="folha"></article>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/aluno.js"></script>
+<script>
+(function () {
+  var KEY = "mc_projeto_v1", dados = {};
+  try { dados = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var $ = function (i) { return document.getElementById(i); };
+  var campos = [].slice.call(document.querySelectorAll("[data-k]")), extras = [].slice.call(document.querySelectorAll("[data-x]")), ranges = [].slice.call(document.querySelectorAll("[data-r]"));
+  var PECAS = [{"n": 1, "t": "Tema e classificação", "c": [[0, "tema", "texto", "Tema"], [0, "cl_obj", "lista", ""], [0, "cl_abo", "lista", ""], [0, "cl_nat", "lista", ""], [0, "pergunta", "linha", "Pergunta"]]}, {"n": 2, "t": "Minirrevisão", "c": [[0, "fontes", "texto", "Fontes"], [0, "lacuna", "linha", "Lacuna"]]}, {"n": 3, "t": "Problema e hipótese", "c": [[0, "problema", "texto", "Problema"], [0, "hipotese", "linha", "Hipótese"], [0, "obj_geral", "linha", "Objetivo geral"], [0, "obj_esp", "texto", "Objetivos específicos"]]}, {"n": 4, "t": "Cronograma e riscos", "c": [[0, "cronograma", "texto", "Etapas"], [0, "risco", "linha", "Risco e plano B"]]}, {"n": 5, "t": "Método", "c": [[0, "metodo", "texto", "Desenho"], [0, "amostra", "linha", "Amostra"]]}, {"n": 6, "t": "Plano de análise", "c": [[0, "analise", "texto", ""]]}, {"n": 7, "t": "Ética e integridade", "c": [[0, "etica", "texto", ""]]}, {"n": 8, "t": "Gestão de dados", "c": [[0, "pgd", "texto", ""]]}, {"n": 9, "t": "Estrutura do material", "c": [[0, "slides", "texto", ""]]}, {"n": 10, "t": "Título, resumo e mensagens", "c": [[0, "titulo", "linha", "Título"], [0, "resumo", "texto", "Resumo"], [0, "mensagens", "texto", "Mensagens"]]}, {"n": 11, "t": "Uso de IA", "c": [[0, "ia", "texto", ""]]}, {"n": 12, "t": "Projeto fechado e próximo passo", "c": [[0, "ensaio", "linha", "Tempo do ensaio"], [0, "proximo", "linha", "Próximo passo"]]}, {"n": 13, "t": "Apresentação oral e pôster", "c": [[0, "pitch_curto", "texto", ""]]}, {"n": 14, "t": "Plano de submissão", "c": [[0, "submissao", "texto", ""]]}], PARADAS = [{"i": 1, "s": 6, "t": "Problema e hipótese", "de": 1, "ate": 3}, {"i": 2, "s": 10, "t": "Plano, método e análise", "de": 4, "ate": 8}, {"i": 3, "s": 13, "t": "Resumo, figura e roteiro", "de": 9, "ate": 13}];
+  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch (e) {} }
+  function tem(k) { return !!(dados[k] || "").trim(); }
+  function g(k) { return (dados[k] || "").trim() || "(pendente)"; }
+  function fmt(v) { return (+v).toFixed(1).replace(".", ","); }
+  function feitos(p) { return p.c.filter(function (c) { return tem(c[1]); }).length; }
+  function progresso() {
+    var ok = campos.filter(function (c) { return tem(c.getAttribute("data-k")); }).length, prontas = 0;
+    PECAS.forEach(function (p) {
+      var f = feitos(p), a = $("d" + p.n), pronta = f === p.c.length; if (pronta) prontas++;
+      a.className = pronta ? "feita" : f ? "meio" : ""; a.setAttribute("aria-label", "Peça " + p.n + ", " + p.t + ": " + (pronta ? "pronta" : f + " de " + p.c.length + " campos"));
+    });
+    PARADAS.forEach(function (q) {
+      var falta = PECAS.filter(function (p) { return p.n >= q.de && p.n <= q.ate && feitos(p) < p.c.length; }).length, el = $("mk" + q.i);
+      el.className = falta ? "" : "ok"; el.textContent = falta ? "Semana " + q.s + ". " + (falta === 1 ? "Falta 1 peça" : "Faltam " + falta + " peças") : "Semana " + q.s + ". Pronta para entregar";
+    });
+    $("mp-bar").style.width = Math.round(ok / campos.length * 100) + "%";
+    $("mp-pct").textContent = prontas + " de 14 peças prontas, " + ok + " de " + campos.length + " campos preenchidos. Tudo fica salvo neste aparelho.";
+  }
+  campos.concat(extras).forEach(function (c) {
+    var k = c.getAttribute("data-k") || c.getAttribute("data-x");
+    if (dados[k]) c.value = dados[k];
+    c.addEventListener("input", function () { dados[k] = c.value; salvar(); progresso(); });
+  });
+  function nota() {
+    var soma = 0, pior = null;
+    ranges.forEach(function (r) {
+      var k = r.getAttribute("data-r"), v = +(dados[k] != null ? dados[k] : r.value); r.value = v; $("v-" + k).textContent = fmt(v); soma += v;
+      if (!pior || v < pior.v) pior = { v: v, t: r.getAttribute("data-t") };
+    });
+    var n = soma / ranges.length; $("mp-nota").textContent = fmt(n);
+    $("mp-nota-dica").textContent = n >= 9 ? "Nível de nota 10. Ensaie e mantenha." : "Comece pelo critério mais baixo: " + pior.t + ".";
+  }
+  ranges.forEach(function (r) { r.addEventListener("input", function () { dados[r.getAttribute("data-r")] = r.value; salvar(); nota(); }); });
+
+  /* a página da parada: só o que foi preenchido nas peças dela, a dúvida e o espaço da correção */
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function aluno() { try { return (window.MCAluno && MCAluno.get && MCAluno.get()) || JSON.parse(localStorage.getItem("mc_aluno_v1")) || {}; } catch (e) { return {}; } }
+  function partes(q) {
+    var l = [];
+    PECAS.forEach(function (p) {
+      if (p.n < q.de || p.n > q.ate) return;
+      var curtos = [], longos = [];
+      p.c.forEach(function (c) { (c[2] === "lista" ? curtos : longos).push(c); });
+      l.push({ t: p.n + ". " + p.t, x: longos.map(function (c) { return (longos.length > 1 ? c[3] + ": " : "") + g(c[1]); }).concat(curtos.length ? [curtos.map(function (c) { return g(c[1]); }).join(", ")] : []) });
+    });
+    return l;
+  }
+  function titulo(q) { return ["Primeira", "Segunda", "Terceira"][q.i - 1] + " parada: " + q.t.toLowerCase(); }
+  function texto(q) {
+    var s = [titulo(q) + " (semana " + q.s + ")", ""];
+    partes(q).forEach(function (p) { s.push(p.t); p.x.forEach(function (x) { s.push(x); }); s.push(""); });
+    s.push("Minha dúvida: " + g("p" + q.s + "_duvida")); s.push("Minha tentativa: " + g("p" + q.s + "_tentativa"));
+    return s.join("\n");
+  }
+  function montar(q) {
+    var sem = $("sn" + q.i).checked, a = aluno();
+    $("folha").innerHTML = '<div class="topo"><b>' + esc(titulo(q)) + "</b><span>" + (sem ? "Parecer cruzado, sem nome" : esc(a.nome || "Nome: ______________________")) + "<br>Metodologia Científica, FEMEC/UFU</span></div>" +
+      partes(q).map(function (p) { return "<h4>" + esc(p.t) + "</h4>" + p.x.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join(""); }).join("") +
+      (sem ? "" : '<div class="duv"><b>Minha dúvida</b><p>' + esc(g("p" + q.s + "_duvida")) + "</p><b>Minha tentativa</b><p>" + esc(g("p" + q.s + "_tentativa")) + "</p></div>") +
+      '<div class="corr"><b>' + (sem ? "Parecer" : "Correção") + "</b><div></div><div></div><div></div></div>";
+  }
+  function copia(t, b) {
+    var volta = b.textContent; function fim(m) { b.textContent = m; setTimeout(function () { b.textContent = volta; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { fim("Copiado"); }, function () { fim("Não foi possível copiar"); });
+    else { var x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} x.remove(); fim(ok ? "Copiado" : "Não foi possível copiar"); }
+  }
+  PARADAS.forEach(function (q) {
+    $("im" + q.i).addEventListener("click", function () { montar(q); document.body.classList.add("imprime-folha"); document.body.classList.toggle("sem-nome", $("sn" + q.i).checked); window.print(); });
+    $("co" + q.i).addEventListener("click", function () { copia(texto(q), this); });
+  });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("imprime-folha", "sem-nome"); });
+
+  function gerar() {
+    var t = ["PRÉ-PROJETO DE PESQUISA: " + g("titulo"), ""];
+    function s(tit, l) { t.push(tit); l.forEach(function (x) { t.push(x); }); t.push(""); }
+    s("1. TEMA E CLASSIFICAÇÃO", [g("tema"), "Classificação: " + [g("cl_obj"), g("cl_abo"), g("cl_nat")].join(", "), "Pergunta de pesquisa: " + g("pergunta")]);
+    s("2. REVISÃO (FONTES-ÂNCORA)", [g("fontes"), "Lacuna: " + g("lacuna")]);
+    s("3. PROBLEMA, HIPÓTESE E OBJETIVOS", ["Problema: " + g("problema"), "Hipótese: " + g("hipotese"), "Objetivo geral: " + g("obj_geral"), "Objetivos específicos:", g("obj_esp")]);
+    s("4. MÉTODO", [g("metodo"), "Amostra: " + g("amostra"), "Plano de análise: " + g("analise")]);
+    s("5. VIABILIDADE", ["Cronograma:", g("cronograma"), "Maior risco e plano B: " + g("risco")]);
+    s("6. ÉTICA, DADOS E IA", ["Ética: " + g("etica"), "Gestão de dados: " + g("pgd"), "Uso de IA: " + g("ia")]);
+    s("7. COMUNICAÇÃO", ["Resumo: " + g("resumo"), "Mensagens-chave:", g("mensagens"), "Roteiro dos slides:", g("slides"), "Último ensaio: " + g("ensaio"), "Próximo passo: " + g("proximo"), "Pitch curto e figura: " + g("pitch_curto"), "Plano de submissão e parecer: " + g("submissao")]);
+    return $("mp-saida").value = t.join("\n");
+  }
+  $("mp-gerar").addEventListener("click", gerar);
+  $("mp-copiar").addEventListener("click", function () { copia(gerar(), this); });
+  $("mp-baixar").addEventListener("click", function () {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + gerar()], { type: "text/plain;charset=utf-8" })); a.download = "pre-projeto.txt"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("mp-limpar").addEventListener("click", function () {
+    if (!confirm("Apagar todos os campos do projeto salvos neste navegador?")) return;
+    dados = {}; salvar(); campos.concat(extras).forEach(function (c) { c.value = ""; }); ranges.forEach(function (r) { r.value = 5; }); $("mp-saida").value = ""; progresso(); nota();
+  });
+  progresso(); nota();
+})();
+</script>
+</body>
+</html>

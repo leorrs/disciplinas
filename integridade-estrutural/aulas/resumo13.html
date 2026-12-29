@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 13 — Governança da integridade | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula13.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 13 · Resumo de 1 página</div>
+    <h1>Governança da integridade</h1>
+    <div class="sub">A cadeia de assinaturas, independência real, do fator de segurança à probabilidade, causa comum, normalização do desvio, o arcabouço brasileiro e o caso de Brumadinho.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Quem assina</h2>
+      <ul>
+        <li><b>Cinco posições:</b> quem <b>calcula</b>, quem <b>verifica</b>, quem <b>aprova</b>, quem <b>assina para fora</b> e quem <b>fiscaliza</b>.</li>
+        <li>A cadeia só é barreira porque cada posição pode <b>devolver</b> o trabalho à anterior. Sem devolução, viram etapas de tramitação, e tramitação não impede nada.</li>
+        <li>A fusão mais comum e mais perigosa: <b>quem calcula é quem aprova</b>. Escreva os cinco por cargo; nome repetido é fragilidade encontrada.</li>
+        <li>Em equipe pequena a fusão é inevitável: o que muda o resultado é <b>declará-la e compensá-la</b>, trazendo verificação de fora e registrando quem foi.</li>
+        <li><b>Assimetria de fundo:</b> quem paga a parada é visível e tem nome; quem paga a falha é futuro e difuso. Nenhuma estrutura é neutra diante disso.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Independência</h2>
+      <ul>
+        <li><b>1ª parte:</b> a própria organização. <b>2ª parte:</b> quem tem interesse no resultado. <b>3ª parte:</b> organização sem interesse.</li>
+        <li>A escada mede a relação <b>organizacional</b>; quem decide é a <b>econômica</b>. A pergunta: quem escolhe, contrata, paga e pode substituir o verificador?</li>
+        <li>Independência real exige três garantias: <b>mandato escrito para reprovar</b>, <b>canal que não passe pelo verificado</b> e <b>proteção contra substituição pelo resultado</b>.</li>
+        <li><b>Normalização do desvio:</b> a condição é aceita uma vez, depois deixa de exigir justificativa, depois deixa de ser percebida. Ausência de acidente é evidência fraca sobre probabilidade e <b>nenhuma</b> sobre severidade.</li>
+        <li>Teste de campo: <i>"o que a gente faz aqui que um auditor externo estranharia?"</i></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do FS à probabilidade</h2>
+      <ul>
+        <li><span class="eq">β = (FS<sub>médio</sub> − 1)/(CV·FS<sub>médio</sub>)</span> ; <span class="eq">P<sub>f</sub> = Φ(−β)</span></li>
+        <li>Com <b>CV 10%</b> e FS suposto em distribuição normal: FS 1,50 → β 3,33 → <b>1 em 2.330</b>. FS 1,30 → β 2,31 → <b>1 em 95</b>. FS <b>1,09</b> → β 0,83 → <b>1 em 5</b>.</li>
+        <li>16% a menos de fator de segurança viram <b>20 vezes</b> mais probabilidade de falha. É o argumento que falta em toda reunião que propõe aceitar "só um pouco abaixo".</li>
+        <li><b>Reduzir a dispersão vale tanto quanto aumentar o fator:</b> caracterizar material, medir a carga real e verificar o modelo derrubam o CV, por uma fração do custo de um reforço.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Barreiras e causa comum</h2>
+      <ul>
+        <li><span class="eq">P<sub>total</sub> = β<sub>cc</sub>·P + (1 − β<sub>cc</sub>)·P<sup>n</sup></span></li>
+        <li>Duas barreiras de 1%: independentes dão <b>1 × 10⁻⁴</b>; com 10% de causa comum, <b>1,09 × 10⁻³</b>, ou seja, <b>11 vezes pior</b> e dominado pelo termo comum.</li>
+        <li>Com causa comum, <b>as duas barreiras dez vezes melhores só melhoram o conjunto onze vezes</b>, e não cem. Eliminar o acoplamento dá o mesmo ganho com as barreiras que já existem.</li>
+        <li><b>As cinco causas comuns:</b> mesma premissa de projeto; mesmo modelo ou software no cálculo e na conferência; mesma pessoa em duas posições; mesma pressão de prazo; mesmo dado de entrada não verificado.</li>
+        <li><b>No Brasil:</b> a <b>ART</b> personaliza a responsabilidade técnica; a <b>NR-13</b> estrutura a inspeção; a lei de barragens, após 2020, <b>proibiu uma configuração inteira</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>💥 Caso da aula — Brumadinho, Minas Gerais (25/01/2019, 270 mortos)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">A barragem I da mina do Córrego do Feijão, de <b>alteamento a montante</b> e inativa desde 2016, rompeu. A onda de rejeito atingiu a área administrativa e o refeitório da própria mina, em hora de almoço, e depois a comunidade rio abaixo. Em <b>1º de setembro de 2018</b>, menos de cinco meses antes, foi emitida <b>declaração de condição de estabilidade</b> afirmando que a barragem estava em condições adequadas quanto à estabilidade física do maciço e ao dimensionamento das estruturas hidráulicas; documentos do processo indicam fator de segurança calculado de <b>1,09</b>, abaixo do mínimo de <b>1,3</b> geralmente aceito, condição existente desde novembro de 2017. O painel de especialistas concluiu, em dezembro de 2019, que a perda súbita de resistência de uma barragem <b>marginalmente estável</b> se deveu à combinação de deformações internas contínuas por <b>fluência</b> com redução de resistência por <b>perda de sucção</b> na zona não saturada, causada pelas chuvas intensas do fim de 2018.</p>
+    <span class="tag">declaração de adequação assinada</span>
+    <span class="tag">conta didática: FS médio 1,09 e CV 10% dão 1 em 5</span>
+    <span class="tag">refeitório na zona de alcance</span>
+    <span class="tag">proibição do alteamento a montante</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Pela tríade:</b> o <b>dano</b> era mecanismo conhecido, com literatura própria e precedentes no mesmo estado; a <b>detecção</b> existia, porque o fator de segurança já apontava condição marginal desde 2017 e o número estava dentro da empresa e da auditoria; e a <b>decisão</b> foi um documento assinado dizendo que estava adequado. <b>Lição:</b> não faltou cálculo, faltou <b>consequência do cálculo</b>. A resposta regulatória foi eliminar a configuração: proibição do alteamento a montante em 2019 e incorporação na lei em 2020, com prazo de descaracterização.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 13</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Cinco posições</b> da cadeia, por cargo, e as fusões declaradas e compensadas.</li>
+      <li><b>Verificação independente</b>: quem é, quem paga, e qual é o mandato para reprovar.</li>
+      <li><b>Autoridade de parada</b>: quem pode interromper sem pedir autorização, e o substituto.</li>
+      <li><b>Fator de segurança aceito</b> e a probabilidade que ele implica, escrita.</li>
+      <li><b>Barreiras</b> listadas com a verificação de causa comum entre elas.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: Lei 12.334/2010 com a Lei 14.066/2020 · NR-13 (2022) · ANM Res. 4/2019 · Confea Res. 1.025/2009 · Cullen (1990) · Robertson et al. (2019) · Vaughan (1996) · Reason (1997) · ISO 31000 (2018) · Melchers e Beck (2018) · IEC 61508 (2010).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

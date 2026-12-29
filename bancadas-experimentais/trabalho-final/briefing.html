@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Projeto de Bancadas Experimentais">
+  <meta name="format-detection" content="telephone=no">
+<title>O desafio do semestre | Projeto de Bancadas Experimentais</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.content>section>h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em}
+.content h1{font-size:clamp(2rem,4.8vw,3.2rem);line-height:1.05;letter-spacing:-.03em;max-width:18ch}
+.abre{font-size:1.15rem;max-width:62ch}
+.pergunta{margin:1.8rem 0;padding:1.5rem clamp(1.2rem,3vw,2rem);background:var(--primary);border-left:6px solid var(--accent);border-radius:0 16px 16px 0;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.35;font-weight:600;color:#fff}
+.frentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.4rem 0;border-top:6px solid var(--accent)}
+.frentes>div{padding:1.1rem 1.2rem 0;border-left:1px solid var(--border)}.frentes>div:first-child{border-left:0;padding-left:0}
+.frentes h3{margin:0;font-size:1.4rem}.frentes p{margin:.4rem 0}.frentes .pc{color:var(--text-light);font-size:.95rem}
+/* entregas: abas com o modelo de cada uma */
+.abas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0}
+.abas button{flex:1 1 12rem;text-align:left;min-height:64px;padding:.7rem 1rem;border:1px solid var(--border);border-radius:12px 12px 0 0;background:transparent;color:var(--text-light);font:inherit;cursor:pointer}
+.abas button b{display:block;color:inherit;font-size:1.05rem}.abas button[aria-selected=true]{background:var(--card-bg);color:var(--ink);border-bottom-color:var(--card-bg);box-shadow:inset 0 4px 0 var(--accent)}
+.painel{display:none;background:var(--card-bg);border:1px solid var(--border);border-radius:0 0 16px 16px;padding:clamp(1.1rem,3vw,2rem);margin-top:-1px}.painel.on{display:block}
+.painel>p:first-child{margin-top:0}
+.campos{margin:1rem 0;padding:0;list-style:none;counter-reset:c}
+.campos li{counter-increment:c;display:grid;grid-template-columns:2.4rem minmax(0,1fr);padding:.8rem 0;border-top:1px solid var(--border)}
+.campos li::before{content:counter(c);font-weight:800;font-size:1.3rem;color:var(--accent-light);line-height:1.3}
+.campos b{display:block}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.compara>div{padding:1rem 1.1rem;border-radius:12px;background:var(--bg-alt);border-top:4px solid var(--danger)}.compara>div+div{border-top-color:var(--success)}
+.compara b{display:block;margin-bottom:.3rem}.compara p{margin:0}
+/* o parecer: folha à esquerda, o que observar à direita */
+.parecer{margin:1.4rem 0;padding:0;list-style:none;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.parecer li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.parecer .doc{background:#f4f7f9;color:#1b2329;padding:1.1rem clamp(1rem,2.6vw,1.8rem)}.parecer .doc b{display:block;color:#0f4c61;font-size:1.02rem}.parecer .doc p{margin:.25rem 0 0;color:#1b2329;white-space:pre-line}
+.parecer li:first-child .doc p{font-size:1.25rem;font-weight:700;line-height:1.35}
+.parecer .nota{padding:1.1rem 1.2rem;background:var(--card-bg);color:var(--text);border-top:1px solid var(--border);font-size:.98rem}
+.parecer li:first-child .nota{border-top:0}.parecer li+li .doc{border-top:1px solid #d5dee4}
+/* barras de tempo e de nota */
+.barra{display:flex;gap:3px;margin:1.2rem 0 .8rem}
+.barra span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:62px;background:var(--surface-3);color:var(--ink);font-weight:800;font-size:1.05rem}
+.barra .a{background:var(--accent);color:#10191e}.barra .b{background:var(--steel);color:#10191e}.barra .d{background:var(--accent-deep);color:#fff}.barra i{flex:1}.cores{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 1rem;font-size:.95rem}.cores span::before{content:"";display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;vertical-align:-.1rem;background:var(--accent)}.cores .b::before{background:var(--steel)}.cores .d::before{background:var(--accent-deep)}.barra .c{background:var(--warning);color:#1d1503}
+.barra span:first-child{border-radius:10px 0 0 10px}.barra span:last-child{border-radius:0 10px 10px 0}
+.legenda{margin:0;display:grid;gap:0}.legenda>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--border)}.legenda dt{font-weight:700;color:var(--ink)}.legenda dd{margin:0}
+.laminas{margin:1.2rem 0;padding:0;list-style:none}
+.laminas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.laminas i{display:block;height:1.9rem;border-radius:3px;background:var(--accent);margin-left:calc(var(--i)*100%/12);width:calc(var(--d)*100%/12)}
+.laminas b{display:flex;justify-content:space-between;gap:1rem}.laminas b span{color:var(--accent-light);white-space:nowrap}.laminas small{color:var(--text-light);font-size:.92rem;line-height:1.35;display:block}
+.derruba{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.derruba li{padding:.5rem .9rem;border:1px solid var(--danger);border-radius:8px}
+/* rubrica: a equipe marca onde está */
+.rub{border-top:1px solid var(--border);padding:1.2rem 0;margin:0;border-left:0;border-right:0;border-bottom:0;min-width:0}
+.rub legend{float:left;width:100%;padding:0;display:flex;align-items:baseline;gap:.8rem;font-size:1.2rem;font-weight:700;color:var(--ink)}.rub legend i{font-style:normal;font-weight:800;color:var(--accent-light);min-width:2.2rem;font-size:1.5rem}
+.rub>p{clear:both;margin:.2rem 0 .8rem 3rem;color:var(--text-light)}
+.niveis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.niveis label{position:relative;display:block;padding:.8rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);cursor:pointer;font-size:.95rem;line-height:1.4}
+.niveis input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.niveis b{display:block;margin-bottom:.2rem}.niveis label:hover{border-color:var(--steel)}
+.niveis label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 5px 0 var(--accent);background:var(--surface-2)}.niveis label:has(input:focus-visible){outline:3px solid var(--accent-light);outline-offset:2px}
+.foco{background:var(--primary);color:#fff;border-radius:16px;padding:1.2rem 1.4rem;margin:1.4rem 0}.foco h3{margin:0 0 .3rem;color:#fff}.foco ol{margin:.5rem 0 0;padding-left:1.3rem}.foco li{margin:.35rem 0}.foco p{margin:.3rem 0}
+/* o caderno */
+.pitch-bar{height:12px;background:var(--surface-3);border-radius:6px;overflow:hidden}.pitch-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.pitch-list{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}.pitch-item{display:grid;grid-template-columns:1.6rem 5rem minmax(0,1fr);gap:.6rem;align-items:start;padding:.7rem 0;border-bottom:1px solid var(--border);cursor:pointer;min-height:44px}
+.pitch-item input{width:1.55rem;height:1.55rem;margin:.05rem 0 0;accent-color:var(--accent)}.pitch-item .pa{font-weight:700;color:var(--accent-light)}.pitch-item.feita .pt{color:var(--text-light);text-decoration:line-through}
+@media (max-width:900px){.niveis{grid-template-columns:1fr 1fr}.pitch-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:680px){.frentes,.compara,.parecer li{grid-template-columns:minmax(0,1fr)}.frentes>div{border-left:0;padding-left:0}.parecer .nota{border-top:0;padding-top:.8rem}
+ .laminas li{grid-template-columns:minmax(0,1fr);gap:.5rem}.laminas i{height:.7rem}.legenda>div{grid-template-columns:minmax(0,1fr);gap:0}.abas button{border-radius:12px}.painel{border-radius:16px;margin-top:.6rem}.rub>p{margin-left:0}}
+@media (max-width:480px){.niveis{grid-template-columns:minmax(0,1fr)}.barra{gap:1px}.barra span{font-size:.8rem}}
+@media print{.abas,.foco{display:none}.painel{display:block!important;border-radius:0}.parecer .doc{background:#fff}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><a class="back" href="../index.html">← Voltar ao pack</a><div class="brand">O desafio do semestre<small>Quatro equipes, um problema</small></div><nav><a data-section="t-oque">O desafio</a><a data-section="t-equipe">Sua equipe</a><a data-section="t-entregas">As três entregas</a><a data-section="t-parecer">Um projeto comentado</a><a data-section="t-final">A final</a><a data-section="t-perguntas">Perguntas e respostas</a><a data-section="t-rubrica">Rubrica</a><a data-section="t-nota">Sua nota</a><a data-section="t-checklist">Suas 14 fichas</a></nav></aside>
+  <main class="content">
+<section id="t-oque">
+<h1>Um número, quatro equipes, uma bancada para defender</h1>
+<p class="abre">Na primeira aula, a turma recebe um resultado de bancada, o dossiê e as lacunas. Alguém quer decidir com aquele número. As quatro equipes recebem o mesmo problema e, no fim do semestre, cada uma defende em público o que ele sustenta e que bancada responderia de verdade.</p>
+<div class="pergunta">Esse número sustenta a decisão? Se não sustenta, que bancada sustentaria, a que custo e em quanto tempo?</div>
+<p>Não há gabarito. Duas equipes podem chegar a decisões diferentes, e as duas podem ir bem. O que conta é a decisão se sustentar: requisito com número, conta que outra pessoa refaz, incerteza declarada, custo possível e resposta honesta sobre o que não foi medido.</p>
+<p>O professor conduz as quatro primeiras aulas. Depois, a equipe conduz o projeto e usa os encontros para orientação e correção. O caminho completo está em <a href="roteiros-encontros.html">O semestre, semana a semana</a>.</p>
+</section>
+
+<section id="t-equipe"><h2>Sua equipe</h2>
+<p>As equipes são sorteadas na aula 1. Uma divisão que funciona é por frente, com uma pessoa responsável por cada uma. Todos leem tudo: na final, o professor escolhe quem responde.</p>
+<div class="frentes"><div><h3>Pergunta e contato</h3><p>O que a bancada precisa responder, e em que condição a peça trabalha de verdade.</p><p>Escreve o requisito com número, unidade e condição. Mostra se o ensaio gasta a peça do mesmo jeito que o uso real.</p><p class="pc">Fichas 1, 2, 3, 4 e 6 do Construtor</p></div><div><h3>Máquina e medição</h3><p>O que segura, o que move e o que mede, sem um atrapalhar o outro.</p><p>Desenha a bancada em corte, calcula rigidez, motor e sensores, e diz o que cada canal enxerga.</p><p class="pc">Fichas 5, 7, 8, 9 e 10 do Construtor</p></div><div><h3>Confiança e decisão</h3><p>Quanto o número pode errar, quem está protegido, quanto custa e quem assina.</p><p>Soma a incerteza, aprecia o risco, fecha custo e prazo e escreve o projeto de uma página.</p><p class="pc">Fichas 11, 12, 13 e 14 do Construtor</p></div></div>
+<p>Equipe de duas pessoas: juntem pergunta e máquina. Equipe de quatro ou mais: a quarta pessoa refaz as contas das outras, sem olhar o resultado antes.</p>
+</section>
+
+<section id="t-entregas"><h2>As três entregas</h2>
+<p>As duas primeiras não valem ponto, mas mudam o que a equipe sabe e em que posição ela apresenta.</p>
+<div class="abas" role="tablist" aria-label="Entregas">
+<button type="button" role="tab" id="e1" aria-controls="p1" aria-selected="true"><b>Pedido de ensaio</b>Semana 7, uma página</button>
+<button type="button" role="tab" id="e2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>Decisão preliminar</b>Semana 12, uma página</button>
+<button type="button" role="tab" id="e3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Entrega final</b>Semana 15, na quarta-feira</button></div>
+<div class="painel on" id="p1" role="tabpanel" aria-labelledby="e1"><p>Cada equipe pede um ensaio, e cada ensaio vai para uma só equipe. Se duas pedirem o mesmo, leva quem justificou melhor. O resultado chega na semana 8, só para quem pediu. Sem pedido, sem ensaio.</p><ol class="campos"><li><div><b>A dúvida que trava a decisão</b>Não sabemos ___. Se for ___, a bancada serve. Se for ___, ela responde a outra pergunta.</div></li><li><div><b>O ensaio de primeira opção</b>O que ele mede, com que incerteza e em que condição será feito.</div></li><li><div><b>O que cada resultado faz</b>Se der ___, fazemos ___. Se der ___, fazemos ___.</div></li><li><div><b>A segunda opção</b>Qual ensaio, e o que ele deixa de responder em relação ao primeiro.</div></li></ol>
+<div class="compara"><div><b>Justificativa que perde a disputa</b><p>Pedimos mais repetições porque, quanto mais corridas, mais confiável fica o resultado.</p></div><div><b>Justificativa que ganha</b><p>Pedimos o ensaio com a porta de 5 kg. Se a queda passar de 0,55 mm em 60 mil ciclos, a promessa de 10 anos não se sustenta, e limitamos o peso da porta. Se ficar abaixo de 0,40 mm, margem conservadora que adotamos, liberamos para a linha inteira. Entre os dois, o limite de peso fica até o ensaio completar 109.500 ciclos.</p></div></div></div>
+<div class="painel" id="p2" role="tabpanel" aria-labelledby="e2"><p>É o projeto em rascunho. O professor devolve um comentário por equipe. A melhor entrega escolhe a posição na ordem da final, e as outras são sorteadas.</p><ol class="campos"><li><div><b>A pergunta e o requisito</b>O que a bancada precisa responder, com número, unidade, condição e verificação.</div></li><li><div><b>A decisão em uma frase</b>Aceitar o resultado, aceitar com limite, modificar a bancada, construir outra ou recusar.</div></li><li><div><b>A conta que a sustenta</b>Só a principal, com entradas, unidades e resultado.</div></li><li><div><b>A premissa mais fraca</b>O número em que a equipe menos confia e o que aconteceria se ele estivesse errado.</div></li><li><div><b>O que falta até a final</b>Duas ou três tarefas, cada uma com responsável e semana.</div></li></ol></div>
+<div class="painel" id="p3" role="tabpanel" aria-labelledby="e3"><p>Quatro arquivos, congelados na quarta-feira da semana 15. Fora do prazo, a equipe perde 10 dos 100 pontos da rubrica, e a rival formula a pergunta na hora.</p>
+<ol class="campos"><li><div><b>Projeto de uma página</b>Decisão, requisito, condições, gatilhos, quem assina e quanto custa. Há um exemplo comentado logo abaixo.</div></li><li><div><b>Desenho da bancada em corte</b>Com cotas, o caminho da força e a posição de cada sensor. Pode ser à mão, desde que se leia.</div></li><li><div><b>Memorial de cálculo</b>Outra pessoa precisa conseguir refazer tudo só com o que está escrito.</div></li><li><div><b>Lâminas para 12 minutos</b>Já abertas no computador do professor no dia da final.</div></li></ol>
+<h3>O memorial precisa ter</h3><ol class="campos"><li><div>A tabela de requisitos: grandeza, número, condição, quem verifica e como.</div></li><li><div>Uma tabela de entradas: valor, unidade, de onde veio e quanto pode variar.</div></li><li><div>Cada conta com a fórmula, a substituição dos números e o resultado com unidade.</div></li><li><div>O instrumento do aplicativo usado em cada conta, com os valores que foram digitados.</div></li><li><div>O orçamento de incerteza do resultado principal, parcela por parcela.</div></li><li><div>Lista de peças com preço e prazo, e o caminho crítico até a primeira corrida.</div></li><li><div>Páginas numeradas, para o projeto e as lâminas apontarem para elas.</div></li></ol></div>
+</section>
+
+<section id="t-parecer"><h2>Um projeto comentado</h2>
+<p>O exemplo é de outra bancada: a DB-1, que abre e fecha portas de armário numa fábrica de móveis fictícia, para saber quanto dura uma dobradiça nova. Os números são ilustrativos. Cada trecho da folha vem com o que observar nele.</p>
+<ol class="parecer"><li><div class="doc"><b>Decisão</b><p>Liberar a dobradiça nova só para portas de até 3,3 kg. Para a porta de 5 kg, não prometer 10 anos antes de ensaiar com a carga dela.</p></div><div class="nota">A decisão vem primeiro, em uma frase, e já separa o que o ensaio sustenta do que ele não sustenta.</div></li><li><div class="doc"><b>Requisito</b><p>Queda máxima de 1,0 mm na ponta da porta, depois de 109.500 aberturas (30 por dia, 10 anos), com porta de 5 kg. Conferido com relógio comparador a cada 10 mil ciclos, na metade e no fim.</p></div><div class="nota">Grandeza, número, condição e verificação. &quot;Durar bastante&quot; não é requisito: ninguém consegue reprovar.</div></li><li><div class="doc"><b>Por que o número atual não basta</b><p>A DB-1 mediu certo: 0,30 mm em 60 mil ciclos. Mas mediu com uma porta de 2 kg, e a da cozinha tem 5 kg. A bancada responde a outra pergunta.</p></div><div class="nota">A equipe não acusa a medida de errada. Mostra o que ela representa, que é uma crítica mais forte.</div></li><li><div class="doc"><b>A conta</b><p>Com 2 kg, o limite de 1,0 mm chega em 200 mil ciclos, ou 18 anos. O desgaste cresce com a força no pino, e supomos que a queda acompanha: com 5 kg, o limite chega em 80 mil ciclos, ou 7,3 anos. A promessa de 10 anos vale até 3,65 kg e, com a incerteza da medida, até 3,3 kg.</p></div><div class="nota">A conta termina no número em que a decisão muda, e a incerteza entra nele, não numa nota de rodapé.</div></li><li><div class="doc"><b>A bancada</b><p>A DB-1 modificada: três portas de 5 kg em paralelo, na largura real, uma abertura a cada 6 s. São 7,6 dias de ensaio. Uma célula confere a força no pino, e um termopar mostra se ele esquenta.</p></div><div class="nota">Três peças mostram a dispersão. Cada abertura tem a velocidade do uso real: só o intervalo entre elas encurta, e a temperatura do pino mostra se isso muda o desgaste.</div></li><li><div class="doc"><b>O que não sabemos</b><p>Se a queda segue em linha reta depois dos 60 mil ciclos, e se o pino encosta por inteiro com a porta pesada. As leituras ao longo do ensaio respondem à primeira dúvida. A marca de contato no pino, vista na desmontagem, responde à segunda.</p></div><div class="nota">É aqui que a robustez técnica chega ao nível mais alto: a equipe diz que resultado reprovaria a própria bancada.</div></li><li><div class="doc"><b>Condições e gatilhos</b><p>Medir a força no pino antes da primeira corrida.
+Parar e rever se a queda passar de 0,50 mm na metade dos ciclos (54.750).
+Grade em volta das portas: ninguém ajusta com o braço em movimento.</p></div><div class="nota">Gatilho tem número e ação. &quot;Acompanhar com atenção&quot; não é gatilho.</div></li><li><div class="doc"><b>Quem assina, quem confere, quanto custa</b><p>Assina a engenharia do produto. Confere o laboratório de outra linha, com poder de reprovar. R$ 4.800 e três semanas. A opção mais barata é só limitar o peso: custa zero e deixa de fora as portas grandes.</p></div><div class="nota">Custo, prazo e alternativa mais barata dizem ao cliente o que ele ganha com o ensaio.</div></li></ol>
+<p>De onde saem os números: 60.000 ciclos divididos por 0,30 mm dão 200.000 ciclos por milímetro, com a porta de 2 kg. Pela lei de Archard, o volume gasto por ciclo cresce com a força. Supondo que a queda acompanha o volume, a vida cai na mesma proporção: 200.000 × 2 ÷ 5 = 80.000 ciclos. Dez anos a 30 aberturas por dia são 109.500, e 200.000 × 2 ÷ 109.500 = 3,65 kg. Com a queda medida no pior caso, 0,33 mm, o limite desce para 3,3 kg. Veja a mesma lei no instrumento da <a href="../aulas/aula04.html">Aula 04</a>.</p>
+</section>
+
+<section id="t-final"><h2>A final, em 100 minutos</h2>
+<div class="barra" aria-hidden="true"><span style="flex:5"></span><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><span style="flex:7">7</span><span class="c" style="flex:5"></span></div><p class="cores" aria-hidden="true"><span class="a">apresentação</span><span class="b">perguntas do professor</span><span class="d">pergunta da rival</span></p><dl class="legenda"><div><dt>0 a 5 min</dt><dd><b>Abertura.</b> Regra de conduta na tela e ordem das equipes.</dd></div><div><dt>5 a 88 min</dt><dd><b>Quatro rodadas.</b> Cada equipe: 12 min de apresentação, 4 de perguntas do professor e 4 da equipe rival. Um minuto de troca entre elas.</dd></div><div><dt>88 a 95 min</dt><dd><b>Votação.</b> Cada aluno ordena as três equipes rivais pelo site.</dd></div><div><dt>95 a 100 min</dt><dd><b>Resultado.</b> Equipe vencedora e destaque.</dd></div></dl>
+<h3>Os 12 minutos da equipe</h3>
+<p>Uma divisão que cabe no tempo, em oito lâminas. A decisão vem primeiro.</p>
+<ol class="laminas"><li><div><b>A decisão <span>1 min</span></b><small>A frase do projeto, inteira, na primeira lâmina.</small></div><div aria-hidden="true"><i style="--i:0.0;--d:1.0"></i></div></li><li><div><b>A pergunta e o requisito <span>1,5 min</span></b><small>O que o cliente precisa saber, com número, condição e verificação.</small></div><div aria-hidden="true"><i style="--i:1.0;--d:1.5"></i></div></li><li><div><b>O que a bancada atual mede <span>2 min</span></b><small>O que ela enxerga, em que condição, e o que fica de fora.</small></div><div aria-hidden="true"><i style="--i:2.5;--d:2.0"></i></div></li><li><div><b>Por que o número basta, ou não <span>1,5 min</span></b><small>A diferença entre o ensaio e o uso real, com uma figura.</small></div><div aria-hidden="true"><i style="--i:4.5;--d:1.5"></i></div></li><li><div><b>A conta <span>2 min</span></b><small>Entradas, resultado, incerteza e o número em que a decisão muda.</small></div><div aria-hidden="true"><i style="--i:6.0;--d:2.0"></i></div></li><li><div><b>A bancada proposta <span>2 min</span></b><small>O corte com cotas: por onde passa a força e onde o sensor lê.</small></div><div aria-hidden="true"><i style="--i:8.0;--d:2.0"></i></div></li><li><div><b>Condições e gatilhos <span>1 min</span></b><small>O que tem de ser feito, quem para e quem confere.</small></div><div aria-hidden="true"><i style="--i:10.0;--d:1.0"></i></div></li><li><div><b>Custo e última frase <span>1 min</span></b><small>A opção mais barata, o risco que ela deixa e o que a turma deve lembrar amanhã.</small></div><div aria-hidden="true"><i style="--i:11.0;--d:1.0"></i></div></li></ol>
+<h3>O que derruba uma apresentação</h3><ul class="derruba"><li>Descrever a bancada e não decidir</li><li>Requisito sem número</li><li>Ler a lâmina</li><li>Passar de 12 minutos</li><li>Resultado sem incerteza</li><li>Só uma pessoa saber responder</li><li>Blefar quando não sabe</li></ul>
+<div class="callout tip"><span class="label">Ensaio</span> Ensaiem três vezes: só a equipe, gravado, e com alguém de fora. Combinem antes o que cortar se o tempo apertar.</div>
+</section>
+
+<section id="t-perguntas"><h2>Perguntas e respostas</h2>
+<p>Responda primeiro, explique depois. Quando não souber, diga o que supôs e o que mediria. As respostas abaixo são da bancada DB-1.</p>
+<table class="simple"><tr><th>Pergunta</th><th>Resposta que se sustenta</th></tr><tr><td><b>Como vocês sabem que o desgaste cresce com o peso da porta?</b></td><td>É a lei de Archard: o volume gasto é proporcional à força e à distância, enquanto o mecanismo for o mesmo. Supusemos que a queda acompanha o volume. O ensaio com 5 kg confere as duas coisas.</td></tr><tr><td><b>E se a cozinha abrir a porta 60 vezes por dia?</b></td><td>O limite de peso cai pela metade: 1,83 kg na conta e 1,66 kg com a incerteza. Mantendo a margem adotada, liberamos até 1,65 kg. Por isso o requisito declara 30 aberturas: mudou o uso, muda a resposta.</td></tr><tr><td><b>Por que três portas, e não uma?</b></td><td>Uma só não mostra a diferença entre uma dobradiça e outra. Com três, a equipe diz a média e o quanto ela pode variar.</td></tr><tr><td><b>Por que não abrir mais rápido e terminar antes?</b></td><td>Porque 7,6 dias já cabem no prazo. Mais rápido, a porta bate e o pino esquenta, e o desgaste medido seria de outro tipo.</td></tr><tr><td><b>Vocês mediram a força no pino?</b></td><td>Não medimos. Supusemos proporcional ao peso, porque a largura da porta é a mesma. A primeira condição do projeto fecha essa lacuna.</td></tr></table>
+<h3>A pergunta à equipe rival</h3>
+<p>Um sorteio define quem pergunta a quem. Sua equipe recebe o projeto da rival no congelamento, na quarta-feira da semana 15, e entrega a pergunta por escrito. Ela aponta uma lâmina, um número ou uma premissa, e testa uma hipótese.</p>
+<div class="compara"><div><b>Não testa nada</b><p>Vocês têm certeza de que essa bancada funciona?</p></div><div><b>Pode mudar a decisão</b><p>Na lâmina 5, o limite de 3,3 kg usa uma queda de 0,33 mm. Se a mesma corrida, repetida com 2 kg, der 0,40 mm, a decisão de vocês ainda vale?</p></div></div>
+<div class="callout warn"><span class="label">Conduta</span> Aponte o dado, teste a hipótese, pergunte o que muda. Ataque pessoal interrompe a fala.</div>
+</section>
+
+<section id="t-rubrica"><h2>Rubrica da equipe</h2>
+<p>São 100 pontos, que valem 15 da nota final. Marquem em que nível o projeto está hoje: a página mostra onde o próximo passo rende mais.</p>
+<fieldset class="rub" data-peso="30" data-nome="Robustez técnica"><legend><i>30</i>Robustez técnica</legend><p>Requisito com número, contas refazíveis, incerteza declarada e a verificação que poderia reprovar a própria bancada.</p><div class="niveis"><label><input type="radio" name="r0" value="0"><b>Insuficiente</b>Sem requisito com número, ou conta errada; não diz o que a bancada mede.</label><label><input type="radio" name="r0" value="1"><b>Parcial</b>Contas certas, requisito vago; a incerteza aparece só no texto.</label><label><input type="radio" name="r0" value="2"><b>Bom</b>Requisito com número, contas refazíveis e incerteza somada; um ensaio de referência.</label><label><input type="radio" name="r0" value="3"><b>Excelente</b>Tudo isso, prova que o mecanismo do ensaio é o do uso real e diz que resultado reprovaria a bancada.</label></div></fieldset><fieldset class="rub" data-peso="20" data-nome="Viabilidade"><legend><i>20</i>Viabilidade</legend><p>Custo, prazo, fabricação, segurança e pessoal: o cliente consegue construir e operar.</p><div class="niveis"><label><input type="radio" name="r1" value="0"><b>Insuficiente</b>Sem custo nem prazo, ou pede o que o cliente não tem.</label><label><input type="radio" name="r1" value="1"><b>Parcial</b>Custo e prazo citados sem lista de peças nem caminho crítico.</label><label><input type="radio" name="r1" value="2"><b>Bom</b>Custo, prazo, peças, proteção e pessoal coerentes com o dossiê.</label><label><input type="radio" name="r1" value="3"><b>Excelente</b>Tudo isso e compara a alternativa mais barata com o risco que ela deixa.</label></div></fieldset><fieldset class="rub" data-peso="15" data-nome="Decisão e governança"><legend><i>15</i>Decisão e governança</legend><p>Decisão clara, com condições, gatilhos, quem assina e quem verifica.</p><div class="niveis"><label><input type="radio" name="r2" value="0"><b>Insuficiente</b>Não decide, ou decide sem condição.</label><label><input type="radio" name="r2" value="1"><b>Parcial</b>Decide com condições, sem gatilho com número.</label><label><input type="radio" name="r2" value="2"><b>Bom</b>Decisão, condições, gatilho com número e quem assina.</label><label><input type="radio" name="r2" value="3"><b>Excelente</b>Tudo isso, quem verifica cada condição e que registro fica.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Criatividade"><legend><i>10</i>Criatividade</legend><p>Um caminho não óbvio que muda a relação entre custo e risco, e não enfeite.</p><div class="niveis"><label><input type="radio" name="r3" value="0"><b>Insuficiente</b>Repete uma opção do dossiê sem adaptar.</label><label><input type="radio" name="r3" value="1"><b>Parcial</b>Combina opções do dossiê de modo coerente.</label><label><input type="radio" name="r3" value="2"><b>Bom</b>Propõe um caminho próprio que baixa o risco ou o custo.</label><label><input type="radio" name="r3" value="3"><b>Excelente</b>O caminho próprio muda a relação entre custo e risco, com a conta.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Apresentação dos resultados"><legend><i>10</i>Apresentação dos resultados</legend><p>A plateia entende a decisão no primeiro minuto; figuras legíveis; tempo cumprido.</p><div class="niveis"><label><input type="radio" name="r4" value="0"><b>Insuficiente</b>A decisão não aparece, ou estoura o tempo.</label><label><input type="radio" name="r4" value="1"><b>Parcial</b>A decisão aparece no fim; figuras difíceis de ler.</label><label><input type="radio" name="r4" value="2"><b>Bom</b>Decisão no primeiro minuto, figuras legíveis, no tempo.</label><label><input type="radio" name="r4" value="3"><b>Excelente</b>Tudo isso, e cada lâmina responde uma pergunta da decisão.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Defesa"><legend><i>10</i>Defesa</legend><p>Responde com dado, admite limite, não blefa.</p><div class="niveis"><label><input type="radio" name="r5" value="0"><b>Insuficiente</b>Blefa ou foge da pergunta.</label><label><input type="radio" name="r5" value="1"><b>Parcial</b>Responde sem dado, ou só quem apresentou responde.</label><label><input type="radio" name="r5" value="2"><b>Bom</b>Responde com dado e admite o limite.</label><label><input type="radio" name="r5" value="3"><b>Excelente</b>Tudo isso e diz o que mudaria a resposta.</label></div></fieldset><fieldset class="rub" data-peso="5" data-nome="Pergunta feita"><legend><i>5</i>Pergunta feita</legend><p>A pergunta à rival é técnica, ancorada e testa uma hipótese.</p><div class="niveis"><label><input type="radio" name="r6" value="0"><b>Insuficiente</b>Sem pergunta, ou pergunta pessoal.</label><label><input type="radio" name="r6" value="1"><b>Parcial</b>Pergunta genérica, sem apontar lâmina, número ou premissa.</label><label><input type="radio" name="r6" value="2"><b>Bom</b>Aponta um número ou uma premissa da rival.</label><label><input type="radio" name="r6" value="3"><b>Excelente</b>Testa uma hipótese que, se cair, muda a decisão da rival.</label></div></fieldset>
+<div class="foco" aria-live="polite"><h3>Onde vocês mais ganham</h3><div id="foco"><p>Marquem os sete critérios para ver a ordem.</p></div></div>
+<p><a href="ficha-avaliacao.html">Abrir a ficha que o professor preenche</a></p>
+</section>
+
+<section id="t-nota"><h2>Sua nota</h2>
+<div class="barra" aria-hidden="true"><span class="b" style="flex:25">25</span><span style="flex:25">25</span><span class="b" style="flex:25">25</span><span class="a" style="flex:15">15</span><span class="c" style="flex:5">5</span><span class="c" style="flex:5">5</span></div>
+<dl class="legenda"><div><dt>25 pontos</dt><dd><b>Certificado das aulas.</b> As 14 aulas concluídas: áudio até o fim e 100% no autoteste.</dd></div>
+<div><dt>25 pontos</dt><dd><b>Certificado do jogo.</b> Os 13 capítulos do Chrono Bancada.</dd></div>
+<div><dt>25 pontos</dt><dd><b>Listas do Forms.</b> A média dos acertos em todas: lista sem resposta conta zero. Cada uma fica aberta por 14 dias. São 14, uma para cada aula.</dd></div>
+<div><dt>15 pontos</dt><dd><b>Desafio, nota da equipe.</b> Sai da rubrica acima.</dd></div>
+<div><dt>5 pontos</dt><dd><b>Construtor do Projeto.</b> As 14 fichas, individuais, preenchidas para a bancada da equipe até o congelamento.</dd></div>
+<div><dt>5 pontos</dt><dd><b>Avaliação dos colegas.</b> O terço superior da equipe recebe 5, o do meio 4 e o inferior 3. Se a divisão por três não for exata, sobra gente no meio: em equipe de quatro, uma pessoa recebe 5, duas recebem 4 e uma recebe 3. Empate fica com a nota maior. Em equipe de até três pessoas, todos recebem 5. Se todos contribuíram igualmente, a equipe pode declarar isso por unanimidade, com o que cada um fez, e o professor decide se todos recebem 5. Quem for apontado por todos como ausente recebe zero, depois de ouvido. <a href="avaliacao-pares.html">Ver a ficha</a>.</dd></div></dl>
+<p>A votação da turma dá o prêmio, não a nota: caneca para a equipe vencedora e cupom de presente para o destaque dela. Quem falta à final com justificativa apresenta o projeto sozinho em outra data, em até 10 minutos e com a mesma rubrica. O pedido é feito em até três dias úteis. Sem justificativa, fica com zero nos 15 pontos da rubrica e mantém o caderno e a nota dos colegas.</p>
+<p>Não há prova escrita. Quem ficar abaixo de 60 pontos, com pelo menos 75% de presença, faz uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Ela vale 100 pontos e entra em média com a nota do semestre. Na pós-graduação, vale o que está no plano de ensino. Cada parte da nota é arredondada uma vez, para o número inteiro mais próximo.</p>
+</section>
+
+<section id="t-checklist"><h2>Construtor do Projeto: as 14 fichas</h2>
+<p>Uma ficha por aula, feita por você, para a bancada da equipe. Preencha no <a href="meu-projeto.html">Construtor do Projeto</a> e marque aqui o que está pronto.</p>
+<div class="pitch-bar"><i id="pc-bar"></i></div><p id="pc-txt">0 itens prontos</p><div class="pitch-list" id="pc-list"></div>
+</section>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+  </main>
+</div>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  /* abas das entregas */
+  var ab = [].slice.call(document.querySelectorAll(".abas button"));
+  function abre(i, f) { i = (i + ab.length) % ab.length; ab.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on", k === i); }); if (f) ab[i].focus(); }
+  ab.forEach(function (b, k) { b.addEventListener("click", function () { abre(k); }); b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); abre(k + d, true); } }); });
+
+  /* rubrica: onde o próximo nível rende mais (peso x níveis que faltam) */
+  var KR = "pb_rubrica_v1", rs = [].slice.call(document.querySelectorAll(".rub")), foco = document.getElementById("foco"), v = {};
+  try { v = JSON.parse(localStorage.getItem(KR)) || {}; } catch (e) {}
+  function mostra() {
+    var l = rs.map(function (r, i) { return { n: r.getAttribute("data-nome"), p: +r.getAttribute("data-peso"), k: v[i], r: r }; }), falta = l.filter(function (x) { return x.k == null; }).length;
+    if (falta) { foco.innerHTML = "<p>" + "Falta marcar " + falta + (falta === 1 ? " critério." : " critérios.") + "</p>"; return; }
+    l = l.filter(function (x) { return x.k < 3; }).sort(function (a, b) { return b.p * (3 - b.k) - a.p * (3 - a.k); }).slice(0, 3);
+    if (!l.length) { foco.innerHTML = "<p>Tudo no nível mais alto. Peçam a alguém de fora da equipe para marcar também e comparem.</p>"; return; }
+    foco.innerHTML = "<ol></ol>"; l.forEach(function (x) { var li = document.createElement("li"), b = document.createElement("b"); b.textContent = x.n + " (" + x.p + " pontos). "; li.appendChild(b); li.appendChild(document.createTextNode("Próximo nível: " + x.r.querySelectorAll("label")[x.k + 1].lastChild.textContent)); foco.firstChild.appendChild(li); });
+  }
+  rs.forEach(function (r, i) { r.querySelectorAll("input").forEach(function (n) { if (v[i] === +n.value) n.checked = true; n.addEventListener("change", function () { v[i] = +n.value; try { localStorage.setItem(KR, JSON.stringify(v)); } catch (e) {} mostra(); }); }); });
+  mostra();
+
+  /* a lista das 14 fichas e dos dois itens da final */
+  var PECAS = [{a:1,t:"Pergunta: a frase que a bancada responde, as grandezas, a faixa e quem decide"},{a:2,t:"Tipo e escala: os cinco eixos, a semelhança e o limite da aceleração"},{a:3,t:"Requisitos: número, condição e verificação, e o conceito escolhido"},{a:4,t:"Contato: par, geometria, regime e como distinguir remoção de transferência"},{a:5,t:"Apoios: tipo, vida ou capacidade, lubrificação e vedação"},{a:6,t:"Ensaio: configuração, resposta, critério de fim e próximo nível"},{a:7,t:"Estrutura: laço de força, deflexão e modos de vibração"},{a:8,t:"Acionamento: ciclo, torque, limite do catálogo e malha de carga"},{a:9,t:"Sensores: canais, montagem e a verificação de cada um"},{a:10,t:"Aquisição: ganho, filtro, taxa, retornos e dicionário de dados"},{a:11,t:"Incerteza: modelo, parcelas e a referência independente"},{a:12,t:"Segurança: tarefas, energias, medidas e a validação da função"},{a:13,t:"Custo e prazo: itens, caminho crítico e roteiro da apresentação"},{a:14,t:"Dossiê: o que foi construído, como manter e como outro laboratório repete"},{a:0,t:"Lâminas para 12 minutos, uma ideia em cada"},{a:0,t:"Apresentação cronometrada e perguntas ensaiadas com a equipe inteira"}], KEY = "pb_caderno_check_v1", lista = document.getElementById("pc-list"), bar = document.getElementById("pc-bar"), txt = document.getElementById("pc-txt"), marcas = [];
+  try { marcas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  function pintar() { var n = marcas.filter(Boolean).length; bar.style.width = Math.round(n / PECAS.length * 100) + "%"; txt.textContent = n + " de " + PECAS.length + " itens prontos" + (n === PECAS.length ? ". Projeto completo." : ""); }
+  PECAS.forEach(function (p, ordem) {
+    var i = ordem;
+    var lb = document.createElement("label"); lb.className = "pitch-item" + (marcas[i] ? " feita" : "");
+    lb.innerHTML = '<input type="checkbox"' + (marcas[i] ? " checked" : "") + '><span class="pa">' + (p.a ? "Ficha " + p.a : "Final") + '</span><span class="pt">' + p.t + "</span>";
+    lb.querySelector("input").addEventListener("change", function (e) { marcas[i] = e.target.checked; lb.classList.toggle("feita", e.target.checked); try { localStorage.setItem(KEY, JSON.stringify(marcas)); } catch (x) {} pintar(); });
+    lista.appendChild(lb);
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>

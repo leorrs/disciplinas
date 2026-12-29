@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 07: Fadiga de contato e fretting</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula07.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 07 · Resumo de 1 página</div>
+    <h1>Fadiga de contato e fretting</h1>
+    <div class="sub">Pressão de Hertz, o pico de cisalhamento subsuperficial, pitting/spalling, fretting e fretting fadiga, e o desastre de Eschede.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Contato de Hertz</h2>
+      <ul>
+        <li>Duas superfícies curvas tocam-se numa área pequena: a pressão é máxima no centro, <b>p<sub>0</sub></b>.</li>
+        <li>Contato em linha: <span class="eq">p<sub>0</sub> = √(P'·E*/πR)</span>, semilargura <span class="eq">a = √(4P'R/πE*)</span>.</li>
+        <li>1/E* = (1−ν₁²)/E₁ + (1−ν₂²)/E₂ &nbsp;·&nbsp; 1/R = 1/R₁ + 1/R₂.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>O pico está EMBAIXO</h2>
+      <ul>
+        <li>A tensão cisalhante máxima é <b>subsuperficial</b>: <b>τ<sub>máx</sub> ≈ 0,30·p<sub>0</sub></b> a uma profundidade <b>z ≈ 0,78·a</b> (contato em linha).</li>
+        <li>Por isso a fadiga de contato (RCF) costuma <b>nascer abaixo da superfície</b> e brotar como spalling.</li>
+        <li>Cisalhamento ortogonal alternado ≈ 0,25·p₀ a ~0,5a governa a vida de rolamentos (Lundberg-Palmgren).</li>
+        <li><b>Shakedown:</b> após escoar uma vez, tensões residuais podem deixar os ciclos seguintes elásticos.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Modos de dano de contato</h2>
+      <ul>
+        <li><b>Pitting:</b> cavidades por RCF (superficial ou subsuperficial).</li>
+        <li><b>Spalling:</b> lascas maiores, em geral de origem <b>subsuperficial</b>.</li>
+        <li><b>Micropitting:</b> fosqueamento, origem em asperezas, filme fino (λ baixo).</li>
+        <li><b>Brinelling:</b> mossa plástica por impacto. <b>False brinelling:</b> desgaste por fretting parado/vibrando.</li>
+        <li><b>Trilhos:</b> head checks (canto) e squats (banda de rolamento).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fretting</h2>
+      <ul>
+        <li>Microdeslizamento (µm) oscilatório em juntas "fixas": ajustes prensados, parafusos, estrias, cabos, encaixes de pá.</li>
+        <li><b>Desgaste por fretting:</b> debris de óxido (no aço, pó marrom-avermelhado).</li>
+        <li><b>Fretting fadiga:</b> concentração + dano superficial + microtrincas <b>derrubam a vida</b> (fator de 2 a 5; a ½ ou menos).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Mitigação</h2>
+      <ul>
+        <li>Reduzir <b>p₀</b> (geometria, coroamento), aço <b>limpo</b> (menos inclusões), filme adequado (λ alto).</li>
+        <li><b>Tensões compressivas</b> (shot peening), bom acabamento, revestimentos, lubrificantes sólidos.</li>
+        <li>No fretting: eliminar o microescorregamento ou afastá-lo do ponto crítico.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🚆 Caso notório — Eschede (3 jun 1998, Alemanha)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Trem de alta velocidade <b>ICE 1</b> descarrilou perto de Eschede: <b>101 mortes</b>, 105 feridos, o pior acidente de trem de alta velocidade do mundo. <b>Cadeia da falha:</b></p>
+    <span class="tag">roda com aro elástico (borracha)</span>
+    <span class="tag">aro de aço fino, desgastado</span>
+    <span class="tag">fadiga: trinca na face interna do aro</span>
+    <span class="tag">flexão cíclica do aro a cada volta</span>
+    <span class="tag">descarrilou num AMV → ponte caiu</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem">As rodas resilientes foram adotadas por <b>conforto</b> (monobloco gerava vibração), mas o aro fino sofria fadiga não prevista. A trinca cresceu até o tamanho crítico, o aro partiu e fragmentou no desvio. <b>Lição:</b> rodas monobloco × resilientes, limites de fadiga/espessura do aro e <b>inspeção/END</b> da face interna. A DB voltou ao monobloco no ICE.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist crítico</h3>
+    <ul style="margin:.2rem 0">
+      <li>A origem é <b>subsuperficial</b> (spalling) ou <b>superficial</b> (micropitting, fretting)?</li>
+      <li><b>RCF × fretting</b> foram distinguidos (contato que rola × microdeslizamento em junta fixa)?</li>
+      <li>A <b>carga de contato / pressão p₀</b> foi estimada (Hertz)?</li>
+      <li>Houve <b>inspeção / END</b> adequada para o modo de falha (trinca subsuperficial)?</li>
+      <li><b>Geometria, dureza e lubrificação</b> foram avaliadas como causa e como solução?</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Esslinger et al., Eng. Failure Anal. 11(4):515 (2004) · Johnson, <i>Contact Mechanics</i> (1985) · Waterhouse, <i>Fretting Fatigue</i> (1981) · Ekberg &amp; Kabo, Wear 258 (2005) · ASM Handbook v.11/v.18 · ISO 15243.</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

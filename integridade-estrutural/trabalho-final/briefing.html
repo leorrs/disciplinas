@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>O desafio do semestre | Integridade Estrutural e Inspeção</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.content>section>h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em}
+.content h1{font-size:clamp(2rem,4.8vw,3.2rem);line-height:1.05;letter-spacing:-.03em;max-width:18ch}
+.abre{font-size:1.15rem;max-width:62ch}
+.pergunta{margin:1.8rem 0;padding:1.5rem clamp(1.2rem,3vw,2rem);background:var(--primary);border-left:6px solid var(--accent);border-radius:0 16px 16px 0;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.35;font-weight:600;color:var(--ink)}
+.frentes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.4rem 0;border-top:6px solid var(--accent)}
+.frentes>div{padding:1.1rem 1.2rem 0;border-left:1px solid var(--border)}.frentes>div:first-child{border-left:0;padding-left:0}
+.frentes h3{margin:0;font-size:1.4rem}.frentes p{margin:.4rem 0}.frentes .pc{color:var(--text-light);font-size:.95rem}
+/* entregas: abas com o modelo de cada uma */
+.abas{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0}
+.abas button{flex:1 1 12rem;text-align:left;min-height:64px;padding:.7rem 1rem;border:1px solid var(--border);border-radius:12px 12px 0 0;background:transparent;color:var(--text-light);font:inherit;cursor:pointer}
+.abas button b{display:block;color:inherit;font-size:1.05rem}.abas button[aria-selected=true]{background:var(--card-bg);color:var(--ink);border-bottom-color:var(--card-bg);box-shadow:inset 0 4px 0 var(--accent)}
+.painel{display:none;background:var(--card-bg);border:1px solid var(--border);border-radius:0 0 16px 16px;padding:clamp(1.1rem,3vw,2rem);margin-top:-1px}.painel.on{display:block}
+.painel>p:first-child{margin-top:0}
+.campos{margin:1rem 0;padding:0;list-style:none;counter-reset:c}
+.campos li{counter-increment:c;display:grid;grid-template-columns:2.4rem minmax(0,1fr);padding:.8rem 0;border-top:1px solid var(--border)}
+.campos li::before{content:counter(c);font-weight:800;font-size:1.3rem;color:var(--accent-light);line-height:1.3}
+.campos b{display:block}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.compara>div{padding:1rem 1.1rem;border-radius:12px;background:var(--bg-alt);border-top:4px solid var(--danger)}.compara>div+div{border-top-color:var(--success)}
+.compara b{display:block;margin-bottom:.3rem}.compara p{margin:0}
+/* o parecer: folha à esquerda, o que observar à direita */
+.parecer{margin:1.4rem 0;padding:0;list-style:none;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.parecer li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.parecer .doc{background:#f4f7f9;color:#1b2329;padding:1.1rem clamp(1rem,2.6vw,1.8rem)}.parecer .doc b{display:block;color:#0f4c61;font-size:1.02rem}.parecer .doc p{margin:.25rem 0 0;color:#1b2329;white-space:pre-line}
+.parecer li:first-child .doc p{font-size:1.25rem;font-weight:700;line-height:1.35}
+.parecer .nota{padding:1.1rem 1.2rem;background:var(--card-bg);color:var(--text);border-top:1px solid var(--border);font-size:.98rem}
+.parecer li:first-child .nota{border-top:0}.parecer li+li .doc{border-top:1px solid #d5dee4}
+/* barras de tempo e de nota */
+.barra{display:flex;gap:3px;margin:1.2rem 0 .8rem}
+.barra span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:62px;background:var(--surface-3);color:var(--ink);font-weight:800;font-size:1.05rem}
+.barra .a{background:var(--accent);color:#10191e}.barra .b{background:var(--steel);color:#10191e}.barra .d{background:var(--accent-deep);color:#fff}.barra i{flex:1}.cores{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 1rem;font-size:.95rem}.cores span::before{content:"";display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;vertical-align:-.1rem;background:var(--accent)}.cores .b::before{background:var(--steel)}.cores .d::before{background:var(--accent-deep)}.barra .c{background:var(--warning);color:#1d1503}
+.barra span:first-child{border-radius:10px 0 0 10px}.barra span:last-child{border-radius:0 10px 10px 0}
+.legenda{margin:0;display:grid;gap:0}.legenda>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--border)}.legenda dt{font-weight:700;color:var(--ink)}.legenda dd{margin:0}
+.laminas{margin:1.2rem 0;padding:0;list-style:none}
+.laminas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.laminas i{display:block;height:1.9rem;border-radius:3px;background:var(--accent);margin-left:calc(var(--i)*100%/12);width:calc(var(--d)*100%/12)}
+.laminas b{display:flex;justify-content:space-between;gap:1rem}.laminas b span{color:var(--accent-light);white-space:nowrap}.laminas small{color:var(--text-light);font-size:.92rem;line-height:1.35;display:block}
+.derruba{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.derruba li{padding:.5rem .9rem;border:1px solid var(--danger);border-radius:8px}
+/* rubrica: a equipe marca onde está */
+.rub{border-top:1px solid var(--border);padding:1.2rem 0;margin:0;border-left:0;border-right:0;border-bottom:0;min-width:0}
+.rub legend{float:left;width:100%;padding:0;display:flex;align-items:baseline;gap:.8rem;font-size:1.2rem;font-weight:700;color:var(--ink)}.rub legend i{font-style:normal;font-weight:800;color:var(--accent-light);min-width:2.2rem;font-size:1.5rem}
+.rub>p{clear:both;margin:.2rem 0 .8rem 3rem;color:var(--text-light)}
+.niveis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.niveis label{position:relative;display:block;padding:.8rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);cursor:pointer;font-size:.95rem;line-height:1.4}
+.niveis input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.niveis b{display:block;margin-bottom:.2rem}.niveis label:hover{border-color:var(--steel)}
+.niveis label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 5px 0 var(--accent);background:var(--surface-2)}.niveis label:has(input:focus-visible){outline:3px solid var(--accent-light);outline-offset:2px}
+.foco{background:var(--primary);border-radius:16px;padding:1.2rem 1.4rem;margin:1.4rem 0}.foco h3{margin:0 0 .3rem}.foco ol{margin:.5rem 0 0;padding-left:1.3rem}.foco li{margin:.35rem 0}.foco p{margin:.3rem 0}
+/* o caderno */
+.pitch-bar{height:12px;background:var(--surface-3);border-radius:6px;overflow:hidden}.pitch-bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.pitch-list{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}.pitch-item{display:grid;grid-template-columns:1.6rem 4.2rem minmax(0,1fr);gap:.6rem;align-items:start;padding:.7rem 0;border-bottom:1px solid var(--border);cursor:pointer;min-height:44px}
+.pitch-item input{width:1.55rem;height:1.55rem;margin:.05rem 0 0;accent-color:var(--accent)}.pitch-item .pa{font-weight:700;color:var(--accent-light)}.pitch-item.feita .pt{color:var(--text-light);text-decoration:line-through}
+@media (max-width:900px){.niveis{grid-template-columns:1fr 1fr}.pitch-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:680px){.frentes,.compara,.parecer li{grid-template-columns:minmax(0,1fr)}.frentes>div{border-left:0;padding-left:0}.parecer .nota{border-top:0;padding-top:.8rem}
+ .laminas li{grid-template-columns:minmax(0,1fr);gap:.5rem}.laminas i{height:.7rem}.legenda>div{grid-template-columns:minmax(0,1fr);gap:0}.abas button{border-radius:12px}.painel{border-radius:16px;margin-top:.6rem}.rub>p{margin-left:0}}
+@media (max-width:480px){.niveis{grid-template-columns:minmax(0,1fr)}.barra{gap:1px}.barra span{font-size:.8rem}}
+@media print{.abas,.foco{display:none}.painel{display:block!important;border-radius:0}.parecer .doc{background:#fff}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><a class="back" href="../index.html">← Voltar ao pack</a><div class="brand">O desafio do semestre<small>Quatro equipes, um problema</small></div><nav><a data-section="t-oque">O desafio</a><a data-section="t-equipe">Sua equipe</a><a data-section="t-entregas">As três entregas</a><a data-section="t-parecer">Um parecer comentado</a><a data-section="t-final">A final</a><a data-section="t-perguntas">Perguntas e respostas</a><a data-section="t-rubrica">Rubrica</a><a data-section="t-nota">Sua nota</a><a data-section="t-checklist">Caderno individual</a></nav></aside>
+  <main class="content">
+<section id="t-oque">
+<h1>Um ativo, quatro equipes, uma decisão para defender</h1>
+<p class="abre">Na primeira aula, a turma recebe um problema de engenharia com dossiê, fotos, medições e lacunas. As quatro equipes trabalham sobre o mesmo ativo. No fim do semestre, cada uma defende em público o que faria com ele.</p>
+<div class="pergunta">Este componente pode continuar operando? Por quanto tempo, com que inspeção, e quem assina?</div>
+<p>Não há gabarito. Duas equipes podem chegar a decisões diferentes, e as duas podem ir bem. O que conta é a decisão se sustentar: conta que outra pessoa refaz, premissa declarada, custo possível e resposta honesta sobre o que não foi medido.</p>
+<p>O professor conduz as quatro primeiras aulas. Depois, a equipe conduz o projeto e usa as sextas para orientação e correção. O caminho completo está em <a href="roteiros-encontros.html">O semestre, semana a semana</a>.</p>
+</section>
+
+<section id="t-equipe"><h2>Sua equipe</h2>
+<p>As equipes são sorteadas na aula 1. Uma divisão que funciona é por frente, com uma pessoa responsável por cada uma. Todos leem tudo: na final, o professor escolhe quem responde.</p>
+<div class="frentes"><div><h3>Dano</h3><p>Que mecanismo age, onde, e com que velocidade.</p><p>Lê o dossiê atrás de ambiente, material e carregamento. Entrega a taxa, o tamanho crítico e o ponto onde tudo começa.</p><p class="pc">Peças 1, 2, 7, 8 e 14 do caderno</p></div><div><h3>Detecção</h3><p>O que já foi medido, o que não foi, e o que falta ver.</p><p>Mapeia a cobertura das inspeções. Entrega o tamanho detectável, o intervalo e a justificativa do ensaio pedido.</p><p class="pc">Peças 3, 4, 5 e 11 do caderno</p></div><div><h3>Decisão</h3><p>O critério, o risco, o custo e quem assina.</p><p>Transforma número em condição e gatilho. Entrega o parecer, o custo e a alternativa mais barata.</p><p class="pc">Peças 6, 9, 10, 12 e 13 do caderno</p></div></div>
+<p>Equipe de duas pessoas: juntem dano e detecção. Equipe de quatro ou mais: a quarta pessoa refaz as contas das outras, sem olhar o resultado antes.</p>
+</section>
+
+<section id="t-entregas"><h2>As três entregas</h2>
+<p>As duas primeiras não valem ponto, mas mudam o que a equipe sabe e em que posição ela apresenta.</p>
+<div class="abas" role="tablist" aria-label="Entregas">
+<button type="button" role="tab" id="e1" aria-controls="p1" aria-selected="true"><b>Pedido de ensaio</b>Semana 7, uma página</button>
+<button type="button" role="tab" id="e2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>Decisão preliminar</b>Semana 12, uma página</button>
+<button type="button" role="tab" id="e3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Entrega final</b>Semana 16, três arquivos</button></div>
+<div class="painel on" id="p1" role="tabpanel" aria-labelledby="e1"><p>Cada equipe pede um ensaio, e cada ensaio vai para uma só equipe. Se duas pedirem o mesmo, leva quem justificou melhor. O resultado chega na semana 8, só para quem pediu. Sem pedido, sem ensaio.</p><ol class="campos"><li><div><b>A dúvida que trava a decisão</b>Não sabemos ___. No pior valor plausível, a decisão passa de ___ para ___.</div></li><li><div><b>O ensaio de primeira opção</b>O que ele mede, o menor defeito que enxerga e onde será aplicado.</div></li><li><div><b>O que cada resultado faz</b>Se der ___, fazemos ___. Se der ___, fazemos ___.</div></li><li><div><b>A segunda opção</b>Qual ensaio, e o que ele deixa de responder em relação ao primeiro.</div></li></ol>
+<div class="compara"><div><b>Justificativa que perde a disputa</b><p>Pedimos ultrassom porque é um método confiável e muito usado em vasos de pressão.</p></div><div><b>Justificativa que ganha</b><p>Pedimos medição de espessura na faixa que nunca foi lida. Com a taxa adotada de 0,07 mm por ano, uma leitura de 5,9 mm ou mais deixa pelo menos 10 anos, e liberamos. De 5,2 mm até menos de 5,9 mm, reduzimos a pressão até o reparo. Abaixo de 5,2 mm, paramos.</p></div></div></div>
+<div class="painel" id="p2" role="tabpanel" aria-labelledby="e2"><p>É o parecer em rascunho. O professor devolve um comentário por equipe. A melhor entrega escolhe a posição na ordem da final, e as outras são sorteadas.</p><ol class="campos"><li><div><b>A decisão em uma frase</b>Liberar, inspecionar, reparar ou parar, até quando e sob qual condição.</div></li><li><div><b>A conta que a sustenta</b>Só a principal, com entradas, unidades e resultado.</div></li><li><div><b>A premissa mais fraca</b>O número em que a equipe menos confia e o que aconteceria se ele estivesse errado.</div></li><li><div><b>O que falta até a final</b>Duas ou três tarefas, cada uma com responsável e semana.</div></li></ol></div>
+<div class="painel" id="p3" role="tabpanel" aria-labelledby="e3"><p>Três arquivos, congelados na quarta-feira da semana 16, 48 horas antes da final. Fora do prazo, a equipe perde 10 dos 100 pontos da rubrica, e a rival formula a pergunta na hora.</p>
+<ol class="campos"><li><div><b>Parecer de uma página</b>Decisão, condições, gatilhos, quem assina e quanto custa. Há um exemplo comentado logo abaixo.</div></li><li><div><b>Memorial de cálculo</b>Outra pessoa precisa conseguir refazer tudo só com o que está escrito.</div></li><li><div><b>Lâminas para 12 minutos</b>Já abertas no computador do professor no dia da final.</div></li></ol>
+<h3>O memorial precisa ter</h3><ol class="campos"><li><div>Uma tabela de entradas: valor, unidade, de onde veio e quanto pode variar.</div></li><li><div>Cada conta com a fórmula, a substituição dos números e o resultado com unidade.</div></li><li><div>O instrumento do aplicativo usado em cada conta, com os valores que foram digitados.</div></li><li><div>O pior caso refeito para cada lacuna que pesa na decisão.</div></li><li><div>Páginas numeradas, para o parecer e as lâminas apontarem para elas.</div></li></ol></div>
+</section>
+
+<section id="t-parecer"><h2>Um parecer comentado</h2>
+<p>O exemplo é de outro ativo, um vaso de ar comprimido de fábrica, o V-201, com 18 anos de uso. Os números são ilustrativos. Cada trecho da folha vem com o que observar nele.</p>
+<ol class="parecer"><li><div class="doc"><b>Decisão</b><p>Liberar o V-201 a 10 bar até a próxima inspeção interna, com três condições.</p></div><div class="nota">A decisão vem primeiro, em uma frase, com o limite de pressão e o prazo.</div></li><li><div class="doc"><b>Por quê</b><p>A menor leitura é 6,9 mm e o mínimo é 5,2 mm. Com 0,07 mm por ano, restam 24 anos. A próxima inspeção interna é o menor prazo entre a meia-vida, 12 anos, e o da NR-13 para a categoria do vaso.</p></div><div class="nota">Três números, cada um com origem no memorial. O prazo sai de uma comparação, não do hábito.</div></li><li><div class="doc"><b>O que não sabemos</b><p>O fundo só foi medido em quatro pontos. Se no resto dele a taxa for o dobro, 0,14 mm por ano, restam 12 anos e a meia-vida cai para 6. A decisão muda se restarem menos de 10 anos: leitura abaixo de 5,9 mm com 0,07 mm por ano, ou abaixo de 6,6 mm com 0,14.</p></div><div class="nota">É aqui que a robustez técnica chega ao nível mais alto: a equipe mostra em que número a decisão muda.</div></li><li><div class="doc"><b>Condições</b><p>1. Medir a espessura dos quatro pontos baixos todo ano e, na primeira medição, a do resto do fundo.
+2. Passar partículas magnéticas nas soldas dos bocais na próxima parada.
+3. Drenar o condensado todo dia, com registro.</p></div><div class="nota">Cada condição é uma tarefa que alguém consegue executar e conferir.</div></li><li><div class="doc"><b>Gatilhos</b><p>Parar se houver leitura abaixo de 5,2 mm, trinca em solda ou bocal, ou vazamento. Refazer a conta se a taxa passar de 0,14 mm por ano.</p></div><div class="nota">Gatilho tem número e ação. &quot;Monitorar com atenção&quot; não é gatilho.</div></li><li><div class="doc"><b>Quem assina e quem confere</b><p>Assina o profissional habilitado da planta. Confere um engenheiro de outra área, com poder de reprovar.</p></div><div class="nota">Quem confere não pode depender de quem assina.</div></li><li><div class="doc"><b>Quanto custa</b><p>Dois inspetores por um turno a cada ano, sem parada. A inspeção interna exige um dia parado.</p></div><div class="nota">Custo e prazo dizem se o responsável pelo ativo consegue fazer o que vocês pedem.</div></li></ol>
+<p>De onde saem os números: a espessura caiu de 7,3 para 6,9 mm em 6 anos. São 0,4 / 6 = 0,067 mm por ano, e o parecer adota 0,07, arredondado para cima. A vida restante é (6,9 − 5,2) / 0,07 = 24,3, cerca de 24 anos, e com o dobro da taxa (6,9 − 5,2) / 0,14 = 12,1, cerca de 12. Para restarem 10 anos, a leitura tem de ser de pelo menos 5,2 + 10 × 0,07 = 5,9 mm, ou 5,2 + 10 × 0,14 = 6,6 mm com o dobro da taxa.</p>
+<p>No instrumento da <a href="../aulas/aula07.html">Aula 07</a>, que não arredonda a taxa, a mesma conta dá 25,5 anos: o arredondamento é a favor da segurança.</p>
+</section>
+
+<section id="t-final"><h2>A final, em 100 minutos</h2>
+<div class="barra" aria-hidden="true"><span style="flex:5"></span><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><i></i><span class="a" style="flex:12">12</span><span class="b" style="flex:4">4</span><span class="d" style="flex:4">4</span><span style="flex:7">7</span><span class="c" style="flex:5"></span></div><p class="cores" aria-hidden="true"><span class="a">apresentação</span><span class="b">perguntas do professor</span><span class="d">pergunta da rival</span></p><dl class="legenda"><div><dt>0 a 5 min</dt><dd><b>Abertura.</b> Regra de conduta na tela e ordem das equipes.</dd></div><div><dt>5 a 88 min</dt><dd><b>Quatro rodadas.</b> Cada equipe: 12 min de apresentação, 4 de perguntas do professor e 4 da equipe rival. Um minuto de troca entre elas.</dd></div><div><dt>88 a 95 min</dt><dd><b>Votação.</b> Cada aluno ordena as três equipes rivais pelo site.</dd></div><div><dt>95 a 100 min</dt><dd><b>Resultado.</b> Equipe vencedora e destaque.</dd></div></dl>
+<h3>Os 12 minutos da equipe</h3>
+<p>Uma divisão que cabe no tempo, em oito lâminas. A decisão vem primeiro.</p>
+<ol class="laminas"><li><div><b>A decisão <span>1 min</span></b><small>A frase do parecer, inteira, na primeira lâmina.</small></div><div aria-hidden="true"><i style="--i:0.0;--d:1.0"></i></div></li><li><div><b>O que está em jogo <span>1,5 min</span></b><small>O ativo, a função e o que acontece se falhar.</small></div><div aria-hidden="true"><i style="--i:1.0;--d:1.5"></i></div></li><li><div><b>O dano <span>2 min</span></b><small>O mecanismo, o lugar e a taxa, com uma figura.</small></div><div aria-hidden="true"><i style="--i:2.5;--d:2.0"></i></div></li><li><div><b>O que foi medido <span>2 min</span></b><small>O mapa do que se sabe e do que ninguém mediu.</small></div><div aria-hidden="true"><i style="--i:4.5;--d:2.0"></i></div></li><li><div><b>A conta <span>2,5 min</span></b><small>Entradas, resultado e o número em que a decisão muda.</small></div><div aria-hidden="true"><i style="--i:6.5;--d:2.5"></i></div></li><li><div><b>Condições e gatilhos <span>1,5 min</span></b><small>O que tem de ser feito, quem para e quem confere.</small></div><div aria-hidden="true"><i style="--i:9.0;--d:1.5"></i></div></li><li><div><b>Custo e alternativa <span>1 min</span></b><small>A opção mais barata e o risco que ela deixa.</small></div><div aria-hidden="true"><i style="--i:10.5;--d:1.0"></i></div></li><li><div><b>A última frase <span>0,5 min</span></b><small>O que a turma deve lembrar amanhã.</small></div><div aria-hidden="true"><i style="--i:11.5;--d:0.5"></i></div></li></ol>
+<h3>O que derruba uma apresentação</h3><ul class="derruba"><li>Descrever o ativo e não decidir</li><li>Ler a lâmina</li><li>Passar de 12 minutos</li><li>Intervalo &quot;anual&quot; sem conta</li><li>Número sem fonte</li><li>Só uma pessoa saber responder</li><li>Blefar quando não sabe</li></ul>
+<div class="callout tip"><span class="label">Ensaio</span> Ensaiem três vezes: só a equipe, gravado, e com alguém de fora. Combinem antes o que cortar se o tempo apertar.</div>
+</section>
+
+<section id="t-perguntas"><h2>Perguntas e respostas</h2>
+<p>Responda primeiro, explique depois. Quando não souber, diga o que supôs e o que mediria. As respostas abaixo são do V-201.</p>
+<table class="simple"><tr><th>Pergunta</th><th>Resposta que se sustenta</th></tr><tr><td><b>De onde vem esse tamanho detectável?</b></td><td>De curva publicada para partículas magnéticas em solda, em condição de campo. Adotamos o valor conservador, e o plano qualifica o procedimento com corpos de prova trincados.</td></tr><tr><td><b>E se a taxa de corrosão dobrar?</b></td><td>A vida cai de 24 para 12 anos e a meia-vida, de 12 para 6. Por isso medimos os pontos baixos todo ano: a taxa é recalculada a cada leitura.</td></tr><tr><td><b>Quem pode reprovar este plano?</b></td><td>O engenheiro que confere, que não responde a quem assina. O nome do cargo está no parecer.</td></tr><tr><td><b>O que faria vocês pararem amanhã?</b></td><td>Leitura abaixo de 5,2 mm, trinca em solda ou bocal, ou vazamento. Os três estão escritos e quem opera conhece.</td></tr><tr><td><b>Vocês mediram isso?</b></td><td>Não medimos. Com o dobro da taxa, a meia-vida cai para 6 anos. Vale o menor prazo entre esse e o da NR-13. A primeira condição do parecer manda medir o resto do fundo já na primeira medição.</td></tr></table>
+<h3>A pergunta à equipe rival</h3>
+<p>Um sorteio define quem pergunta a quem. Sua equipe recebe o parecer da rival 48 horas antes da final e entrega a pergunta por escrito. Ela aponta uma lâmina, um número ou uma premissa, e testa uma hipótese.</p>
+<div class="compara"><div><b>Não testa nada</b><p>Vocês têm certeza de que é seguro?</p></div><div><b>Pode mudar a decisão</b><p>Na lâmina 5, a taxa adotada é 0,07 mm por ano, com base em quatro pontos. Se um quinto ponto der 0,20, a decisão de vocês ainda vale?</p></div></div>
+<div class="callout warn"><span class="label">Conduta</span> Aponte o dado, teste a hipótese, pergunte o que muda. Ataque pessoal interrompe a fala.</div>
+</section>
+
+<section id="t-rubrica"><h2>Rubrica da equipe</h2>
+<p>São 100 pontos, que valem 15 da nota final. Marquem em que nível o projeto está hoje: a página mostra onde o próximo passo rende mais.</p>
+<fieldset class="rub" data-peso="30" data-nome="Robustez técnica"><legend><i>30</i>Robustez técnica</legend><p>Contas certas e refazíveis, premissas declaradas, o que muda se a região não medida for pior.</p><div class="niveis"><label><input type="radio" name="r0" value="0"><b>Insuficiente</b>Conta errada ou sem premissa; ignora o que não foi medido.</label><label><input type="radio" name="r0" value="1"><b>Parcial</b>Contas certas, premissas soltas; a região não medida aparece só no texto.</label><label><input type="radio" name="r0" value="2"><b>Bom</b>Contas certas e refazíveis, premissas declaradas; testa o pior caso em um ponto.</label><label><input type="radio" name="r0" value="3"><b>Excelente</b>Tudo isso e mostra em que número a decisão muda, para cada lacuna que pesa.</label></div></fieldset><fieldset class="rub" data-peso="20" data-nome="Viabilidade"><legend><i>20</i>Viabilidade</legend><p>Custo, prazo, acesso e pessoal qualificado: o responsável pelo ativo consegue executar.</p><div class="niveis"><label><input type="radio" name="r1" value="0"><b>Insuficiente</b>Sem custo nem prazo, ou pede o que o responsável pelo ativo não tem.</label><label><input type="radio" name="r1" value="1"><b>Parcial</b>Custo e prazo citados sem conferir acesso ou pessoal.</label><label><input type="radio" name="r1" value="2"><b>Bom</b>Custo, prazo, acesso e pessoal coerentes com o dossiê.</label><label><input type="radio" name="r1" value="3"><b>Excelente</b>Tudo isso e compara a alternativa mais barata com o risco que ela deixa.</label></div></fieldset><fieldset class="rub" data-peso="15" data-nome="Decisão e governança"><legend><i>15</i>Decisão e governança</legend><p>Decisão clara, com condições, gatilhos, quem assina e quem verifica.</p><div class="niveis"><label><input type="radio" name="r2" value="0"><b>Insuficiente</b>Não decide, ou decide sem condição.</label><label><input type="radio" name="r2" value="1"><b>Parcial</b>Decide com condições, sem gatilho com número.</label><label><input type="radio" name="r2" value="2"><b>Bom</b>Decisão, condições, gatilho com número e quem assina.</label><label><input type="radio" name="r2" value="3"><b>Excelente</b>Tudo isso, quem verifica cada condição e que registro fica.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Criatividade"><legend><i>10</i>Criatividade</legend><p>Um caminho não óbvio que muda a relação entre custo e risco, e não enfeite.</p><div class="niveis"><label><input type="radio" name="r3" value="0"><b>Insuficiente</b>Repete uma opção do dossiê sem adaptar.</label><label><input type="radio" name="r3" value="1"><b>Parcial</b>Combina opções do dossiê de modo coerente.</label><label><input type="radio" name="r3" value="2"><b>Bom</b>Propõe um caminho próprio que baixa o risco ou o custo.</label><label><input type="radio" name="r3" value="3"><b>Excelente</b>O caminho próprio muda a relação entre custo e risco, com a conta.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Apresentação dos resultados"><legend><i>10</i>Apresentação dos resultados</legend><p>A plateia entende a decisão no primeiro minuto; figuras legíveis; tempo cumprido.</p><div class="niveis"><label><input type="radio" name="r4" value="0"><b>Insuficiente</b>A decisão não aparece, ou estoura o tempo.</label><label><input type="radio" name="r4" value="1"><b>Parcial</b>A decisão aparece no fim; figuras difíceis de ler.</label><label><input type="radio" name="r4" value="2"><b>Bom</b>Decisão no primeiro minuto, figuras legíveis, no tempo.</label><label><input type="radio" name="r4" value="3"><b>Excelente</b>Tudo isso, e cada lâmina responde uma pergunta da decisão.</label></div></fieldset><fieldset class="rub" data-peso="10" data-nome="Defesa"><legend><i>10</i>Defesa</legend><p>Responde com dado, admite limite, não blefa.</p><div class="niveis"><label><input type="radio" name="r5" value="0"><b>Insuficiente</b>Blefa ou foge da pergunta.</label><label><input type="radio" name="r5" value="1"><b>Parcial</b>Responde sem dado, ou só quem apresentou responde.</label><label><input type="radio" name="r5" value="2"><b>Bom</b>Responde com dado e admite o limite.</label><label><input type="radio" name="r5" value="3"><b>Excelente</b>Tudo isso e diz o que mudaria a resposta.</label></div></fieldset><fieldset class="rub" data-peso="5" data-nome="Pergunta feita"><legend><i>5</i>Pergunta feita</legend><p>A pergunta à rival é técnica, ancorada e testa uma hipótese.</p><div class="niveis"><label><input type="radio" name="r6" value="0"><b>Insuficiente</b>Sem pergunta, ou pergunta pessoal.</label><label><input type="radio" name="r6" value="1"><b>Parcial</b>Pergunta genérica, sem apontar lâmina, número ou premissa.</label><label><input type="radio" name="r6" value="2"><b>Bom</b>Aponta um número ou uma premissa da rival.</label><label><input type="radio" name="r6" value="3"><b>Excelente</b>Testa uma hipótese que, se cair, muda a decisão da rival.</label></div></fieldset>
+<div class="foco" aria-live="polite"><h3>Onde vocês mais ganham</h3><div id="foco"><p>Marquem os sete critérios para ver a ordem.</p></div></div>
+<p><a href="ficha-avaliacao.html">Abrir a ficha que o professor preenche</a></p>
+</section>
+
+<section id="t-nota"><h2>Sua nota</h2>
+<div class="barra" aria-hidden="true"><span class="b" style="flex:25">25</span><span style="flex:25">25</span><span class="b" style="flex:25">25</span><span class="a" style="flex:15">15</span><span class="c" style="flex:5">5</span><span class="c" style="flex:5">5</span></div>
+<dl class="legenda"><div><dt>25 pontos</dt><dd><b>Certificado das aulas.</b> As 14 aulas concluídas: áudio até o fim e 100% no autoteste.</dd></div>
+<div><dt>25 pontos</dt><dd><b>Certificado do jogo.</b> Os 14 capítulos do Chrono Prognóstico.</dd></div>
+<div><dt>25 pontos</dt><dd><b>Listas do Forms.</b> A média dos acertos nas 13, uma para cada aula de 01 a 13. Lista sem resposta conta zero. Cada uma fica aberta por 14 dias.</dd></div>
+<div><dt>15 pontos</dt><dd><b>Desafio, nota da equipe.</b> Sai da rubrica acima.</dd></div>
+<div><dt>5 pontos</dt><dd><b>Caderno individual.</b> As 14 peças do Construtor do Plano, preenchidas para o ativo do desafio até o congelamento.</dd></div>
+<div><dt>5 pontos</dt><dd><b>Avaliação dos colegas.</b> O terço superior da equipe recebe 5, o do meio 4 e o inferior 3. Se a divisão por três não for exata, sobra gente no meio: em equipe de quatro, uma pessoa recebe 5, duas recebem 4 e uma recebe 3. Empate fica com a nota maior. Em equipe de até três pessoas, todos recebem 5. Se todos contribuíram igualmente, a equipe pode declarar isso por unanimidade, com o que cada um fez, e o professor decide se todos recebem 5. Quem for apontado por todos como ausente recebe zero, depois de ouvido. <a href="avaliacao-pares.html">Ver a ficha</a>.</dd></div></dl>
+<p>A votação da turma dá o prêmio, não a nota: caneca para a equipe vencedora e cupom de presente para o destaque dela. Quem falta à final com justificativa apresenta o projeto sozinho em outra data, em até 10 minutos e com a mesma rubrica. O pedido é feito em até três dias úteis. Sem justificativa, fica com zero nos 15 pontos da rubrica e mantém o caderno e a nota dos colegas.</p>
+<p>Não há prova escrita. Quem ficar abaixo de 60 pontos, com pelo menos 75% de presença, faz uma defesa oral individual sobre o conteúdo do semestre, diante de uma banca de três professores. Ela vale 100 pontos e entra em média com a nota do semestre. Na pós-graduação, vale o que está no plano de ensino. Cada parte da nota é arredondada uma vez, para o número inteiro mais próximo.</p>
+</section>
+
+<section id="t-checklist"><h2>Caderno individual: as 14 peças</h2>
+<p>Uma peça por aula, feita por você, para o ativo do desafio. Preencha no <a href="meu-plano.html">Construtor do Plano</a> e marque aqui o que está pronto.</p>
+<div class="pitch-bar"><i id="pc-bar"></i></div><p id="pc-txt">0 itens prontos</p><div class="pitch-list" id="pc-list"></div>
+</section>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+  </main>
+</div>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  /* abas das entregas */
+  var ab = [].slice.call(document.querySelectorAll(".abas button"));
+  function abre(i, f) { i = (i + ab.length) % ab.length; ab.forEach(function (b, k) { b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1; document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on", k === i); }); if (f) ab[i].focus(); }
+  ab.forEach(function (b, k) { b.addEventListener("click", function () { abre(k); }); b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); abre(k + d, true); } }); });
+
+  /* rubrica: onde o próximo nível rende mais (peso x níveis que faltam) */
+  var KR = "ie_rubrica_v1", rs = [].slice.call(document.querySelectorAll(".rub")), foco = document.getElementById("foco"), v = {};
+  try { v = JSON.parse(localStorage.getItem(KR)) || {}; } catch (e) {}
+  function mostra() {
+    var l = rs.map(function (r, i) { return { n: r.getAttribute("data-nome"), p: +r.getAttribute("data-peso"), k: v[i], r: r }; }), falta = l.filter(function (x) { return x.k == null; }).length;
+    if (falta) { foco.innerHTML = "<p>" + "Falta marcar " + falta + (falta === 1 ? " critério." : " critérios.") + "</p>"; return; }
+    l = l.filter(function (x) { return x.k < 3; }).sort(function (a, b) { return b.p * (3 - b.k) - a.p * (3 - a.k); }).slice(0, 3);
+    if (!l.length) { foco.innerHTML = "<p>Tudo no nível mais alto. Peçam a alguém de fora da equipe para marcar também e comparem.</p>"; return; }
+    foco.innerHTML = "<ol></ol>"; l.forEach(function (x) { var li = document.createElement("li"), b = document.createElement("b"); b.textContent = x.n + " (" + x.p + " pontos). "; li.appendChild(b); li.appendChild(document.createTextNode("Próximo nível: " + x.r.querySelectorAll("label")[x.k + 1].lastChild.textContent)); foco.firstChild.appendChild(li); });
+  }
+  rs.forEach(function (r, i) { r.querySelectorAll("input").forEach(function (n) { if (v[i] === +n.value) n.checked = true; n.addEventListener("change", function () { v[i] = +n.value; try { localStorage.setItem(KR, JSON.stringify(v)); } catch (e) {} mostra(); }); }); });
+  mostra();
+
+  /* o caderno das 14 peças; a chave e os índices são os de sempre, para não perder o que já foi marcado */
+  var PECAS = [{a:1,t:"Ativo: função, consequência da falha, filosofia de projeto e histórico"},{a:2,t:"Mecanismos de dano ativos e tamanho crítico de defeito, com o método declarado"},{a:3,t:"Ensaio de superfície: método, a90/95 com fonte e tamanho detectável adotado"},{a:4,t:"Ensaio volumétrico: método, cobertura e registros a recuperar"},{a:5,t:"Intervalo por tolerância ao dano, ou o motivo de não se aplicar"},{a:6,t:"Política de reparo e de modificação: o que exige refazer a conta"},{a:7,t:"Corrosão: taxa, espessura mínima, vida restante e próximo intervalo"},{a:8,t:"Alta temperatura: fração de vida consumida, ou o motivo de não se aplicar"},{a:9,t:"Aptidão ao serviço: nível, critério de aceitação e gatilhos"},{a:10,t:"Risco: posição na matriz e prioridade de inspeção"},{a:11,t:"Monitoramento: grandeza, sensor, limite e ação"},{a:12,t:"Dados de campo: o que eles sustentam, e o que não sustentam"},{a:13,t:"Governança: quem assina, quem confere e que registro fica"},{a:14,t:"Concreto ou base: exposição, evidência, gatilho e responsável"},{a:0,t:"Lâminas para 12 minutos, uma ideia em cada"},{a:0,t:"Apresentação cronometrada e perguntas ensaiadas com a equipe inteira"}], KEY = "ie_plano_check_v1", lista = document.getElementById("pc-list"), bar = document.getElementById("pc-bar"), txt = document.getElementById("pc-txt"), marcas = [];
+  try { marcas = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  function pintar() { var n = marcas.filter(Boolean).length; bar.style.width = Math.round(n / PECAS.length * 100) + "%"; txt.textContent = n + " de " + PECAS.length + " itens prontos" + (n === PECAS.length ? ". Caderno completo." : ""); }
+  PECAS.forEach(function (p, ordem) {
+    var i = p.a === 14 ? 15 : (p.a ? ordem : ordem - 1);   /* 13 e 14 são os dois itens da final */
+    var lb = document.createElement("label"); lb.className = "pitch-item" + (marcas[i] ? " feita" : "");
+    lb.innerHTML = '<input type="checkbox"' + (marcas[i] ? " checked" : "") + '><span class="pa">' + (p.a ? "Peça " + p.a : "Final") + '</span><span class="pt">' + p.t + "</span>";
+    lb.querySelector("input").addEventListener("change", function (e) { marcas[i] = e.target.checked; lb.classList.toggle("feita", e.target.checked); try { localStorage.setItem(KEY, JSON.stringify(marcas)); } catch (x) {} pintar(); });
+    lista.appendChild(lb);
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>

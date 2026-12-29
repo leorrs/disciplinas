@@ -1,0 +1,305 @@
+/* ============================================================
+   Chrono Prognóstico — investigacao.js
+   Evidências + Caderno do Perito, tabuleiro do caso (modo →
+   detecção → decisão) e o motor da Cena da Decisão
+   (objeções × evidências, convencimento × credibilidade).
+   ============================================================ */
+(function (w, d) {
+  "use strict";
+
+  /* ---------- evidências / caderno ---------- */
+  function coletar(ev) {
+    var s = w.JOGO.state;
+    if (s.caderno.indexOf(ev.id) >= 0) return false;
+    s.caderno.push(ev.id);
+    s.evidencias[ev.id] = ev;
+    w.JOGO.save();
+    w.JOGO.ui.badgeCaderno();
+    var laudo = w.Laudo && w.Laudo.daEvidencia(ev.id);
+    w.JOGO.ui.toast((laudo ? "🔬 Laudo novo: <b>" : "🔎 Evidência: <b>") + w.JOGO.esc(ev.nome) + "</b>");
+    if (laudo) w.Laudo.quandoLivre(laudo);
+    if (w.AudioJ) w.AudioJ.bleep("coleta");
+    return true;
+  }
+  function tem(id) { return w.JOGO.state.caderno.indexOf(id) >= 0; }
+  function evidencia(id) { return w.JOGO.state.evidencias[id]; }
+
+  /* O caderno acumula 6 evidências por capítulo: entram DUAS por tela. */
+  function abrirCaderno(pagina) {
+    var s = w.JOGO.state;
+    var itens = s.caderno.map(function (id) {
+      var e = s.evidencias[id];
+      if (!e) return "";
+      return '<div style="border:1px solid var(--borda);border-left:3px solid var(--ouro);' +
+        'border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.45">' +
+        (w.Laudo && w.Laudo.daEvidencia(id) && w.Arte.laudo(w.Laudo.daEvidencia(id))
+          ? '<img class="laudo-mini" role="button" tabindex="0" alt="Abrir o laudo" data-laudo="' +
+            w.Laudo.daEvidencia(id) + '" src="' + w.Arte.laudo(w.Laudo.daEvidencia(id)).paginas[0].img + '">'
+          : "") +
+        "<b>" + w.JOGO.esc(e.nome) + "</b><br>" +
+        '<span style="color:var(--texto);font-size:.92em">' + w.JOGO.esc(e.texto) + "</span><br>" +
+        (e.registro ? '<span class="cad-reg">✍️ ' + w.JOGO.esc(e.registro) + "</span><br>" : "") +
+        '<span class="muted" style="font-size:.82em">📘 ' + w.JOGO.esc(e.conceito) +
+        (e.aula ? " · Aula " + String(e.aula).padStart(2, "0") : "") + (w.Bancada ? w.Bancada.botao(id) : "") + "</span></div>";
+    }).filter(function (h) { return !!h; });
+    if (!itens.length) {
+      itens = ['<p class="muted">Nenhuma evidência ainda. Toque nos marcadores ▼ dourados dos cenários.</p>'];
+    }
+    var pag = w.JOGO.ui.caber({
+      titulo: "📓 Caderno do Perito",
+      sub: (s.avatar ? w.JOGO.esc(s.avatar.nome) + " · " : "") + "patente: <b class='dourado'>" +
+           ((w.Campanha && w.Campanha.PATENTES) ? w.Campanha.PATENTES[s.patente] : "-") + "</b>" +
+           (s.kit.length ? " · kit: " + s.kit.map(w.JOGO.esc).join(", ") : ""),
+      rodape: (w.Bancada ? w.Bancada.botaoDuvidas() : "") + '<button class="btn-j pag-seta" id="cad-fechar">Fechar</button>',
+      aoRender: function () {
+        if (w.Bancada) w.Bancada.ligarBotoes(function () { abrirCaderno(pag.atual()); });
+        d.getElementById("cad-fechar").onclick = function () { w.JOGO.ui.fecharMenu(); };
+        Array.prototype.forEach.call(d.querySelectorAll("#menu .laudo-mini"), function (img) {
+          img.onclick = function () { w.Laudo.abrir(img.getAttribute("data-laudo"), abrirCaderno); };
+        });
+      }
+    }, itens, w.JOGO.ui.alturaUtil() < 380 ? 1 : 2);
+    if (pagina > 0) pag.ir(pagina);   // voltou de uma bancada refeita
+  }
+
+  /* ---------- tabuleiro do caso ----------
+     Um NÍVEL por tela (dano → detecção → decisão): cabe sem rolagem e ainda
+     força o aluno a percorrer a tríade na ordem, que é o ponto da Aula 01. */
+  function tabuleiro(caso, aoResolver) {
+    var sel = { dano: -1, deteccao: -1, decisao: -1 };
+    var COLS = [["dano", "O DANO", "o que ameaça o ativo"],
+                ["deteccao", "A DETECÇÃO", "o que revela a tempo"],
+                ["decisao", "A DECISÃO", "o que se faz com a informação"]];
+    var pag = null;
+
+    function corpo(k) {
+      var chave = COLS[k][0];
+      var html = '<p style="color:var(--ouro2);font-weight:700;margin:0 0 2px">' + COLS[k][1] +
+        ' <span class="muted" style="font-weight:400;font-size:.85em">· ' + COLS[k][2] + "</span></p>";
+      caso[chave].forEach(function (op, i) {
+        var on = sel[chave] === i;
+        html += '<button class="btn-j fantasma item" data-tab="' + chave + '" data-i="' + i + '"' +
+          (on ? ' style="border-color:var(--ouro);color:var(--ouro2)"' : "") + ">" +
+          (on ? "◉ " : "○ ") + w.JOGO.esc(op) + "</button>";
+      });
+      html += '<p class="muted" id="tab-aviso" style="display:none;color:var(--verm);margin-top:6px;font-size:.85em"></p>';
+      return html;
+    }
+
+    function fechar() {
+      var aviso = d.getElementById("tab-aviso");
+      if (sel.dano < 0 || sel.deteccao < 0 || sel.decisao < 0) {
+        var falta = sel.dano < 0 ? 0 : (sel.deteccao < 0 ? 1 : 2);
+        pag.ir(falta);
+        aviso = d.getElementById("tab-aviso");
+        aviso.textContent = "Escolha uma opção neste nível antes de fechar o laudo.";
+        aviso.style.display = "";
+        return;
+      }
+      var ok = sel.dano === caso.corretas.dano &&
+               sel.deteccao === caso.corretas.deteccao &&
+               sel.decisao === caso.corretas.decisao;
+      if (!ok) {
+        if (w.AudioJ) w.AudioJ.bleep("erro");
+        /* Retorno POR NÍVEL: abre a primeira página errada, diz por que aquela
+           opção não fecha e preserva o que já está certo. */
+        var PADRAO = { dano: "o dano é o que AMEAÇA o ativo", deteccao: "a detecção é o que REVELA o dano a tempo",
+                       decisao: "a decisão é o que se FAZ com a informação" };
+        var k = 0;
+        while (sel[COLS[k][0]] === caso.corretas[COLS[k][0]]) k++;
+        var ch = COLS[k][0], ret = caso.retornos && caso.retornos[ch] && caso.retornos[ch][sel[ch]];
+        pag.ir(k);
+        aviso = d.getElementById("tab-aviso");
+        aviso.textContent = ret || "Este nível ainda não fecha com o caderno: " + PADRAO[ch] + ".";
+        aviso.style.display = "";
+        return;
+      }
+      if (w.AudioJ) w.AudioJ.bleep("vitoria");
+      w.JOGO.ui.fecharMenu();
+      aoResolver();
+    }
+
+    pag = w.JOGO.ui.paginas({
+      titulo: "🧩 Montagem do caso",
+      sub: "Ligue o que você viu à física e ao porquê de fundo, a tríade da Aula 01.",
+      passos: true,
+      paginas: [corpo(0), corpo(1), corpo(2)],
+      rodape: '<button class="btn-j pag-seta" id="tab-ok">Fechar o laudo ▶</button>',
+      aoRender: function () {
+        d.getElementById("menu").querySelectorAll("[data-tab]").forEach(function (b) {
+          b.onclick = function () {
+            var i = pag.atual();
+            sel[b.getAttribute("data-tab")] = +b.getAttribute("data-i");
+            if (w.AudioJ) w.AudioJ.bleep("ok");
+            pag.cfg.paginas = [corpo(0), corpo(1), corpo(2)];
+            if (i < 2) pag.ir(i + 1); else pag.render();
+          };
+        });
+        var fim = d.getElementById("tab-ok");
+        fim.onclick = fechar;
+        /* só aparece com todos os níveis respondidos: na primeira página ele convidava a encerrar cedo */
+        fim.style.display = Object.keys(sel).every(function (n) { return sel[n] >= 0; }) ? "" : "none";
+      }
+    });
+  }
+
+  /* ---------- Cena da Decisão ---------- */
+  var Decisao = {
+    iniciar: function (cfg) {
+      var barra = 0, cred = cfg.credibilidade || 3, idx = 0;
+      var objecoes = cfg.objecoes;
+      /* TRAVA DO INTERVALO DE REAÇÃO.
+         Uma resposta certa deixa a reação 1,4 s na tela antes de redesenhar, e
+         nesse intervalo os botões continuavam clicáveis. Um segundo toque ali
+         entrava de novo em responder(): com a barra já cheia, agendava
+         aoVencer() DUAS vezes e o aluno via o epílogo duplicado; com a última
+         objeção já esgotada, `objecoes[idx]` era undefined e a leitura de
+         `.respostas` derrubava a cena com TypeError, sem saída. Enquanto
+         `travado` estiver ligado, os botões ficam desabilitados e responder()
+         devolve na porta. `fechou` garante que o desfecho (vitória ou derrota)
+         só dispara uma vez, aconteça o que acontecer. */
+      var travado = false, fechou = false;
+      /* A objeção e o placar ficam fixos no topo; o caderno, que cresce a cada
+         capítulo, entra de 4 em 4 evidências para a tela nunca rolar. */
+      var pag = null;
+      function cabeca(o) {
+        return '<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">' +
+          (cfg.decisor.retrato ? '<img src="' + cfg.decisor.retrato + '" style="width:clamp(44px,9vmin,64px);' +
+            'image-rendering:pixelated;border:2px solid var(--borda);border-radius:8px">' : "") +
+          '<div><b class="dourado">' + w.JOGO.esc(cfg.decisor.nome) + "</b><br>" +
+          '<span class="muted" style="font-size:.85em">' + w.JOGO.esc(cfg.decisor.cargo || "") + "</span></div></div>" +
+          '<div style="background:var(--card2);border:1px solid var(--borda);border-radius:8px;' +
+          'padding:9px 11px;margin-bottom:8px;line-height:1.45">“' + w.JOGO.esc(o.texto) + "”</div>" +
+          '<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">' +
+          '<span class="muted" style="font-size:.85em">Convencimento</span>' +
+          '<div style="flex:1;height:12px;background:var(--card2);border:1px solid var(--borda);border-radius:7px;overflow:hidden">' +
+          '<div id="dc-barra" style="height:100%;width:' + Math.min(100, barra) +
+          '%;background:linear-gradient(90deg,var(--ouro),var(--ouro2));transition:width .4s"></div></div>' +
+          '<span id="dc-cred" style="color:var(--verm)">' + "❤".repeat(Math.max(0, cred)) + "</span></div>";
+      }
+      function travar() {
+        travado = true;
+        var raiz = d.getElementById("menu");
+        if (!raiz) return;
+        raiz.querySelectorAll("[data-dc]").forEach(function (b) { b.disabled = true; });
+      }
+      function tela() {
+        travado = false;
+        var o = objecoes[idx], s = w.JOGO.state;
+        if (!o) { perdeu(); return; }
+        /* Só as evidências DESTA época entram na mesa: o caderno acumula a
+           campanha inteira e sem esse filtro o aluno caçaria a resposta entre
+           setenta e tantas fichas no capítulo 13. */
+        var lista = cfg.evidencias && cfg.evidencias.length
+          ? s.caderno.filter(function (id) { return cfg.evidencias.indexOf(id) >= 0; })
+          : s.caderno;
+        var itens = lista.map(function (id) {
+          var e = s.evidencias[id];
+          return e ? '<button class="btn-j fantasma item" data-dc="' + id + '">🔎 ' +
+                     w.JOGO.esc(e.nome) + "</button>" : "";
+        }).filter(function (h) { return !!h; });
+        // nome de evidência quebra em duas linhas: cabem poucas por tela
+        var alt = w.JOGO.ui.alturaUtil();
+        var fatias = w.JOGO.ui.fatiar(itens, alt < 340 ? 2 : (alt < 460 ? 3 : 4));
+        pag = w.JOGO.ui.paginas({
+          titulo: null,
+          paginas: fatias.map(function (f) {
+            return cabeca(o) +
+              '<p class="muted" style="margin:0 0 4px;font-size:.85em">Responda com a evidência certa do seu caderno:</p>' +
+              f + '<p id="dc-reacao" class="muted" style="margin-top:6px;min-height:1.3em"></p>';
+          }),
+          aoRender: function () {
+            /* virar de página redesenha os botões: a trava tem que sobreviver
+               ao redesenho, senão bastava paginar para clicar duas vezes */
+            d.getElementById("menu").querySelectorAll("[data-dc]").forEach(function (b) {
+              b.disabled = travado;
+              b.onclick = function () { responder(b.getAttribute("data-dc")); };
+            });
+          }
+        });
+      }
+      function responder(evId) {
+        if (travado || fechou) return;
+        var o = objecoes[idx];
+        if (!o) return;                 // objeções esgotadas: não há o que responder
+        var resp = null, ri = -1;
+        for (var i = 0; i < o.respostas.length; i++)
+          if (o.respostas[i].evid === evId || (o.respostas[i].evids || []).indexOf(evId) >= 0) {
+            resp = o.respostas[i]; ri = i;
+          }
+        var reac = d.getElementById("dc-reacao");
+        if (resp) {
+          barra += resp.ganho;
+          o.respostas.splice(ri, 1);      // evidência certa é consumida
+          if (!o.respostas.length) idx++; // objeção só avança quando esgotada
+          if (w.AudioJ) w.AudioJ.bleep("ok");
+          reac.innerHTML = "✅ " + w.JOGO.esc(resp.reacao);
+          reac.style.color = "var(--verde)";
+          travar();
+          setTimeout(function () {
+            if (barra >= (cfg.alvo || 100)) {
+              if (fechou) return;
+              fechou = true;
+              w.JOGO.ui.fecharMenu();
+              if (w.AudioJ) w.AudioJ.bleep("vitoria");
+              cfg.aoVencer();
+            } else if (idx >= objecoes.length) {
+              perdeu();                    // objeções acabaram sem convencer
+            } else tela();
+          }, 1400);
+        } else {
+          cred--;
+          if (w.AudioJ) w.AudioJ.bleep("erro");
+          reac.innerHTML = "❌ " + w.JOGO.esc(o.errado ||
+            "Isso não responde à objeção. A sua credibilidade caiu.");
+          reac.style.color = "var(--verm)";
+          var ce = d.getElementById("dc-cred");
+          if (ce) ce.textContent = "❤".repeat(Math.max(0, cred));
+          if (cred <= 0) { travar(); setTimeout(perdeu, 1200); }
+        }
+      }
+      function perdeu() {
+        if (fechou) return;
+        fechou = true;
+        w.JOGO.ui.fecharMenu();
+        if (w.AudioJ) w.AudioJ.bleep("derrota");
+        cfg.aoPerder();
+      }
+      tela();
+    }
+  };
+
+  w.Investigacao = { coletar: coletar, tem: tem, evidencia: evidencia,
+                     abrirCaderno: abrirCaderno, tabuleiro: tabuleiro };
+  w.Decisao = Decisao;
+
+  /* ---------- dev (?dev=1) ---------- */
+  if (/[?&]dev=1/.test(w.location.search)) {
+    w.__devDecisao = function () {
+      w.__devResultado = null;
+      coletar({ id: "dv1", nome: "Evidência Alfa", conceito: "conceito A", aula: 1, texto: "texto alfa" });
+      coletar({ id: "dv2", nome: "Evidência Beta", conceito: "conceito B", aula: 1, texto: "texto beta" });
+      Decisao.iniciar({
+        decisor: { nome: "Decisor de Teste", cargo: "gerência" },
+        alvo: 100, credibilidade: 3,
+        objecoes: [
+          { id: "o1", texto: "Primeira objeção?", errado: "Não.",
+            respostas: [{ evid: "dv1", ganho: 50, reacao: "Alfa convence." }] },
+          { id: "o2", texto: "Segunda objeção?", errado: "Também não.",
+            respostas: [{ evid: "dv2", ganho: 50, reacao: "Beta convence." }] }
+        ],
+        aoVencer: function () { w.__devResultado = "venceu"; },
+        aoPerder: function () { w.__devResultado = "perdeu"; }
+      });
+    };
+    w.__devTabuleiro = function () {
+      w.__devLaudo = false;
+      tabuleiro({
+        dano: ["Opção de dano errada", "Dano certo", "Outra errada"],
+        deteccao: ["Detecção certa", "Errada", "Errada 2"],
+        decisao: ["Errada", "Errada 2", "Decisão certa"],
+        corretas: { dano: 1, deteccao: 0, decisao: 2 }
+      }, function () { w.__devLaudo = true; });
+    };
+  }
+})(window, document);

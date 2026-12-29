@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 12 — Juntando tudo: o gestor que decide | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula12.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 12 — Juntando tudo: o gestor que decide</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Gerir é <b>decidir</b>: o curso inteiro é munição para decidir melhor, equilibrando cinco forças que se opõem (custo, nível de serviço, estoque, qualidade, flexibilidade).</li>
+    <li>O ótimo que importa é o do <b>sistema</b>, não o da parte. Fuja do ótimo local: melhorar um setor isolado costuma empurrar o problema para o vizinho.</li>
+    <li>Decidir sob incerteza é se preparar para uma <b>faixa</b> de futuros: prefira o reversível, dê pele em jogo a quem decide e use o dado de agora, ajustando rápido.</li>
+    <li>Decisão é <b>ciclo</b> (decidir, medir, ajustar): quanto mais curto o giro, mais cedo e mais barato o erro aparece.</li>
+    <li>A <b>torre de controle</b> consolida ERP, MES e IoT numa tela e encurta o tempo entre o problema acontecer e o gestor saber. Painel bom tem <b>poucos KPIs certos</b>, cada um com dono e meta.</li>
+    <li>No <b>desafio do semestre</b>, a equipe apresenta em 12 minutos: a decisão primeiro, depois o que cede, o painel com gatilhos e o que se desfaz se der errado.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">Índice de saúde = 0,30·OEEₙ + 0,30·Serviçoₙ + 0,20·Giroₙ + 0,20·Qualidadeₙ</span>
+    <span class="eq">Giroₙ = mín(100, Giro ÷ 12 × 100)</span>
+    <span class="eq">Qualidadeₙ = máx(0, 100 − 10 × Retrabalho na pintura em %)</span>
+    <span class="eq">Aurora, com serviço de 94% adotado como referência = 0,30·72 + 0,30·94 + 0,20·50 + 0,20·70 = 73,8 ≈ 74</span>
+  </div>
+
+  <h2>💡 Conceitos</h2>
+  <ul class="duas">
+    <li><b>Torre de controle:</b> dashboard de BI que junta ERP + MES + IoT em tempo real, com alertas. Não decide, consolida o dado disperso para a decisão.</li>
+    <li><b>KPI com dono e meta:</b> indicador sem responsável e sem prazo é só desejo. Entra no painel quem, se mudar, muda uma decisão.</li>
+    <li><b>Lei de Goodhart:</b> quando o indicador vira alvo, deixa de medir o que importa. Antídoto: vigiar em pares (velocidade × qualidade, custo × serviço).</li>
+    <li><b>Decidir, medir, ajustar:</b> o PDCA casado com pele em jogo. Ciclo curto torna o erro pequeno, reversível e barato.</li>
+    <li><b>Pele em jogo:</b> quem decide arca com a consequência. Alinha o incentivo e acelera o aprendizado. A má decisão separa ganho e risco.</li>
+    <li><b>O plano em 4 partes:</b> decisão em uma frase → o que cede em cada escolha → painel com meta, dono e gatilho → o que se desfaz se der errado.</li>
+  </ul>
+
+  <h2>🏭 Números da Aurora · torre de controle (metas)</h2>
+  <table>
+    <thead><tr><th>KPI</th><th>Hoje</th><th>Meta</th><th>De onde veio</th></tr></thead>
+    <tbody>
+      <tr><td>OEE da montagem</td><td>72%</td><td>85%</td><td>gargalo (A6) e manutenção (A9)</td></tr>
+      <tr><td>Lead time</td><td>9 dias</td><td>5 dias</td><td>mapa de fluxo (A2 e A3)</td></tr>
+      <tr><td>Giro de estoque</td><td>6×/ano</td><td>9×/ano</td><td>estoques (A7)</td></tr>
+      <tr><td>MAPE da previsão</td><td>18%</td><td>10%</td><td>previsão (A5)</td></tr>
+      <tr><td>Retrabalho na pintura</td><td>3%</td><td>1%</td><td>qualidade (A8)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>Painel com 40 indicadores:</b> ninguém decide olhando 40 números. Se um KPI não muda decisão, ele sai.</li>
+    <li><b>Meta sem dono nem prazo:</b> "melhorar o OEE" é desejo; meta é "de 72% para 85% até dezembro, dono o gerente da montagem".</li>
+    <li><b>Indicador gamificado (Goodhart):</b> cobrar só OEE leva a rodar lote desnecessário; o número sobe e o sistema piora.</li>
+    <li><b>Decidir sem ver a reversibilidade:</b> apostar grande onde dava para testar pequeno; decisões que fecham a porta exigem mais análise.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>Como se fala no mercado</th></tr></thead>
+    <tbody>
+      <tr><td>Torre de controle</td><td>Control tower</td></tr>
+      <tr><td>Painel</td><td>Dashboard</td></tr>
+      <tr><td>Meta</td><td>Target</td></tr>
+      <tr><td>Indicador-chave</td><td>KPI (key performance indicator)</td></tr>
+      <tr><td>Responsável</td><td>Owner</td></tr>
+      <tr><td>Pele em jogo</td><td>Skin in the game</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

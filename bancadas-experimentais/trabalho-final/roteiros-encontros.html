@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Projeto de Bancadas Experimentais">
+  <meta name="format-detection" content="telephone=no">
+<title>O semestre, semana a semana | Projeto de Bancadas Experimentais</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.sem{max-width:1180px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.4rem) 0}
+.sem h1{font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.04;letter-spacing:-.03em;max-width:24ch;margin:1.6rem 0 .8rem;text-wrap:balance}
+.sem h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.02em;margin:4rem 0 .6rem}
+.sem .abre{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.volta{display:inline-flex;align-items:center;min-height:44px}
+/* o A-scan do semestre: cada entrega é um eco, a final é o eco de fundo */
+.scan{position:relative;margin-top:2rem}
+.scan svg{display:block;width:100%;height:auto;overflow:visible}
+.scan .onda{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.scan .eixo{stroke:var(--border);stroke-width:1.5}
+.scan text{fill:var(--ink);font:600 25px var(--font)}
+.porta{position:absolute;top:0;bottom:0;width:6.25%;left:0;background:var(--accent-soft);border-bottom:4px solid var(--accent);transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.regua{display:grid;grid-template-columns:repeat(16,1fr)}
+.regua button{position:relative;border-radius:0;min-width:0;min-height:56px;border:0;border-top:6px solid var(--surface-3);background:transparent;color:var(--text-light);font:700 1.15rem var(--font);cursor:pointer;padding:.3rem 0}
+.regua button[data-fase=juntos]{border-top-color:var(--steel)}
+.regua button[data-fase=autonomia]{border-top-color:var(--accent)}
+.regua button[data-fase=final]{border-top-color:var(--warning)}
+.regua button:hover{background:var(--surface-2);color:var(--ink)}
+.regua button[aria-selected=true]{background:var(--surface-3);color:var(--ink)}
+.regua .marca::after{content:"";position:absolute;left:50%;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--warning)}
+.fases{display:grid;grid-template-columns:4fr 8fr 4fr;margin-top:.5rem}.fases p:last-child{text-align:right;padding-right:0}
+.fases p{margin:0;padding-right:1rem;font-size:.95rem;line-height:1.45;color:var(--text-light)}
+.fases b{display:block;color:var(--ink);font-size:1.02rem}
+/* a semana aberta */
+.semana{display:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.4rem,4vw,3.4rem);padding:2.2rem 0 1rem;border-top:1px solid var(--border);margin-top:1.6rem}
+.semana.on{display:grid}
+.semana .n{font-size:1rem;color:var(--text-light);margin:0}
+.semana h3{font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:.2rem 0 .9rem}
+.semana .sexta{font-size:1.08rem;margin:0}
+.semana dl{margin:0;display:grid;gap:0}
+.semana dl>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.semana dl>div:first-child{padding-top:.2rem}
+.semana dt{font-weight:700;color:var(--accent-light)}
+.semana dd{margin:0}
+.semana .perg dd{font-size:1.16rem;line-height:1.45;color:var(--ink);font-weight:600}
+.entrega{margin-top:1.3rem;padding:1rem 1.2rem;border-left:5px solid var(--warning);background:var(--card-bg);border-radius:0 12px 12px 0}
+.entrega b{display:block;font-size:1.05rem;color:var(--ink)}
+.entrega p{margin:.3rem 0 0}
+.passa{display:flex;gap:.7rem;margin:1rem 0 0}
+.levar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:1.4rem;padding:0;list-style:none}
+.levar li{padding:1.3rem 1.2rem;border-left:1px solid var(--border);background:var(--card-bg)}
+.levar li:first-child{border-left:0}
+.levar b{display:block;font-size:1.12rem;color:var(--ink);margin-bottom:.35rem}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);margin-top:1.8rem}
+.dois h3{margin:0 0 .4rem;font-size:1.2rem}
+.dois ul{margin:0;padding:0;list-style:none}
+.dois li{padding:.6rem 0;border-bottom:1px solid var(--border)}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin:2rem 0 3rem}
+@media (max-width:820px){
+ .scan{display:none}.regua{grid-template-columns:repeat(8,1fr);gap:4px;margin-top:1.6rem}.regua button{min-height:52px}
+ .fases{grid-template-columns:1fr;gap:.7rem;margin-top:1rem}.fases p{border-left:6px solid var(--accent);padding-left:.8rem}.fases p:first-child{border-color:var(--steel)}.fases p:last-child{border-color:var(--warning);text-align:left}
+ .semana{grid-template-columns:minmax(0,1fr)}.semana dl>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
+ .levar{grid-template-columns:1fr 1fr}.levar li:nth-child(3){border-left:0}.levar li:nth-child(n+3){border-top:1px solid var(--border)}
+ .dois{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.levar{grid-template-columns:minmax(0,1fr)}.levar li{border-left:0;border-top:1px solid var(--border)}.levar li:first-child{border-top:0}}
+@media (prefers-reduced-motion:reduce){.porta{transition:none}}
+@media print{.scan,.regua,.passa,.links,.volta{display:none!important}.semana{display:grid!important;break-inside:avoid;padding:.6rem 0;margin:0}}
+</style>
+</head>
+<body>
+<main class="sem">
+<a class="volta" href="briefing.html">Voltar ao desafio</a>
+<h1>Quatro aulas juntos. Depois, a equipe decide.</h1>
+<p class="abre">Nas quatro primeiras aulas, o professor conduz e apresenta o problema. Dali em diante, sua equipe trabalha com autonomia: estuda no aplicativo, faz as contas e traz o projeto para ser corrigido, até defender a bancada na final.</p>
+<div class="scan" aria-hidden="true"><svg viewBox="0 0 1600 300"><line class="eixo" x1="0" x2="1600" y1="175" y2="175"/><path class="onda" d="M0 173.7L3 172.2L6 171.2L9 171.0L12 172.0L15 174.5L18 178.2L21 180.5L24 176.3L27 163.7L30 152.3L33 161.2L36 197.9L39 236.4L42 231.6L45 170.5L48 100.5L51 88.1L54 145.6L57 217.6L60 242.2L63 212.4L66 169.1L69 149.2L72 155.5L75 169.9L78 178.3L81 179.1L84 176.8L87 174.6L90 173.2L93 172.4L96 172.1L99 172.6L102 173.9L105 175.6L108 177.2L111 178.3L114 178.4L117 177.7L120 176.5L123 175.2L126 174.3L129 174.2L132 174.8L135 175.7L138 176.6L141 176.9L144 176.4L147 175.2L150 173.6L153 172.1L156 171.3L159 171.4L162 172.3L165 173.8L168 175.3L171 176.4L174 176.6L177 176.1L180 175.1L183 174.3L186 173.9L189 174.3L192 175.4L195 176.8L198 178.1L201 178.6L204 178.3L207 177.1L210 175.4L213 173.8L216 172.7L219 172.5L222 173.1L225 174.1L228 175.1L231 175.6L234 175.4L237 174.5L240 173.3L243 172.3L246 172.0L249 172.5L252 173.9L255 175.6L258 177.2L261 178.2L264 178.2L267 177.5L270 176.2L273 175.0L276 174.3L279 174.4L282 175.1L285 176.1L288 176.9L291 177.1L294 176.5L297 175.2L300 173.5L303 172.1L306 171.3L309 171.5L312 172.5L315 173.9L318 175.4L321 176.2L324 176.3L327 175.7L330 174.8L333 174.0L336 173.7L339 174.3L342 175.5L345 177.0L348 178.2L351 178.7L354 178.3L357 177.0L360 175.4L363 173.8L366 172.9L369 172.8L372 173.4L375 174.4L378 175.3L381 175.7L384 175.3L387 174.3L390 173.0L393 172.1L396 171.8L399 172.4L402 173.8L405 175.6L408 177.1L411 178.0L414 178.0L417 177.2L420 176.0L423 174.9L426 174.4L429 174.5L432 175.4L435 176.4L438 177.2L441 177.3L444 176.6L447 175.2L450 173.5L453 172.0L456 171.3L459 171.6L462 172.6L465 174.1L468 175.4L471 176.1L474 176.1L477 175.4L480 174.4L483 173.7L486 173.6L489 174.3L492 175.6L495 177.1L498 178.3L501 178.8L504 178.3L507 177.0L510 175.4L513 173.9L516 173.0L519 173.0L522 173.7L525 174.7L528 175.6L531 175.8L534 175.2L537 174.1L540 172.8L543 171.8L546 171.6L549 172.4L552 173.8L555 175.6L558 177.1L561 177.9L564 177.8L567 177.0L570 175.8L573 174.8L576 174.4L579 174.7L582 175.7L585 176.7L588 177.5L591 177.5L594 176.8L597 175.5L600 173.8L603 172.0L606 170.2L609 169.4L612 171.3L615 177.0L618 183.9L621 185.2L624 174.9L627 156.7L630 146.5L633 159.9L636 194.2L639 222.7L642 216.1L645 173.0L648 127.6L651 119.7L654 156.5L657 205.4L660 226.0L663 206.5L666 169.9L669 147.5L672 150.9L675 168.6L678 182.9L681 185.6L684 180.0L687 173.5L690 170.2L693 170.0L696 171.2L699 172.7L702 174.2L705 175.7L708 177.0L711 177.7L714 177.5L717 176.7L720 175.5L723 174.7L726 174.4L729 174.9L732 175.9L735 177.1L738 177.8L741 177.7L744 176.8L747 175.2L750 173.5L753 172.1L756 171.5L759 171.9L762 173.0L765 174.3L768 175.4L771 175.9L774 175.5L777 174.7L780 173.7L783 173.1L786 173.2L789 174.2L792 175.7L795 177.3L798 178.5L801 178.8L804 178.2L807 176.8L810 175.3L813 174.0L816 173.4L819 173.6L822 174.5L825 175.4L828 176.0L831 176.0L834 175.1L837 173.8L840 172.4L843 171.5L846 171.4L849 172.3L852 173.8L855 175.6L858 176.9L861 177.5L864 177.2L867 176.3L870 175.3L873 174.5L876 174.4L879 175.1L882 176.2L885 177.3L888 178.0L891 177.9L894 176.8L897 175.2L900 173.5L903 172.2L906 171.7L909 172.1L912 173.2L915 174.5L918 175.4L921 175.7L924 175.3L927 174.3L930 173.4L933 172.8L936 173.1L939 174.2L942 175.7L945 177.4L948 178.5L951 178.7L954 178.0L957 176.7L960 175.2L963 174.1L966 173.6L969 174.0L972 174.8L975 175.8L978 176.3L981 176.1L984 175.1L987 173.7L990 172.2L993 171.4L996 171.4L999 172.3L1002 173.9L1005 175.5L1008 176.8L1011 177.3L1014 176.9L1017 176.0L1020 175.0L1023 174.4L1026 174.4L1029 175.2L1032 176.4L1035 177.6L1038 178.2L1041 178.0L1044 176.9L1047 175.2L1050 173.5L1053 172.3L1056 171.9L1059 172.4L1062 173.4L1065 174.7L1068 175.5L1071 175.6L1074 175.0L1077 174.0L1080 173.0L1083 172.6L1086 172.9L1089 174.1L1092 175.8L1095 177.5L1098 178.9L1101 179.0L1104 177.5L1107 174.6L1110 172.3L1113 173.6L1116 179.6L1119 185.8L1122 183.7L1125 168.4L1128 148.8L1131 145.3L1134 171.1L1137 212.3L1140 232.6L1143 205.3L1146 145.4L1149 101.8L1152 113.3L1155 170.5L1158 224.9L1161 234.9L1164 201.5L1167 159.6L1170 141.8L1173 152.4L1176 173.3L1179 186.3L1182 186.8L1185 181.2L1188 176.6L1191 175.3L1194 175.4L1197 175.2L1200 174.0L1203 172.7L1206 172.2L1209 172.6L1212 173.7L1215 174.8L1218 175.5L1221 175.5L1224 174.8L1227 173.7L1230 172.7L1233 172.3L1236 172.8L1239 174.1L1242 175.8L1245 177.4L1248 178.4L1251 178.5L1254 177.7L1257 176.4L1260 175.1L1263 174.2L1266 174.0L1269 174.6L1272 175.6L1275 176.4L1278 176.7L1281 176.2L1284 175.0L1287 173.4L1290 172.0L1293 171.3L1296 171.4L1299 172.4L1302 174.0L1305 175.5L1308 176.5L1311 176.8L1314 176.3L1317 175.3L1320 174.4L1323 174.0L1326 174.4L1329 175.5L1332 176.9L1335 178.0L1338 178.5L1341 178.1L1344 176.9L1347 175.2L1350 173.6L1353 172.5L1356 172.3L1359 172.9L1362 174.0L1365 175.0L1368 175.6L1371 175.4L1374 174.5L1377 173.4L1380 172.4L1383 172.1L1386 172.7L1389 174.0L1392 175.8L1395 177.4L1398 178.5L1401 178.6L1404 177.3L1407 174.9L1410 172.9L1413 173.8L1416 179.1L1419 185.5L1422 184.2L1425 168.8L1428 146.8L1431 141.3L1434 170.3L1437 220.7L1440 247.6L1443 214.6L1446 137.9L1449 81.0L1452 95.5L1455 169.1L1458 237.5L1461 248.4L1464 206.0L1467 156.2L1470 137.2L1473 150.6L1476 173.3L1479 186.1L1482 186.1L1485 180.9L1488 177.2L1491 176.1L1494 176.1L1497 175.7L1500 174.7L1503 172.8L1506 170.1L1509 168.4L1512 171.1L1515 181.0L1518 193.2L1521 194.3L1524 172.4L1527 135.4L1530 115.2L1533 144.2L1536 215.7L1539 274.2L1542 259.3L1545 168.7L1548 73.4L1551 56.1L1554 132.3L1557 234.9L1560 279.4L1563 241.4L1566 167.6L1569 121.9L1572 128.3L1575 163.7L1578 191.9L1581 196.4L1584 184.9L1587 172.4L1590 166.9L1593 167.8L1596 170.8L1599 173.3"/>
+<text x="112" y="80">O problema chega</text><text x="650" y="88" text-anchor="middle">Pedido de ensaio</text><text x="1150" y="76" text-anchor="middle">Decisão preliminar</text><text x="1418" y="60" text-anchor="end">Entrega</text><text x="1600" y="28" text-anchor="end">A final</text></svg><i class="porta" id="porta"></i></div>
+<div class="regua" role="tablist" aria-label="Semanas do semestre"><button type="button" role="tab" id="aba1" aria-controls="s1" aria-selected="true" tabindex="0" data-fase="juntos" aria-label="Semana 1: O problema, as equipes e a avaliação">1</button><button type="button" role="tab" id="aba2" aria-controls="s2" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 2: O ensaio que aprova o que quebra">2</button><button type="button" role="tab" id="aba3" aria-controls="s3" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 3: O número que quase reprovou">3</button><button type="button" role="tab" id="aba4" aria-controls="s4" aria-selected="false" tabindex="-1" data-fase="juntos" aria-label="Semana 4: Ligar ou não ligar">4</button><button type="button" role="tab" id="aba5" aria-controls="s5" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 5: A equipe assume">5</button><button type="button" role="tab" id="aba6" aria-controls="s6" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 6: Que bancada responde">6</button><button type="button" role="tab" id="aba7" aria-controls="s7" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 7: O pedido de ensaio, com entrega">7</button><button type="button" role="tab" id="aba8" aria-controls="s8" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 8: O resultado chega">8</button><button type="button" role="tab" id="aba9" aria-controls="s9" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 9: O que o sensor enxerga">9</button><button type="button" role="tab" id="aba10" aria-controls="s10" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 10: O que o arquivo guardou">10</button><button type="button" role="tab" id="aba11" aria-controls="s11" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 11: Quanto o número pode errar">11</button><button type="button" role="tab" id="aba12" aria-controls="s12" aria-selected="false" tabindex="-1" data-fase="autonomia" class=marca aria-label="Semana 12: A decisão preliminar, com entrega">12</button><button type="button" role="tab" id="aba13" aria-controls="s13" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 13: Custo, prazo e caminho crítico">13</button><button type="button" role="tab" id="aba14" aria-controls="s14" aria-selected="false" tabindex="-1" data-fase="autonomia" aria-label="Semana 14: O ensaio da apresentação">14</button><button type="button" role="tab" id="aba15" aria-controls="s15" aria-selected="false" tabindex="-1" data-fase="final" class=marca aria-label="Semana 15: Última conferência e congelamento, com entrega">15</button><button type="button" role="tab" id="aba16" aria-controls="s16" aria-selected="false" tabindex="-1" data-fase="final" aria-label="Semana 16: A final">16</button></div>
+<div class="fases"><p><b>Aulas de abertura</b>Semanas 1 a 4. O professor conduz. Quatro casos, com a teoria que o projeto vai cobrar.</p><p><b>Trabalho da equipe</b>Semanas 5 a 14. A equipe conduz. O professor orienta e corrige o que ela traz.</p><p><b>Decisão em público</b>Semanas 15 e 16. A equipe entrega, apresenta e responde a perguntas.</p></div>
+<article class="semana on" id="s1" role="tabpanel" aria-labelledby="aba1">
+  <div><p class="n">Semana 1 de 16 · Aulas de abertura</p><h3>O problema, as equipes e a avaliação</h3><p class="sexta">Aula de abertura 1. Você recebe o problema do semestre, conhece a rubrica e entra em uma das quatro equipes, por sorteio.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 01: a bancada como instrumento da pergunta. Entorte a célula de carga e veja dez corridas iguais errarem juntas.</dd></div><div><dt>Produza</dt><dd>Ficha 1: a pergunta numa frase, as grandezas, a faixa e quem decide com o dado.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Que decisão alguém vai tomar com o número da bancada de vocês?</dd></div></dl>
+</article><article class="semana" id="s2" role="tabpanel" aria-labelledby="aba2">
+  <div><p class="n">Semana 2 de 16 · Aulas de abertura</p><h3>O ensaio que aprova o que quebra</h3><p class="sexta">Aula de abertura 2. Um produto que passou em todos os ciclos do ensaio e quebrou no uso.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 02: tipos de bancada, semelhança e ensaio acelerado. Reduza a escala e descubra o que deixa de ser preservado.</dd></div><div><dt>Produza</dt><dd>Ficha 2: o tipo da bancada, a escala, o regime e o limite da aceleração.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Acelerando assim, vocês gastam a peça do mesmo jeito, só mais depressa, ou de outro jeito?</dd></div></dl>
+</article><article class="semana" id="s3" role="tabpanel" aria-labelledby="aba3">
+  <div><p class="n">Semana 3 de 16 · Aulas de abertura</p><h3>O número que quase reprovou</h3><p class="sexta">Aula de abertura 3. Um lote aprovado por pouco, e uma cadeia de medida que ninguém tinha aberto.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 03: da pergunta aos requisitos. Escolha quantas repetições enxergam a diferença que interessa.</dd></div><div><dt>Produza</dt><dd>Ficha 3: a tabela de requisitos, a norma, o orçamento de ensaio e o conceito escolhido.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Que resultado de ensaio faria vocês reprovarem esse requisito?</dd></div></dl>
+</article><article class="semana" id="s4" role="tabpanel" aria-labelledby="aba4">
+  <div><p class="n">Semana 4 de 16 · Aulas de abertura</p><h3>Ligar ou não ligar</h3><p class="sexta">Aula de abertura 4. A última conduzida pelo professor: o caso termina em uma decisão com condição, gatilho e assinatura, o mesmo formato da final.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 04: contato, atrito e desgaste. Calcule a pressão real e o volume que o deslizamento leva.</dd></div><div><dt>Produza</dt><dd>Ficha 4: os pares em contato, a geometria, o regime e como medir o que foi gasto.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Vocês medem o que saiu da peça ou o que ficou diferente nela?</dd></div></dl>
+</article><article class="semana" id="s5" role="tabpanel" aria-labelledby="aba5">
+  <div><p class="n">Semana 5 de 16 · Trabalho da equipe</p><h3>A equipe assume</h3><p class="sexta">Primeira orientação com hora marcada. Tragam a divisão de tarefas e a lista do que ainda não sabem.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 05: lubrificação, mancais, guias e vedações. Percorra a curva de Stribeck e ache o filme que separa as peças.</dd></div><div><dt>Produza</dt><dd>Ficha 5: os apoios, a vida ou a capacidade deles, a lubrificação e a vedação.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Em que momento do ciclo o filme some, e o que acontece com a peça nessa hora?</dd></div></dl>
+</article><article class="semana" id="s6" role="tabpanel" aria-labelledby="aba6">
+  <div><p class="n">Semana 6 de 16 · Trabalho da equipe</p><h3>Que bancada responde</h3><p class="sexta">Orientação. Bom momento para discutir qual ensaio muda a decisão: o pedido vence na semana que vem.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 06: os tribômetros. Compare configurações pela pergunta que cada uma responde, e não pelo preço.</dd></div><div><dt>Produza</dt><dd>Ficha 6: a configuração, a resposta medida, o critério de fim e o próximo nível da pirâmide.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Se a bancada e o uso real discordarem, em qual dos dois vocês vão acreditar, e por quê?</dd></div></dl>
+</article><article class="semana" id="s7" role="tabpanel" aria-labelledby="aba7">
+  <div><p class="n">Semana 7 de 16 · Trabalho da equipe</p><h3>O pedido de ensaio</h3><p class="sexta">Orientação e entrega do pedido de ensaio.</p><div class="entrega"><b>Entrega 1: pedido de ensaio</b><p>Uma página, com primeira e segunda opção e o motivo de cada uma. Cada ensaio vai para uma só equipe: se duas pedirem o mesmo, leva quem justificou melhor. Quem não entrega fica sem ensaio. Não vale ponto, vale informação.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 07: estrutura, rigidez e dinâmica. Feche o laço de força e veja a estrutura entrar na medida.</dd></div><div><dt>Produza</dt><dd>Ficha 7: o laço de força, o orçamento de deflexão e os modos perto da rotação.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Se o ensaio que vocês pediram der o resultado contrário ao que esperam, a decisão muda? Se não muda, por que pedir?</dd></div></dl>
+</article><article class="semana" id="s8" role="tabpanel" aria-labelledby="aba8">
+  <div><p class="n">Semana 8 de 16 · Trabalho da equipe</p><h3>O resultado chega</h3><p class="sexta">Orientação. Sua equipe recebe o resultado do ensaio que pediu, e só ela.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 08: acionamento, carga e controle. Compare o torque de pico com o que o motor aguenta por horas.</dd></div><div><dt>Produza</dt><dd>Ficha 8: o ciclo, o torque eficaz, o limite do catálogo e o controle da carga.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>O que o ensaio respondeu, o que ele não respondeu e o que muda na bancada de vocês?</dd></div></dl>
+</article><article class="semana" id="s9" role="tabpanel" aria-labelledby="aba9">
+  <div><p class="n">Semana 9 de 16 · Trabalho da equipe</p><h3>O que o sensor enxerga</h3><p class="sexta">Orientação. Tragam a tabela de canais: o que cada sensor lê e o que mais ele lê sem querer.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 09: sensores e cadeia de medição. Ligue a ponte, troque a célula e veja a rigidez virar banda.</dd></div><div><dt>Produza</dt><dd>Ficha 9: a tabela de instrumentação, com faixa, menor incremento, banda e verificação.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Que outra grandeza chega a esse sensor, e como vocês provam que ela não entrou no resultado?</dd></div></dl>
+</article><article class="semana" id="s10" role="tabpanel" aria-labelledby="aba10">
+  <div><p class="n">Semana 10 de 16 · Trabalho da equipe</p><h3>O que o arquivo guardou</h3><p class="sexta">Orientação. Tragam um exemplo do arquivo de dados que a bancada vai gravar, com unidade e instante.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 10: aquisição, ruído e software. Reduza a taxa de amostragem e veja nascer uma frequência que não existe.</dd></div><div><dt>Produza</dt><dd>Ficha 10: a cadeia de aquisição, o filtro, os retornos e o dicionário de dados.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>O que o programa joga fora antes de vocês verem, e quem decidiu isso?</dd></div></dl>
+</article><article class="semana" id="s11" role="tabpanel" aria-labelledby="aba11">
+  <div><p class="n">Semana 11 de 16 · Trabalho da equipe</p><h3>Quanto o número pode errar</h3><p class="sexta">Orientação. Tragam o orçamento de incerteza do resultado principal, mesmo com parcelas estimadas.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 11: calibração, incerteza e validação. Some as parcelas e descubra qual delas manda.</dd></div><div><dt>Produza</dt><dd>Ficha 11: o modelo, as parcelas, o fator de abrangência e a referência independente.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>A diferença que vocês querem ver é maior que a incerteza da medida que vai mostrá-la?</dd></div></dl>
+</article><article class="semana" id="s12" role="tabpanel" aria-labelledby="aba12">
+  <div><p class="n">Semana 12 de 16 · Trabalho da equipe</p><h3>A decisão preliminar</h3><p class="sexta">Orientação e entrega da decisão preliminar. O professor devolve um comentário por equipe.</p><div class="entrega"><b>Entrega 2: decisão preliminar</b><p>Uma página: requisito, decisão, condições e a conta que a sustenta. Não vale ponto. A equipe com a melhor entrega escolhe a posição na ordem da final; as outras são sorteadas.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Aula 12: segurança e apreciação de risco. Compare o tempo que a máquina leva para parar com o tempo da mão.</dd></div><div><dt>Produza</dt><dd>Ficha 12: tarefas, energias, medidas de proteção e como a função de segurança será validada.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Quem chega perto da bancada com ela ligada, para fazer o quê, e o que impede o acidente?</dd></div></dl>
+</article><article class="semana" id="s13" role="tabpanel" aria-labelledby="aba13">
+  <div><p class="n">Semana 13 de 16 · Trabalho da equipe</p><h3>Custo, prazo e caminho crítico</h3><p class="sexta">Orientação. Tragam o rascunho do projeto de uma página: o professor lê e corrige com a equipe.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 13: do projeto ao laboratório. Atrase uma compra e veja quais semanas ela empurra.</dd></div><div><dt>Produza</dt><dd>Ficha 13: a lista de peças, o caminho crítico e o roteiro da apresentação.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Se o item mais demorado atrasar três semanas, o que vocês ainda conseguem responder no prazo?</dd></div></dl>
+</article><article class="semana" id="s14" role="tabpanel" aria-labelledby="aba14">
+  <div><p class="n">Semana 14 de 16 · Trabalho da equipe</p><h3>O ensaio da apresentação</h3><p class="sexta">Orientação com ensaio geral. Apresentem cronometrado: o professor corrige conta, lâmina e fala.</p></div>
+  <dl><div><dt>Estude</dt><dd>Aula 14: documentação, manutenção e reprodutibilidade. Compare dois laboratórios pelo erro normalizado.</dd></div><div><dt>Produza</dt><dd>Ficha 14: o dossiê que deixa outra equipe montar, manter e repetir a bancada.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Outro laboratório, só com o que está escrito, chega ao mesmo número?</dd></div></dl>
+</article><article class="semana" id="s15" role="tabpanel" aria-labelledby="aba15">
+  <div><p class="n">Semana 15 de 16 · Decisão em público</p><h3>Última conferência e congelamento</h3><p class="sexta">Última orientação e entrega. A entrega fecha na quarta-feira. No fechamento, um sorteio define qual equipe pergunta a qual, e a sua recebe o projeto da rival.</p><div class="entrega"><b>Entrega final, na quarta-feira</b><p>Projeto de uma página (decisão, requisito, condições, gatilhos, quem assina e quanto custa), desenho da bancada em corte com cotas, memorial de cálculo que outra pessoa consiga refazer e as lâminas para 12 minutos.</p></div></div>
+  <dl><div><dt>Estude</dt><dd>Simulado geral e revisão. Feche o que faltar no aplicativo e no jogo e envie os dois certificados.</dd></div><div><dt>Produza</dt><dd>Construtor do Projeto completo: as 14 fichas individuais.</dd></div><div class="perg"><dt>O professor vai perguntar</dt><dd>Outra equipe consegue refazer a conta de vocês só com o que está escrito?</dd></div></dl>
+</article><article class="semana" id="s16" role="tabpanel" aria-labelledby="aba16">
+  <div><p class="n">Semana 16 de 16 · Decisão em público</p><h3>A final</h3><p class="sexta">Cem minutos, quatro equipes. Cada uma apresenta por 12 minutos, responde ao professor por 4 e à equipe rival por 4. Depois, votação e prêmio.</p></div>
+  <dl><div><dt>Estude</dt><dd>Nada novo. Durmam bem e cheguem com o arquivo testado.</dd></div><div><dt>Produza</dt><dd>A pergunta à equipe rival, por escrito, apontando uma lâmina, um número ou uma premissa.</dd></div><div class="perg"><dt>A pergunta que sempre vem</dt><dd>O que faria vocês mudarem a decisão?</dd></div></dl>
+</article>
+<div class="passa"><button type="button" class="btn btn-ghost" id="ant">Semana anterior</button><button type="button" class="btn btn-accent" id="prox">Próxima semana</button></div>
+
+<section id="orientacao"><h2>O que levar à orientação</h2>
+<p>Cada equipe marca um horário por semana. Sem estes quatro itens, a conversa vira aula de reposição e o projeto não anda.</p>
+<ul class="levar"><li><b>O requisito de hoje</b>Grandeza, número, condição e como se confere, mesmo provisórios, e a decisão que sai deles.</li><li><b>A conta aberta</b>Entradas, unidades, fórmula e resultado, para que possa ser refeita na hora com o instrumento da aula.</li><li><b>A premissa mais fraca</b>O número em que vocês menos confiam e de onde ele veio.</li><li><b>Uma pergunta</b>Específica. &quot;Está certo?&quot; não serve; &quot;o relógio lê a peça ou a flexão do suporte?&quot; serve.</li></ul>
+<div class="dois"><div><h3>O que o professor corrige</h3><ul><li>Conta, unidade e ordem de grandeza</li><li>Requisito sem número, condição ou verificação</li><li>Medida que responde a outra pergunta</li><li>Resultado sem incerteza, ou incerteza que ficou fora da decisão</li><li>Projeto sem proteção, custo ou prazo</li><li>Lâmina ilegível e fala fora do tempo</li></ul></div><div><h3>O que ele não faz</h3><ul><li>Escolher a decisão pela equipe</li><li>Dizer se a proposta vai ganhar</li><li>Contar o que outra equipe pediu ou descobriu</li><li>Dar aula de reposição: o conteúdo está no aplicativo</li></ul></div></div>
+<p>Se uma dúvida revelar erro no dossiê, a correção vai para as quatro equipes ao mesmo tempo.</p></section>
+<div class="links"><a class="btn btn-accent" href="ficha-encontro.html">Imprimir a folha da orientação</a><a class="btn btn-ghost" href="briefing.html">Ver entregas e rubrica</a><a class="btn btn-ghost" href="meu-projeto.html">Abrir o Construtor do Projeto</a></div>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</main>
+<script src="../assets/js/common.js"></script>
+<script>
+(function () {
+  var K = "pb_semana_v1", abas = [].slice.call(document.querySelectorAll(".regua button")), arts = [].slice.call(document.querySelectorAll(".semana"));
+  var porta = document.getElementById("porta"), ant = document.getElementById("ant"), prox = document.getElementById("prox"), at = 0;
+  function abrir(i, foco) {
+    at = Math.max(0, Math.min(15, i));
+    abas.forEach(function (b, k) { b.setAttribute("aria-selected", k === at ? "true" : "false"); b.tabIndex = k === at ? 0 : -1; });
+    arts.forEach(function (a, k) { a.classList.toggle("on", k === at); });
+    porta.style.transform = "translateX(" + at * 100 + "%)"; ant.disabled = at === 0; prox.disabled = at === 15;
+    if (foco) abas[at].focus();
+    try { localStorage.setItem(K, String(at + 1)); } catch (e) {}
+  }
+  abas.forEach(function (b, k) {
+    b.addEventListener("click", function () { abrir(k); });
+    b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); abrir(at + d, true); } });
+  });
+  ant.addEventListener("click", function () { abrir(at - 1); }); prox.addEventListener("click", function () { abrir(at + 1); });
+  var ini = 1; try { ini = parseInt(localStorage.getItem(K), 10) || 1; } catch (e) {}
+  abrir(ini - 1);
+})();
+</script>
+</body>
+</html>

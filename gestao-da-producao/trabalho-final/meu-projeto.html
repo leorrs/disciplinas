@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gestão da Produção">
+  <meta name="format-detection" content="telephone=no">
+<title>Caderno do plano | Gestão da Produção</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.cad{max-width:1240px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.4rem) 3rem}
+.cad h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.04;letter-spacing:-.03em;margin:1.2rem 0 .7rem}
+.cad .abre{font-size:1.15rem;max-width:64ch}.volta{display:inline-flex;align-items:center;min-height:44px}
+.quadro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:1.8rem 0 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-alt)}
+.quadro section{padding:.9rem clamp(.6rem,1.6vw,1.1rem) 1.2rem;min-height:14rem;border-left:1px solid var(--border)}.quadro section:first-child{border-left:0}
+.quadro h2{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:1.15rem;margin:0 0 .8rem;padding:0}.quadro h2::before{display:none!important}.quadro h2 span{font-weight:600;color:var(--text-light);font-size:1rem}
+.quadro section.cheio h2 span{color:var(--danger)}
+.cartoes{display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-start}
+.cartao{flex:1 1 9.2rem;max-width:100%;display:flex;gap:.6rem;align-items:center;min-height:52px;text-align:left;padding:.5rem .7rem;border:0;border-left:6px solid var(--steel);border-radius:3px;background:var(--surface-3);color:var(--ink);font:600 1rem/1.2 var(--font);cursor:pointer}
+.cartao b{font-size:1.25rem;min-width:1.5rem}.cartao:hover{background:var(--primary-light)}
+[data-col=anda] .cartao{border-left-color:var(--accent)}[data-col=ok] .cartao{border-left-color:var(--success)}
+.cartao[aria-current=true]{outline:3px solid var(--accent-light);outline-offset:1px}
+#cad-aviso{min-height:1.6rem;margin:.8rem 0 0;color:var(--text-light)}#cad-aviso.forte{color:var(--ink);font-weight:600}
+.peca{display:none;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.2rem,4vw,3rem);margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid var(--border);scroll-margin-top:1rem}.peca.on{display:grid}
+.peca .num{font-size:clamp(4rem,10vw,7.5rem);line-height:.85;font-weight:800;letter-spacing:-.05em;color:var(--accent)}
+.peca h3{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.1;letter-spacing:-.02em;margin:.7rem 0 .5rem}.peca .oq{margin:0 0 1rem;font-size:1.05rem}
+.campo{display:block;margin:0 0 1.5rem}.campo b{display:block;font-size:1.12rem;color:var(--ink);line-height:1.35}.campo small{display:block;margin:.2rem 0 .5rem;color:var(--text-light);font-size:.96rem;line-height:1.4}
+.campo textarea,.campo input,.equipe input{width:100%;padding:.8rem .95rem;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--text);font:400 1.05rem/1.5 var(--font)}.campo textarea{min-height:7.5rem;resize:vertical;field-sizing:content}
+.campo :is(textarea,input):focus,.equipe input:focus{outline:3px solid var(--accent-light);outline-offset:1px}
+.pronta{display:flex;gap:.8rem;align-items:center;min-height:52px;padding:.7rem 1rem;border-left:6px solid var(--success);background:var(--card-bg);border-radius:0 12px 12px 0;cursor:pointer;font-weight:600;color:var(--ink)}.pronta input{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--success)}
+.passa,.acoes{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.4rem}.equipe{display:grid;grid-template-columns:auto minmax(0,22rem);justify-content:start;gap:.8rem;align-items:center;margin-top:1.4rem;font-weight:600}
+.saida{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--border)}.saida h2{margin:0 0 .4rem;font-size:clamp(1.4rem,3vw,2rem)}
+@media (max-width:760px){.quadro{grid-template-columns:minmax(0,1fr)}.quadro section{border-left:0;border-top:1px solid var(--border);min-height:0}.quadro section:first-child{border-top:0}.peca{grid-template-columns:minmax(0,1fr)}.peca .num{font-size:4rem}.equipe{grid-template-columns:minmax(0,1fr);gap:.3rem}}
+@media print{.quadro,.passa,.acoes,.volta,.saida,#cad-aviso{display:none!important}.peca{display:grid!important;grid-template-columns:44mm minmax(0,1fr);gap:6mm;break-inside:avoid;margin:0;padding:4mm 0}.peca .num{font-size:26pt}.campo{margin-bottom:3mm}.campo small{display:none}.campo textarea,.campo input,.equipe input{border:0;border-bottom:1px solid #999;border-radius:0;background:#fff;padding:1mm 0;min-height:0}}
+</style>
+</head>
+<body>
+<main class="cad" id="cad">
+<a class="volta" href="briefing.html">Voltar ao desafio</a>
+<h1>Caderno do plano</h1>
+<p class="abre">Uma peça por aula, para a fábrica do desafio. O caderno é seu e vale 5 pontos da nota: preencha até o congelamento. Os exemplos são da Candeia, a fábrica de luminárias do <a href="briefing.html#t-parecer">plano comentado</a>.</p>
+<label class="equipe"><span>Equipe</span><input type="text" data-k="equipe" autocomplete="off"></label>
+<div class="quadro"><section data-col="faz"><h2>A fazer <span></span></h2><div class="cartoes"></div></section><section data-col="anda"><h2>Fazendo <span></span></h2><div class="cartoes"></div></section><section data-col="ok"><h2>Pronto <span></span></h2><div class="cartoes"></div></section></div>
+<p id="cad-aviso" aria-live="polite"></p>
+<article class="peca" id="p1" data-n="1" data-nome="O sistema"><div><div class="num" aria-hidden="true">1</div><h3>O sistema</h3><p class="oq">Entradas, transformação e saídas, com os indicadores que o plano precisa mover.</p><a href="../aulas/aula01.html">Abrir a aula 01</a></div>
+<div><label class="campo"><b>O que entra, o que se transforma e o que sai?</b><small>Na Candeia: Entram aço, tinta e lâmpada; a fábrica pinta e monta; saem 400 luminárias por dia.</small><textarea data-k="p1a"></textarea></label><label class="campo"><b>Que três indicadores dizem se o plano funcionou?</b><small>Na Candeia: Saída por dia, prazo de entrega e margem do mês.</small><textarea data-k="p1b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p1f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p1ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p2" data-n="2" data-nome="O fluxo"><div><div class="num" aria-hidden="true">2</div><h3>O fluxo</h3><p class="oq">O caminho do pedido, com o tempo de trabalho e o tempo de espera.</p><a href="../aulas/aula02.html">Abrir a aula 02</a></div>
+<div><label class="campo"><b>Quanto dura cada etapa, e quanto o pedido espera entre elas?</b><small>Na Candeia: Pintura: 6 min de trabalho e 1 dia de fila.</small><textarea data-k="p2a"></textarea></label><label class="campo"><b>Qual é a eficiência de fluxo, e qual foi o denominador?</b><small>Na Candeia: 42 min ÷ 5 dias de 480 min = 1,75 %.</small><textarea data-k="p2b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p2f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p2ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p3" data-n="3" data-nome="O trabalho aberto"><div><div class="num" aria-hidden="true">3</div><h3>O trabalho aberto</h3><p class="oq">Onde a fila mora, o prazo que ela cria e o limite proposto.</p><a href="../aulas/aula03.html">Abrir a aula 03</a></div>
+<div><label class="campo"><b>Quanto trabalho está aberto, e em que ponto ele acumula?</b><small>Na Candeia: 2.000 peças; metade antes da pintura.</small><textarea data-k="p3a"></textarea></label><label class="campo"><b>Que lead time a Lei de Little dá hoje e com o limite?</b><small>Na Candeia: 2.000 ÷ 400 = 5 dias; com 1.200, 3 dias.</small><textarea data-k="p3b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p3f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p3ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p4" data-n="4" data-nome="O plano agregado"><div><div class="num" aria-hidden="true">4</div><h3>O plano agregado</h3><p class="oq">Demanda e capacidade no mesmo gráfico, em todas as estações.</p><a href="../aulas/aula04.html">Abrir a aula 04</a></div>
+<div><label class="campo"><b>Em que mês e em que estação o plano não cabe?</b><small>Na Candeia: Março, pintura: faltam 52 por dia.</small><textarea data-k="p4a"></textarea></label><label class="campo"><b>A equipe antecipa, amplia ou renegocia? Quanto custa cada saída?</b><small>Na Candeia: Ampliar por melhoria custa R$ 24 mil; por turno, R$ 16 mil por mês.</small><textarea data-k="p4b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p4f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p4ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p5" data-n="5" data-nome="A demanda em faixa"><div><div class="num" aria-hidden="true">5</div><h3>A demanda em faixa</h3><p class="oq">O que domina a série, o método e o erro que se espera dele.</p><a href="../aulas/aula05.html">Abrir a aula 05</a></div>
+<div><label class="campo"><b>Nível, tendência ou sazonalidade: o que domina?</b><small>Na Candeia: Tendência, com um pico curto em dezembro.</small><textarea data-k="p5a"></textarea></label><label class="campo"><b>Qual é o erro do método, e que faixa ele abre?</b><small>Na Candeia: MAPE de 9 %: entre 455 e 545 por dia.</small><textarea data-k="p5b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p5f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p5ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p6" data-n="6" data-nome="O gargalo"><div><div class="num" aria-hidden="true">6</div><h3>O gargalo</h3><p class="oq">Carga em minutos por estação, OEE e o gargalo seguinte.</p><a href="../aulas/aula06.html">Abrir a aula 06</a></div>
+<div><label class="campo"><b>Qual estação tem a maior carga em relação à capacidade?</b><small>Na Candeia: Pintura: 536 min de carga para 480 disponíveis.</small><textarea data-k="p6a"></textarea></label><label class="campo"><b>Depois da melhoria, quem passa a segurar a fábrica, e em que volume?</b><small>Na Candeia: A pintura continua até 512; se ela subir mais, a montagem segura em 560.</small><textarea data-k="p6b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p6f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p6ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p7" data-n="7" data-nome="O estoque"><div><div class="num" aria-hidden="true">7</div><h3>O estoque</h3><p class="oq">Os itens que carregam o valor, o lote, o ponto de pedido e o que se guarda.</p><a href="../aulas/aula07.html">Abrir a aula 07</a></div>
+<div><label class="campo"><b>Que itens somam a maior parte do dinheiro parado?</b><small>Na Candeia: O driver eletrônico: 8 % dos itens, 70 % do valor.</small><textarea data-k="p7a"></textarea></label><label class="campo"><b>Quando repor o item crítico, e de onde saiu a segurança?</b><small>Na Candeia: Com 15 dias de consumo, por causa do prazo que varia de 8 a 12.</small><textarea data-k="p7b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p7f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p7ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p8" data-n="8" data-nome="A qualidade"><div><div class="num" aria-hidden="true">8</div><h3>A qualidade</h3><p class="oq">A característica que o cliente sente, a capabilidade e o primeiro defeito a atacar.</p><a href="../aulas/aula08.html">Abrir a aula 08</a></div>
+<div><label class="campo"><b>O que o cliente percebe, e como se mede?</b><small>Na Candeia: Espessura da tinta, em micrômetros.</small><textarea data-k="p8a"></textarea></label><label class="campo"><b>Cp, Cpk e o defeito número um do Pareto</b><small>Na Candeia: Cp 1,1 e Cpk 0,8: o processo cabe, mas está fora do centro.</small><textarea data-k="p8b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p8f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p8ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p9" data-n="9" data-nome="A manutenção"><div><div class="num" aria-hidden="true">9</div><h3>A manutenção</h3><p class="oq">A máquina que não pode parar e o que se faz antes da quebra.</p><a href="../aulas/aula09.html">Abrir a aula 09</a></div>
+<div><label class="campo"><b>Qual máquina para o plano, e quanto custa uma hora dela?</b><small>Na Candeia: A estufa: 64 luminárias por hora, R$ 1.152 de margem.</small><textarea data-k="p9a"></textarea></label><label class="campo"><b>MTBF, MTTR, disponibilidade e a estratégia escolhida</b><small>Na Candeia: 160 h e 4 h: 97,6 %. Preventiva mensal com sensor de temperatura.</small><textarea data-k="p9b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p9f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p9ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p10" data-n="10" data-nome="O dinheiro"><div><div class="num" aria-hidden="true">10</div><h3>O dinheiro</h3><p class="oq">Margem por minuto de gargalo, equilíbrio, investimento e payback.</p><a href="../aulas/aula10.html">Abrir a aula 10</a></div>
+<div><label class="campo"><b>Quanto rende um minuto da estação mais apertada?</b><small>Na Candeia: R$ 18 ÷ 0,94 min = R$ 19 por minuto.</small><textarea data-k="p10a"></textarea></label><label class="campo"><b>Que custo aparece só porque vocês decidiram, e em quanto tempo volta?</b><small>Na Candeia: R$ 33 mil, com ganho de R$ 20,6 mil por mês: 1,6 mês.</small><textarea data-k="p10b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p10f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p10ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p11" data-n="11" data-nome="A tecnologia"><div><div class="num" aria-hidden="true">11</div><h3>A tecnologia</h3><p class="oq">Um caso de uso, o dado que ele pede e o retorno se render menos.</p><a href="../aulas/aula11.html">Abrir a aula 11</a></div>
+<div><label class="campo"><b>Que dado o caso de uso pede, e ele já existe?</b><small>Na Candeia: Foto de cada peça pintada; hoje não existe.</small><textarea data-k="p11a"></textarea></label><label class="campo"><b>Qual é o payback prometido, e qual é o payback com metade do ganho?</b><small>Na Candeia: 6 meses no papel, 12 com metade.</small><textarea data-k="p11b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p11f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p11ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p12" data-n="12" data-nome="O painel"><div><div class="num" aria-hidden="true">12</div><h3>O painel</h3><p class="oq">Poucos indicadores, cada um com meta, dono e gatilho.</p><a href="../aulas/aula12.html">Abrir a aula 12</a></div>
+<div><label class="campo"><b>Quais indicadores entram, com que meta e com que dono?</b><small>Na Candeia: OEE da pintura, 80 %, supervisora da pintura.</small><textarea data-k="p12a"></textarea></label><label class="campo"><b>Que número dispara o quê?</b><small>Na Candeia: Abaixo de 75 % na semana 8, começa a contratação.</small><textarea data-k="p12b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p12f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p12ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p13" data-n="13" data-nome="Os fornecedores"><div><div class="num" aria-hidden="true">13</div><h3>Os fornecedores</h3><p class="oq">O item que para a operação, os dias de sobrevivência e o plano alternativo.</p><a href="../aulas/aula13.html">Abrir a aula 13</a></div>
+<div><label class="campo"><b>Sem qual item a fábrica para, e em quantos dias?</b><small>Na Candeia: Driver eletrônico: 6 dias.</small><textarea data-k="p13a"></textarea></label><label class="campo"><b>Quanto custa se proteger, e que sinal aciona a proteção?</b><small>Na Candeia: Segundo fornecedor 4 % mais caro, acionado com 5 dias de atraso.</small><textarea data-k="p13b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p13f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p13ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article><article class="peca" id="p14" data-n="14" data-nome="As perdas"><div><div class="num" aria-hidden="true">14</div><h3>As perdas</h3><p class="oq">O que se perde na origem, para onde vai e a hipótese que inverte a conta.</p><a href="../aulas/aula14.html">Abrir a aula 14</a></div>
+<div><label class="campo"><b>Quanto material se perde, em kg e em reais por mês?</b><small>Na Candeia: 90 kg de tinta, R$ 3.600.</small><textarea data-k="p14a"></textarea></label><label class="campo"><b>Que hipótese, se cair, muda a comparação entre as opções?</b><small>Na Candeia: A tinta em pó só ganha se a cor mudar menos de 6 vezes por dia.</small><textarea data-k="p14b"></textarea></label><label class="campo"><b>De onde vieram os números, e quanto podem variar?</b><small>Página do dossiê, levantamento, simulador ou estimativa da equipe.</small><input type="text" data-k="p14f" autocomplete="off"></label>
+<label class="pronta"><input type="checkbox" data-k="p14ok"><span>Pronta: refiz a conta e outra pessoa da equipe leu</span></label></div></article>
+<div class="passa"><button type="button" class="btn btn-ghost" id="ant">Peça anterior</button><button type="button" class="btn btn-accent" id="prox">Próxima peça</button></div>
+<section class="saida"><h2>Entregar o caderno</h2><p>O que você escreve fica salvo neste navegador. Copie ou imprima antes de trocar de aparelho, e entregue uma cópia até o congelamento.</p>
+<div class="acoes"><button type="button" class="btn btn-accent" id="copia">Copiar o caderno</button><button type="button" class="btn btn-ghost" id="imp">Imprimir ou salvar em PDF</button><button type="button" class="btn btn-ghost" id="limpa">Apagar tudo</button><span id="cad-ok" aria-live="polite"></span></div></section>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</main>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/aluno.js"></script>
+<script>
+(function () {
+  var K = "gp_projeto_v2", LIM = 3, d = {}, at = 1, ps = [].slice.call(document.querySelectorAll(".peca")), cs = [].slice.call(document.querySelectorAll("[data-k]"));
+  var av = document.getElementById("cad-aviso"), msg = document.getElementById("cad-ok"), sem = false;
+  try { d = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { d = {}; }
+  function col(n) { return d["p" + n + "ok"] ? "ok" : ["a", "b", "f"].some(function (k) { return (d["p" + n + k] || "").trim(); }) ? "anda" : "faz"; }
+  function quadro() {
+    var q = { faz: [], anda: [], ok: [] }; ps.forEach(function (p) { q[col(+p.dataset.n)].push(p); });
+    Object.keys(q).forEach(function (c) {
+      var s = document.querySelector('[data-col="' + c + '"]'), l = s.querySelector(".cartoes"); l.textContent = "";
+      s.querySelector("h2 span").textContent = c === "anda" ? q[c].length + " (limite " + LIM + ")" : q[c].length; s.classList.toggle("cheio", c === "anda" && q[c].length > LIM);
+      q[c].forEach(function (p) {
+        var b = document.createElement("button"), n = document.createElement("b"); b.type = "button"; b.className = "cartao"; n.textContent = p.dataset.n; b.appendChild(n); b.appendChild(document.createTextNode(p.dataset.nome));
+        b.setAttribute("aria-current", +p.dataset.n === at ? "true" : "false"); b.addEventListener("click", function () { abre(+p.dataset.n, true); }); l.appendChild(b);
+      });
+    });
+    var n = q.anda.length; av.classList.toggle("forte", n > LIM || sem);
+    av.textContent = sem ? "Este navegador não deixa salvar. Copie o caderno antes de sair." : n > LIM ? n + " peças abertas ao mesmo tempo. Feche uma antes de abrir outra: é o limite de trabalho em processo da aula 03." : q.ok.length === 14 ? "As 14 peças estão prontas." : "";
+  }
+  function abre(n, rola) {
+    at = (n + 13) % 14 + 1; ps.forEach(function (p) { p.classList.toggle("on", +p.dataset.n === at); }); quadro();
+    if (rola) document.getElementById("p" + at).scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+    try { history.replaceState(null, "", "#p" + at); } catch (e) {}
+  }
+  cs.forEach(function (c) {
+    var k = c.dataset.k; if (c.type === "checkbox") c.checked = !!d[k]; else if (d[k]) c.value = d[k];
+    c.addEventListener(c.type === "checkbox" ? "change" : "input", function () { d[k] = c.type === "checkbox" ? c.checked : c.value; try { localStorage.setItem(K, JSON.stringify(d)); sem = false; } catch (e) { sem = true; } quadro(); });
+  });
+  function texto() {
+    var t = ["CADERNO DO PLANO", "Equipe: " + (d.equipe || "")];
+    ps.forEach(function (p) { var n = p.dataset.n; t.push("", n + ". " + p.dataset.nome.toUpperCase() + (d["p" + n + "ok"] ? " (pronta)" : "")); p.querySelectorAll(".campo").forEach(function (c) { t.push(c.querySelector("b").textContent, "   " + (c.querySelector("[data-k]").value.trim() || "(em branco)")); }); });
+    return t.join("\n");
+  }
+  document.getElementById("ant").addEventListener("click", function () { abre(at - 1, true); }); document.getElementById("prox").addEventListener("click", function () { abre(at + 1, true); });
+  document.getElementById("copia").addEventListener("click", function () {
+    var t = texto(), ok = function () { msg.textContent = "Copiado"; };
+    function velho() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) { msg.textContent = "Não foi possível copiar. Use Imprimir."; } a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
+  });
+  document.getElementById("imp").addEventListener("click", function () { window.print(); });
+  document.getElementById("limpa").addEventListener("click", function () { if (!confirm("Apagar tudo o que está escrito no caderno?")) return; d = {}; cs.forEach(function (c) { if (c.type === "checkbox") c.checked = false; else c.value = ""; }); try { localStorage.removeItem(K); } catch (e) {} msg.textContent = "Caderno apagado"; quadro(); });
+  var m = /^#p(\d+)$/.exec(location.hash); abre(m ? +m[1] : 1, false);
+})();
+</script>
+</body>
+</html>

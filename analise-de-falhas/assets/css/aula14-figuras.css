@@ -1,0 +1,6 @@
+/* Laminado atingido da aula 14: as regras que estavam embutidas na página antiga. O visor em si (.modelo3d, .m3-*)
+   e as variáveis --af-* continuam em aula05-figuras.css, que a aula 14 carrega antes deste arquivo. */
+#modelo-laminado[data-aberta="true"] .estrato-reserva { transform: translateY(calc(var(--ordem) * 4px)); }
+.m3-opcoes .m3-empilhamento { font-size: .87rem; color: var(--text); margin: .15rem 0 .5rem; line-height: 1.4; }
+/* na página antiga estas medidas vinham de `.content .m3-leitura`, e a aula em telas não tem `.content` */
+#modelo-laminado .m3-leitura { margin: .75rem 0 .2rem; font-size: .98rem; color: var(--text); line-height: 1.45; }

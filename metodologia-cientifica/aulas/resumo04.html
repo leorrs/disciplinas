@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo · Aula 04: Elaboração de um plano de pesquisa | Metodologia Científica</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/common.js"></script>
+<style>
+  .wrap { max-width: 820px; margin: 0 auto; padding: 2rem 1.4rem 3rem; }
+  .resumo-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+  .resumo-head .back { color: var(--text-light); font-size:.85rem; }
+  .resumo-head .back:hover { color: var(--accent-light); }
+  .wrap h1 { font-size: clamp(1.4rem, 3.6vw, 2rem); margin:.6rem 0 .2rem; }
+  .wrap h2 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; }
+  .wrap .sub { color: var(--text-light); font-size:.92rem; margin:.1rem 0 0; }
+  .wrap ul { margin:.4rem 0 0; padding-left:1.2rem; }
+  .wrap li { margin:.3rem 0; }
+  @media print {
+    .resumo-head .back, .print-hint { display:none !important; }
+    .wrap { max-width:none; padding:0; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; }
+    body { font-size: 13.4px; line-height: 1.34; padding: 0; }
+    body .wrap, body .resumo-wrap, body .sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; columns: 2; column-gap: 1.5rem; }
+    body .wrap > *, body .resumo-wrap > *, body .sheet > * { margin-top: 0; margin-bottom: .55rem; }
+    body h1, body .res-hero, body .resumo-head, body .resumo-actions, body .eyebrow, body h1 + p, body .sheet > header { column-span: all; }
+    body h1 { font-size: 1.45rem; margin: 0 0 .25rem; }
+    body h1 + p { margin-bottom: .5rem; }
+    body .res-hero { padding: 0 0 .4rem; margin: 0 0 .5rem; }
+    body h2, body h3 { font-size: 1.05rem; margin: .1rem 0 .25rem; padding-bottom: .1rem; break-after: avoid; }
+    body p, body li, body td, body th { font-size: 1em; line-height: 1.34; }
+    body p, body ul, body ol { margin-top: .15rem; margin-bottom: .2rem; }
+    body ul, body ol { padding-left: 1.1rem; }
+    body li { margin: .06rem 0; }
+    body .card, body .box, body .callout { padding: .5rem .7rem; break-inside: avoid; }
+    body .grid2, body .resumo-grid { display: block; }
+    body .grid2 > *, body .resumo-grid > * { margin-bottom: .5rem; }
+    body .equation, body .eq { margin: .2rem 0; padding: .2rem .5rem; font-size: 1em; }
+    body table.simple { margin: .2rem 0; }
+    body table.simple td, body table.simple th { padding: .14rem .4rem; }
+    body .site-footer { padding: .3rem 0 0; margin: .4rem 0 0; font-size: .82em; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="resumo-head">
+      <span class="badge accent">Resumo · Aula 04</span>
+      <a class="back" href="aula04.html">← Voltar à aula</a>
+    </div>
+
+    <h1>Elaboração de um plano de pesquisa</h1>
+    <p class="sub">Folha de 1 página para revisar e imprimir. <span class="print-hint">Use Ctrl + P para salvar em PDF.</span></p>
+
+    <div class="card card-accent">
+      <h4 class="mt0">Em uma página</h4>
+      <ul class="mb0">
+        <li>O plano de pesquisa é <b>mapa e cartão de visita</b>: serve a quem executa e convence quem decide. Escrito no <b>futuro</b>.</li>
+        <li>Elementos: título, problema, hipótese, objetivos, justificativa, metodologia, cronograma, orçamento e referências, tudo orbitando o <b>problema</b>.</li>
+        <li><b>Objetivos</b> são fins mensuráveis (verbo no infinitivo); atividades são meios e ficam na metodologia. De 3 a 6 específicos.</li>
+        <li><b>Escopo</b> estreito e fundo vence escopo largo e raso. Escopo, tempo e recursos formam um triângulo: algo sempre cede.</li>
+        <li>Cronograma com <b>marcos, dependências e folga</b>; estime durações com <b>PERT</b>.</li>
+        <li><b>Viabilidade</b> em 5 dimensões (técnica, temporal, financeira, ética, logística) e <b>gestão de riscos</b> com plano B; some o tempo de tramitação como etapa do cronograma.</li>
+      </ul>
+    </div>
+
+    <h2>Equações</h2>
+    <div class="card">
+      <div class="equation">TE = (O + 4M + P) / 6</div>
+      <p class="muted" style="margin:.3rem 0 .8rem">Duração esperada de uma etapa: cenário otimista (O), provável (M) com peso 4, e pessimista (P).</p>
+      <div class="equation">σ = (P − O) / 6</div>
+      <p class="muted mb0" style="margin:.3rem 0 0">Desvio: quanto maior a distância entre otimista e pessimista, maior a incerteza, e é aí que se concentra a folga.</p>
+    </div>
+
+    <h2>O que costuma dar errado</h2>
+    <div class="card card-danger">
+      <ul class="mb0">
+        <li><b>Cronograma sem folga:</b> assumir que cada etapa sai de primeira garante atraso.</li>
+        <li><b>Ignorar o tempo de aprovações:</b> comitê de ética e edital de fomento têm prazo próprio, que pode chegar a meses.</li>
+        <li><b>Orçamento esquecido:</b> sem custos e prazos de compra, o projeto trava esperando material.</li>
+        <li><b>Plano que ninguém relê:</b> escrito só para cumprir exigência e abandonado, deixa de guiar a execução.</li>
+      </ul>
+    </div>
+
+    <h2>Português ↔ Inglês</h2>
+    <table class="simple">
+      <thead><tr><th>Português</th><th>Inglês</th></tr></thead>
+      <tbody>
+        <tr><td>plano de pesquisa</td><td>research proposal</td></tr>
+        <tr><td>cronograma</td><td>schedule / timeline</td></tr>
+        <tr><td>marco</td><td>milestone</td></tr>
+        <tr><td>caminho crítico</td><td>critical path</td></tr>
+        <tr><td>viabilidade</td><td>feasibility</td></tr>
+        <tr><td>gestão de riscos</td><td>risk management</td></tr>
+        <tr><td>folga (de cronograma)</td><td>buffer / slack</td></tr>
+      </tbody>
+    </table>
+
+    <h2>No projeto-exemplo</h2>
+    <div class="callout"><span class="label">🛩️ Plano de execução</span>
+      Prazo de <b>20 semanas, 6 etapas</b>: revisão (3), fabricação dos corpos de prova (4), tratamento e caracterização (2), ensaios de fadiga (6), análise (2) e escrita + ensaio do pitch (3). Em fila, somam 20: folga zero. Nos ensaios, que são o gargalo, o PERT com O = 4, M = 6 e P = 10 dá TE = (4 + 4 × 6 + 10) / 6 ≈ <b>6,3 semanas</b>, e a soma vai a 20,3. A saída: 2 semanas de escrita durante os ensaios. A soma cai para <b>18,3</b>, com 1,7 de folga. Risco nº 1: fila da impressora; <b>plano B</b> já combinado por escrito, fabricar os corpos em parceria com outro laboratório.
+    </div>
+
+    <footer class="aula-footer">
+      <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+      <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+    </footer>
+
+  </div>
+</body>
+</html>

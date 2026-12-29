@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Pré-teste diagnóstico | Análise de Falhas — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/chatbot.js"></script><!-- só pela GPSimbolos: C_m vira C com m subscrito -->
+<script src="assets/js/quiz.js"></script>
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .dg-hero { padding: 2.4rem 0 .6rem; }
+  .dg-last { color: var(--accent-light); font-family: var(--mono); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dg-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📊 Pré-teste: onde você está começando?</h1>
+    <p class="muted">10 perguntas conceituais, <b>antes da Aula 01</b>. Não vale nota e errar aqui é ótimo: você vai medir o próprio progresso comparando com o simulado do fim do curso. Responda de primeira, sem pesquisar.</p>
+    <p id="dg-anterior" class="dg-last" style="display:none"></p>
+  </div>
+  <div id="diagnostico"></div>
+  <div class="callout tip"><span class="label">Depois do teste</span> Anote o seu resultado. Ao terminar as 14 aulas, faça o <a href="simulado.html"><b>simulado</b></a> (20 questões) e compare as porcentagens de acerto: a diferença dá uma ideia do quanto você avançou.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* guarda o resultado do diagnóstico (a página de aula não usa esta chave) */
+document.addEventListener("mc-quiz-final", function (e) {
+  try { localStorage.setItem("af_diag", e.detail.score + "/" + e.detail.total); } catch (err) {}
+});
+(function () {
+  var v = null; try { v = localStorage.getItem("af_diag"); } catch (e) {}
+  if (v) {
+    var p = document.getElementById("dg-anterior");
+    p.textContent = "Seu último resultado: " + v + ". Refazer substitui.";
+    p.style.display = "";
+  }
+})();
+
+GPQuiz.init("#diagnostico", { title: "Pré-teste diagnóstico", questions: [
+  { q: "O que é, antes de tudo, uma \"falha\" em engenharia?", opts: ["Apenas a fratura de uma peça em duas partes.", "A perda da função pretendida: pode ser fratura, mas também distorção, vazamento, desgaste ou queda de desempenho.", "Qualquer arranhão na superfície de um componente.", "Somente o colapso total de uma estrutura."], correct: 1, explain: "Falha é a perda da função pretendida, não só a quebra: inclui distorção, vazamento, desgaste e perda de desempenho (Aula 01)." },
+  { q: "Analisar uma falha serve principalmente para:", opts: ["Trocar a peça quebrada o mais rápido possível.", "Encontrar um culpado para responsabilizar.", "Descobrir a causa-raiz e impedir que a falha se repita.", "Provar que o projeto original estava perfeito."], correct: 2, explain: "O objetivo é achar a causa-raiz e impedir a recorrência, não apenas consertar o sintoma de hoje (Aulas 01 e 02)." },
+  { q: "Dizer que \"a peça falhou por fadiga\" descreve:", opts: ["A causa-raiz da falha.", "O mecanismo da falha, não a causa-raiz (por que a fadiga ocorreu).", "Apenas a aparência externa, sem informação técnica.", "A solução do problema."], correct: 1, explain: "Fadiga é o mecanismo (a física); a causa-raiz é o porquê de fundo: projeto, material, fabricação, uso ou organização (Aula 02)." },
+  { q: "Comparada a uma fratura dúctil, uma fratura frágil costuma apresentar:", opts: ["Grande deformação e estricção (\"pescoço\") antes de romper.", "Ruptura súbita, com superfície plana e pouca ou nenhuma deformação.", "Sempre mais energia absorvida.", "Cor avermelhada por corrosão."], correct: 1, explain: "A fratura frágil é plana e súbita, de baixa energia e quase sem deformação; a dúctil deforma e estrica antes (Aulas 03 e 04)." },
+  { q: "Um eixo rompeu após milhões de ciclos, a uma tensão bem abaixo do limite de escoamento. O mecanismo mais provável é:", opts: ["Sobrecarga estática.", "Fadiga.", "Corrosão uniforme.", "Fluência a frio."], correct: 1, explain: "Carga cíclica + tensão abaixo do escoamento + ruptura após muitos ciclos = fadiga, a causa mais comum de falha em serviço (Aulas 05 e 06)." },
+  { q: "A corrosão da maioria dos metais é, em essência, um processo:", opts: ["Puramente mecânico, por atrito.", "Eletroquímico, que precisa de ânodo, cátodo, eletrólito e contato elétrico.", "Que só ocorre em altas temperaturas.", "Causado apenas por defeitos de fabricação."], correct: 1, explain: "Corrosão é uma pilha eletroquímica: faltando ânodo, cátodo, eletrólito ou condutor, ela para (Aula 08)." },
+  { q: "Sob tensão constante e temperatura alta, um componente deforma-se lentamente ao longo do tempo até romper. Esse fenômeno é:", opts: ["Fadiga de baixo ciclo.", "Fluência (creep).", "Fragilização por hidrogênio.", "Desgaste abrasivo."], correct: 1, explain: "Fluência é a deformação dependente do tempo sob carga constante a alta temperatura, acima de cerca de 0,4 da temperatura de fusão, em kelvin (Aula 09)." },
+  { q: "Para um mesmo par em deslizamento, aumentar a dureza da superfície tende a:", opts: ["Aumentar o desgaste abrasivo.", "Reduzir o volume desgastado, que é inversamente proporcional à dureza.", "Não ter efeito nenhum sobre o desgaste.", "Provocar corrosão."], correct: 1, explain: "Pela lei de Archard, o volume desgastado é proporcional à carga e à distância e inversamente proporcional à dureza (Aula 10)." },
+  { q: "Ao chegar ao local de uma falha, a primeira atitude do analista deve ser:", opts: ["Limpar e lixar a superfície de fratura para ver melhor.", "Encaixar as duas faces para conferir se casam.", "Preservar e fotografar a evidência (o \"como encontrado\") antes de tocar ou limpar.", "Descartar as peças menores."], correct: 2, explain: "Preservar e documentar antes de tocar é regra de ouro: limpar, lixar ou encaixar as faces destrói a evidência da origem (Aulas 01 e 02)." },
+  { q: "Grandes acidentes, como o do ônibus espacial Challenger, costumam ter como causa:", opts: ["Uma única peça defeituosa, isolada de tudo o mais.", "Apenas o erro do operador na hora do evento.", "Uma combinação de falhas técnicas e organizacionais (várias defesas que falharam juntas).", "Pura má sorte, sem causa identificável."], correct: 2, explain: "Acidentes graves raramente têm causa única: alinham-se falhas técnicas e latentes (organizacionais), o \"queijo suíço\" de Reason (Aula 13)." }
+]});
+</script>
+</body>
+</html>

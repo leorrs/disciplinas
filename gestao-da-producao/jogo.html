@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1916">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gestão da Produção">
+  <meta name="format-detection" content="telephone=no">
+<title>UAI-FI · a série | Gestão da Produção, UFU</title>
+<link rel="stylesheet" href="assets/vendor/fonts.css">
+<style>
+  :root{
+    --bg:#0f0e0d; --card:#1c1916; --card2:#171412; --borda:#332d24;
+    --prata:#bdb5a6; --ink:#faf8f4; --texto:#ede9e1; --dim:#968d7c;
+    --ouro:#c98f4f; --ouro2:#e8b87b; --verm:#ef6b5e; --verde:#34d07f; --azul:#7aa7c7;
+    /* Avisos do HUD. Ficam aqui, com o resto da paleta, e não no meio do
+       arquivo. IMPORTANTE: o jogo NÃO carrega o theme.js. Ele tem paleta
+       própria, escura, de propósito: é uma tela de arcade dentro de um pack de
+       três temas, e não uma página que acompanha o tema do aluno. Por isso cor
+       literal aqui é decisão, não esquecimento. O que paleta única não dispensa
+       é contraste, e é o `_test_contraste_jogo.py` que mede: hoje o pior caso
+       do HUD é 11,6:1, contra os 4,5:1 que a WCAG pede. */
+    --ouro-claro:#ffe6b0; --ouro-suave:#f0d9a8;
+    /* caixas do jogo: cartão de escritório, papel e quadro branco */
+    --ct-a:#2e2a22; --ct-b:#221e18; --ct-c:#171410; --ct-borda:#e8dcc4; --ct-int:#5a4c36;
+    --papel:#efe6d3; --quadro:#2f4f43; --cracha:#3d5a80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  /* NADA de barra de rolagem: a página é exatamente a altura da janela e o
+     palco 16:9 é dimensionado a partir do que sobra depois do rodapé. */
+  html,body{height:100%;overflow:hidden}
+  /* Respiro das bordas do aparelho (entalhe, barra de gestos). Zero em tela
+     que não tem entalhe, então serve para todos sem custo. */
+  :root{
+    --sa-topo:env(safe-area-inset-top, 0px);
+    --sa-baixo:env(safe-area-inset-bottom, 0px);
+    --sa-esq:env(safe-area-inset-left, 0px);
+    --sa-dir:env(safe-area-inset-right, 0px);
+  }
+  body{background:var(--bg);color:var(--texto);font-family:'IBM Plex Sans',system-ui,sans-serif;
+       height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       gap:6px;
+       padding:calc(6px + var(--sa-topo)) calc(6px + var(--sa-dir))
+               calc(6px + var(--sa-baixo)) calc(6px + var(--sa-esq))}
+  /* O palco não tem mais teto de 960 px: o buffer do canvas segue o tamanho
+     real na tela (ver ESCALA no nucleo.js), então numa janela Full HD ele
+     enche a largura com 1920×1080 de verdade. E o #tela deixa de ser
+     "pixelated": como o buffer nunca é menor que a tela, a única reamostragem
+     é uma redução leve, e vizinho mais próximo numa redução come pixel; a
+     bilinear do compositor é o certo aqui. */
+  .palco{position:relative;flex:0 1 auto;
+         width:min(100%, calc((100dvh - 58px - var(--sa-topo) - var(--sa-baixo)) * 16 / 9));aspect-ratio:16/9;
+         background:#000;border:1px solid var(--borda);border-radius:8px;overflow:hidden;
+         box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  #tela{width:100%;height:100%;display:block;transform-origin:0 50%;image-rendering:auto;touch-action:none}
+  /* Em tela cheia o palco vira MOLDURA PRETA e quem guarda o 16:9 é o canvas.
+     Sem isto o navegador impõe width/height:100% !important ao palco, e
+     !important de agente de usuário vence o do autor: em celular deitado
+     (19,5:9) o jogo inteiro distorce. */
+  .palco:fullscreen{
+    width:100%;height:100%;max-width:none;aspect-ratio:auto;border:0;border-radius:0;
+    background:#000;display:flex;align-items:center;justify-content:center;
+  }
+  .palco:fullscreen #tela{
+    width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;
+  }
+  .palco:-webkit-full-screen{
+    width:100%;height:100%;max-width:none;border:0;border-radius:0;background:#000;
+  }
+  /* Tela alta (celular em pé, tablet): o palco ocupa a altura toda e o canvas
+     16:9 fica centrado, com tarja. Sem isso as janelas não teriam onde caber e
+     voltaria a rolagem, que é justamente o que não pode existir. */
+  @media (max-aspect-ratio: 5/4){
+    .palco{aspect-ratio:auto;width:100%;height:calc(100dvh - 58px - var(--sa-topo) - var(--sa-baixo));
+           display:flex;align-items:center}
+    #tela{height:auto;aspect-ratio:16/9}
+  }
+  /* ---- overlays ---- */
+  #ui{position:absolute;inset:0;pointer-events:none;font-size:clamp(11px,1.8vmin,16px)}
+  #ui>*{pointer-events:auto}
+  .titulo-pixel{font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.14em;
+                color:var(--ouro);text-shadow:2px 2px 0 #000,4px 4px 0 rgba(201,143,79,.25)}
+  /* menu / telas modais (cartão de escritório) */
+  #menu{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+        background:rgba(10,9,8,.7);padding:2%;z-index:5}
+  #menu.aberto{display:flex}
+  #menu .tela{background:linear-gradient(180deg,var(--ct-a) 0%,var(--ct-b) 55%,var(--ct-c) 100%);
+              border:2px solid var(--ct-borda);border-radius:10px;
+              box-shadow:inset 0 0 0 2px var(--ct-int),0 8px 30px rgba(0,0,0,.55);
+              padding:clamp(10px,2.4vmin,24px);max-width:94%;max-height:100%;overflow:auto;
+              text-align:center;color:#f6f1e6;text-shadow:1px 1px 0 rgba(0,0,0,.55);
+              scrollbar-width:thin}
+  #menu .tela .muted{color:#d3c9b6}
+  /* ---- paginador: telas altas viram várias telas, nunca rolagem ---- */
+  #menu .pag{display:flex;flex-direction:column;gap:6px;max-height:100%;min-height:0}
+  #menu .pag-tit{font-size:clamp(1em,2.6vmin,1.25em);text-align:center;margin:0}
+  #menu .pag-sub{font-size:.85em;text-align:center;margin:0 0 2px}
+  #menu .pag-corpo{flex:1 1 auto;min-height:0;text-align:left}
+  #menu .pag-nav{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:center;
+                 flex-wrap:wrap;padding-top:4px}
+  #menu .pag-n{font-family:'IBM Plex Mono',monospace;font-size:.85em;color:#d3c9b6;
+               min-width:3.6em;text-align:center}
+  #menu .pag-seta{padding:8px 14px;min-height:38px;font-size:1em}
+  /* passos (editor, diagnóstico): trilha de bolinhas em vez de rolar */
+  #menu .passos{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:2px}
+  #menu .passos i{width:8px;height:8px;border-radius:50%;background:rgba(232,220,196,.28);
+                  display:block;transition:.2s}
+  #menu .passos i.on{background:var(--ouro2);box-shadow:0 0 6px var(--ouro)}
+  /* listas de item (pauta, achados, caderno) em telas curtas */
+  #menu .item{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 13px;
+              font-size:.92em;min-height:0;line-height:1.4}
+
+  /* ---- depoimento à câmera (a assinatura do formato) ---- */
+  /* Escada de z-index DENTRO do palco, de baixo para cima:
+       1 depoimento · 3 caixa de fala e escolhas · 4 d-pad e botão A · 5 menu.
+     O depoimento precisa ficar ABAIXO da caixa de fala, senão cobre o clique
+     que avança a fala e a cena trava. O d-pad e o botão A ficam acima da
+     caixa de propósito: é o botão A que avança a fala no celular. */
+  #depo{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-end;
+        background:#000;z-index:1}
+  #depo.aberto{display:flex}
+  #depo .parede{position:absolute;inset:0}
+  /* A caixa de fala ocupa os 24% de baixo do palco: retrato e tarja moram
+     ACIMA dela, senão a identificação de quem fala fica escondida. */
+  #depo .retrato{position:absolute;left:50%;bottom:38%;transform:translateX(-50%);
+        width:clamp(110px,24vmin,200px);
+        filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+  #depo .tarja{position:absolute;left:6%;bottom:26%;background:rgba(12,10,9,.86);
+        border-left:4px solid var(--ouro);padding:7px 14px;text-align:left}
+  #depo .tarja b{display:block;color:var(--ink);font-size:1.05em;letter-spacing:.04em}
+  #depo .tarja span{color:var(--ouro2);font-size:.82em}
+  /* ---- plano da semana: barras de orçamento ---- */
+  .orc{display:flex;gap:10px;align-items:center;margin:2px 0;font-size:.85em}
+  .orc .bar{flex:1;height:10px;background:var(--ct-c);border:1px solid var(--ct-int);
+        border-radius:6px;overflow:hidden}
+  .orc .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ouro),var(--ouro2))}
+  .orc .bar i.estourou{background:linear-gradient(90deg,#8a2d2d,var(--verm))}
+  .mud{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 12px;line-height:1.35}
+  .mud.on{border-color:var(--ouro2) !important;box-shadow:inset 0 0 0 1px var(--ouro)}
+  /* ---- sexta-feira: linhas de KPI antes/depois ---- */
+  .kpil{display:flex;gap:8px;align-items:center;justify-content:space-between;
+        border-bottom:1px solid var(--ct-int);padding:5px 2px;font-size:.9em}
+  .kpil .de{color:#c9c1b2} .kpil .pra{font-weight:700}
+  .kpil .pra.bom{color:var(--verde)} .kpil .pra.ruim{color:var(--verm)}
+  /* janela baixa (celular deitado): tudo encolhe para continuar cabendo */
+  @media (max-height:560px){
+    #menu{padding:1%}
+    #menu .tela{padding:8px 12px}
+    #menu .pag{gap:3px}
+    #menu .pag-sub{display:none}
+    #menu .pag-tit{font-size:1em}
+    #menu .item{padding:6px 10px;margin:3px 0;font-size:.88em}
+
+    .btn-j{padding:8px 14px;min-height:36px;font-size:.95em}
+    #menu .pag-seta{padding:6px 11px;min-height:32px;font-size:.9em}
+    .mud{padding:6px 10px;margin:3px 0}
+  }
+  @media (max-height:430px){
+    #menu .tela{padding:6px 10px}
+
+    #menu .pag{gap:2px}
+  }
+  /* bancada de análise (bancada.js) */
+  #menu .laudo-aviso{font-size:.74em;color:#d3c9b6;font-style:italic;margin:0}
+  #menu.menu-bancada .tela{width:min(94%,1500px)}
+  #menu .bc-corpo{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;text-align:left}
+  #menu .bc-cena{display:block;width:100%;flex:0 1 auto;min-height:0;max-height:44vh;background:#0b0d10;
+    border:1px solid var(--ouro);border-radius:6px;overflow:hidden}
+  #menu svg.bc-cena{cursor:crosshair;touch-action:manipulation}
+  #menu svg.bc-cena[role=img]{cursor:default}
+  #menu svg.bc-cena:focus-visible,#bc-cursor:focus-visible{outline:3px solid var(--ouro2);outline-offset:1px}
+  #bc-marcas circle{fill:none;stroke-width:6}
+  #bc-marcas .erro{stroke:#ff8a7a;stroke-dasharray:12 8} #bc-marcas .certo{stroke:#7be39a}
+  #bc-mira{fill:none;stroke:#ffe08a;stroke-width:4;pointer-events:none}
+  #menu .bc-regua svg{display:block;width:100%;max-height:34vh}
+  #menu .bc-regua text{fill:#dfe5f5;font:15px 'IBM Plex Sans',sans-serif;text-shadow:none}
+  #menu .bc-regua .g-f{fill:#0f1626} #menu .bc-regua .g-g{stroke:#2b3654;fill:none}
+  #menu .bc-regua .g-r{fill:#2f6f97} #menu .bc-regua .g-v{fill:#fff;font-weight:700} #menu .bc-regua .g-c{stroke:#6fd3e8;stroke-width:3.5;fill:none} #menu .bc-regua .g-l{stroke:#ff9d8a;stroke-width:2.5;stroke-dasharray:8 6}
+  #menu .bc-regua .g-lt{fill:#ffb3a4;font-weight:700} #menu .bc-regua .g-p{stroke:#f0c463;stroke-width:2;stroke-dasharray:4 4}
+  #menu .bc-regua .g-b{fill:#f0c463;stroke:#161006;stroke-width:2}
+  #menu .bc-leit{margin:0;padding:3px 8px 6px;text-align:center;color:var(--ouro2);font-weight:700}
+  #menu .bc-lado{min-width:0}
+  @media (min-height:600px){ #menu .bc .laudo-aviso{font-size:.84em;color:#c3cad6} }
+  #menu .bc-instr{margin:0 0 4px;font-weight:700;line-height:1.35;color:#fff}
+  #menu .bc-ajuda{margin:0;font-size:.85em}
+  #menu .bc-linha{display:flex;gap:10px;align-items:center} #bc-cursor{flex:1;min-width:0;height:36px;accent-color:#f0c463}
+  #menu .bc-ok{padding:6px 14px;min-height:38px;font-size:.95em}
+  #menu .bc-ret{margin:6px 0 0;line-height:1.4;min-height:1.4em}
+  #menu .bc-corpo{position:relative}
+  #menu .bc-zoom{position:absolute;left:5px;top:5px;min-width:44px;min-height:34px;padding:2px 8px;border:2px solid #f0c463;background:rgba(8,12,30,.86);color:#fff;font:700 15px 'IBM Plex Sans',sans-serif;cursor:pointer}
+  #menu .bc-zoom:focus-visible,#menu .bc-refazer:focus-visible{outline:3px solid var(--ouro2);outline-offset:1px}
+  #menu svg.bc-cena[role=img]{cursor:zoom-in} #menu svg.bc-perto{touch-action:none} #menu svg.bc-perto[role=img]{cursor:grab}
+  #menu .bc-instr.bc-volta{color:var(--ouro2);font-weight:600}
+  #menu .bc-duvidas{list-style:none;margin:6px 0;padding:0}
+  #menu .bc-duvidas li{border:1px solid var(--borda);border-left:3px solid var(--ouro);border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.45}
+  @media (max-height:480px){#menu .bc-duvidas br{display:none}#menu .bc-duvidas li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 10px;margin:4px 0}}
+  #menu .bc-refazer{min-height:28px;margin-left:6px;padding:2px 10px;border:1px solid var(--ouro);background:transparent;color:var(--ouro2);font:600 1em 'IBM Plex Sans',sans-serif;cursor:pointer}
+  #menu .bc-ret.certo{color:#9af0b4} #menu .bc-ret.erro{color:#ffb3a4} #menu .bc-ret.nota{color:var(--ouro2)}
+  #menu .bc .item{margin:3px 0;padding:8px 11px}
+  #menu .bc-certo{border-color:#7be39a!important} #menu .bc-errado{border-color:#ff8a7a!important} #menu .bc-sel{border-color:var(--ouro2)!important}
+  #menu .cad-reg{color:var(--ouro2);font-size:.88em}
+  @media (min-aspect-ratio:5/4){
+    #menu .bc-corpo:not(.bc-sem){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
+    #menu .bc-cena{max-height:62vh} #menu .bc-regua svg{max-height:52vh}
+  }
+  @media (max-height:520px){
+    #menu .bc{font-size:.86em} #menu .bc .item{padding:5px 8px;margin:2px 0;line-height:1.25} #menu .bc-instr,#menu .bc-ret{line-height:1.25}
+  }
+  #menu .pag-nav{flex:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:center;
+                 flex-wrap:wrap;padding-top:4px}
+  #menu .pag-n{font-family:'IBM Plex Mono',monospace;font-size:.85em;color:#b9c2e6;
+               min-width:3.6em;text-align:center}
+  #menu .pag-seta{padding:8px 14px;min-height:38px;font-size:1em}
+  /* tela de título: só os botões, o letreiro vive no canvas */
+  #menu.titulo{background:transparent;align-items:flex-end;padding-bottom:5%}
+  #menu.titulo .tela{background:transparent;border:0;box-shadow:none;text-shadow:none}
+  /* hud */
+  #hud{position:absolute;top:8px;right:8px;display:none;gap:8px}
+  #hud.aberto{display:flex}
+  /* <button> de verdade, e não <span>: sem isto os controles não existem
+     para teclado nem para leitor de tela, e dois deles são a única saída. */
+  .chip{background:rgba(15,14,13,.85);border:1px solid var(--borda);border-radius:8px;
+        color:var(--ink);padding:6px 10px;font-size:.95em;cursor:pointer;user-select:none;
+        touch-action:manipulation;font-family:inherit;line-height:1.2;
+        display:inline-flex;align-items:center;gap:.3em}
+  .chip:hover{border-color:var(--ouro)}
+  .chip:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+  /* celular em pé: o palco 16:9 fica baixo; sugerir paisagem sem bloquear */
+  #gira-aviso{display:none;position:absolute;left:50%;top:4px;transform:translateX(-50%);
+        background:rgba(15,14,13,.9);border:1px solid var(--ouro);border-radius:8px;
+        color:var(--ouro2);padding:4px 10px;font-size:.8em;z-index:5;text-align:center;
+        max-width:calc(100% - 16px);line-height:1.3;
+        pointer-events:none;animation:sobe 6s forwards}
+  @media (orientation: portrait) and (max-width: 720px){ #gira-aviso{display:block;top:auto;bottom:4px} }
+  /* ---- controles de toque (d-pad + ação) ---- */
+  #dpad{position:absolute;left:12px;bottom:12px;display:none;z-index:4;
+        grid-template-areas:". cima ." "esq . dir" ". baixo .";
+        grid-template-columns:52px 52px 52px;grid-template-rows:52px 52px 52px;gap:2px;
+        opacity:.82}
+  #dpad .dp{background:rgba(28,25,22,.75);border:2px solid rgba(232,220,196,.5);
+        border-radius:10px;color:#faf8f4;font-size:20px;cursor:pointer;
+        touch-action:none;user-select:none;-webkit-user-select:none}
+  #dpad .dp:active{background:rgba(201,143,79,.65);border-color:var(--ouro2)}
+  #btn-acao{position:absolute;right:14px;bottom:26px;display:none;z-index:4;
+        width:72px;height:72px;border-radius:50%;opacity:.88;
+        background:radial-gradient(circle at 35% 30%,var(--ouro2),var(--ouro) 60%,#8c6230);
+        border:3px solid #f4dcb8;border-bottom-color:#5c4014;color:#1a1206;
+        font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #5c4014;
+        touch-action:none;user-select:none;-webkit-user-select:none}
+  #btn-acao:active{transform:translateY(3px);box-shadow:0 1px 0 #5c4014}
+  /* aparecem nas cenas de mapa (body.jogando) em telas de toque (body.touchou,
+     marcado no 1º toque) ou quando forçados pelo chip 🎮 (body.forcar-controles) */
+  body.touchou.jogando #dpad, body.forcar-controles.jogando #dpad{display:grid}
+  body.touchou.jogando #btn-acao, body.forcar-controles.jogando #btn-acao{display:block}
+  #hud-local{position:absolute;top:8px;left:8px;display:none;
+             background:linear-gradient(180deg,var(--ct-a),var(--ct-c));
+             border:2px solid var(--ct-borda);box-shadow:inset 0 0 0 1px var(--ct-int);
+             border-radius:8px;padding:6px 10px;color:var(--ink);font-size:.9em;
+             text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  #hud-local.aberto{display:block}
+  /* faixa de objetivo, logo abaixo do nome do lugar */
+  #hud-obj{position:absolute;top:44px;left:8px;display:none;max-width:62%;
+           background:linear-gradient(180deg,rgba(32,26,18,.94),rgba(20,16,11,.94));
+           border:2px solid var(--ct-borda);border-radius:8px;padding:5px 10px;
+           color:var(--ouro-suave);font-size:.82em;line-height:1.35;
+           text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  #hud-obj.aberto{display:block}
+  #hud-obj b{color:var(--ouro-claro)}
+  @media (max-width:640px){#hud-obj{font-size:.76em;max-width:70%}}
+  /* diálogo */
+  #dialogo{position:absolute;left:2%;right:2%;bottom:2%;display:none;gap:10px;z-index:3;
+           background:linear-gradient(180deg,var(--ct-a) 0%,var(--ct-b) 55%,var(--ct-c) 100%);
+           border:2px solid var(--ct-borda);
+           box-shadow:inset 0 0 0 2px var(--ct-int),0 6px 22px rgba(0,0,0,.5);
+           border-radius:10px;padding:10px;min-height:22%;align-items:flex-start;cursor:pointer}
+  #dialogo.aberto{display:flex}
+  #dialogo.mensagem{border-color:var(--cracha);box-shadow:inset 0 0 0 2px #2a3f5a,0 6px 22px rgba(0,0,0,.5)}
+  #dialogo .retrato{flex:0 0 auto;width:clamp(64px,14vmin,112px);
+                    border:2px solid var(--ct-int);border-radius:8px;background:#0d0c0a}
+  #dialogo .corpo{flex:1;text-align:left}
+  #dialogo .nome{color:var(--ouro2);font-weight:700;margin-bottom:4px;font-size:.95em;
+                 text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+  #dialogo .nome .tag{color:#d3c9b6;font-weight:400;font-size:.85em}
+  #dialogo .texto{color:#f8f5ee;line-height:1.5;white-space:pre-wrap;min-height:2.6em;
+                  text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+  #dialogo .avancar{position:absolute;right:12px;bottom:8px;color:var(--dim);animation:pisca 1s infinite}
+  @keyframes pisca{50%{opacity:.2}}
+  #escolhas{position:absolute;left:8%;right:8%;bottom:26%;display:none;flex-direction:column;gap:8px;z-index:3}
+  #escolhas.aberto{display:flex}
+  /* botões */
+  .btn-j{display:inline-block;background:linear-gradient(180deg,var(--ouro2),var(--ouro) 55%,#a3702f);
+         color:#1a1206;border:2px solid #f4dcb8;border-bottom-color:#6b4a18;border-right-color:#6b4a18;
+         border-radius:9px;box-shadow:0 3px 0 #5c4014,0 5px 10px rgba(0,0,0,.35);
+         padding:12px 22px;font-family:inherit;font-size:1.05em;font-weight:700;cursor:pointer;min-height:44px}
+  .btn-j{touch-action:manipulation}
+  .btn-j:hover{filter:brightness(1.08)}
+  .btn-j:active{transform:translateY(2px);box-shadow:0 1px 0 #5c4014}
+  .btn-j.fantasma{background:linear-gradient(180deg,rgba(90,76,54,.42),rgba(34,30,24,.6));
+         color:var(--ink);border:2px solid var(--ct-int);border-bottom-color:#241f18;border-right-color:#241f18;
+         box-shadow:0 2px 0 #171410;text-shadow:1px 1px 0 rgba(0,0,0,.5)}
+  .btn-j.fantasma:hover{border-color:var(--ct-borda);filter:none}
+  .btn-j.perigo{background:transparent;color:var(--verm);border:1px solid var(--verm)}
+  .btn-j:disabled{opacity:.4;cursor:default}
+  /* toasts */
+  #toasts{position:absolute;top:10%;left:50%;transform:translateX(-50%);display:flex;
+          flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+  .toast{background:rgba(20,26,20,.95);border:1px solid var(--verde);color:var(--ink);
+         border-radius:9px;padding:8px 16px;animation:sobe 2.6s forwards}
+  @keyframes sobe{0%{opacity:0;transform:translateY(8px)}12%{opacity:1;transform:none}
+                  80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+  .muted{color:var(--dim)} .dourado{color:var(--ouro)}
+  a{color:var(--azul)}
+  .rodape-jogo{flex:0 0 auto;font-size:.78rem;line-height:1.35;color:var(--dim);text-align:center;
+               max-height:40px;overflow:hidden;padding:0 8px}
+  @media (max-height:520px){ .rodape-jogo{display:none} }
+  /* impressão da avaliação final: só o dossiê vai para o papel */
+  #impressao{display:none}
+  @media print{
+    /* Reverter o overflow é obrigatório: a página do jogo é `overflow:hidden`
+       para não rolar, e sem desfazer isso na impressão o relatório sai
+       cortado na primeira página. */
+    html,body{overflow:visible !important;height:auto !important}
+    body{background:#fff;color:#111;display:block;padding:0}
+    .palco,.rodape-jogo{display:none !important}
+    #impressao{display:block;max-width:none}
+    #impressao *{color:#111 !important;text-shadow:none !important}
+    #impressao .muted{color:#555 !important}
+    #impressao .dourado,#impressao b{color:#7a5a1a !important}
+    #impressao [style*="border"]{border-color:#bbb !important}
+  }
+  /* ============================================================
+     MOLDURA RETRÔ (25/12/2026). Painel, caixa de fala, botão e etiqueta usam o mesmo canto em degrau de pixel,
+     feito com sombra (não ocupa espaço e não corta). Fica por último para valer sobre as regras de cima.
+     ============================================================ */
+  :root{--px:3px;--pad:clamp(8px,2.2vmin,22px)}
+  #ui{font-size:clamp(11px,2.05vmin,21px)}
+  #menu{background:radial-gradient(ellipse at center,rgba(10,9,8,.62),rgba(6,5,4,.86))}
+  #menu .tela,#dialogo{border:0;border-radius:0;
+    background:linear-gradient(180deg,#322b22 0%,#231e18 60%,#1a1612 100%);
+    box-shadow:0 0 0 var(--px) #14100c,
+      0 calc(-2*var(--px)) 0 0 var(--ouro),0 calc(2*var(--px)) 0 0 #7d5526,
+      calc(-2*var(--px)) 0 0 0 var(--ouro),calc(2*var(--px)) 0 0 0 #7d5526,
+      inset 0 0 0 1px rgba(255,230,196,.10),0 14px 34px rgba(0,0,0,.6)}
+  #menu .tela{padding:var(--pad);max-width:calc(94% - 12px);max-height:calc(100% - 12px)}
+  #menu .tela:has(>.pag:not(.bc)){width:min(92%,46em)}
+  #menu.menu-bancada .tela{width:min(94%,1500px)}
+  #menu .pag-tit{margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 6px;padding:.5em var(--pad);
+    background:linear-gradient(180deg,#5b3f20,#3d2b18);border-bottom:var(--px) solid #14100c;
+    color:#ffe6c4;letter-spacing:.09em;text-shadow:2px 2px 0 #1d1209;font-size:clamp(1em,2.5vmin,1.2em)}
+  #menu .tela img:not(.retrato){box-shadow:0 0 0 var(--px) #14100c}
+  #dialogo{left:calc(2% + 6px);right:calc(2% + 6px);bottom:calc(2% + 6px);padding:12px 14px;gap:14px}
+  #dialogo.mensagem{border:0;box-shadow:0 0 0 var(--px) #0d1420,
+      0 calc(-2*var(--px)) 0 0 #7aa7c7,0 calc(2*var(--px)) 0 0 #2f4d6b,
+      calc(-2*var(--px)) 0 0 0 #7aa7c7,calc(2*var(--px)) 0 0 0 #2f4d6b,0 14px 34px rgba(0,0,0,.6)}
+  #dialogo .retrato{border:0;border-radius:0;width:clamp(64px,16vmin,150px);box-shadow:0 0 0 2px #14100c,0 0 0 4px #8c6230}
+  #dialogo .nome{font-size:1.05em;letter-spacing:.02em}
+  #dialogo .avancar{color:var(--ouro2);font-size:1.15em}
+  .btn-j,.btn-j.fantasma{border:0;border-radius:0;margin:3px}
+  .btn-j{background:linear-gradient(180deg,#f2c98f,#d79a55 60%,#bd7f3c);
+    box-shadow:0 -2px 0 0 #14100c,0 2px 0 0 #14100c,-2px 0 0 0 #14100c,2px 0 0 0 #14100c,
+      inset 0 2px 0 #ffe9cb,inset 0 -3px 0 #8a5a26}
+  .btn-j.fantasma{background:linear-gradient(180deg,#453b2f,#332b22);color:var(--ink);
+    box-shadow:0 -2px 0 0 #14100c,0 2px 0 0 #14100c,-2px 0 0 0 #14100c,2px 0 0 0 #14100c,
+      inset 0 1px 0 #6d5d48,inset 0 -2px 0 #1f1a14}
+  .btn-j.fantasma:hover:not(:disabled){background:linear-gradient(180deg,#5b4a35,#43372a)}
+  .btn-j:active:not(:disabled){transform:translateY(2px);filter:brightness(.94)}
+  .btn-j:focus-visible,#menu .item:focus-visible{outline:3px solid #ffe6b0;outline-offset:3px}
+  #menu .item{margin:5px 0;padding:.62em .9em;font-weight:600}
+  #menu .item[style*="border-left"]{border-left-width:6px!important}
+  .mud.on{box-shadow:0 0 0 2px #14100c,0 0 0 4px var(--ouro2)!important}
+  #menu .bc-certo{box-shadow:0 0 0 2px #14100c,0 0 0 4px #7be39a!important}
+  #menu .bc-errado{box-shadow:0 0 0 2px #14100c,0 0 0 4px #ff8a7a!important}
+  #menu .bc-sel{box-shadow:0 0 0 2px #14100c,0 0 0 4px var(--ouro2)!important}
+  .orc{margin:7px 0}
+  .orc .bar{height:12px;border:0;border-radius:0;background:#120f0c;box-shadow:0 0 0 2px #14100c,0 0 0 3px #6d5d48}
+  .orc .bar i{background:repeating-linear-gradient(90deg,var(--ouro2) 0 8px,var(--ouro) 8px 10px)}
+  .orc .bar i.estourou{background:repeating-linear-gradient(90deg,var(--verm) 0 8px,#8a2d2d 8px 10px)}
+  #hud{gap:9px;top:10px;right:10px}
+  .chip,#hud-local,#hud-obj{border:0;border-radius:0;background:#231e18;
+    box-shadow:0 -2px 0 0 #8c6230,0 2px 0 0 #5c4014,-2px 0 0 0 #8c6230,2px 0 0 0 #5c4014,0 5px 12px rgba(0,0,0,.45)}
+  .chip:hover{background:#43372a}
+  #hud-local{top:10px;left:10px;font-weight:600}
+  #hud-obj{top:calc(20px + 2.6em);left:10px}
+  #menu .il-img{max-height:48vh}
+  .ico{width:1.15em;height:1.15em;fill:currentColor;shape-rendering:crispEdges;vertical-align:-.18em}
+  @media (max-width:640px) and (orientation:portrait){#hud-local{top:50px} #hud-obj{top:88px;max-width:calc(100% - 20px);font-size:.88em}}
+  /* a tela de título: os botões ganham uma base, em vez de sumirem sobre o prédio */
+  #menu.titulo{background:transparent;padding-bottom:5.5%}
+  #menu.titulo .tela,#menu.titulo .tela:has(>.pag){width:auto;padding:0;background:none;box-shadow:none}
+  @media (max-height:560px){
+    :root{--px:2px;--pad:9px}
+    #menu .pag-tit{padding:.22em var(--pad);margin-bottom:3px}
+    #menu .item{margin:3px 0;padding:5px 10px}
+    #menu .il-img{max-height:36vh}
+    #menu .bc-regua svg{max-height:48vh} #menu .bc{gap:1px} #menu .bc .item{margin:1px 0;padding:4px 8px} #menu .bc .pag-nav{padding-top:0}
+    #menu .bc .pag-tit{padding:.1em var(--pad);margin-bottom:1px}
+    .btn-j,.btn-j.fantasma{margin:2px}
+    #menu .tela{max-height:calc(100% - 8px)}
+  }
+</style>
+</head>
+<body>
+<div class="palco">
+  <canvas id="tela" width="960" height="540"></canvas>
+  <div id="ui">
+    <div id="hud-local"></div>
+    <div id="hud-obj"></div>
+    <div id="hud">
+      <button type="button" class="chip" id="chip-caderno"
+              aria-label="Abrir o caderno de campo">📓 Campo <b id="caderno-n">0</b></button>
+      <button type="button" class="chip" id="chip-mudo"
+              aria-label="Silenciar o som" aria-pressed="false">🔊</button>
+      <button type="button" class="chip" id="chip-pad"
+              aria-label="Mostrar os controles na tela" aria-pressed="false">🎮</button>
+      <button type="button" class="chip" id="chip-fs"
+              aria-label="Tela cheia" aria-pressed="false">⛶</button>
+      <button type="button" class="chip" id="chip-sair"
+              aria-label="Sair do jogo e voltar ao pack">🏠</button>
+    </div>
+    <div id="gira-aviso">📱 melhor em paisagem, gire o aparelho (ou toque em ⛶)</div>
+    <div id="dpad">
+      <button class="dp" data-dp="0,-1" style="grid-area:cima">▲</button>
+      <button class="dp" data-dp="-1,0" style="grid-area:esq">◀</button>
+      <button class="dp" data-dp="1,0" style="grid-area:dir">▶</button>
+      <button class="dp" data-dp="0,1" style="grid-area:baixo">▼</button>
+    </div>
+    <button id="btn-acao">A</button>
+    <div id="toasts"></div>
+    <div id="escolhas"></div>
+    <div id="dialogo">
+      <img class="retrato" id="dlg-retrato" alt="">
+      <div class="corpo">
+        <div class="nome" id="dlg-nome"></div>
+        <div class="texto" id="dlg-texto"></div>
+      </div>
+      <span class="avancar">▼</span>
+    </div>
+    <div id="depo">
+      <div class="parede"></div>
+      <img class="retrato" id="depo-retrato" alt="">
+      <div class="tarja"><b id="depo-nome"></b><span id="depo-cargo"></span></div>
+    </div>
+    <div id="menu"></div>
+  </div>
+</div>
+<div class="rodape-jogo">UAI-FI · a série · pack Gestão da Produção · Prof. Leonardo R. R. da Silva · FEMEC, UFU ·
+  <a href="index.html">← voltar ao pack</a></div>
+<script src="assets/js/jogo/nucleo.js"></script>
+<script src="assets/js/jogo/audio.js"></script>
+<script src="assets/js/jogo/sprites.js"></script>
+<script src="assets/js/jogo/cenario.js"></script>
+<script src="assets/js/jogo/luz.js"></script>
+<script src="assets/js/jogo/arte.js"></script>
+<script src="assets/js/jogo/arte_personagens.js"></script>
+<script src="assets/js/jogo/trajes.js"></script>
+<script src="assets/js/jogo/arte_trajes.js"></script>
+<script src="assets/js/jogo/arte_cenario.js"></script>
+<script src="assets/js/jogo/corpo.js"></script>
+<script src="assets/js/jogo/chefe_arte.js"></script>
+<script src="assets/js/jogo/mapa.js"></script>
+<script src="assets/js/jogo/dialogo.js"></script>
+<script src="assets/js/jogo/depoimento.js"></script>
+<script src="assets/js/jogo/arte_abertura.js"></script>
+<script src="assets/js/jogo/abertura.js"></script>
+<script src="assets/js/jogo/editor.js"></script>
+<script src="assets/js/jogo/campo.js"></script>
+<script src="assets/js/jogo/bancada.js"></script>
+<script src="assets/js/jogo/plano.js"></script>
+<script src="assets/js/jogo/reuniao.js"></script>
+<script src="assets/js/jogo/semana.js"></script>
+<script src="assets/js/jogo/temporada.js"></script>
+<script src="assets/js/jogo/sala_reunioes.js"></script>
+<script src="assets/js/jogo/final.js"></script>
+<script src="assets/js/jogo/episodio.js"></script>
+<script src="assets/js/jogo/conteudo_ep00.js"></script>
+<script src="assets/js/jogo/conteudo_ep01.js"></script>
+<script src="assets/js/jogo/conteudo_ep02.js"></script>
+<script src="assets/js/jogo/conteudo_ep03.js"></script>
+<script src="assets/js/jogo/conteudo_ep04.js"></script>
+<script src="assets/js/jogo/conteudo_ep05.js"></script>
+<script src="assets/js/jogo/conteudo_ep06.js"></script>
+<script src="assets/js/jogo/conteudo_ep07.js"></script>
+<script src="assets/js/jogo/conteudo_ep08.js"></script>
+<script src="assets/js/jogo/conteudo_ep09.js"></script>
+<script src="assets/js/jogo/conteudo_ep10.js"></script>
+<script src="assets/js/jogo/conteudo_ep11.js"></script>
+<script src="assets/js/jogo/conteudo_ep12.js"></script>
+<script src="assets/js/jogo/conteudo_ep13.js"></script>
+<script src="assets/js/jogo/conteudo_ep14.js"></script>
+</body>
+</html>

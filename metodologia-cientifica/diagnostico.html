@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Metodologia Científica">
+  <meta name="format-detection" content="telephone=no">
+<title>Pré-teste diagnóstico | Metodologia Científica — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/quiz.js"></script>
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .dg-hero { padding: 2.4rem 0 .6rem; }
+  .dg-last { color: var(--accent-light); font-family: var(--mono); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dg-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📊 Pré-teste: onde você está começando?</h1>
+    <p class="muted">10 perguntas conceituais, <b>antes da Aula 01</b>. Não vale nota e errar aqui é ótimo: você vai medir o próprio progresso comparando com o simulado do fim do curso. Responda de primeira, sem pesquisar.</p>
+    <p id="dg-anterior" class="dg-last" style="display:none"></p>
+  </div>
+  <div id="diagnostico"></div>
+  <div class="callout tip"><span class="label">Depois do teste</span> Anote o seu resultado. Ao terminar as 14 aulas, faça o <a href="simulado.html"><b>simulado</b></a> (20 questões) e compare este resultado com o da sua primeira tentativa: a diferença é um indício do quanto você avançou.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* guarda o resultado do diagnóstico (a página de aula não usa esta chave) */
+document.addEventListener("mc-quiz-final", function (e) {
+  try { localStorage.setItem("mc_diag", e.detail.score + "/" + e.detail.total); } catch (err) {}
+});
+(function () {
+  var v = null; try { v = localStorage.getItem("mc_diag"); } catch (e) {}
+  if (v) {
+    var p = document.getElementById("dg-anterior");
+    p.textContent = "Seu último resultado: " + v + ". Refazer substitui.";
+    p.style.display = "";
+  }
+})();
+
+GPQuiz.init("#diagnostico", { title: "Pré-teste diagnóstico", questions: [
+  { q: "O que diferencia o conhecimento científico do senso comum?", opts: ["O assunto de que trata.", "O grau de certeza absoluta.", "O método: evidência, reprodutibilidade e abertura à crítica.", "A idade da crença."], correct: 2, explain: "A ciência se distingue pelo método, não pelo tema: exige evidência controlada, reprodutibilidade e crítica aberta (Aula 01)." },
+  { q: "Uma teoria que explica qualquer resultado possível é:", opts: ["A mais forte de todas.", "Não científica, porque nada pode refutá-la.", "Científica, desde que publicada.", "Uma lei da natureza."], correct: 1, explain: "Falseabilidade (Popper): só é científica a afirmação que algum resultado concebível poderia derrubar (Aula 01)." },
+  { q: "Para fundamentar uma pesquisa, a fonte mais confiável costuma ser:", opts: ["Um vídeo popular sobre o tema.", "Artigos revisados por pares em bases acadêmicas.", "Um post de rede social de especialista.", "A primeira página de uma busca na web."], correct: 1, explain: "Artigos com revisão por pares, encontrados em bases como Scopus e SciELO, passaram por escrutínio independente (Aula 02)." },
+  { q: "Uma hipótese de pesquisa bem formulada é:", opts: ["Uma certeza que o pesquisador defende.", "Uma pergunta retórica.", "Uma opinião do orientador.", "Uma explicação provisória, testável e refutável."], correct: 3, explain: "Hipótese é explicação provisória que um experimento pode confirmar ou derrubar, de preferência com número (Aula 03)." },
+  { q: "Num plano de pesquisa, o cronograma serve principalmente para:", opts: ["Decorar o documento.", "Dar viabilidade: etapas, prazos realistas, folgas e riscos.", "Impressionar a banca com muitas etapas.", "Substituir a metodologia."], correct: 1, explain: "Cronograma é a prova de viabilidade do projeto: etapas com durações realistas, folgas e plano B (Aula 04)." },
+  { q: "Entrevistar em profundidade 12 engenheiros sobre suas percepções é uma abordagem:", opts: ["Quantitativa.", "Experimental.", "Qualitativa.", "Estatística."], correct: 2, explain: "Amostra pequena e intencional, busca de significados: abordagem qualitativa (Aulas 01 e 05)." },
+  { q: "Sorvete e afogamentos crescem juntos no verão. Isso prova que sorvete causa afogamento?", opts: ["Sim, correlação forte é causa.", "Não: há uma terceira variável (calor) influenciando os dois.", "Sim, se p < 0,05.", "Não, porque a amostra é pequena."], correct: 1, explain: "Correlação não é causalidade: a variável de confusão (calor/época) explica as duas curvas (Aula 06)." },
+  { q: "Copiar um parágrafo de um artigo trocando algumas palavras, sem citar a fonte, é:", opts: ["Paráfrase aceitável.", "Permitido se for de outro idioma.", "Plágio.", "Citação indireta correta."], correct: 2, explain: "Trocar palavras não transfere autoria: sem crédito à fonte é plágio, mesmo parafraseado (Aula 07)." },
+  { q: "As normas ABNT existem principalmente para:", opts: ["Padronizar a comunicação e permitir localizar as fontes.", "Dificultar a vida do aluno.", "Deixar o texto mais bonito.", "Aumentar o número de páginas."], correct: 0, explain: "Normas são uma língua comum: qualquer leitor localiza a fonte exata de cada afirmação (Aula 09)." },
+  { q: "Você usou uma IA para rascunhar um texto acadêmico. O correto é:", opts: ["Listá-la como coautora.", "Verificar tudo, reescrever com voz própria e declarar o uso.", "Esconder, porque é proibido.", "Entregar como está: a IA não erra."], correct: 1, explain: "IA não pode ser autora (não responde pelo conteúdo); o uso verificado e declarado é a prática aceita pelas editoras (Aula 11)." }
+]});
+</script>
+</body>
+</html>

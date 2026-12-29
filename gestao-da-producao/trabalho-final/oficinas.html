@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gestão da Produção">
+  <meta name="format-detection" content="telephone=no">
+<title>Oficinas do plano | Gestão da Produção</title>
+<!-- página gerada por gerar_trabalho.py: edite trabalho_src/ e gere de novo -->
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<script src="../assets/js/theme.js"></script>
+<style>
+.of{max-width:1120px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.4rem) 3rem}
+.of h1{font-size:clamp(1.9rem,4.8vw,3.1rem);line-height:1.06;letter-spacing:-.03em;margin:1.1rem 0 .7rem;max-width:20ch;text-wrap:balance}
+.of h2{font-size:clamp(1.5rem,3.2vw,2.2rem);letter-spacing:-.02em;margin:0 0 .5rem;text-wrap:balance}.of h3{font-size:1.22rem;margin:2.2rem 0 .5rem}
+.of p,.of li{max-width:68ch}.volta{display:inline-flex;align-items:center;min-height:44px}.abre{font-size:1.13rem}
+.sem4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1.6rem 0 0}
+.sem4 button{text-align:left;min-height:72px;padding:.7rem .9rem;border:1px solid var(--border);border-bottom:0;border-radius:12px 12px 0 0;background:transparent;color:var(--text-light);font:inherit;line-height:1.3;cursor:pointer}
+.sem4 b{display:block;color:inherit;font-size:.95rem}.sem4 button[aria-selected=true]{background:var(--card-bg);color:var(--ink);box-shadow:inset 0 5px 0 var(--accent)}
+.sem4 button:focus-visible,.of input:focus-visible,.mapa button:focus-visible{outline:3px solid var(--accent-light);outline-offset:2px}
+.of .ofi{display:none;background:var(--card-bg);border:1px solid var(--border);border-radius:0 0 16px 16px;margin:0 0 2rem;padding:clamp(1.1rem,3vw,2.2rem)}.of .ofi.on{display:block}
+.saida{margin:1.1rem 0;padding:1rem 1.2rem;background:var(--primary);border-left:6px solid var(--accent);border-radius:0 12px 12px 0;color:var(--ink);font-size:1.12rem;line-height:1.45;max-width:none!important}.saida b{color:var(--accent-light)}
+.saida.ruim{border-left-color:var(--danger)}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.acoes .btn{min-height:46px}
+.of input{min-height:44px;width:100%;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--bg-alt);color:var(--text);font:inherit;font-size:1rem}
+.tar{display:grid;grid-template-columns:2rem minmax(0,1fr) 7rem repeat(3,5.2rem);gap:.5rem;align-items:center;margin:.45rem 0}
+.tar>b{font-size:1.15rem;color:var(--accent-light)}.tar.cab{color:var(--text-light);font-size:.92rem;line-height:1.25;margin-top:1rem}.tar small{display:none;color:var(--text-light)}
+.rola{overflow-x:auto;margin:1rem 0;padding-bottom:.4rem}.rola:focus-visible{outline:3px solid var(--accent-light)}
+.rede{display:block;min-width:100%}.rede rect{fill:var(--bg-alt);stroke:var(--steel);stroke-width:1.5}.rede .c rect{stroke:var(--accent);stroke-width:4}.rede path{fill:none;stroke:var(--steel);stroke-width:2}.rede path.c{stroke:var(--accent);stroke-width:4}
+.rede text{fill:var(--text);font:500 14px var(--font)}.rede .id{font-size:22px;font-weight:800;fill:var(--ink)}
+.gantt{margin:1rem 0;border-top:1px solid var(--border)}.gantt>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.9rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--border-soft)}
+.gantt span{font-size:.97rem;line-height:1.3}.gantt i{position:relative;display:block;height:1.7rem;background:repeating-linear-gradient(90deg,var(--border) 0 1px,transparent 1px calc(100%/var(--dias)))}
+.gantt i u{position:absolute;top:.2rem;bottom:.2rem;background:var(--steel);border-radius:3px}.gantt .c u{background:var(--accent)}.gantt i s{position:absolute;top:.75rem;height:.2rem;background:repeating-linear-gradient(90deg,var(--steel) 0 6px,transparent 6px 11px)}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.95rem;color:var(--text-light)}.leg span::before{content:"";display:inline-block;width:1.4rem;height:.7rem;margin-right:.45rem;border-radius:2px;background:var(--steel)}.leg .a::before{background:var(--accent)}.leg .f::before{height:.2rem;vertical-align:.25rem;background:repeating-linear-gradient(90deg,var(--steel) 0 6px,transparent 6px 11px)}
+.of table{border-collapse:collapse;width:100%;font-size:1rem}.of th,.of td{padding:.55rem .7rem;border-bottom:1px solid var(--border);text-align:right}.of th:first-child,.of td:first-child{text-align:left}.of th{color:var(--text-light);font-weight:600}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.4rem}.dupla h3{margin-top:0}.dupla>div{min-width:0}
+.cps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,16rem));gap:.8rem;align-items:end;margin:.9rem 0}.cps label{display:block;font-weight:600;font-size:.98rem;line-height:1.3}.cps input{margin-top:.3rem}
+.maos{margin:1rem 0}.maos>div{display:grid;grid-template-columns:4.2rem minmax(0,1fr) minmax(0,1fr);gap:4px;margin-bottom:4px}.maos b{display:flex;align-items:center;justify-content:center;color:var(--text-light)}
+.maos span{display:flex;align-items:center;min-height:calc(var(--s)*1.35rem);padding:.35rem .8rem;background:var(--surface-3);color:var(--ink);line-height:1.25}.maos .par{background:repeating-linear-gradient(135deg,var(--bg-alt) 0 7px,var(--surface-2) 7px 14px);color:var(--text-light)}.maos .age{background:var(--accent);color:#1a130b;font-weight:600}
+.curva{display:flex;align-items:flex-end;gap:3px;height:11rem;margin:1rem 0 .3rem;border-bottom:2px solid var(--steel)}.curva i{flex:1;background:var(--steel);border-radius:3px 3px 0 0;min-width:2px}.curva .d{background:var(--accent)}
+.mapa{position:relative;height:clamp(17rem,40vw,23rem);margin:1rem 0;background:var(--bg-alt);border:1px solid var(--border);border-radius:12px}.mapa svg{position:absolute;inset:0;width:100%;height:100%}.mapa line{stroke:var(--accent);opacity:.75;vector-effect:non-scaling-stroke}
+.mapa button{position:absolute;transform:translate(-50%,-50%);width:23%;min-height:58px;padding:.3rem .1rem;border:2px solid var(--steel);border-radius:10px;background:var(--surface-2);color:var(--ink);font:600 clamp(.82rem,2.6vw,1.05rem)/1.2 var(--font);cursor:pointer}.mapa button[aria-pressed=true]{background:var(--accent);border-color:var(--accent-light);color:#1a130b}
+.tipos{list-style:none;padding:0;margin:1rem 0}.tipos li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;padding:.7rem 0;border-top:1px solid var(--border);max-width:none}
+.sobre{margin:1rem 0}.sobre div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.8rem;align-items:center;margin:.4rem 0}.sobre i{position:relative;display:block;height:2rem;background:var(--bg-alt)}.sobre u{position:absolute;top:0;bottom:0;background:var(--steel);border-radius:3px}.sobre .m u{background:var(--accent)}
+.of input[type=range]{padding:0;accent-color:var(--accent);min-height:44px;background:transparent;border:0}
+.erro{margin:1.8rem 0 0;padding:1rem 1.2rem;border:1px solid var(--danger);border-radius:12px;max-width:none!important}.leva{margin:1rem 0 0;padding:1rem 1.2rem;border:1px solid var(--success);border-radius:12px;max-width:none!important}
+.fontes{color:var(--text-light);font-size:.97rem}
+@media (max-width:760px){.mapa button{width:29.5%}.sem4{grid-template-columns:repeat(2,minmax(0,1fr))}.sem4 button{border:1px solid var(--border);border-radius:12px}.of .ofi{border-radius:16px;margin-top:.6rem}.dupla{grid-template-columns:minmax(0,1fr)}
+ .tar{grid-template-columns:2rem repeat(3,minmax(0,1fr));padding:.8rem 0;border-top:1px solid var(--border)}.tar.cab{display:none}.tar small{display:block;font-size:.9rem;font-weight:400}.tar .nm{grid-column:2/-1}.tar .an{grid-column:2/-1}.tar .t1{grid-column:2}
+ .gantt>div{grid-template-columns:minmax(0,1fr);gap:.2rem}.tipos li{grid-template-columns:minmax(0,1fr);gap:.1rem}.sobre div{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+@media print{.sem4,.acoes,.volta{display:none!important}.of .ofi{display:block!important;border:0;break-before:page}.saida,.gantt>div,.maos>div{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="of content">
+<a class="volta" href="briefing.html">Voltar ao desafio</a>
+<h1>Quatro ferramentas para montar o plano</h1>
+<p class="abre">Nas quatro primeiras sextas, depois do caso, há uma oficina de 50 minutos. Esta página guarda o método, um exemplo resolvido e uma calculadora de cada uma, para a equipe usar o semestre inteiro. As oficinas não valem nota: o que vale é o plano que sai delas.</p>
+<p>Os exemplos são da Candeia, a fábrica fictícia de luminárias do <a href="briefing.html#t-parecer">plano comentado</a>.</p>
+<div class="sem4" role="tablist" aria-label="Oficinas"><button type="button" role="tab" id="ab1" aria-controls="of1" aria-selected="true" tabindex="0"><b>Semana 1</b>O cronograma e o caminho crítico</button><button type="button" role="tab" id="ab2" aria-controls="of2" aria-selected="false" tabindex="-1"><b>Semana 2</b>Métodos e tempos</button><button type="button" role="tab" id="ab3" aria-controls="of3" aria-selected="false" tabindex="-1"><b>Semana 3</b>Arranjo físico</button><button type="button" role="tab" id="ab4" aria-controls="of4" aria-selected="false" tabindex="-1"><b>Semana 4</b>Engenharia simultânea e análise de valor</button></div>
+
+<section class="ofi on" id="of1" role="tabpanel" aria-labelledby="ab1">
+<h2>Que atraso atrasa tudo?</h2>
+<p>Todo plano tem tarefas que esperam outras. A rede mostra quem espera quem. O caminho mais longo, do começo ao fim, é o <b>caminho crítico</b>: ele define o prazo, e qualquer atraso nele atrasa a entrega.</p>
+<p>Troque as tarefas abaixo pelas da sua equipe. Se você só tem um número para a duração, repita-o nas três colunas.</p>
+<div class="tar cab" aria-hidden="true"><span></span><span>Tarefa</span><span>Depende de</span><span>Otimista, dias</span><span>Mais provável</span><span>Pessimista</span></div>
+<div id="tarefas"></div>
+<div class="acoes"><button type="button" class="btn btn-accent" id="r-mais">Acrescentar tarefa</button><button type="button" class="btn btn-ghost" id="r-menos">Tirar a última</button><button type="button" class="btn btn-ghost" id="r-ex">Voltar ao exemplo</button><button type="button" class="btn btn-ghost" id="r-copia">Copiar o cronograma</button></div>
+<div class="cps"><label>Prazo que você precisa cumprir, em dias<input type="number" id="r-prazo" min="0" step="1"></label></div>
+<p class="saida" id="r-saida" aria-live="polite"></p>
+<h3>A rede</h3>
+<p>Em cada caixa, os números de cima são o início e o término mais cedo. Os de baixo, o início e o término mais tarde.</p>
+<div class="rola" id="r-rede" tabindex="0" role="region" aria-label="Desenho da rede de tarefas"></div>
+<h3>O gráfico de Gantt</h3>
+<div class="gantt" id="r-gantt"></div>
+<p class="leg"><span class="a">tarefa crítica</span><span>tarefa com folga</span><span class="f">quanto pode atrasar</span></p>
+<h3>Como se faz à mão</h3>
+<ol><li>Calcule a duração esperada de cada tarefa: (otimista + 4 × mais provável + pessimista) ÷ 6. No exemplo, o carrinho leva (1 + 4 × 4 + 7) ÷ 6 = 4 dias.</li>
+<li>Vá do começo ao fim. O início mais cedo de uma tarefa é o maior término entre as que ela espera. O término é o início mais a duração.</li>
+<li>Volte do fim ao começo. Na última tarefa, o término mais tarde é igual ao mais cedo: o prazo prometido não entra nesta conta. Nas outras, o término mais tarde é o menor início mais tarde entre as tarefas seguintes.</li>
+<li>A folga total é o início mais tarde menos o início mais cedo. Onde ela é zero, passa o caminho crítico.</li>
+<li>A folga livre é quanto a tarefa atrasa sem empurrar a próxima. No exemplo, a tarefa C tem 2 dias de folga total e nenhum de folga livre: se ela atrasar, a D começa mais tarde.</li></ol>
+<div class="rola" tabindex="0" role="region" aria-label="Tabela do exemplo"><table><thead><tr><th>Exemplo, em dias</th><th>Início cedo</th><th>Término cedo</th><th>Início tarde</th><th>Término tarde</th><th>Folga total</th><th>Folga livre</th></tr></thead><tbody><tr><td>A. Projetar a troca rápida de cor</td><td>0</td><td>2</td><td>0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>B. Fabricar o carrinho de troca</td><td>2</td><td>6</td><td>2</td><td>6</td><td>0</td><td>0</td></tr><tr><td>C. Liberar o espaço ao lado da cabine</td><td>2</td><td>3</td><td>4</td><td>5</td><td>2</td><td>0</td></tr><tr><td>D. Puxar a linha elétrica</td><td>3</td><td>4</td><td>5</td><td>6</td><td>2</td><td>2</td></tr><tr><td>E. Instalar e treinar</td><td>6</td><td>8</td><td>6</td><td>8</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>A incerteza de cada tarefa é a variância, ((pessimista − otimista) ÷ 6)². Some só as do caminho crítico e tire a raiz: no exemplo, 1 dia. Um prazo de 9 dias fica 1 desvio acima dos 8 esperados. Na tabela da curva normal, 1 desvio dá cerca de 84% de chance; a calculadora acima faz essa leitura. É uma aproximação: ela supõe tarefas independentes, um caminho crítico que não muda e várias tarefas incertas. Com uma só, como aqui, leia o número como indicação.</p>
+<div class="rola" tabindex="0" role="region" aria-label="Tabela da curva normal"><table><thead><tr><th>Desvios acima do esperado</th><th>0</th><th>0,5</th><th>1</th><th>1,5</th><th>2</th></tr></thead><tbody><tr><td>Chance de cumprir o prazo</td><td>50%</td><td>69,1%</td><td>84,1%</td><td>93,3%</td><td>97,7%</td></tr></tbody></table></div>
+<p class="erro"><b>O erro mais comum.</b> Achar que o caminho crítico é o que tem mais tarefas. É o mais longo em tempo, e a folga total zero confirma.</p><p class="leva"><b>Leve para o plano.</b> O cronograma da entrega final pede o caminho crítico. Monte a primeira versão agora, com estimativas iniciais, e troque cada estimativa por um dado ao longo do semestre.</p>
+</section>
+
+<section class="ofi" id="of2" role="tabpanel" aria-labelledby="ab2">
+<h2>Quanto tempo o trabalho leva, e por quê</h2>
+<p>Três perguntas diferentes, com três ferramentas: como a pessoa trabalha, quanto do tempo o posto passa parado e quanto a equipe melhora com a repetição.</p>
+<h3>Diagrama de duas mãos</h3>
+<p>Escreva, na mesma linha do tempo, o que cada mão faz. A mão que só espera ou segura mostra onde mudar. Na Candeia, buscar o soquete e o parafuso ao mesmo tempo corta o ciclo de 10 para 8 segundos, 20% a menos.</p>
+<div class="dupla"><div><h4>Hoje, 10 segundos</h4><div class="maos"><div><b></b><b>Esquerda</b><b>Direita</b></div><div style="--s:2"><b>2 s</b><span class="age">Busca o soquete</span><span class="par">Espera</span></div><div style="--s:2"><b>2 s</b><span class="par">Segura o soquete</span><span class="age">Busca o parafuso</span></div><div style="--s:3"><b>3 s</b><span class="par">Segura o soquete</span><span class="age">Posiciona o parafuso</span></div><div style="--s:3"><b>3 s</b><span class="par">Segura o soquete</span><span class="age">Aperta o parafuso</span></div></div></div><div><h4>Proposta, 8 segundos</h4><div class="maos"><div><b></b><b>Esquerda</b><b>Direita</b></div><div style="--s:2"><b>2 s</b><span class="age">Busca o soquete</span><span class="age">Busca o parafuso</span></div><div style="--s:3"><b>3 s</b><span class="par">Segura o soquete</span><span class="age">Posiciona o parafuso</span></div><div style="--s:3"><b>3 s</b><span class="par">Segura o soquete</span><span class="age">Aperta o parafuso</span></div></div></div></div>
+<p>O próximo passo seria um suporte que segure a peça e libere a mão esquerda. O tempo do ciclo é o que passa no relógio: não some as duas mãos.</p>
+<div class="dupla" style="margin-top:2.4rem"><div><h3>Amostragem do trabalho</h3>
+<p>Olhe o posto em horários sorteados e anote se ele trabalha ou está parado. Para 95% de confiança, com olhadas independentes, são 1,96² × p × (1 − p) ÷ erro². Use p e o erro em decimal, como 0,80 e 0,05, e arredonde para cima.</p>
+<div class="cps"><label>Quanto do tempo você acha que ele trabalha, em %<input type="number" id="a-p" value="80" min="1" max="99"></label><label>Erro aceito, em pontos percentuais<input type="number" id="a-e" value="5" min="1" max="30"></label></div>
+<p class="saida" id="a-saida" aria-live="polite"></p></div>
+<div><h3>Curva de aprendizagem</h3>
+<p>Cada vez que a produção acumulada dobra, o tempo por peça cai para a mesma fração. Numa curva de 80%, a 2ª peça leva 80% da 1ª, a 4ª leva 80% da 2ª, e assim por diante.</p>
+<div class="cps"><label>Tempo da 1ª peça, em min<input type="number" id="c-t" value="50" min="1"></label><label>Curva, em %<input type="number" id="c-r" value="80" min="50" max="100"></label><label>Até a peça número<input type="number" id="c-n" value="8" min="1" max="64"></label></div>
+<div class="curva" id="c-graf" role="img" aria-label="Tempo de cada peça"></div>
+<p class="saida" id="c-saida" aria-live="polite"></p></div></div>
+<p class="erro"><b>O erro mais comum.</b> Aplicar a redução de 20% a cada peça. Ela vale a cada vez que o total produzido dobra.</p><p class="leva"><b>Leve para o plano.</b> A amostragem ajuda a escrever o pedido de levantamento da semana 7. A curva evita prometer, na primeira semana, o ritmo que a equipe só terá no terceiro mês.</p>
+</section>
+
+<section class="ofi" id="of3" role="tabpanel" aria-labelledby="ab3">
+<h2>Quanto a fábrica anda para fazer uma peça?</h2>
+<p>Transporte não acrescenta nada ao produto. Para comparar dois arranjos, multiplique as viagens entre cada par de setores pela distância e some tudo. É a conta de <b>carga × distância</b>.</p>
+<p>Toque em dois setores para trocá-los de lugar. A linha mais grossa tem mais viagens por dia. Os setores ficam a 12 metros um do outro na mesma fileira, e as fileiras, a 10 metros.</p>
+<div class="mapa" id="m-mapa"></div>
+<p class="saida" id="m-saida" aria-live="polite"></p>
+<div class="acoes"><button type="button" class="btn btn-ghost" id="m-ini">Voltar ao começo</button></div>
+<h3>Quatro jeitos de arrumar uma fábrica</h3>
+<ul class="tipos"><li><b>Posição fixa</b><span>O produto fica parado, e pessoas e máquinas vão até ele. Serve para navio, obra e protótipo.</span></li><li><b>Por processo</b><span>Máquinas iguais ficam juntas. Aceita muita variedade, mas a peça anda e espera mais.</span></li><li><b>Celular</b><span>Máquinas diferentes, reunidas para uma família de peças parecidas. Encurta o caminho sem exigir um produto só.</span></li><li><b>Em linha</b><span>Os postos seguem a ordem de fabricação. Costuma render mais com volume alto e pouca variedade.</span></li></ul>
+<h3>Exemplo resolvido</h3>
+<p>Três setores de outra linha da Candeia, com o arranjo de hoje e uma proposta.</p>
+<div class="rola" tabindex="0" role="region" aria-label="Tabela do arranjo"><table><thead><tr><th>Fluxo</th><th>Viagens por dia</th><th>Hoje</th><th>Proposta</th></tr></thead><tbody><tr><td>Almoxarifado para Montagem</td><td>40</td><td>20 m</td><td>10 m</td></tr><tr><td>Montagem para Teste</td><td>30</td><td>15 m</td><td>8 m</td></tr><tr><td>Almoxarifado para Teste</td><td>10</td><td>10 m</td><td>15 m</td></tr></tbody></table></div>
+<p>Hoje: 40 × 20 + 30 × 15 + 10 × 10 = 1.350 viagens × metro por dia. Proposta: 40 × 10 + 30 × 8 + 10 × 15 = 790. A proposta anda 41,5% menos, mesmo afastando o almoxarifado do teste, porque ali passam só 10 viagens.</p>
+<p class="erro"><b>O erro mais comum.</b> Escolher o arranjo com a menor soma de distâncias. Cada distância precisa ser multiplicada pelo número de viagens.</p><p class="leva"><b>Leve para o plano.</b> Se a decisão da equipe muda máquinas de lugar, some o custo da mudança e os dias parados. Segurança, corredor e acesso vêm antes da conta.</p>
+</section>
+
+<section class="ofi" id="of4" role="tabpanel" aria-labelledby="ab4">
+<h2>Começar antes e pagar pelo que serve</h2>
+<h3>Engenharia simultânea</h3>
+<p>Em vez de esperar o projeto da peça acabar para só então fazer a ferramenta, as áreas trabalham juntas e definem cedo que medidas ficam fixas, para a ferramenta começar. O prazo cai, mas mudar depois custa retrabalho.</p>
+<p>Na Candeia, o projeto de um suporte leva 6 dias, a ferramenta, 4, e o teste, 2. Em que dia a ferramenta começa?</p>
+<label for="e-d"><b>Começo da ferramenta</b></label><input type="range" id="e-d" min="1" max="6" step="1" value="3">
+<div class="sobre" id="e-graf"></div>
+<div class="cps"><label>Chance de o projeto mudar, em %<input type="number" id="e-p" value="25" min="0" max="100"></label><label>Dias de retrabalho se mudar<input type="number" id="e-r" value="4" min="0" max="30"></label></div>
+<p class="saida" id="e-saida" aria-live="polite"></p>
+<h3>Análise de valor</h3>
+<p>Comece pela função, com um verbo e um substantivo: fixar a lâmpada, proteger o fio. Elimine o que não cumpre os requisitos obrigatórios. Só então dê notas de 0 a 10, com pesos combinados antes, e divida pelo custo: <b>valor = função ÷ custo</b>.</p>
+<div class="rola" tabindex="0" role="region" aria-label="Comparação de valor"><table style="min-width:30rem"><thead><tr><th>Critério</th><th>Peso, em %</th><th>Suporte A</th><th>Suporte B</th></tr></thead><tbody><tr><td>Desempenho</td><td><input type="number" id="vp0" value="50" min="0" max="100" aria-label="Peso de desempenho, em %"></td><td><input type="number" id="va0" value="10" min="0" max="10" step="0.5" aria-label="Desempenho, opção A"></td><td><input type="number" id="vb0" value="9" min="0" max="10" step="0.5" aria-label="Desempenho, opção B"></td></tr><tr><td>Facilidade de montagem</td><td><input type="number" id="vp1" value="30" min="0" max="100" aria-label="Peso de facilidade de montagem, em %"></td><td><input type="number" id="va1" value="8" min="0" max="10" step="0.5" aria-label="Facilidade de montagem, opção A"></td><td><input type="number" id="vb1" value="9" min="0" max="10" step="0.5" aria-label="Facilidade de montagem, opção B"></td></tr><tr><td>Facilidade de manutenção</td><td><input type="number" id="vp2" value="20" min="0" max="100" aria-label="Peso de facilidade de manutenção, em %"></td><td><input type="number" id="va2" value="8" min="0" max="10" step="0.5" aria-label="Facilidade de manutenção, opção A"></td><td><input type="number" id="vb2" value="7" min="0" max="10" step="0.5" aria-label="Facilidade de manutenção, opção B"></td></tr><tr><td>Custo por peça, em R$</td><td></td><td><input type="number" id="vca" value="5.00" min="0.01" step="0.1" aria-label="Custo da opção A"></td><td><input type="number" id="vcb" value="4.00" min="0.01" step="0.1" aria-label="Custo da opção B"></td></tr></tbody></table></div>
+<p class="saida" id="v-saida" aria-live="polite"></p>
+<p class="erro"><b>O erro mais comum.</b> Escolher a opção mais barata. Primeiro ela tem de cumprir os requisitos obrigatórios; só depois se compara valor.</p><p class="leva"><b>Leve para o plano.</b> Use a comparação de valor para mostrar por que a equipe recusou a alternativa mais barata. Mostre os pesos: se a escolha muda quando um peso muda pouco, diga isso na final.</p>
+</section>
+
+<h3>Para ir além</h3>
+<ul class="fontes"><li>PEINADO, J.; GRAEML, A. R. Administração da produção: operações industriais e de serviços. Curitiba: UnicenP, 2007.</li><li>GAITHER, N.; FRAZIER, G. Administração da produção e operações. 8. ed. São Paulo: Pioneira, 2001.</li><li>KANAWATY, G. (ed.). Introduction to work study. 4. ed. Geneva: International Labour Office, 1992.</li><li>MILES, L. D. Techniques of value analysis and engineering. 2. ed. New York: McGraw-Hill, 1972.</li><li>PRASAD, B. Concurrent engineering fundamentals. Upper Saddle River: Prentice Hall, 1996.</li></ul>
+<div class="acoes"><a class="btn btn-accent" href="meu-projeto.html">Abrir o Caderno do plano</a><a class="btn btn-ghost" href="roteiros-encontros.html">Ver o semestre</a><button type="button" class="btn btn-ghost" id="imp">Imprimir as quatro</button></div>
+<footer class="aula-footer">
+  <div><b>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&amp;hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a></b> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+</main>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/aluno.js"></script>
+<script>
+var OFICINAS = {"rede": [{"n": "Projetar a troca rápida de cor", "d": "", "a": 2, "m": 2, "p": 2}, {"n": "Fabricar o carrinho de troca", "d": "A", "a": 1, "m": 4, "p": 7}, {"n": "Liberar o espaço ao lado da cabine", "d": "A", "a": 1, "m": 1, "p": 1}, {"n": "Puxar a linha elétrica", "d": "C", "a": 1, "m": 1, "p": 1}, {"n": "Instalar e treinar", "d": "B, D", "a": 2, "m": 2, "p": 2}], "prazo": 9, "setores": ["Estoque", "Corte", "Pintura", "Montagem", "Teste", "Expedição"], "viagens": [[0, 1, 40], [1, 2, 40], [2, 3, 35], [0, 3, 25], [3, 4, 40], [4, 3, 5], [4, 5, 35]], "dx": 12, "dy": 10, "inicio": [0, 4, 2, 5, 1, 3], "menor": 2420};
+
+(function () {
+  var D = OFICINAS, $ = function (i) { return document.getElementById(i); }, K = "gp_oficinas_v1";
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var num = function (x, c) { var v = Math.round(x * Math.pow(10, c == null ? 1 : c)) / Math.pow(10, c == null ? 1 : c); return v.toLocaleString("pt-BR", { maximumFractionDigits: c == null ? 1 : c }); };
+  var val = function (i) { var v = parseFloat($(i).value); return isFinite(v) ? v : NaN; };
+  var dias = function (x) { return num(x) + (Math.abs(x - 1) < .05 ? " dia" : " dias"); };
+  function diz(id, t, ruim) { $(id).innerHTML = t; $(id).classList.toggle("ruim", !!ruim); }
+
+  /* abas */
+  var abas = [1, 2, 3, 4].map(function (k) { return $("ab" + k); });
+  function abrir(k, foco) {
+    abas.forEach(function (b, i) { var on = i === k; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; $("of" + (i + 1)).classList.toggle("on", on); });
+    if (foco) abas[k].focus();
+  }
+  abas.forEach(function (b, k) {
+    b.addEventListener("click", function () { abrir(k); });
+    b.addEventListener("keydown", function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? 3 : 0; if (d) { e.preventDefault(); e.stopPropagation(); abrir((k + d) % 4, true); } });
+  });
+  var hh = /^#of([1-4])$/.exec(location.hash); if (hh) abrir(+hh[1] - 1);
+
+  /* 1. rede, folgas e Gantt */
+  var L = "ABCDEFGHIJKL", copia = function (l) { return JSON.parse(JSON.stringify(l)); }, est;
+  try { est = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+  if (!est || !est.rede || !est.rede.length) est = { rede: copia(D.rede), prazo: D.prazo };
+  function salva() { try { localStorage.setItem(K, JSON.stringify(est)); } catch (e) {} }
+  function phi(z) { var t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989422804 * Math.exp(-z * z / 2), q = d * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - q : q; }
+  function resolve(rede) {
+    var at = rede.map(function (x, i) {
+      var a = +x.a, m = +x.m, p = +x.p;
+      if (x.a === "" || x.m === "" || x.p === "" || !(a >= 0 && a <= m && m <= p && p > 0)) throw "Na tarefa " + L[i] + ", preencha três durações, da menor para a maior.";
+      var pre = (String(x.d).toUpperCase().match(/[A-Z]/g) || []).filter(function (c, k, l) { return l.indexOf(c) === k; }).map(function (c) {
+        var j = L.indexOf(c); if (j < 0 || j >= rede.length) throw "A tarefa " + L[i] + " depende de " + c + ", que não existe."; if (j === i) throw "A tarefa " + L[i] + " não pode depender dela mesma."; return j; });
+      return { n: x.n || "Tarefa " + L[i], pre: pre, suc: [], d: (a + 4 * m + p) / 6, v: Math.pow((p - a) / 6, 2) };
+    });
+    at.forEach(function (x, i) { x.pre.forEach(function (j) { at[j].suc.push(i); }); });
+    var ordem = [], anda = true;
+    while (anda) { anda = false; at.forEach(function (x, i) { if (x.tc == null && x.pre.every(function (j) { return at[j].tc != null; })) { x.ic = Math.max.apply(null, [0].concat(x.pre.map(function (j) { return at[j].tc; }))); x.tc = x.ic + x.d; x.col = Math.max.apply(null, [0].concat(x.pre.map(function (j) { return at[j].col + 1; }))); ordem.push(i); anda = true; } }); }
+    if (ordem.length < at.length) throw "Há tarefas esperando umas pelas outras em círculo. Confira a coluna de dependências.";
+    var fim = Math.max.apply(null, at.map(function (x) { return x.tc; }));
+    ordem.slice().reverse().forEach(function (i) { var x = at[i]; x.tt = Math.min.apply(null, [fim].concat(x.suc.map(function (j) { return at[j].it; }))); x.it = x.tt - x.d; x.ft = x.it - x.ic; x.fl = Math.min.apply(null, [fim].concat(x.suc.map(function (j) { return at[j].ic; }))) - x.tc; x.c = x.ft < 1e-9; });
+    /* com mais de um caminho crítico, a incerteza que vale é a do mais incerto */
+    var vr = []; ordem.forEach(function (i) { var x = at[i]; if (x.c) vr[i] = x.v + Math.max.apply(null, [0].concat(x.pre.filter(function (j) { return at[j].c && Math.abs(at[j].tc - x.ic) < 1e-9; }).map(function (j) { return vr[j]; }))); });
+    var sd = Math.sqrt(Math.max.apply(null, [0].concat(at.map(function (x, i) { return x.c && Math.abs(x.tc - fim) < 1e-9 ? vr[i] : 0; }))));
+    return { at: at, fim: fim, sd: sd };
+  }
+  window.OFI_RESOLVE = resolve;
+  function desenha() {
+    var r; est.prazo = $("r-prazo").value; salva();
+    try { r = resolve(est.rede); } catch (m) { if (typeof m !== "string") throw m; diz("r-saida", esc(m), true); $("r-rede").innerHTML = ""; $("r-gantt").innerHTML = ""; return; }
+    var cr = r.at.map(function (x, i) { return x.c ? L[i] : ""; }).filter(Boolean), pz = parseFloat(est.prazo), t = "O plano leva <b>" + dias(r.fim) + "</b>. " + (cr.length > 1 ? "As tarefas críticas são <b>" + cr.slice(0, -1).join(", ") + " e " + cr[cr.length - 1] : "A tarefa crítica é <b>" + cr[0]) + "</b>.";
+    if (pz > 0) t += r.sd > 1e-9 ? " A chance de acabar em até " + dias(pz) + " é de cerca de <b>" + num(Math.min(.999, Math.max(.001, phi((pz - r.fim) / r.sd))) * 100, 0) + "%</b>." : pz >= r.fim - 1e-9 ? " Cabe no prazo de " + dias(pz) + ", se nenhuma duração mudar." : " <b>Não cabe</b> no prazo de " + dias(pz) + ".";
+    diz("r-saida", t, pz > 0 && pz < r.fim - 1e-9);
+    var cols = [], W = 132, H = 86, GX = 58, GY = 22, vao = {}, lug = {}; r.at.forEach(function (x, i) { (cols[x.col] = cols[x.col] || []).push(i); });
+    r.at.forEach(function (x, i) { x.pre.forEach(function (j) { for (var q = r.at[j].col + 1, ant = j; q < x.col; q++) { var id = "v" + j + "_" + i + "_" + q; vao[id] = { pre: [ant], c: x.c && r.at[j].c && Math.abs(r.at[j].tc - x.ic) < 1e-9 }; cols[q].push(id); ant = id; } }); });
+    cols.forEach(function (c, k) {
+      var peso = function (i) { var x = vao[i] || r.at[i], v = (vao[i] ? x.pre : x.pre.map(function (j) { var q = "v" + j + "_" + i + "_" + (k - 1); return vao[q] ? q : j; })).map(function (j) { return lug[j] || 0; }); return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : 0; };
+      var pp = {}; c.forEach(function (i) { pp[i] = peso(i) - ((vao[i] || r.at[i]).c ? .6 : 0); }); c.sort(function (a, b) { return pp[a] - pp[b]; }); c.forEach(function (i, q) { lug[i] = q; });
+    });
+    var alt = Math.max.apply(null, cols.map(function (c) { return c.length; })), HT = alt * (H + GY) + 6, WT = cols.length * (W + GX) - GX + 8, P = {};
+    cols.forEach(function (c, k) { c.forEach(function (i, q) { P[i] = [4 + k * (W + GX), 3 + (HT - 6 - c.length * (H + GY)) / 2 + GY / 2 + q * (H + GY)]; }); });
+    var s = '<svg class="rede" style="width:' + WT + 'px;min-width:' + WT + 'px" viewBox="0 0 ' + WT + " " + HT + '" role="img" aria-label="Rede com ' + r.at.length + ' tarefas; críticas: ' + cr.join(", ") + '">';
+    r.at.forEach(function (x, i) { x.pre.forEach(function (j) { var a = P[j], b = P[i], x1 = a[0] + W, y1 = a[1] + H / 2, x2 = b[0], y2 = b[1] + H / 2, c = x.c && r.at[j].c && Math.abs(r.at[j].tc - x.ic) < 1e-9, d = "M" + x1 + " " + y1, seg = function (x, y) { d += " C" + (x1 + 30) + " " + y1 + " " + (x - 30) + " " + y + " " + x + " " + y; x1 = x; y1 = y; };
+      for (var q = r.at[j].col + 1; q < x.col; q++) { var v = P["v" + j + "_" + i + "_" + q]; seg(v[0], v[1] + H / 2); d += " H" + (v[0] + W); x1 = v[0] + W; }
+      seg(x2, y2); s += '<path class="' + (c ? "c" : "") + '" d="' + d + '"/>'; }); });
+    r.at.forEach(function (x, i) { var p = P[i], X = p[0], Y = p[1]; s += '<g class="' + (x.c ? "c" : "") + '"><title>' + esc(L[i] + ". " + x.n) + '</title><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="8"/><text x="' + (X + 10) + '" y="' + (Y + 22) + '">' + num(x.ic) + '</text><text x="' + (X + W - 10) + '" y="' + (Y + 22) + '" text-anchor="end">' + num(x.tc) + '</text><text class="id" x="' + (X + W / 2) + '" y="' + (Y + 42) + '" text-anchor="middle">' + L[i] + '</text><text x="' + (X + W / 2) + '" y="' + (Y + 60) + '" text-anchor="middle">' + dias(x.d) + '</text><text x="' + (X + 10) + '" y="' + (Y + H - 10) + '">' + num(x.it) + '</text><text x="' + (X + W - 10) + '" y="' + (Y + H - 10) + '" text-anchor="end">' + num(x.tt) + "</text></g>"; });
+    $("r-rede").innerHTML = s + "</svg>";
+    var pc = function (v) { return (100 * v / r.fim).toFixed(3) + "%"; };
+    $("r-gantt").style.setProperty("--dias", Math.min(40, Math.max(1, Math.round(r.fim))));
+    $("r-gantt").innerHTML = r.at.map(function (x, i) { return '<div class="' + (x.c ? "c" : "") + '"><span><b>' + L[i] + ".</b> " + esc(x.n) + (x.c ? "" : ", folga de " + dias(x.ft)) + '</span><i><u style="left:' + pc(x.ic) + ";width:" + pc(x.d) + '"></u>' + (x.c ? "" : '<s style="left:' + pc(x.tc) + ";width:" + pc(x.ft) + '"></s>') + "</i></div>"; }).join("");
+  }
+  function linhas() {
+    $("tarefas").innerHTML = est.rede.map(function (x, i) {
+      var c = function (k, cl, rot, tipo) { return '<label class="' + cl + '"><small>' + rot + '</small><input data-i="' + i + '" data-k="' + k + '" ' + tipo + ' value="' + esc(x[k]) + '" aria-label="' + rot + ", tarefa " + L[i] + '"></label>'; }, N = 'type="number" min="0" step="0.5"';
+      return '<div class="tar"><b>' + L[i] + "</b>" + c("n", "nm", "Tarefa", 'type="text" maxlength="60"') + c("d", "an", "Depende de", 'type="text" maxlength="30" placeholder="nenhuma"') + c("a", "t1", "Otimista, dias", N) + c("m", "t2", "Mais provável", N) + c("p", "t3", "Pessimista", N) + "</div>";
+    }).join("");
+    $("r-mais").disabled = est.rede.length >= L.length; $("r-menos").disabled = est.rede.length <= 1; $("r-prazo").value = est.prazo; desenha();
+  }
+  $("tarefas").addEventListener("input", function (e) { var i = e.target; est.rede[+i.dataset.i][i.dataset.k] = i.value; desenha(); });
+  $("r-prazo").addEventListener("input", desenha);
+  $("r-mais").addEventListener("click", function () { var u = L[est.rede.length - 1]; est.rede.push({ n: "", d: u, a: 1, m: 1, p: 1 }); linhas(); $("tarefas").lastChild.querySelector("input").focus(); });
+  $("r-menos").addEventListener("click", function () { est.rede.pop(); linhas(); });
+  $("r-ex").addEventListener("click", function () { if (JSON.stringify(est.rede) !== JSON.stringify(D.rede) && !confirm("Trocar as tarefas da página pelas do exemplo?")) return; est = { rede: copia(D.rede), prazo: D.prazo }; linhas(); });
+  $("r-copia").addEventListener("click", function () {
+    var b = this, r; try { r = resolve(est.rede); } catch (m) { return; }
+    var t = "Tarefa\tDuração\tInício\tTérmino\tFolga\n" + r.at.map(function (x, i) { return L[i] + ". " + x.n + "\t" + num(x.d) + "\t" + num(x.ic) + "\t" + num(x.tc) + "\t" + (x.c ? "crítica" : num(x.ft)); }).join("\n") + "\nPrazo: " + dias(r.fim);
+    var ok = function () { b.textContent = "Copiado"; setTimeout(function () { b.textContent = "Copiar o cronograma"; }, 1800); };
+    var velho = function () { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) {} a.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
+  });
+  linhas();
+
+  /* 2. amostragem e curva */
+  function amostra() {
+    var p = val("a-p") / 100, e = val("a-e") / 100; if (!(p > 0 && p < 1 && e > 0)) return diz("a-saida", "Preencha uma porcentagem entre 1 e 99 e um erro maior que zero.", true);
+    var q = Math.ceil(+(3.8416 * p * (1 - p) / (e * e)).toFixed(9));
+    diz("a-saida", "São <b>" + num(q, 0) + " olhadas</b>, com 95% de confiança. Em cinco dias, " + num(Math.ceil(q / 5), 0) + " por dia. Com metade do erro, seriam quatro vezes mais.");
+  }
+  function curva() {
+    var t = val("c-t"), r = val("c-r") / 100, q = Math.round(val("c-n")); if (!(t > 0 && r >= .5 && r <= 1 && q >= 1 && q <= 64)) return diz("c-saida", "Use uma curva de 50% a 100% e no máximo 64 peças.", true);
+    var b = Math.log(r) / Math.LN2, s = 0, g = "", u = t; for (var k = 1; k <= q; k++) { u = t * Math.pow(k, b); s += u; g += '<i class="' + ((k & (k - 1)) === 0 ? "d" : "") + '" style="height:' + (100 * u / t).toFixed(2) + '%"></i>'; }
+    $("c-graf").innerHTML = g; diz("c-saida", "A peça " + q + " leva <b>" + num(u) + " minutos</b>. As " + q + " juntas somam " + num(s) + " minutos, e não " + num(t * q) + ". As barras claras marcam cada dobra.");
+  }
+  ["a-p", "a-e"].forEach(function (i) { $(i).addEventListener("input", amostra); }); ["c-t", "c-r", "c-n"].forEach(function (i) { $(i).addEventListener("input", curva); }); amostra(); curva();
+
+  /* 3. arranjo físico */
+  var arr = D.inicio.slice(), sel = -1, cd0;
+  function carga(a) { var o = {}; a.forEach(function (s, k) { o[s] = [k % 3 * D.dx, Math.floor(k / 3) * D.dy]; }); return D.viagens.reduce(function (t, v) { var p = o[v[0]], q = o[v[1]]; return t + v[2] * (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1])); }, 0); }
+  cd0 = carga(arr);
+  function mapa(foco) {
+    var c = function (k) { return [17 + (k % 3) * 33, 26 + Math.floor(k / 3) * 48]; };
+    $("m-mapa").innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + D.viagens.map(function (v) { var a = c(arr.indexOf(v[0])), b = c(arr.indexOf(v[1])); return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke-width="' + (v[2] / 4) + '"/>'; }).join("") + "</svg>" +
+      arr.map(function (s, k) { var p = c(k); return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === sel) + '" style="left:' + p[0] + "%;top:" + p[1] + '%">' + esc(D.setores[s]) + "</button>"; }).join("");
+    var cd = carga(arr), t = "Este arranjo anda <b>" + num(cd, 0) + "</b> viagens × metro por dia. ";
+    t += cd === D.menor ? "<b>É o menor possível</b> com estas seis posições, " + num(100 * (1 - cd / cd0), 0) + "% abaixo do começo." : cd === cd0 ? "Dá para fazer bem menos." : cd < cd0 ? "São " + num(100 * (1 - cd / cd0), 0) + "% a menos que no começo, e ainda dá para baixar." : "Ficou pior que no começo.";
+    diz("m-saida", t); if (foco >= 0) $("m-mapa").querySelector('[data-k="' + foco + '"]').focus();
+  }
+  $("m-mapa").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var k = +b.dataset.k; if (sel < 0) sel = k; else { var x = arr[sel]; arr[sel] = arr[k]; arr[k] = x; sel = -1; } mapa(k); });
+  $("m-ini").addEventListener("click", function () { arr = D.inicio.slice(); sel = -1; mapa(); }); mapa();
+
+  /* 4. engenharia simultânea e valor */
+  function simult() {
+    var d = val("e-d"), p = val("e-p") / 100, w = val("e-r"), fimF = d + 4, te = Math.max(6, fimF), fim = te + 2, g = 12 - fim, pc = function (v) { return (100 * v / 12).toFixed(2) + "%"; };
+    $("e-graf").innerHTML = [["Projeto", 0, 6], ["Ferramenta", d, 4, "m"], ["Teste", te, 2]].map(function (x) { return '<div class="' + (x[3] || "") + '"><span>' + x[0] + ", " + x[2] + ' dias</span><i><u style="left:' + pc(x[1]) + ";width:" + pc(x[2]) + '"></u></i></div>'; }).join("");
+    $("e-d").setAttribute("aria-valuetext", "depois do dia " + d);
+    if (!(p >= 0 && p <= 1 && w >= 0)) return diz("e-saida", "Preencha a chance, de 0 a 100, e os dias de retrabalho.", true);
+    var x = g - (d < 6 ? p * w : 0), t = "Começando depois do dia " + d + ", o suporte fica pronto em <b>" + dias(fim) + "</b>" + (g > 0 ? ", " + dias(g) + " antes da sequência. " : ", o mesmo prazo da sequência. ");
+    if (d < 6) t += "Descontado o retrabalho provável, o ganho médio é de <b>" + dias(x) + "</b>." + (x <= 0 ? " Não vale a pena antecipar assim." : "") + (d === 1 ? " Começar no dia 1 não ajuda mais que no dia 2: o projeto ainda precisa acabar." : "");
+    diz("e-saida", t, x < 0);
+  }
+  ["e-d", "e-p", "e-r"].forEach(function (i) { $(i).addEventListener("input", simult); }); simult();
+  function valor() {
+    var w = [0, 1, 2].map(function (k) { return val("vp" + k); }), s = w[0] + w[1] + w[2], f = function (o) { return [0, 1, 2].reduce(function (t, k) { return t + w[k] / 100 * val("v" + o + k); }, 0); }, ca = val("vca"), cb = val("vcb"), fa = f("a"), fb = f("b");
+    if (!(Math.abs(s - 100) < 1e-6)) return diz("v-saida", isFinite(s) ? "Os pesos somam " + num(s) + "%. Ajuste até dar 100%." : "Preencha os três pesos.", true);
+    if (!(ca > 0 && cb > 0 && isFinite(fa + fb))) return diz("v-saida", "Preencha as notas e um custo maior que zero.", true);
+    var a = fa / ca, b = fb / cb, m = b > a ? "B" : "A", g = 100 * (Math.max(a, b) / Math.min(a, b) - 1);
+    diz("v-saida", "A: função " + num(fa, 2) + ", valor " + num(a, 2) + ". B: função " + num(fb, 2) + ", valor " + num(b, 2) + ". " + (g < .05 || !isFinite(g) ? "Os dois empatam." : "O suporte <b>" + m + "</b> entrega " + num(g) + "% mais valor por real."));
+  }
+  document.querySelectorAll("#of4 table input").forEach(function (i) { i.addEventListener("input", valor); }); valor();
+  $("imp").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

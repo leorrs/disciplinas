@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pré-teste diagnóstico | Gestão da Produção — UFU</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/quiz.js"></script>
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 clamp(1.2rem,5vw,3rem); }
+  .dg-hero { padding: 2.4rem 0 .6rem; }
+  .dg-last { color: var(--accent-light); font-family: var(--mono); }
+  .site-footer { border-top: 1px solid var(--border); color: var(--text-light); padding: 2rem; text-align: center; margin-top: 2.4rem; font-size: .88rem; }
+  .site-footer .reprod { font-style: italic; color: var(--text-dim); margin-top: .35rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="dg-hero">
+    <a class="badge" href="index.html">← Voltar ao pack</a>
+    <h1>📊 Pré-teste: onde você está começando?</h1>
+    <p class="muted">10 perguntas conceituais, <b>antes da Aula 01</b>. Não vale nota e errar aqui é ótimo: você vai medir o próprio progresso comparando com o <a href="simulado.html">simulado</a> do fim do curso. Responda de primeira, sem pesquisar.</p>
+    <p id="dg-anterior" class="dg-last" style="display:none"></p>
+  </div>
+  <div id="diagnostico"></div>
+  <div class="callout tip"><span class="label">Depois do teste</span> Anote o seu resultado. Ao terminar as 14 aulas, faça o <b>simulado geral</b> e compare este resultado com a sua <b>primeira tentativa</b>: a distância entre os dois é um sinal do quanto você avançou.</div>
+</div>
+<footer class="site-footer">
+  <div>Desenvolvido por: <a href="https://scholar.google.com.br/citations?user=-cdchmEAAAAJ&hl=en" target="_blank">Prof. Leonardo Rosa Ribeiro da Silva, PhD</a> · Universidade Federal de Uberlândia</div>
+  <div class="reprod">Reprodução deste documento é livre, pois só o conhecimento liberta.</div>
+</footer>
+<script>
+/* guarda o resultado do diagnóstico (chave própria, não interfere nas aulas) */
+document.addEventListener("gp-quiz-final", function (e) {
+  try { localStorage.setItem("gp_diag", e.detail.score + "/" + e.detail.total); } catch (err) {}
+});
+(function () {
+  var v = null; try { v = localStorage.getItem("gp_diag"); } catch (e) {}
+  if (v) {
+    var p = document.getElementById("dg-anterior");
+    p.textContent = "Seu último resultado: " + v + ". Refazer substitui.";
+    p.style.display = "";
+  }
+})();
+
+GPQuiz.init("#diagnostico", { title: "Pré-teste diagnóstico", questions: [
+  { q: "Uma fábrica produz menos do que o mercado pede. O que determina quanto ela consegue entregar?", opts: ["A estação mais rápida da linha.", "A estação mais lenta (o gargalo).", "A média de todas as estações.", "O tamanho do estoque de produto pronto."], correct: 1, explain: "O sistema nunca entrega mais do que a sua restrição: a corrente arrebenta no elo mais fraco (Aula 06)." },
+  { q: "O que é OEE, o indicador mais usado para medir um equipamento?", opts: ["O percentual de peças vendidas no mês.", "A soma de disponibilidade, desempenho e qualidade.", "O produto de disponibilidade × desempenho × qualidade.", "O tempo total de máquina ligada."], correct: 2, explain: "OEE multiplica as três perdas, e por isso castiga mais que a média: 82% × 90% × 97% ≈ 72% (Aulas 01 e 06)." },
+  { q: "Um lote espera 3 dias entre duas etapas que duram 20 minutos cada. Onde está o maior ganho de tempo?", opts: ["Acelerar as duas etapas.", "Comprar uma máquina mais rápida.", "Atacar a espera entre as etapas.", "Contratar mais gente para as etapas."], correct: 2, explain: "Na maioria dos fluxos, a maior parte do lead time é espera, não processamento; é nela que se ataca primeiro (Aula 02)." },
+  { q: "Produção \"puxada\" significa:", opts: ["Produzir com base na previsão de vendas.", "Produzir só quando o consumo a jusante sinaliza necessidade.", "Produzir o máximo que a capacidade permite.", "Produzir por ordem de chegada dos pedidos."], correct: 1, explain: "No sistema puxado, o sinal vem de quem consome (cartão kanban); sem sinal, não se produz (Aula 03)." },
+  { q: "Toda previsão de demanda erra. A postura correta do gestor é:", opts: ["Não prever, reagir ao que chegar.", "Prever, medir o erro e dimensionar folgas para ele.", "Trocar de método até um acertar em cheio.", "Usar sempre a média do ano passado."], correct: 1, explain: "Previsão não é adivinhação: é estimativa com erro medido (MAPE/MAD), e o erro dimensiona o estoque de segurança (Aula 05)." },
+  { q: "Estoque alto demais é um problema principalmente porque:", opts: ["Ocupa espaço no galpão.", "É dinheiro parado que esconde problemas do fluxo.", "Dá trabalho para contar no inventário.", "Aumenta o preço de venda."], correct: 1, explain: "Estoque é capital imobilizado e, pior, anestesia: cobre atrasos, defeitos e quebras que continuam lá (Aula 07)." },
+  { q: "Num processo estável, as peças variam 0,02 mm em torno da média, dentro dos limites de controle. De repente, uma sai a 0,5 mm da média, muito além desses limites. A diferença é:", opts: ["Não há diferença, variação é variação.", "A primeira é causa comum (do sistema); a segunda, sinal de causa especial (evento).", "A primeira é defeito; a segunda é normal.", "Ambas exigem parar a linha imediatamente."], correct: 1, explain: "Causa comum é o ruído natural do processo; causa especial é um evento identificável, e é ela que manda investigar na hora (Aula 08)." },
+  { q: "Numa máquina crítica, que para a produção quando falha, esperar a quebra costuma ser a estratégia mais cara porque:", opts: ["O mecânico cobra hora extra.", "A quebra para a produção sem aviso e no pior momento.", "As peças de reposição estragam no estoque.", "A máquina nova sempre compensa mais."], correct: 1, explain: "Numa máquina assim, a corretiva pura paga máquina parada + urgência + atraso ao cliente; prevenir custa menos que remediar (Aula 09)." },
+  { q: "Preço de venda R$ 100, custo variável R$ 60, custos fixos R$ 200 mil/mês. Quantas unidades para empatar?", opts: ["2.000", "3.333", "5.000", "Depende do lucro desejado."], correct: 2, explain: "Ponto de equilíbrio = custo fixo ÷ margem de contribuição = 200.000 ÷ (100 − 60) = 5.000 unidades/mês (Aula 10)." },
+  { q: "Um projeto de IA na fábrica deve ser aprovado quando:", opts: ["A tecnologia é a mais avançada disponível.", "O concorrente já usa.", "A economia esperada paga o investimento em prazo aceitável.", "A diretoria gosta de inovação."], correct: 2, explain: "IA é investimento como outro qualquer: caso de negócio, economia anual × investimento = payback (Aula 11)." }
+]});
+</script>
+<script src="assets/js/aluno.js"></script>
+</body>
+</html>

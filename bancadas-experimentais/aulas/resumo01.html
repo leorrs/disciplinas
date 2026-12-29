@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 01: A bancada como instrumento da pergunta científica</title>
+<!-- PALETA. Esta folha é a MESMA do molde dos resumos: paleta CLARA e própria,
+     inline, porque a página existe para sair na impressora. Ela não carrega o
+     blueprint.css de propósito (o blueprint é escuro, e uma folha escura
+     imprime como um borrão de toner), e por isso var(--steel) e companhia não
+     resolveriam aqui. NENHUMA tinta nova foi escrita: os valores abaixo são os
+     do molde, um a um. As duas tintas APOSENTADAS do pack (o prata e o cinza
+     claro da marca antiga, retirados na limpeza de paleta e documentados no
+     comentário da regra .btn-accent do blueprint.css) não aparecem neste
+     arquivo, e não devem voltar por aqui. -->
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  /* .98rem, e nao os .82rem do molde: o item de lista tem .9rem, entao o
+     titulo de secao saia MENOR que o texto que ele encabeca, na tela e no
+     papel. Hierarquia invertida e defeito, nao estilo. */
+  h2{ font-size:.98rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  /* IMPRESSÃO. Uma folha, e medida: o retângulo imprimível do A4 com margem de
+     14 mm tem 688 × 1017 px, e o conteúdo desta página tem de caber nele.
+     O `html{font-size}` é a linha que faz isso funcionar, e ela não estava no
+     molde. Lá o bloco de impressão só encolhia o `body`, mas quase todo tamanho
+     desta folha está em REM (li .9rem, h1 1.5rem, .box h3 .98rem, .tag e .refs
+     .72rem), e rem se mede na RAIZ, não no body: o `font-size:11px` do body não
+     alcançava nada disso e a folha saía com o corpo de 16 px de sempre. Medido
+     no Chromium com media=print e viewport de 688 px, o molde estourava 36 px e
+     imprimia em DUAS páginas. Encolhendo a raiz, cada rem acompanha, e as
+     margens abaixo recuperam o resto.
+     MEDIDO (Chromium, page.pdf com fundo), depois do fix round 2, que trouxe a
+     seção de ética: A4 938 px de 1017, folga 79 px, UMA página; Letter 922 px de
+     950, folga 28 px, UMA página. O Letter entra na conta porque é 18 mm MAIS
+     BAIXO que o A4, e é ele o pior caso de altura, com a folga menor dos dois.
+     A altura também depende do EQUILÍBRIO das colunas: os cinco blocos têm
+     break-inside:avoid, então a folha mede pela coluna mais alta, e engordar um
+     bloco da direita custa o dobro do que parece. Refazer as duas medidas ao
+     mexer no texto ou nestas regras. */
+  @media print{
+    html{ font-size:12.8px; }
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    header{ padding-bottom:6px; margin-bottom:8px; }
+    /* mesma lição do revisao.html: a caixa tinha regra de quebra e o
+       cabeçalho e o rodapé não. Hoje a folha cabe inteira e nada quebra,
+       mas basta um parágrafo a mais para o rodapé partir no meio. */
+    header, footer{ break-inside:avoid; }
+    h2{ margin:8px 0 3px; }
+    .cols{ column-gap:22px; }
+    .cols > div{ margin-bottom:4px; }
+    li{ margin:.03rem 0; }
+    ul{ margin:.12rem 0; }
+    .box h3{ margin:0 0 .25rem; }
+    .tag{ margin:0 3px 2px 0; }
+    .box{ margin:6px 0; padding:7px 12px; }
+    .eq{ padding:2px 6px; }
+    footer{ margin-top:7px; padding-top:5px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula01.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Projeto de Bancadas Experimentais · Aula 01 · Resumo de 1 página</div>
+    <h1>A bancada como instrumento da pergunta científica</h1>
+    <div class="sub">O que é uma bancada, a cadeia da pergunta à decisão, o ciclo de vida, viés × ruído, as máquinas de Wöhler e o custo do dado inválido.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>O que é (e o que não é)</h2>
+      <ul>
+        <li><b>Bancada = sistema físico + instrumentação + procedimento</b> a serviço de uma <b>pergunta</b>; sem ela, é coleção de sensores.</li>
+        <li><b>Não</b> é "um aparato que mede coisas", nem a máquina emprestada do laboratório do lado, nem um protótipo do produto.</li>
+        <li><b>Quatro papéis:</b> caracterizar <b>material</b>, ensaiar <b>componente</b>, validar <b>sistema</b> e <b>ensinar</b>; o papel decide o corpo de prova e o relatório.</li>
+        <li>Resultado de material <b>não é vida de componente</b>: o salto entre papéis chama-se <b>transferência</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Da pergunta à decisão</h2>
+      <ul>
+        <li>Todo resultado percorre a mesma cadeia: <b>pergunta → grandeza → medição → incerteza → decisão</b>. Rompido um elo, o número continua saindo e já não quer dizer nada.</li>
+        <li>Escreva a pergunta numa <b>única frase</b>, com <b>verbo comparativo</b> ("reduz", "dura mais que") e a <b>grandeza</b> dentro dela.</li>
+        <li>Ao <b>comparar dois valores</b>, a diferença só decide se for maior que a <b>incerteza expandida da diferença</b>, e não a de um deles: <b>raiz da soma dos quadrados</b>, ou <b>1,41 vez</b> a de uma delas se forem iguais e independentes.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Viés × ruído</h2>
+      <ul>
+        <li>Erro <b>aleatório</b> muda entre réplicas e <b>encolhe com a média</b>; o <b>sistemático</b>, o <b>viés</b>, é igual em todas e <b>não encolhe com mais réplicas</b>. <span class="eq">SE = σ/√n</span></li>
+        <li>Dez réplicas quase idênticas provam <b>repetibilidade</b> (mesmo sistema, mesmo operador, curto intervalo), <b>não exatidão</b>: o viés é <b>perfeitamente repetível</b>, e quem <b>pode expô-lo</b> é a <b>reprodutibilidade</b> (outro sistema, outro operador, outro laboratório).</li>
+        <li>Caça-se com <b>padrão</b>, <b>ensaio de controle</b> e <b>método independente</b>.</li>
+        <li>Célula inclinada <b>5°</b>: a bancada reporta <b>μ = 0,286</b>, não <b>0,200</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ciclo de vida · custo</h2>
+      <ul>
+        <li>Sete fases: <b>requisitos, concepção, projeto, construção, comissionamento, operação, descomissionamento</b>. O <b>comissionamento</b> é o que mais se pula.</li>
+        <li>Quanto <b>mais tarde</b> o viés aparece, mais caro: <b>especificação ≪ comissionamento ≪ publicado</b>. Os fatores <b>0,1 · 1 · 3</b> multiplicam o <b>retrabalho</b> (1 · 10 · 30); o <b>total</b> sobe menos, <b>1 · 1,8 · 3,6</b>, porque o <b>afundado já está gasto</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ética: a bancada que mente</h2>
+      <ul>
+        <li>Ela mente sozinha, e melhor <b>com ajuda</b>: descartar a réplica "estranha", <b>ajustar o cálculo</b> até dar, escolher a calibração que agrada. Falseia o resultado <b>mesmo sem intenção</b>.</li>
+        <li>Defesas de <b>procedimento</b>: <b>declarar a incerteza</b>, <b>registrar a bancada</b> e tratar o <b>dado inconveniente como o mais valioso</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🔧 Bancada de referência — as máquinas de Wöhler (1858 a 1870)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Eixos se partiam em serviço com tensões <b>abaixo da resistência estática</b>. Wöhler <b>não começou pela máquina</b>: mediu antes as cargas <b>reais</b> no eixo em serviço, e só então construiu as de <b>flexão rotativa</b>, com <b>amplitude controlada</b> e <b>contagem de ciclos</b>.</p>
+    <span class="tag">pergunta: por que eixos rompem em serviço</span>
+    <span class="tag">mede: momento e ciclos até a fratura</span>
+    <span class="tag">podia mentir: alinhamento, acabamento, pesos</span>
+    <span class="tag">validou: eixos reais × corpos de prova, falhas de serviço</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Cuidado factual:</b> o que se afirma é que, abaixo de certa amplitude, os eixos sobreviviam a <b>todos os ciclos que a máquina conseguia aplicar</b>. O <b>limite de fadiga</b> é <b>patamar prático</b>, e não promessa de vida infinita: acima de <b>10⁸ ciclos</b> vários materiais falham <b>depois</b> do joelho da curva. <b>Lição:</b> bancada projetada para a <b>pergunta certa</b>, com a <b>carga medida</b> antes.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🛠️ No seu projeto — ficha 1</h3>
+    <ul style="margin:.2rem 0">
+      <li>A <b>pergunta em uma frase</b>, com verbo comparativo e a grandeza dentro dela.</li>
+      <li>A <b>grandeza principal e a unidade</b>, e as de apoio que você controla.</li>
+      <li>A <b>faixa</b> de operação e a <b>resolução</b>: de quanto a quanto, e a menor diferença a distinguir.</li>
+      <li><b>Quem opera</b> a bancada e <b>quem decide</b> com o dado, assinando embaixo.</li>
+      <li><b>O que já existe no laboratório</b>: bancada, instrumento, software, oficina.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Schütz, Eng. Fracture Mech. 54(2) (1996) · Zenner e Hinkelmann, Steel Construction 12(2) (2019) · Figliola e Beasley (2019) · JCGM 100:2008 · Feynman, Cargo Cult Science (1974).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

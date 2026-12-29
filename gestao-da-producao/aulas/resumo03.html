@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 03 — Kanban de verdade: produção puxada | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula03.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 03 — Kanban de verdade: produção puxada</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li><b>Empurrado</b> = a previsão central manda e empurra o material para a frente; <b>puxado</b> = o consumo da etapa seguinte manda e puxa a reposição. Basta virar a seta.</li>
+    <li>O <b>cartão kanban</b> é um sinal local: cada cartão autoriza produzir ou mover uma quantidade definida. Sem cartão, não se produz.</li>
+    <li>O <b>limite de WIP</b> por coluna é a regra de ouro: encurta o lead time e faz o gargalo aparecer sozinho, em vez de escondê-lo sob estoque.</li>
+    <li>A <b>Lei de Little</b> amarra WIP, vazão e lead time. Com a vazão presa pela capacidade, reduzir o WIP é a única alavanca para entregar mais rápido.</li>
+    <li>O <b>diagrama de fluxo cumulativo (CFD)</b> mostra o WIP na vertical e o lead time na horizontal; a faixa que engorda denuncia o gargalo.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <span class="eq">WIP = Vazão × Lead time</span>
+  <span class="eq">Lead time = WIP ÷ Vazão</span>
+  <span class="eq">Aurora: 220 ÷ 55 = 4 dias de fábrica</span>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Empurrado × puxado:</b> empurrado aposta na previsão e empilha estoque quando a demanda cai; puxado para sem cartão, então acompanha o consumo real e fica mais enxuto.</li>
+      <li><b>Kanban:</b> cartão ou sinal visual que autoriza a produção. Ao consumir, a etapa seguinte devolve o cartão, e o cartão de volta é a ordem de produção, sem comando central.</li>
+      <li><b>Quadro:</b> as colunas são estados do trabalho (a fazer, fazendo, feito), não departamentos. Um cartão só anda quando há vaga na coluna seguinte.</li>
+    </ul>
+    <ul>
+      <li><b>WIP (trabalho em processo):</b> tudo que começou mas não terminou. Mais WIP não é mais produção: gera fila, troca de contexto e esconde problema.</li>
+      <li><b>Limite de WIP:</b> teto de cartões por coluna; é calibração, não fórmula. Comece apertado e ajuste. Inflar o teto trata o sintoma, não o gargalo.</li>
+      <li><b>CFD:</b> empilha quanto trabalho está em cada estágio ao longo do tempo. Bordas que se afastam = lead time crescendo; faixa que engorda = trabalho acumulando, sinal de gargalo.</li>
+      <li><b>Gargalo:</b> a etapa de menor capacidade; o sistema nunca anda mais rápido que ele. Identificar, proteger e elevar.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>WIP médio na fábrica</td><td>220 bikes</td><td>trabalho aberto ao mesmo tempo</td></tr>
+      <tr><td>Vazão (capacidade da montagem)</td><td>55 bikes/dia</td><td>montagem é o gargalo</td></tr>
+      <tr><td>Lead time de fábrica</td><td>4 dias</td><td>220 ÷ 55 (Lei de Little)</td></tr>
+      <tr><td>Lead time total do pedido</td><td>9 dias</td><td>3 carteira + 4 fábrica + 2 expedição</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Maior fila: entre <b>solda e pintura</b>, candidata natural a um limite de WIP.</li>
+    <li>Cortar o WIP de 220 para 110 (mesma vazão de 55/dia) derruba o lead time de fábrica de 4 para 2 dias, sem capacidade nova.</li>
+  </ul>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li>Montar um quadro sem limite de WIP: vira mural de tarefas, não sistema puxado.</li>
+    <li>Inflar o limite quando a coluna enche: esconde o gargalo em vez de expô-lo.</li>
+    <li>Puxar de fornecedor instável sem pulmão dimensionado: a linha para no primeiro atraso.</li>
+    <li>Medir a ocupação das pessoas, não o fluxo das peças: enche o WIP e alonga o lead time.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Como se fala no chão</th><th>Como se fala no mercado</th></tr></thead>
+    <tbody>
+      <tr><td>produção puxada</td><td>pull system</td></tr>
+      <tr><td>estoque em processo</td><td>WIP (work in process)</td></tr>
+      <tr><td>vazão</td><td>throughput</td></tr>
+      <tr><td>quadro / cartão</td><td>kanban board / kanban card</td></tr>
+      <tr><td>fluxo contínuo</td><td>one-piece flow</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

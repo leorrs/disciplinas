@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 03: Da pergunta aos requisitos</title>
+<!-- PALETA. Esta folha é a MESMA do molde dos resumos (resumo01.html): paleta
+     CLARA e própria, inline, porque a página existe para sair na impressora.
+     Ela não carrega o blueprint.css de propósito (o blueprint é escuro, e uma
+     folha escura imprime como um borrão de toner), e por isso var(--steel) e
+     companhia não resolveriam aqui. NENHUMA tinta nova foi escrita: os valores
+     abaixo são os do molde, um a um. As duas tintas APOSENTADAS do pack (o
+     prata e o cinza claro da marca antiga, retirados na limpeza de paleta e
+     documentados no comentário da regra .btn-accent do blueprint.css) não
+     aparecem neste arquivo, e não devem voltar por aqui. -->
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  /* .98rem, e nao os .82rem do molde herdado: o item de lista tem .9rem, entao
+     o titulo de secao sairia MENOR que o texto que ele encabeca, na tela e no
+     papel. Hierarquia invertida e defeito, nao estilo. */
+  h2{ font-size:.98rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  /* IMPRESSÃO. Uma folha, e MEDIDA na PÁGINA, não no componente.
+     O `html{font-size}` é a linha que faz o bloco de impressão funcionar, e ela
+     não estava no molde herdado: lá só o `body` encolhia, mas quase todo tamanho
+     desta folha está em REM (li .9rem, h1 1.5rem, .box h3 .98rem, .tag e .refs
+     .72rem), e rem se mede na RAIZ e não no body. Sem esta linha a folha sai com
+     o corpo de 16 px de sempre e estoura para DUAS páginas.
+     MEDIDO em 08/09/2026 (Chromium, media=print, page.pdf com fundo, margem
+     14 mm), e a PÁGINA contada no PDF gerado, não o componente estimado:
+     A4 882 px de 1017 úteis, folga 135 px, UMA folha; Carta 870 px de 950
+     úteis, folga 80 px, UMA folha. O CARTA é o pior caso, por ser 18 mm mais
+     baixo que o A4, e é ele que manda: a folga que conta é a de 80 px.
+     ATENÇÃO ao instrumento, porque a primeira versão dele deu VERDE SEM MEDIR:
+     `scrollHeight` nunca fica abaixo da altura do viewport, e como o viewport
+     é a folha, ele devolvia exatamente a altura útil e folga zero para as três
+     páginas. O que se mede é o BOTTOM do conteúdo real (o maior
+     getBoundingClientRect().bottom dentro do body).
+     O mesmo instrumento mede o resumo01 em 938/1017 e 922/950 e o resumo02 em
+     960/1017 e 911/950, que são os números registrados nos comentários DAQUELES
+     arquivos: é essa reprodução que autoriza confiar nos números acima
+     (CLAUDE.md 8.5). Refazer as duas medidas a cada mexida no texto.
+     A altura também depende do EQUILÍBRIO das colunas: os cinco blocos têm
+     break-inside:avoid, então a folha mede pela coluna mais alta, e engordar um
+     bloco da direita custa o dobro do que parece. */
+  @media print{
+    html{ font-size:12.8px; }
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    header{ padding-bottom:6px; margin-bottom:8px; }
+    /* mesma lição do revisao.html: a caixa tinha regra de quebra e o cabeçalho
+       e o rodapé não. Hoje a folha cabe inteira e nada quebra, mas basta um
+       parágrafo a mais para o rodapé partir no meio. */
+    header, footer{ break-inside:avoid; }
+    h2{ margin:8px 0 3px; }
+    .cols{ column-gap:22px; }
+    .cols > div{ margin-bottom:4px; }
+    li{ margin:.03rem 0; }
+    ul{ margin:.12rem 0; }
+    .box h3{ margin:0 0 .25rem; }
+    .tag{ margin:0 3px 2px 0; }
+    .box{ margin:6px 0; padding:7px 12px; }
+    .eq{ padding:2px 6px; }
+    footer{ margin-top:7px; padding-top:5px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula03.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Projeto de Bancadas Experimentais · Aula 03 · Resumo de 1 página</div>
+    <h1>Da pergunta aos requisitos</h1>
+    <div class="sub">A régua do requisito, as quatro famílias de variáveis, a conta de trás para frente, a norma como fonte e como armadilha, o orçamento de ensaio e a escolha do conceito.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>A régua</h2>
+      <ul>
+        <li><b>Um requisito só existe se alguém puder dizer, sem perguntar ao autor, com que ensaio ele é verificado e qual número o aprova.</b> O resto é <b>intenção</b>.</li>
+        <li><b>Seis campos:</b> grandeza · valor e tolerância · condição · prioridade · <b>método de verificação</b> · <b>critério de aceite</b>.</li>
+        <li><b>Verificar ≠ validar:</b> verificar compara o construído com o <b>documento</b>; validar compara o documento com a <b>necessidade</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Variáveis</h2>
+      <ul>
+        <li><b>Controlada</b> (você varia) · <b>medida</b> (a resposta) · <b>mantida constante</b> (você fixa <b>e prova</b>) · <b>perturbadora</b> (muda sozinha).</li>
+        <li><b>Mantida constante sem registro é perturbadora com nome bonito.</b></li>
+        <li>Defesas: <b>aleatorizar</b> a ordem, <b>blocar</b> a perturbadora grande, <b>registrar</b> sempre.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>De trás para frente</h2>
+      <ul>
+        <li>Decisão → menor diferença Δ → <b>U &lt; Δ/1,41</b> por média (iguais e independentes) → <b>s</b> e <b>n</b> → só então resolução e montagem.</li>
+        <li><span class="eq">V ≈ πd⁴/(64R)</span> e, com R bem conhecido, <b>u(V)/V ≈ 4·u(d)/d</b>: erro pequeno no diâmetro chega <b>cerca de 4×</b> maior ao volume.</li>
+        <li>Declarar <b>15%</b> com s<sub>d</sub> = 6,3% custou <b>23 réplicas</b> por revestimento e <b>184 h</b> de bancada.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>A norma</h2>
+      <ul>
+        <li><b>Norma de ensaio é método, não especificação:</b> fixa o <b>como</b>, deixa a maior parte do <b>quanto</b> com você.</li>
+        <li>Na G99, <b>exigência</b>: ±1° de perpendicularidade, ±1% no motor, medição dimensional a 2,5 µm ou pesagem a 0,1 mg. <b>Recomendação</b>: Ra ≤ 0,8 µm e ensaio sem interrupção. <b>Sua</b>: carga, velocidade, distância, temperatura, atmosfera, réplicas.</li>
+        <li>As três colunas da sua ficha: o que ela <b>exige</b>, o que <b>recomenda</b>, o que <b>deixa aberto</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Campanha e conceito</h2>
+      <ul>
+        <li><b>n<sup>k</sup></b> condições × réplicas × horas. Seis fatores em três níveis, 3 réplicas e 4 h: <b>8.748 h</b>, mais de <b>11 anos</b> a 15 h/semana.</li>
+        <li><b>Triagem antes de detalhe.</b> A fração custa <b>confundimento</b>, e a resolução diz quanto. <b>Cortar réplicas mata o erro puro.</b></li>
+        <li><b>Subfunção com verbo e sem solução</b>; o quadro morfológico <b>gera</b> e o requisito <b>corta</b>; a matriz de Pugh <b>compara contra um datum</b>, que vale zero por construção.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🔧 Bancada de referência — o pino sobre disco da ASTM G99 no round-robin do VAMAS (anos 1980)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem"><b>31 instituições em sete países</b>, <b>28 laboratórios</b> na estatística de precisão, corpos de prova de <b>origem única</b> e <b>uma</b> condição (10 N, 0,1 m/s, esfera de 10 mm, 1.000 m). Tirado o material da equação, sobrou uma diferença só: <b>a diferença entre os laboratórios</b>.</p>
+    <span class="tag">pergunta: mesmo protocolo dá o mesmo número?</span>
+    <span class="tag">mede: marca de desgaste e atrito</span>
+    <span class="tag">podia mentir: umidade de 12 a 78%, máquina de cada um</span>
+    <span class="tag">validou: virou a seção 10 da própria norma</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Aço-aço:</b> marca <b>2,11 mm</b>, limite de 95% de <b>0,37 mm</b> dentro do laboratório e <b>0,81 mm</b> entre laboratórios (<b>17%</b> contra <b>38%</b>); atrito <b>0,60</b>, limites <b>0,19</b> e <b>0,32</b>. Como o volume vai com <b>d⁴</b>, duas marcas no limite, uma acima e outra abaixo da média, dão um fator de <b>4,7</b> no número que vai ao relatório. <b>Repetir bem em casa não garante concordar com o vizinho</b> — é a promessa da Aula 01 sendo paga. E a norma escreve: <i>não existem valores absolutos aceitos para desgaste</i>.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🛠️ No seu projeto — ficha 3</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Tabela de requisitos</b>, 8 linhas ou mais, com <b>quem verifica, com que ensaio e evidência de aceite</b> em todas.</li>
+      <li><b>Rastreabilidade:</b> nenhum requisito órfão, nenhuma pergunta sem requisito.</li>
+      <li><b>A norma adotada</b> nas três colunas, com o valor que você escolheu para cada item da terceira.</li>
+      <li><b>Orçamento de ensaio</b> em horas e semanas, e o <b>conceito escolhido</b> com a matriz de Pugh e os <b>pesos declarados</b>.</li>
+      <li><b>O que ficou de fora</b>, em uma linha, e a consequência disso no que a bancada poderá afirmar.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Czichos, Becker e Lexow, Wear 114(1) (1987) · ASTM G 99 – 04 · Blau, Wear 376-377 (2017) · Montgomery (2019) · Pahl et al. (2007) · Ulrich e Eppinger (2016).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

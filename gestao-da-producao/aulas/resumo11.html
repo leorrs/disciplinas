@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 11 — IA no chão de fábrica | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula11.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 11 — IA no chão de fábrica</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Na fábrica, IA costuma ser <b>aprendizado de máquina</b>: o computador acha padrões em dados históricos para <b>prever, classificar ou recomendar</b>. Não entende o mundo, reconhece regularidades nos números.</li>
+    <li>Regra de ouro: <b>IA é apoio à decisão, não substituto do gestor</b>. Ela recomenda; quem decide e <b>responde</b> é a pessoa que conhece o contexto.</li>
+    <li>O ciclo é <b>dados → treino → modelo → decisão</b>, e o resultado real realimenta o modelo. O modelo <b>envelhece</b> (matéria-prima nova, ajuste de processo): IA tem manutenção, não é comprar e esquecer.</li>
+    <li>O <b>dado vem antes do modelo</b>: entra lixo, sai lixo. Dados ruins ou inexistentes podem inviabilizar um projeto de IA.</li>
+    <li>Comece pelo caso de uso cujo <b>dado já existe hoje</b>, não pelo mais bonito de apresentação. Prove o ganho em R$, com economia anual e payback.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">Escapes/mês = peças × taxa de defeito × (1 − detecção)</span>
+    <span class="eq">Economia/ano = (escapam hoje − escapam c/ IA) × custo do defeito × 12 meses</span>
+    <span class="eq">Economia/ano = (20 − 2) × R$ 300 × 12 = R$ 64.800</span>
+    <span class="eq">Ganho líquido (1º ano) = economia anual − investimento</span>
+    <span class="eq">Payback = investimento ÷ economia anual</span>
+    <span class="eq">Payback = R$ 90.000 ÷ R$ 64.800 ≈ 1,4 ano ≈ 17 meses</span>
+  </div>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <div>
+      <b>Pipeline de ML</b> (machine learning)
+      <ul>
+        <li>1. <b>Dados</b> rotulados e limpos (exemplos com a resposta certa).</li>
+        <li>2. <b>Treino</b>: ajusta os parâmetros com exemplos de resposta conhecida; depois valida em dados que nunca viu.</li>
+        <li>3. <b>Modelo</b>: validado em dados que nunca viu.</li>
+        <li>4. <b>Decisão</b>: recomenda ao humano; o real retroalimenta.</li>
+      </ul>
+      <b>Detecção de anomalia</b>
+      <ul>
+        <li>Aprende o <b>normal</b> de uma variável (vibração, temperatura) e marca o que <b>foge</b> da faixa.</li>
+        <li>Não precisa ter visto a falha: basta conhecer o normal (útil porque máquina raramente quebra).</li>
+      </ul>
+      <b>Visão computacional</b>
+      <ul>
+        <li>Câmeras + IA inspecionam por imagem em tempo real, sem cansaço nem desvio entre turnos.</li>
+        <li>Para separar peça boa de peça com defeito, aprende com <b>imagens rotuladas</b> das duas.</li>
+      </ul>
+      <b>Gêmeo digital</b>
+      <ul>
+        <li>Réplica <b>virtual</b> da linha com dados reais: simula a mudança antes de mexer no físico.</li>
+        <li>Você erra no modelo, não na linha. Só vale se reflete fielmente o processo.</li>
+      </ul>
+    </div>
+    <div>
+      <b>IA generativa / copiloto</b>
+      <ul>
+        <li>Escreve, resume e responde em linguagem natural (diferente do ML preditivo dos sensores).</li>
+        <li>Usos: <b>copiloto de manutenção</b> (responde sobre alarme via manual + ordens), <b>gerar/atualizar POPs</b>, <b>análise de causa</b> (resume apontamentos em hipóteses).</li>
+      </ul>
+      <b>Cuidados da generativa</b>
+      <ul>
+        <li><b>Alucinação</b>: toda saída passa por validação de quem conhece a máquina.</li>
+        <li><b>Dado proprietário</b> não vai para ferramenta pública sem contrato.</li>
+        <li><b>Complementa, não substitui</b> o ML preditivo dos sensores.</li>
+      </ul>
+      <b>Precisão × revocação (inspeção)</b>
+      <ul>
+        <li><b>Falso alarme</b>: aponta defeito que não há → retrabalho (custo interno).</li>
+        <li><b>Escape</b>: deixa passar defeito real → chega ao cliente (garantia, imagem).</li>
+        <li><b>Precisão</b>: quão confiável é o "defeito" apontado. <b>Revocação</b>: quantos defeitos reais o modelo pega.</li>
+        <li>O <b>limiar</b> escolhe qual erro dói menos. Onde o escape é caro, aperta a revocação.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <p style="margin:.2rem 0">Visão computacional na <b>inspeção da solda do quadro</b> (as câmeras da linha de solda já gravam os quadros: falta separar as fotos de solda boa e de solda ruim).</p>
+  <table>
+    <thead><tr><th>Escapes hoje</th><th>Escapes c/ IA</th><th>Custo/escape</th><th>Economia/ano</th><th>Investimento</th><th>Payback</th></tr></thead>
+    <tbody>
+      <tr><td>20 quadros/mês</td><td>2 quadros/mês</td><td>R$ 300</td><td>≈ R$ 64,8 mil</td><td>≈ R$ 90 mil</td><td>≈ 17 meses</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Defeitos que deixam de escapar = 20 − 2 = <b>18/mês</b> → economia/mês = 18 × R$ 300 = <b>R$ 5.400</b> → ×12 = <b>R$ 64.800/ano</b>.</li>
+    <li>O ganho mora na <b>diferença</b> entre o que escapa hoje e o que passa a escapar, não no número absoluto de defeitos.</li>
+    <li>No 1º ano o ganho líquido fica <b>negativo</b> (64,8k − 90k = −25,2k); o projeto se paga ao longo do 2º.</li>
+  </ul>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>IA sem dado</b>: querer classificar falha sem histórico rotulado. Sem exemplo, o modelo não diz qual é a falha; a detecção de anomalia só avisa que algo fugiu do normal.</li>
+    <li><b>Automatizar um processo ruim</b>: a IA só acelera o erro, faz a coisa errada mais rápido. Arrume o processo primeiro.</li>
+    <li><b>PoC eterna</b>: piloto sem dono, sem meta e sem prazo nunca vira operação, fica preso na demonstração.</li>
+    <li><b>Medir acurácia e não dinheiro</b>: 95% de acurácia que não muda nenhuma decisão não vale nada; conta é o R$ economizado ou ganho.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>No dia a dia</th><th>Como aparece no mercado</th></tr></thead>
+    <tbody>
+      <tr><td>Aprendizado de máquina</td><td>machine learning</td></tr>
+      <tr><td>Visão computacional</td><td>computer vision</td></tr>
+      <tr><td>Gêmeo digital</td><td>digital twin</td></tr>
+      <tr><td>Detecção de anomalia</td><td>anomaly detection</td></tr>
+      <tr><td>Prova de conceito</td><td>PoC (proof of concept)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

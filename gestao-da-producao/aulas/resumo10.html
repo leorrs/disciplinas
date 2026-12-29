@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 10 — Os números que decidem | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula10.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 10 — Os números que decidem</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Toda decisão de produção termina num <b>número</b>. Poucos conceitos respondem a quase tudo: custo fixo e variável, custo por peça, margem de contribuição, ponto de equilíbrio, payback e preço.</li>
+    <li><b>Custo fixo</b> existe mesmo sem produzir (aluguel, salário administrativo, depreciação); <b>custo variável</b> só nasce com a peça (matéria-prima, energia, comissão). Trocar um pelo outro é o erro de custo mais caro.</li>
+    <li><b>Margem de contribuição</b> (preço − custo variável), e não o custo por peça contábil, é o número que decide um pedido marginal: o fixo não entra nessa conta.</li>
+    <li><b>Custo por peça cai com o volume</b> porque o fixo se dilui; ele nunca cruza o piso do custo variável.</li>
+    <li>Custo é o <b>piso</b> do preço; valor percebido é o <b>teto</b>. O preço carrega a informação do que o cliente valoriza.</li>
+    <li>O <b>payback</b> é o primeiro filtro de qualquer investimento; para compras grandes complemente com VPL e TIR.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">MC = preço − custo variável unit.</span>
+    <span class="eq">PE = custo fixo ÷ MC unit.</span>
+    <span class="eq">custo por peça = CV unit. + (CF ÷ unidades)</span>
+    <span class="eq">índice MC = MC ÷ preço</span>
+    <span class="eq">payback = investimento ÷ ganho líquido mensal</span>
+    <span class="eq">preço (impostos por dentro) = custo ÷ (1 − %impostos − %margem)</span>
+    <span class="eq">markup = margem ÷ (1 − margem)</span>
+  </div>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Fixo × variável:</b> o fixo não muda com o volume; o variável sobe do zero. O custo total parte do nível do fixo.</li>
+      <li><b>Alavancagem operacional:</b> com muito custo fixo, cada peça abaixo do PE dói; acima dele, cada peça extra deixa quase toda a sua margem como lucro.</li>
+      <li><b>Pedido marginal:</b> com capacidade ociosa e preço acima do CV, aceite, se não houver outros custos adicionais. A margem de cada peça melhora o resultado.</li>
+      <li><b>Margem × markup:</b> margem é sobre o preço, markup é sobre o custo. 40% de margem ≈ 66,7% de markup.</li>
+    </ul>
+    <ul>
+      <li><b>Piso × teto do preço:</b> custo define o mínimo; valor percebido define o máximo. A concorrência é âncora, não régua.</li>
+      <li><b>Payback × VPL/TIR:</b> o payback ignora o valor do dinheiro no tempo; VPL e TIR descontam o futuro a valor de hoje.</li>
+      <li><b>Encargos no Brasil:</b> o custo de um funcionário inclui salário, encargos e provisões, que variam conforme a atividade e o regime tributário.</li>
+      <li><b>Margem de nota fiscal:</b> a margem aparente (preço − custo) encolhe quando o imposto por dentro sai; a real é o que sobra depois dele, também sobre o preço.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Conta</th></tr></thead>
+    <tbody>
+      <tr><td>Preço · custo variável</td><td>R$ 1.200 · R$ 720</td><td>materiais 560 + MO/energia 160</td></tr>
+      <tr><td>Margem de contribuição</td><td>R$ 480/bike (40%)</td><td>1.200 − 720</td></tr>
+      <tr><td>Custo fixo · ponto de equilíbrio</td><td>R$ 480.000/mês · 1.000 bikes</td><td>480.000 ÷ 480</td></tr>
+      <tr><td>Lucro na demanda média (1.200)</td><td>R$ 96 mil/mês</td><td>200 × 480</td></tr>
+      <tr><td>Inverno (960 bikes)</td><td>abaixo do PE</td><td>queima o caixa do verão (1.560)</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Pedido extra do inverno:</b> 100 bikes a R$ 900, com fábrica ociosa, MC = 900 − 720 = R$ 180/bike → R$ 18.000 de melhora no resultado.</li>
+    <li><b>Sazonalidade gere-se com caixa, não com demissão:</b> o verão (1.560/mês) banca a entressafra.</li>
+  </ul>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li>Ratear o fixo e recusar um pedido marginal viável que cobre o custo variável.</li>
+    <li>Formar preço só por custo + margem, ignorando o valor percebido e o teto do mercado.</li>
+    <li>Esquecer os impostos por dentro, e a "margem de nota fiscal" evapora depois do tributo.</li>
+    <li>Confundir margem (sobre o preço) com markup (sobre o custo) e precificar para baixo.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Português</th><th>Inglês</th><th>Português</th><th>Inglês</th></tr></thead>
+    <tbody>
+      <tr><td>Ponto de equilíbrio</td><td>break-even</td><td>Margem de contribuição</td><td>contribution margin</td></tr>
+      <tr><td>Marcação sobre o custo</td><td>markup</td><td>Tempo de retorno</td><td>payback</td></tr>
+      <tr><td>Custo fixo / variável</td><td>fixed / variable cost</td><td>Alavancagem operacional</td><td>operating leverage</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

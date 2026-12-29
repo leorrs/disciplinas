@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 02 — Enxergando o fluxo: do post-it ao software | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula02.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 02 — Enxergando o fluxo: do post-it ao software</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Ninguém melhora o que não enxerga; mapear reúne o conhecimento disperso num só desenho do fluxo <b>real</b> (estado atual), não o idealizado do manual.</li>
+    <li>Três níveis de mapa: <b>fluxograma</b> (etapas), <b>raias/swimlane</b> (quem faz, expõe as passagens de bastão entre setores) e <b>VSM</b> (acrescenta tempos e separa valor de espera).</li>
+    <li>O cliente só paga pela <b>transformação</b>; toda fila, transporte e espera entre as etapas ele paga sem querer, e é aí que mora a maior parte do desperdício.</li>
+    <li>Eficiência de fluxo costuma ficar <b>abaixo de 5%</b>: entregar mais rápido quase nunca é acelerar a máquina, é <b>matar a fila</b> entre as máquinas.</li>
+    <li>Comece no <b>post-it</b> em frente ao fluxo (revela o real); passe ao <b>software</b> para calcular, versionar e compartilhar. A ferramenta amplifica o diagnóstico, não o cria.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <span class="eq">Eficiência de fluxo = Tempo de valor agregado ÷ Lead time × 100</span>
+  <span class="eq">Takt time = Tempo disponível ÷ Demanda</span>
+  <span class="eq">PCE = Tempo de valor agregado ÷ Lead time</span>
+  <span class="eq">Lead time = Tempo de valor agregado + Tempo que não agrega (fila, transporte, inspeção)</span>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>VSM:</b> raio-x do fluxo (Rother &amp; Shook). Mostra etapas, tempo de cada uma, tempo parado entre elas e o caminho da informação. Estado atual × estado futuro = plano de melhoria.</li>
+      <li><b>TIMWOOD:</b> Transporte, Inventário, Movimentação, Espera, Superprodução, Superprocessamento, Defeitos. O 8º opcional é o talento subutilizado.</li>
+      <li><b>Mapa de raias:</b> organiza etapas por setor; as setas que cruzam raias são as entregas entre áreas, onde mais nascem filas e retrabalho.</li>
+    </ul>
+    <ul>
+      <li><b>Valor × espera:</b> valor é o que o cliente pagaria; espera é o produto parado sem ninguém agregar nada. Cada minuto agrega valor, é preciso mas não agrega, ou é puro desperdício.</li>
+      <li><b>Lead time × tempo de processo:</b> lead time inclui toda a espera; o tempo de processo é só a transformação. Confundi-los esconde o desperdício.</li>
+      <li><b>Fluxo de informação:</b> um pedido parado esperando aprovação é fila tanto quanto um pallet no chão. BPMN (Camunda) modela e executa o processo ao vivo.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Como sai</th></tr></thead>
+    <tbody>
+      <tr><td>Lead time pedido→entrega</td><td>9 dias (216 h)</td><td>3 dias carteira + 4 dias fábrica + 2 dias expedição</td></tr>
+      <tr><td>Tempo de valor agregado</td><td>6,5 h</td><td>tempo real de corte, solda, pintura e montagem</td></tr>
+      <tr><td>Eficiência de fluxo</td><td>≈ 3%</td><td>6,5 ÷ 216 × 100 (os outros 97% não agregam valor)</td></tr>
+      <tr><td>Takt time</td><td>9,6 min/bike</td><td>528 min/dia ÷ 55 bikes/dia</td></tr>
+      <tr><td>Maior fila</td><td>solda → pintura</td><td>até 3 dias parada; ponto a atacar primeiro</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li>Mapear o "como deveria ser" do manual em vez do fluxo real, andado com cronômetro e com quem opera.</li>
+    <li>Atacar uma etapa rápida que não segura o fluxo, em vez da fila e do gargalo.</li>
+    <li>Comprimir pessoas ("trabalhe mais rápido") quando o tempo está nas esperas entre etapas, não no trabalho.</li>
+    <li>Esquecer o fluxo de informação: na Aurora, 3 dos 9 dias são pedido parado em carteira, antes de cortar um tubo.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>No mercado / em inglês</th></tr></thead>
+    <tbody>
+      <tr><td>Desperdício</td><td>waste (<i>muda</i>)</td></tr>
+      <tr><td>Mapeamento do fluxo de valor</td><td>VSM (value stream mapping)</td></tr>
+      <tr><td>Tempo que agrega valor</td><td>value-added time</td></tr>
+      <tr><td>Espera, fila</td><td>queue</td></tr>
+      <tr><td>Ritmo da demanda</td><td>takt time</td></tr>
+      <tr><td>Eficiência de fluxo</td><td>process cycle efficiency (PCE)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

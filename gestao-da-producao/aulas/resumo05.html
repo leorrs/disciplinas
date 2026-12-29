@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 05 — Prever demanda sem bola de cristal | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula05.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 05 — Prever demanda sem bola de cristal</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Produzir é apostar no futuro: você compra, contrata e reserva capacidade <b>antes</b> de saber quanto o cliente vai pedir. A previsão alimenta compras, produção, escala de pessoal, estoque e caixa.</li>
+    <li>Toda previsão <b>erra</b>. O objetivo não é cravar o número, é errar menos e <b>medir o erro</b>. Errar para mais gera estoque parado; errar para menos gera falta e cliente perdido.</li>
+    <li>Previsão profissional vem sempre com duas coisas: uma <b>estimativa</b> e o <b>erro esperado</b>. Quem promete acerto cravado vende bola de cristal.</li>
+    <li>Para escolher o método, calcule o erro no histórico, MAPE ou MAD, e fique com o <b>menor</b>. Com demanda zero ou muito baixa, o MAPE explode: use o MAD.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">Média móvel = (D₁ + D₂ + … + Dₙ) ÷ n</span>
+    <span class="eq">MAD = média( |real − previsto| )</span>
+    <span class="eq">MAPE = média( |real − previsto| ÷ real ) × 100%</span>
+    <span class="eq">Suavização exp. = Anterior + α × (Real − Anterior)</span>
+  </div>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Série temporal</b> = Nível + Tendência + Sazonalidade + Ruído.</li>
+      <li><b>Nível</b>: patamar médio. <b>Tendência</b>: inclinação no tempo. <b>Sazonalidade</b>: ciclo que repete. <b>Ruído</b>: aleatório, não se prevê.</li>
+      <li>Componente que domina decide o método: só nível → média móvel; tendência → Holt; sazonalidade → Holt-Winters.</li>
+    </ul>
+    <ul>
+      <li><b>Horizonte</b>: quanto mais longe, maior o erro (cone de incerteza). Curto → programar; médio → comprar e dimensionar; longo → investir.</li>
+      <li><b>Agregado erra menos</b>: prever a família é mais estável que o item; os ruídos individuais se cancelam.</li>
+      <li><b>Rolling</b>: revisar a previsão período a período mantém o plano colado na realidade.</li>
+      <li><b>S&amp;OP</b>: reunião mensal que junta vendas, produção, compras e finanças num único número.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Demanda média</td><td>1.200 bikes/mês</td></tr>
+      <tr><td>Verão (dez–fev, +30%)</td><td>1.560 bikes/mês</td></tr>
+      <tr><td>Inverno (jun–ago, −20%)</td><td>960 bikes/mês</td></tr>
+      <tr><td>Número oficial (comercial) e erro</td><td>MAPE 18% · a média móvel de 3 meses erra 14,3%</td></tr>
+      <tr><td>Meta</td><td>MAPE 10% (suavização + sazonalidade)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>Tratar a previsão como meta comercial</b>: vira número político (infla ou desinfla), deixa de ser estatística.</li>
+    <li><b>Trocar de método a cada mês ruim</b>: um erro alto pode ser ruído; nunca dá tempo de medir o MAPE de forma justa.</li>
+    <li><b>Prever item a item quando deveria agregar</b>: acumula ruído; preveja a família e só depois distribua.</li>
+    <li><b>Não medir o erro</b>: sem MAD ou MAPE, todo método parece bom, porque ninguém sabe quanto erra de verdade.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>No mercado (inglês)</th></tr></thead>
+    <tbody>
+      <tr><td>Previsão</td><td>Forecast</td></tr>
+      <tr><td>Sazonalidade · Tendência</td><td>Seasonality · Trend</td></tr>
+      <tr><td>Suavização exponencial</td><td>Exponential smoothing</td></tr>
+      <tr><td>Erro percentual absoluto médio</td><td>MAPE (Mean Absolute Percentage Error)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

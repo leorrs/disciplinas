@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 05: Fadiga: fundamentos e alto ciclo</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula05.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 05 · Resumo de 1 página</div>
+    <h1>Fadiga: fundamentos e alto ciclo</h1>
+    <div class="sub">As três fases, leitura da superfície, curva S-N e Basquin, Goodman e o caso do De Havilland Comet.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>O que é fadiga</h2>
+      <ul>
+        <li>Dano <b>cumulativo</b> sob carregamento <b>cíclico</b>, mesmo <b>abaixo do escoamento</b>.</li>
+        <li>É a <b>causa mais comum</b> de falha em serviço sob carga variável.</li>
+        <li>Perigosa: ruptura <b>súbita</b>, <b>sem aviso</b>, a tensões "seguras", num <b>concentrador</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>As três fases</h2>
+      <ul>
+        <li><b>Iniciação:</b> na superfície, num concentrador (risco, canto, inclusão). No alto ciclo, consome a maior parte da vida.</li>
+        <li><b>Propagação estável:</b> ~1 <b>estria</b> por ciclo, perpendicular à tensão.</li>
+        <li><b>Ruptura final:</b> a seção que sobra rompe de uma vez.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ler a superfície</h2>
+      <ul>
+        <li><b>Marcas de praia:</b> macroscópicas (olho nu); paradas da frente de trinca; <b>não</b> uma por ciclo.</li>
+        <li><b>Estrias:</b> microscópicas (MEV); ~<b>1 por ciclo</b> (Estágio II).</li>
+        <li>Ambas curvam-se em torno da <b>origem</b>; a zona final rugosa indica a carga no fim.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Curva S-N e Basquin</h2>
+      <ul>
+        <li>Amplitude × ciclos até a falha (escala log) = curva de <b>Wöhler</b>.</li>
+        <li>Alto ciclo: <span class="eq">σ<sub>a</sub> = σ'<sub>f</sub>·(2N)<sup>b</sup></span> (b negativo).</li>
+        <li><b>Aços e ligas de Ti</b> têm <b>limite de fadiga</b> (nos aços, ~0,5·σ<sub>u</sub>); <b>alumínio não</b> (curva desce sempre).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Concentradores e fatores</h2>
+      <ul>
+        <li><b>K<sub>t</sub></b> (geometria): furo circular em placa larga <span class="eq">K<sub>t</sub> = 3</span>; elíptico <span class="eq">K<sub>t</sub> = 1 + 2√(a/ρ)</span>.</li>
+        <li><b>K<sub>f</sub></b> ≤ K<sub>t</sub>; sensibilidade ao entalhe q = (K<sub>f</sub>−1)/(K<sub>t</sub>−1).</li>
+        <li>Derrubam o limite real: <b>acabamento, tamanho, carga, temperatura</b> (fatores de <b>Marin</b>).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Tensão média (Goodman)</h2>
+      <ul>
+        <li>Média <b>trativa</b> reduz a vida (mantém a trinca aberta).</li>
+        <li>Goodman: <span class="eq">σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/σ<sub>u</sub> = 1</span>; soma &gt; 1: o critério prevê falha.</li>
+        <li><b>Soderberg</b> usa σ<sub>y</sub> (mais conservador); <b>Gerber</b> é parábola.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>✈️ Caso notório — De Havilland Comet (1954)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">1º jato comercial. Em 1954, dois aviões se partiram no ar (G-ALYP perto de Elba, ~35 mortos; G-ALYY ao largo de Nápoles, ~21 mortos). <b>Mecanismo: fadiga na fuselagem pressurizada. Causa-raiz:</b></p>
+    <span class="tag">canto vivo de abertura no teto (janela da antena/ADF)</span>
+    <span class="tag">furos de rebite escareados</span>
+    <span class="tag">alumínio (sem limite de fadiga)</span>
+    <span class="tag">ciclos de pressurização (~8 psi)</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem">O <b>RAE Farnborough</b> reproduziu a falha num <b>ensaio em tanque d'água</b> (célula G-ALYU), que trincou após o equivalente a ~<b>3.057 voos</b>. <b>Legado:</b> aberturas arredondadas, pele reforçada, <i>tolerância ao dano</i> e mecânica da fratura na aviação. <b>Liga com a Aula 03:</b> canto vivo = concentrador (Liberty ships) — lá fratura frágil, aqui fadiga.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist crítico</h3>
+    <ul style="margin:.2rem 0">
+      <li>A <b>origem</b> da trinca foi localizada (de onde marcas de praia/estrias divergem)?</li>
+      <li>O <b>concentrador</b> foi medido (K<sub>t</sub>/K<sub>f</sub>, geometria, acabamento)?</li>
+      <li>Há <b>estrias documentadas</b> ao MEV, usadas para estimar ciclos?</li>
+      <li>O <b>espectro de carga</b> (amplitude, tensão média, nº de ciclos) foi declarado?</li>
+      <li>A solução ataca a <b>causa-raiz</b> (reduzir tensão, aliviar concentrador) ou só o sintoma?</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Withey, Eng. Failure Analysis 4(2):147 (1997) · Schütz, Eng. Fract. Mech. 54(2):263 (1996) · Suresh, <i>Fatigue of Materials</i> (1998) · ASM Handbook v.19 · Shigley's Mech. Eng. Design.</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

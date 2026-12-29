@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 01: Introdução à análise de falhas</title>
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  h2{ font-size:.82rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  @media print{
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    h2{ margin-top:11px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    html { font-size: 12.8px; }
+    header { padding-bottom: 6px; margin-bottom: 8px; }
+    h2 { margin: 7px 0 3px; }
+    .cols > div { margin-bottom: 4px; }
+    li { margin: .05rem 0; } ul { margin: .12rem 0; }
+    .box { margin: 6px 0; padding: 7px 12px; } .box h3 { margin: 0 0 .25rem; }
+    .tag { margin: 0 3px 2px 0; } .eq { padding: 2px 6px; }
+    footer { margin-top: 7px; padding-top: 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula01.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Análise de Falhas · Aula 01 · Resumo de 1 página</div>
+    <h1>Introdução à análise de falhas</h1>
+    <div class="sub">O que é falha, a metodologia de investigação, modo × mecanismo × causa-raiz e o caso da ponte de Tacoma Narrows.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>O que é (e o que conta como falha)</h2>
+      <ul>
+        <li><b>Análise de falhas:</b> investigar <b>por que</b> algo perdeu sua função, para aprender e <b>impedir a recorrência</b> (vai além de consertar).</li>
+        <li><b>Falha = perda da função pretendida</b>, não só fratura: também <b>distorção</b>, <b>vazamento</b>, <b>desgaste</b> e <b>perda de desempenho</b>.</li>
+        <li>Antes de investigar, escreva <b>qual função foi perdida e quando</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Metodologia (9 passos, ASM)</h2>
+      <ul>
+        <li>1) Histórico · 2) <b>Preservar/fotografar</b> antes de tocar · 3) Exame visual.</li>
+        <li>4) <b>Ensaios não destrutivos (END) antes dos destrutivos</b> · 5) Seccionamento · 6) Fractografia.</li>
+        <li>7) Análise química/mecânica · 8) Modo, mecanismo, causa-raiz · 9) <b>Relatório + ações corretivas</b>.</li>
+        <li>Regras de ouro: <b>não destrua a evidência</b>; do <b>geral ao detalhe</b>; do <b>reversível ao irreversível</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Modo × mecanismo × causa-raiz</h2>
+      <ul>
+        <li><b>Modo:</b> o que se vê (fraturou, entortou, oscilou).</li>
+        <li><b>Mecanismo:</b> a física (fadiga, clivagem, corrosão, flutter).</li>
+        <li><b>Causa-raiz:</b> o porquê (projeto, material, fabricação, uso, organização).</li>
+        <li>Só atacar a <b>causa-raiz</b> impede a recorrência. Teste: "ataca a causa ou o sintoma?".</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Por que importa · custo</h2>
+      <ul>
+        <li><b>Segurança, economia, aprendizado, responsabilidade legal.</b></li>
+        <li>Custo é um <b>iceberg</b>: visível (peça + reparo) ≪ invisível (parada, recall, indenização, reputação, vidas).</li>
+        <li>Corrosão custa ~<b>US$ 2,5 tri/ano</b> (~3,4% do PIB global). Regra <b>1·10·100</b>: corrigir tarde custa muito mais.</li>
+        <li><span class="eq">D = 1 / √((1−r²)² + (2ζr)²)</span> — com pouco amortecimento (ζ), dispara em r=ω/ω<sub>n</sub>≈1.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>🌉 Caso notório — Ponte de Tacoma Narrows (1940)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Inaugurada em jul/1940 ("Galloping Gertie"), colapsou em <b>nov/1940</b>, ~4 meses depois, com vento de cerca de 68 km/h. <b>Não foi sobrecarga.</b> Cadeia da falha:</p>
+    <span class="tag">modo: oscilação torcional crescente até romper</span>
+    <span class="tag">mecanismo: flutter aeroelástico (amortecimento negativo)</span>
+    <span class="tag">causa-raiz: projeto (tabuleiro em H, sem túnel de vento)</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Cuidado factual:</b> não foi ressonância forçada simples com vórtices de Kármán; foi <b>flutter autoexcitado</b> (Billah &amp; Scanlan). <b>Lição:</b> a falha pode estar no comportamento <b>dinâmico</b> e na física que o projeto <b>ignorou</b>, não na resistência estática.</p>
+  </div>
+
+  <div class="box pitch">
+    <h3>🎤 No seu pitch — checklist crítico</h3>
+    <ul style="margin:.2rem 0">
+      <li>A <b>evidência foi preservada</b> (fotos do "como encontrado") antes de limpar/cortar?</li>
+      <li>Os <b>passos seguiram a ordem</b> (END antes do destrutivo) ou houve pulos?</li>
+      <li>O texto <b>distingue modo, mecanismo e causa-raiz</b>?</li>
+      <li>A conclusão vem de <b>evidência medida</b> (fractografia, ensaio) ou de "achismo"?</li>
+      <li>A recomendação <b>ataca a causa-raiz</b> e impede a recorrência?</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="refs">Refs.: Billah &amp; Scanlan, Am. J. Phys. 59(2):118 (1991) · ASM Handbook v.11 (Failure Analysis) · Larsen, SEI 10(4) (2000) · NACE IMPACT (2016) · Feynman, Appendix F (1986).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>

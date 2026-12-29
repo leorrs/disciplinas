@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 06 — A corrente mais fraca | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula06.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 06 — A corrente mais fraca</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>Uma corrente só é tão forte quanto seu <b>elo mais fraco</b>. A linha de produção também: só entrega no ritmo da estação mais <b>lenta</b>, o <b>gargalo</b> (ou restrição).</li>
+    <li>Todo sistema tem <b>pelo menos uma restrição</b> (Goldratt, <i>A Meta</i>). Gerir bem é, antes de tudo, gerir essa restrição, e não fazer cada estação produzir o máximo.</li>
+    <li>Havendo demanda, a <b>saída do sistema = capacidade do gargalo</b>, nunca a soma das estações nem a da máquina mais rápida.</li>
+    <li>Acelerar uma estação que <b>não</b> é o gargalo só gera <b>estoque parado</b> na frente dele: o efeito visível que engana (Hazlitt). Ganho real: zero.</li>
+    <li>No gargalo, <b>hora perdida é perdida para sempre</b> e uma peça defeituosa custa caríssimo (consumiu o recurso mais escasso e virou refugo). Inspecione <b>antes</b> do gargalo, e não só no fim.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">Saída do sistema = capacidade da estação-gargalo (havendo demanda)</span>
+    <span class="eq">OEE = Disponibilidade (D) × Desempenho (P) × Qualidade (Q)</span>
+    <span class="eq">Disponibilidade = tempo operando ÷ tempo planejado</span>
+    <span class="eq">Desempenho = velocidade real ÷ velocidade nominal</span>
+    <span class="eq">Qualidade = peças boas ÷ peças produzidas</span>
+    <span class="eq">É multiplicação: 90% × 90% × 90% = 72,9% (não 90%)</span>
+  </div>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <div>
+      <b>3 sinais do gargalo</b>
+      <ul>
+        <li>📦 <b>Fila na frente</b>: material acumula esperando a estação.</li>
+        <li>😴 <b>Ociosidade depois</b>: as estações seguintes param esperando.</li>
+        <li>⏰ <b>Prazo escorrega</b>: a entrega atrasa, o sistema não acompanha a demanda.</li>
+      </ul>
+      <b>5 passos da TOC</b> (ciclo, não lista)
+      <ul>
+        <li>1. <b>Identificar</b> o gargalo (a estação de menor capacidade).</li>
+        <li>2. <b>Explorar</b> (de graça): tirar o máximo dele sem gastar.</li>
+        <li>3. <b>Subordinar</b>: todo o resto trabalha no ritmo do gargalo.</li>
+        <li>4. <b>Elevar</b> (investir): só agora aumentar a capacidade dele.</li>
+        <li>5. <b>Evitar a inércia</b>: mudou de lugar, volte ao passo 1.</li>
+      </ul>
+      <i>Explorar (de graça) vem ANTES de elevar (investir).</i>
+    </div>
+    <div>
+      <b>6 grandes perdas</b> (por fator do OEE)
+      <ul>
+        <li><b>Disponibilidade</b>: 1) quebras e falhas; 2) setup e ajustes.</li>
+        <li><b>Desempenho</b>: 3) pequenas paradas; 4) queda de velocidade.</li>
+        <li><b>Qualidade</b>: 5) refugo de partida; 6) defeitos em regime.</li>
+      </ul>
+      <b>DBR (tambor-pulmão-corda)</b>
+      <ul>
+        <li><b>Tambor</b>: o ritmo do gargalo dita o compasso da fábrica.</li>
+        <li><b>Pulmão</b>: estoque de proteção na frente do gargalo, para ele nunca parar.</li>
+        <li><b>Corda</b>: amarra a liberação de material à demanda do gargalo (evita fila).</li>
+      </ul>
+      <i>O DBR é o passo 3 (subordinar) virando rotina.</i>
+    </div>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Estação</th><th>Corte (CNC)</th><th>Solda (MIG)</th><th>Pintura</th><th>Montagem</th><th>Embalagem</th></tr></thead>
+    <tbody>
+      <tr><td>Capacidade (bikes/dia)</td><td>80</td><td>60</td><td>75</td><td><b>55 ← GARGALO</b></td><td>90</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Saída do sistema = 55 bikes/dia</b> (capacidade da montagem) ≈ 1.210/mês, não importa que a embalagem aguente 90.</li>
+    <li><b>OEE da montagem (gargalo)</b>: D 82% × P 90% × Q 97% ≈ <b>72%</b> <span class="eq">0,82 × 0,90 × 0,97 ≈ 0,716</span></li>
+    <li>Meta de <b>classe mundial ~85%</b>: enquanto a montagem for o gargalo (até os 60/dia da solda) e houver demanda, cada ponto de OEE vale cerca de <b>17 bikes a mais por mês</b>, sem comprar máquina.</li>
+    <li>Decisão da Marina: rasgou a compra do 2º CNC (corte já fazia 80, com folga) e foi explorar a montagem (paradas, abastecimento, qualidade antes do gargalo).</li>
+  </ul>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>Otimizar fora do gargalo</b>: eficiência local sobe, painel fica lindo, mas o sistema entrega o mesmo, só cresce estoque parado.</li>
+    <li><b>Deixar o gargalo parar</b> (almoço, troca de turno): hora perdida no gargalo é perdida para sempre.</li>
+    <li><b>Inspecionar depois do gargalo</b>: a peça defeituosa já consumiu a hora mais cara da fábrica.</li>
+    <li><b>Comprar máquina antes de explorar</b>: pular ao passo 4 sem fazer o passo 2 é gastar à toa.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>No dia a dia</th><th>Como aparece no mercado</th></tr></thead>
+    <tbody>
+      <tr><td>Gargalo</td><td>bottleneck</td></tr>
+      <tr><td>Restrição</td><td>constraint</td></tr>
+      <tr><td>Tambor-pulmão-corda</td><td>drum-buffer-rope (DBR)</td></tr>
+      <tr><td>Ganho / saída do sistema</td><td>throughput</td></tr>
+      <tr><td>Tempo de troca</td><td>setup / changeover</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

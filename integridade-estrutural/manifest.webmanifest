@@ -1,0 +1,40 @@
+{
+  "name": "Integridade Estrutural e Inspeção — UFU",
+  "short_name": "Integridade",
+  "description": "Pack interativo narrado da disciplina Integridade Estrutural e Inspeção — Engenharia Aeronáutica, Mecânica e Mecatrônica, UFU.",
+  "id": "ufu-integridade-estrutural",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["education"],
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "browser",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#111418",
+  "theme_color": "#1b2026",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/img/pwa/hub-celular.png", "sizes": "390x844", "type": "image/png",
+      "form_factor": "narrow", "label": "Apresentação da disciplina e acesso às 14 aulas" },
+    { "src": "assets/img/pwa/aulas-celular.png", "sizes": "390x844", "type": "image/png",
+      "form_factor": "narrow", "label": "Lista das 14 aulas com progresso, autotestes e estudos de caso" },
+    { "src": "assets/img/pwa/hub-desktop.png", "sizes": "1280x800", "type": "image/png",
+      "form_factor": "wide", "label": "Portal do curso no computador" }
+  ],
+  "shortcuts": [
+    { "name": "Aulas", "short_name": "Aulas", "url": "index.html#aulas",
+      "description": "Ir direto para a lista de aulas",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Treino livre", "short_name": "Banco", "url": "banco.html",
+      "description": "Responder questões sem valer nota",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meu plano", "short_name": "Plano", "url": "trabalho-final/meu-plano.html",
+      "description": "Construtor do plano de integridade",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

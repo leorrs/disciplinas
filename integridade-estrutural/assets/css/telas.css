@@ -1,0 +1,840 @@
+/* ============================================================
+   Modelo de aula em telas (06/12/2026).
+   PARTE 1, ESTRUTURA: o que faz as telas e os componentes funcionarem (camadas,
+   visibilidade, grade). Não mexa aqui para mudar o visual.
+   PARTE 2, IDENTIDADE: cores, tipos, cartões e controles (Tarefa 7, Codex).
+   As cores saem das variáveis do tema do pack (blueprint.css / theme.js).
+   ============================================================ */
+
+/* ---------- estrutura: cena em camadas ---------- */
+.cena .palco{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#11161b}
+.cena .camada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cena .camada[data-camada="brilho"]{opacity:0;transition:opacity .12s linear}
+.cena .camada[data-camada="movel"]{transform:translateX(var(--de,0%))}
+.cena .camada[data-camada="movel"].rodando{transform:translateX(var(--ate,0%));transition:transform 2.4s ease-in-out}
+.cena .camada[data-camada="movel"].rodou{transform:translateX(var(--ate,0%))}
+.cena-controles{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.6rem}
+.cena-estados{display:flex;flex-wrap:wrap;gap:.4rem}
+.cena-valor{margin:0 0 0 auto}
+
+/* ---------- estrutura: estados pintados ---------- */
+.estados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.estados .quadro{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#11161b}
+.estados .quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
+.estados .quadro img[data-i="0"]{opacity:1}
+.estados .graf svg,.instrumento .graf svg,.tela-fig svg{display:block;width:100%;height:auto}
+.estados .deslizante{display:grid;gap:.3rem;margin-top:.5rem}
+.estados .deslizante input{width:100%}
+
+/* ---------- estrutura: gráfico que se desenha ---------- */
+/* os traços animados levam pathLength="1000" (abertura_src/figuras.py) */
+[data-comp="grafico"] svg.desenhando .anim-desenhar{stroke-dasharray:1000;stroke-dashoffset:1000;animation:tl-desenhar 1.6s ease-out forwards}
+@keyframes tl-desenhar{to{stroke-dashoffset:0}}
+
+/* ---------- estrutura: figuras, grades e controles ---------- */
+.tela-fig{margin:0}
+.tela-fig img.foto{display:block;width:100%;height:auto;border-radius:12px}
+.abertura,.revelacao,.texto-tela.com-fig,.grafico-tela{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+.revelacao:not(:has(.tela-fig)),.grafico-tela:not(:has(.tela-fig + .tela-fig)){grid-template-columns:minmax(0,1fr)}
+.numerica{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.numerica input{width:8rem;max-width:100%}
+.previsao .opcoes,.decisao .escolha{display:grid;gap:.5rem}
+.decisao .escolha{margin-bottom:.5rem}
+[hidden]{display:none !important}
+
+/* ---------- estrutura: modo aluno (uma tela por vez, a moldura e os passos) ---------- */
+.modo-aluno .tela{display:none}
+.modo-aluno .tela.ativa{display:block}
+.modo-aluno .passo{opacity:0;transition:opacity .35s ease}
+.modo-aluno .passo.on{opacity:1}
+.modo-aluno .gp-n-stop{display:none}
+/* o rodapé só aparece na última tela (materiais): nas outras ele disputaria espaço com o player */
+.modo-aluno .aula-footer{display:none}
+.modo-aluno:has(.tela[data-tela="materiais"].ativa) .aula-footer{display:block;max-width:1180px;margin:1rem auto 0;padding:0 1rem}
+.modo-aluno{margin:0;padding-bottom:9.5rem}
+.modo-aluno .aula-topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.7rem;padding:.5rem 1rem}
+.modo-aluno .aula-topo .aula-nome{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modo-aluno .aula-topo .progresso{position:absolute;left:0;right:0;bottom:0;height:3px}
+.modo-aluno .aula-topo .progresso span{display:block;height:100%;width:0}
+.modo-aluno .telas{max-width:1180px;margin:0 auto;padding:1rem}
+/* a barra de troca fica no centro da base: o player ocupa o canto esquerdo e o monitor da aula, o direito */
+.modo-aluno .tela-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:40;display:flex;gap:.5rem}
+.modo-aluno .tela-nav button{min-height:44px;min-width:44px}
+/* abaixo de 1000 px (celular em pé ou deitado) a barra sobe para cima do player e do monitor */
+@media (max-width:1000px){
+  .modo-aluno .tela-nav{left:18px;right:18px;transform:none;bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .modo-aluno{padding-bottom:calc(9.5rem + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:700px){
+  .modo-aluno .tela-nav button{flex:1}
+  .modo-aluno{padding-bottom:12rem}
+}
+
+/* ---------- estrutura: reduzir movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .cena .camada,.estados .quadro img,.modo-aluno .passo{transition:none !important}
+  [data-comp="grafico"] svg.desenhando .anim-desenhar{animation:none;stroke-dashoffset:0}
+}
+
+/* ---------- estrutura: celular ---------- */
+@media (max-width:900px){
+  .estados,.abertura,.revelacao,.texto-tela.com-fig,.grafico-tela{grid-template-columns:minmax(0,1fr)}
+  .cena-valor{margin-left:0}
+}
+
+/* ============================================================
+   PARTE 2, IDENTIDADE (Codex, 06/12/2026). Os botões valem também no deck (.modo-professor). Fonte: _arte_jogos/telas_ie/identidade/telas-identidade.css.
+   ============================================================ */
+/* Identidade das telas de Integridade Estrutural. Acrescentar ao fim de telas.css. */
+:root {
+  --tl-acento: var(--accent);
+  --tl-realce: var(--accent-light);
+  --tl-fundo: var(--bg);
+  --tl-painel: var(--card-bg);
+  --tl-superficie: var(--surface-2);
+  --tl-regua: var(--border);
+  --tl-contorno: color-mix(in srgb, var(--text-light) 68%, var(--border));
+  --tl-titulo: var(--ink);
+  --tl-texto: var(--text);
+  --tl-secundario: var(--text-light);
+  --tl-positivo: var(--success);
+  --tl-alerta: var(--danger);
+  --tl-limite: color-mix(in srgb, var(--warning) 55%, var(--ink));
+  --tl-banho: color-mix(in srgb, var(--accent) 6%, var(--card-bg));
+  --tl-sans: "IBM Plex Sans", sans-serif;
+  --tl-mono: "IBM Plex Mono", monospace;
+  --tl-respiro: clamp(1rem, 2vw, 1.65rem);
+}
+
+.modo-aluno {
+  font: 400 1.0625rem/1.45 var(--tl-sans);
+  color: var(--tl-texto);
+  padding-bottom: 5rem;
+}
+.modo-aluno .aula-topo {
+  min-height: 54px;
+  padding: 5px max(1rem, calc((100% - 1132px) / 2));
+  gap: 1rem;
+  background: var(--tl-painel);
+  border-bottom: 1px solid var(--tl-regua);
+}
+.aula-topo .aula-voltar {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--tl-acento);
+  font-size: 1.45rem;
+  border-inline-end: 1px solid var(--tl-regua);
+}
+.aula-nome, .tela-cont {
+  font: 500 .8rem/1.35 var(--tl-mono);
+  letter-spacing: .015em;
+}
+.aula-nome { color: var(--tl-titulo); }
+.tela-cont { color: var(--tl-acento); }
+.progresso span { background: var(--tl-acento); }
+
+.modo-aluno .telas { padding: 1.35rem 1.5rem 0; }
+.tela { min-width: 0; overflow-wrap: anywhere; scroll-margin-top: 68px; }
+.tela-titulo {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 2.5vw, 2rem);
+  margin: 0 0 1rem;
+  color: var(--tl-titulo);
+  font: 600 clamp(2rem, 3.55vw, 3.15rem)/1.06 var(--tl-sans);
+  letter-spacing: -.044em;
+  text-wrap: balance;
+}
+.tela-titulo::after {
+  content: "";
+  flex: 1 1 2rem;
+  min-width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--tl-acento) 0 30px, var(--tl-regua) 30px);
+}
+.tela-corpo { min-width: 0; }
+.tela-corpo > :first-child { margin-top: 0; }
+.tela-corpo > :last-child { margin-bottom: 0; }
+.tela-texto, .texto-corpo > p, .fechamento > p { font-size: clamp(1.05rem, 1.45vw, 1.32rem); }
+.tela-corpo :is(.credito, .legenda, .texto-rodape, .unidade) {
+  color: var(--tl-secundario);
+  font: 400 .81rem/1.45 var(--tl-mono);
+}
+.credito { margin: .6rem 0 0; }
+.tela-corpo :is(.abertura, .cena, .estados, .instrumento, .previsao, .tente,
+  .exemplo, .conceito, .texto-corpo, .fechamento, .trancado, .materiais) {
+  background: var(--tl-painel);
+  border: 1px solid var(--tl-regua);
+  border-radius: 12px;
+}
+.tela-corpo :is(.previsao, .tente, .exemplo, .conceito, .texto-corpo, .fechamento, .trancado, .materiais) {
+  padding: var(--tl-respiro);
+}
+:is(.previsao, .tente, .exemplo, .conceito, .texto-corpo, .trancado) > :first-child { margin-top: 0; }
+:is(.previsao, .tente, .exemplo, .conceito, .texto-corpo, .trancado) > :last-child { margin-bottom: 0; }
+
+/* Abertura e bancada de ensaio */
+.abertura { gap: 0; }
+.abertura .tela-fig img.foto { border-radius: 11px 0 0 11px; }
+.abertura-texto { padding: var(--tl-respiro) clamp(1rem, 3vw, 2.5rem); }
+.abertura-texto h3, .previsao-rotulo, .conceito > b, .texto-corpo .texto-rotulo {
+  margin: 0 0 .8rem;
+  color: var(--tl-acento);
+  font: 600 .82rem/1.4 var(--tl-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.abertura-texto p, .conceito > p:not(.formula) {
+  margin: .4rem 0 0;
+  color: var(--tl-titulo);
+  font: 500 clamp(1.6rem, 2.9vw, 2.55rem)/1.17 var(--tl-sans);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.cena, .estados, .instrumento { padding: .75rem; gap: var(--tl-respiro); }
+.cena .palco, .estados .quadro { border-radius: 6px; }
+.cena-controles { margin: 0; padding: .5rem; }
+.cena-estados { gap: .5rem; }
+.cena-valor { margin: .5rem 0 0; }
+.cena-valor output.valor, .estados-leitura output, .resultado {
+  color: var(--tl-acento);
+  font: 600 clamp(1.6rem, 2.85vw, 2.5rem)/1.15 var(--tl-mono);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.cena-valor .legenda { display: block; margin-top: .25rem; }
+.estados-lado { padding: .25rem .4rem; min-width: 0; }
+.deslizante {
+  color: var(--tl-titulo);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.deslizante input { accent-color: var(--tl-acento); margin: 0; min-height: 44px; cursor: pointer; }
+.estados-leitura { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin: .25rem 0 0; }
+.veredito { padding: .32em .7em; border: 1px solid currentColor; border-radius: 5px; font-weight: 600; }
+.veredito.dentro, .retorno.certo, .registrada { color: var(--tl-positivo); }
+.veredito.fora, .retorno.confira, .pede { color: var(--tl-alerta); }
+.veredito.fora, .retorno.confira { border-inline-start: 5px double currentColor; font-weight: 700; }
+.veredito.meio { color: var(--tl-realce); border-style: dashed; }
+
+.tela-fig svg, .graf svg { max-height: min(48vh, 400px); }
+.tela-fig:has(svg), .graf {
+  background: var(--tl-fundo);
+  border: 1px solid var(--tl-regua);
+  border-radius: 7px;
+  padding: .5rem;
+}
+/* Os atributos do SVG distinguem série, marca de corte e malha no gerador. */
+.tela-corpo :is(.graf, .tela-fig) svg text { fill: var(--tl-secundario); font-family: var(--tl-sans); }
+.tela-corpo .graf line:not([stroke-dasharray]) { stroke: var(--tl-contorno); }
+.tela-corpo .graf line[stroke-dasharray] { stroke: var(--tl-limite); }
+.tela-corpo .graf text:is([fill="#e6bd63"], [fill="#ef6b5e"]) { fill: var(--tl-limite); }
+.tela-corpo .graf path[stroke="#5f6b7a"] { stroke: var(--tl-secundario); }
+.tela-corpo :is(.graf, .tela-fig) path[stroke="#7fd1e8"] { stroke: var(--tl-acento); }
+.tela-corpo .graf circle { fill: var(--tl-alerta); stroke: var(--tl-titulo); }
+
+/* Comandos e escolhas */
+:is(.modo-aluno, .modo-professor) :is(.tela-nav button, .opcao, .rodar, .registrar, .conferir, .cena-estados button, .cenarios button, .tela .btn) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .55rem 1.05rem;
+  color: var(--tl-titulo);
+  background: var(--tl-painel);
+  border: 1px solid var(--tl-contorno);
+  border-radius: 6px;
+  box-shadow: none;
+  font: 550 1rem/1.25 var(--tl-sans);
+}
+:is(.modo-aluno, .modo-professor) :is(.tela-nav .tela-prox, .tela .rodar, .tela .registrar, .tela .conferir, .tela .btn-accent) {
+  color: var(--tl-fundo);
+  background: var(--tl-acento);
+  border-color: var(--tl-acento);
+  font-weight: 650;
+}
+:is(.modo-aluno, .modo-professor) :is(.opcao, .cena-estados button, .cenarios button)[aria-pressed="true"] {
+  background: var(--tl-banho);
+  border-color: var(--tl-acento);
+  box-shadow: inset 3px 0 var(--tl-acento);
+  color: var(--tl-realce);
+  font-weight: 700;
+}
+.modo-aluno .tela .opcao { text-align: start; justify-content: flex-start; }
+.opcao::before {
+  content: "";
+  flex: 0 0 .85em;
+  height: .85em;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.opcao[aria-pressed="true"]::before { background: currentColor; box-shadow: inset 0 0 0 3px var(--tl-banho); }
+@media (hover: hover) {
+  .modo-aluno :is(.tela button, .tela .btn, .tela-nav button):hover {
+    border-color: var(--tl-acento);
+    outline: 1px solid var(--tl-acento);
+    outline-offset: 0;
+  }
+}
+.modo-aluno :is(button, a, input):focus-visible {
+  outline: 3px solid var(--tl-acento);
+  outline-offset: 3px;
+}
+.modo-aluno .tela-nav {
+  padding: 4px;
+  gap: 4px;
+  background: var(--tl-fundo);
+  border: 1px solid var(--tl-regua);
+  border-radius: 9px;
+}
+.previsao .opcoes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.pergunta, .enunciado { margin: 0 0 1rem; color: var(--tl-titulo); font-size: clamp(1.3rem, 2.3vw, 1.85rem); line-height: 1.24; }
+:is(.registrada, .pede, .retorno):not(:empty) { padding-inline-start: .7rem; border-inline-start: 3px solid currentColor; margin: .7rem 0 0; }
+.tela .retorno.confira { border-inline-start: 5px double currentColor; }
+.numerica input, .campos input {
+  color: var(--tl-titulo);
+  background: var(--tl-fundo);
+  border: 1px solid var(--tl-contorno);
+  border-radius: 5px;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  font: 500 1rem/1.3 var(--tl-mono);
+}
+
+/* Instrumento: entrada, leitura e diagrama */
+.instrumento { display: grid; align-items: center; }
+.instrumento .cenarios { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+.instrumento .campos, .instrumento .saidas { display: grid; gap: .5rem .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.instrumento .campos label { display: flex; flex-direction: column; justify-content: end; gap: .18rem; font-size: .86rem; color: var(--tl-secundario); }
+.instrumento .campos input { width: 100%; }
+.instrumento .saidas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: .75rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--tl-regua);
+}
+.instrumento .saidas div { color: var(--tl-secundario); font-size: .82rem; }
+.instrumento .saidas b { display: block; font: 600 1.1rem/1.4 var(--tl-mono); color: var(--tl-acento); }
+.instrumento .graf { min-width: 0; }
+
+/* Leitura, cálculo, parecer e fechamento */
+.revelacao .leitura, .passos li {
+  margin: 0;
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--tl-regua);
+  color: var(--tl-texto);
+}
+.revelacao .leitura { font-size: clamp(1.25rem, 2vw, 1.7rem); border-inline-start: 3px solid var(--tl-acento); }
+.tela-corpo .conceito, .tela-corpo .trancado { background: var(--tl-banho); border-top: 3px solid var(--tl-acento); }
+.formula { color: var(--tl-realce); font: 500 1.25rem/1.45 var(--tl-mono); }
+/* A equação e as variáveis com grandeza e unidade (pedido do professor em 07/12/2026) */
+.equacao { margin: .7rem 0; padding: .6rem .8rem; border-inline-start: 3px solid var(--tl-acento); background: var(--tl-painel); }
+.equacao .formula { margin: 0 0 .45rem; overflow-wrap: anywhere; }
+.variaveis { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: 0; font-size: .95rem; }
+.variaveis > div { display: contents; }
+.variaveis dt { color: var(--tl-realce); font: 600 .95rem/1.4 var(--tl-mono); }
+.variaveis dd { margin: 0; color: var(--tl-texto); line-height: 1.4; }
+.variaveis .unid { color: var(--tl-secundario); white-space: nowrap; }
+@media (max-width: 480px) { .equacao { padding: .5rem .6rem; } .variaveis { font-size: .9rem; } }
+/* no celular a unidade comprida quebra dentro da caixa, em vez de sair pela borda */
+@media (max-width: 700px) { .variaveis { grid-template-columns: max-content minmax(0, 1fr); } .variaveis .unid { white-space: normal; } }
+.graf-legenda { margin: .15rem 0 0; color: var(--tl-secundario); font-size: .8rem; line-height: 1.3; }
+/* O vídeo do exemplo resolvido (telas_src/videos.py): só existe quando o MP4 já foi renderizado */
+.video-ex { max-width: calc(62vh * 16 / 9); margin: 0 auto 1rem; border: 1px solid var(--tl-regua); border-radius: 12px; overflow: hidden; background: #0c1114; }
+.video-ex video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0c1114; }
+.video-ex video:focus-visible { outline: 3px solid var(--tl-acento); outline-offset: -3px; }
+.video-ex figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.2rem; padding: .6rem .9rem;
+  background: var(--tl-painel); color: var(--tl-secundario); font-size: .92rem; line-height: 1.4; }
+.video-ex figcaption b { color: var(--tl-titulo); font-weight: 600; }
+@media print { .video-ex { display: none; } }
+.passos { margin: .65rem 0; padding-inline-start: 2.3rem; }
+.passos li::marker { font: 600 1rem var(--tl-mono); color: var(--tl-acento); }
+.resultado { margin: .75rem 0 0; }
+.decisao .escolha { margin-bottom: .65rem; }
+.parecer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; margin: 1rem 0 0; }
+.parecer > div, .fechamento .minha-previsao { border-top: 2px solid var(--tl-acento); background: var(--tl-painel); padding: .8rem 1rem; }
+.parecer dt { font: 500 .8rem var(--tl-mono); color: var(--tl-secundario); }
+.parecer dd { margin: .35rem 0 0; font-weight: 600; color: var(--tl-titulo); }
+.fechamento .minha-previsao { margin-top: .75rem; background: var(--tl-fundo); }
+.fechamento .vazio { color: var(--tl-secundario); margin-bottom: 0; }
+.tela table.simple { table-layout: fixed; font-size: .95rem; box-shadow: none; }
+.tela table.simple th { background: var(--tl-superficie); color: var(--tl-titulo); }
+.tela table.simple :is(th, td) { padding: .45rem .65rem; overflow-wrap: anywhere; }
+.tela .materiais { color: var(--tl-texto); margin: 0; box-shadow: none; }
+.tela .material-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .65rem; }
+.tela .material-card { padding: .8rem 1rem; border-radius: 6px; background: var(--tl-fundo); }
+.tela .material-card a { color: var(--tl-realce); text-decoration: underline; text-underline-offset: .18em; }
+.tela .cta-row { color: var(--tl-secundario); }
+
+@media (min-width: 901px) {
+  .cena { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; }
+  .cena-controles { display: grid; justify-items: start; gap: 1.1rem; }
+  .cena-valor { width: 100%; padding-top: .8rem; border-top: 1px solid var(--tl-regua); }
+  .instrumento { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .instrumento .campos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .abertura .tela-fig img.foto { border-radius: 11px 11px 0 0; }
+  .cena-controles { padding: .8rem 0 0; }
+  .cena-valor { margin: 0; }
+  .cena-valor .legenda { display: inline; }
+}
+@media (max-width: 700px) {
+  html:has(.modo-aluno) { scroll-padding-block: 4rem 9rem; }
+  .modo-aluno { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
+  .modo-aluno .telas { padding: 1rem .9rem 0; }
+  .modo-aluno .aula-topo { padding-inline: .9rem; gap: .65rem; }
+  .modo-aluno .tela-nav { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .tela-titulo { margin-bottom: .8rem; }
+  .cena, .estados, .instrumento { padding: .55rem; gap: .65rem; }
+  .instrumento .saidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tela-corpo .graf svg text { font-size: 15px; }
+  .parecer { gap: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.modo-aluno) { scroll-behavior: auto; }
+  .modo-aluno :is(button, .btn, a, input) { transition: none; }
+  .modo-aluno :is(button, .btn):is(:hover, :active) { transform: none; }
+  /* os pinos do visor 3D se centram pelo transform: sem ele, o pino foge do ponteiro no hover */
+  .modo-aluno .m3-pinos button:is(:hover, :active) { transform: translate(-50%, -50%); }
+}
+
+/* Botão da animação automática do deslizante e do instrumento (pedido do professor em 07/12/2026) */
+:is(.modo-aluno, .modo-professor) .auto {
+  justify-self: start; align-self: start;
+  min-height: 44px; margin: 0 0 .6rem; padding: .35rem .9rem;
+  border: 1px solid var(--tl-contorno); border-radius: 999px;
+  background: var(--tl-painel); color: var(--tl-titulo);
+  font: 600 .9rem/1.2 var(--tl-sans); cursor: pointer;
+}
+:is(.modo-aluno, .modo-professor) .auto[aria-pressed="true"] { border-color: var(--tl-acento); color: var(--tl-realce); }
+:is(.modo-aluno, .modo-professor) .auto:focus-visible { outline: 3px solid var(--tl-acento); outline-offset: 2px; }
+
+/* ===== Parte 3: passada gráfica do Codex (06/12/2026), colada sem mudança ===== */
+/* Aula em telas · acabamento de leitura e projeção */
+.modo-aluno {
+  --tl-rodape: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: var(--tl-rodape);
+}
+.modo-aluno .telas:has(.ativa:is([data-tela="conceito"], [data-tela="previsao"], [data-tela="grafico"], [data-tela="tente"], [data-tela="desfecho"], [data-tela="revelacao"]:not(:has(figure)))) {
+  min-height: calc(100dvh - 56px - var(--tl-rodape));
+  display: grid;
+  align-content: center;
+  padding-block: 1.25rem;
+}
+.modo-aluno .tela-corpo :is(.conceito, .previsao) {
+  padding: clamp(1.4rem, 3.5vw, 3rem);
+}
+.modo-aluno .conceito > p:not(.formula) {
+  max-width: 34ch;
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+}
+.modo-aluno .conceito .formula {
+  margin: 1.15rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--tl-regua);
+  font-size: clamp(1.08rem, 2vw, 1.6rem);
+}
+.modo-aluno .previsao .pergunta {
+  max-width: 45ch;
+  font-size: clamp(1.45rem, 2.7vw, 2.2rem);
+}
+.modo-aluno .previsao .opcao { min-height: 3.6rem; font-size: 1.12rem; }
+.modo-aluno .tela-nav button:disabled {
+  color: var(--tl-secundario); background: var(--tl-fundo);
+  border: 1px dashed var(--tl-contorno); cursor: default;
+}
+.modo-aluno .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: stretch; }
+.modo-aluno .cta-row > .btn { white-space: normal; text-align: center; margin: 0; }
+@media (min-width: 901px) {
+  .modo-aluno .material-grid:has(.material-card:nth-child(4):last-child) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .modo-aluno .material-grid:has(.material-card:nth-child(4):last-child) > :first-child { grid-row: span 3; }
+}
+
+/* Papel fixo do gráfico: conserva as cores de séries, marcas e eixos também no tema claro. */
+:is(.modo-aluno, .modo-professor) .tela-corpo :is(.graf, .tela-fig:has(svg)) {
+  color-scheme: dark;
+  background: #1b2026;
+  border-color: #46535f;
+  --tl-secundario: #dde5ec;
+  --tl-contorno: #596672;
+  --tl-limite: #ffd27b;
+  --tl-acento: #7fd9ee;
+  --tl-alerta: #ff907b;
+  --tl-titulo: #fff;
+}
+.tela-corpo .tela-fig svg text[fill="#ef6b5e"] { fill: #ff998a; }
+.tela-corpo .tela-fig svg text[fill="#34d07f"] { fill: #73e9a6; }
+.tela-corpo .tela-fig svg text[fill="#e6bd63"] { fill: #ffd27b; }
+.tela-corpo .graf svg path[stroke="#7fd1e8"] { stroke-width: 3.5px; vector-effect: non-scaling-stroke; }
+.tela-corpo .graf svg path[stroke="#5f6b7a"] { stroke: #adb9c5; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.tela-corpo .graf svg line[stroke-dasharray] { stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.tela-corpo .graf svg circle { stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.tela-corpo .graf svg text { font-weight: 500; }
+.tela-corpo .tela-fig svg path.anim-desenhar[stroke] { stroke-width: 3px; vector-effect: non-scaling-stroke; }
+
+.modo-professor .slide .bignum { right: 0; bottom: 0; }
+
+/* Deck: a previsão é lida em voz alta; os itens com quadradinhos pertencem à folha. */
+.modo-professor .slide .previsao {
+  max-width: none;
+  padding: clamp(1.4rem, 3.4vw, 3rem);
+  border: 1px solid #72603a;
+  border-inline-start: 5px solid #e6bd63;
+  background: #24231f;
+}
+.modo-professor .slide .previsao b {
+  display: block; margin: 0 0 1rem;
+  font-size: 1rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.modo-professor .slide .previsao .pergunta {
+  display: block; max-width: 38ch; margin: 0;
+  font: 550 clamp(1.6rem, 3.3vw, 2.75rem)/1.15 var(--tl-sans);
+  letter-spacing: -.025em;
+}
+.modo-professor .slide .previsao .opcoes {
+  gap: .6rem 2rem; margin-top: 1.25rem; padding-top: .85rem;
+  border-top: 1px solid #72603a; font-size: clamp(1.08rem, 1.9vw, 1.5rem);
+}
+.modo-professor .slide .cena .palco { width: min(100%, calc(58vh * 16 / 9)); }
+.modo-professor .slide .estados { align-items: center; }
+.modo-professor .slide .estados .quadro { width: min(100%, calc(55vh * 4 / 3)); margin-inline: auto; }
+.modo-professor .slide .estados .graf svg { max-height: 42vh; }
+.modo-professor .slide .decisao {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-rows: auto auto 1fr;
+}
+.modo-professor .slide .decisao .escolha { margin: 0; }
+.modo-professor .slide .decisao .opcao {
+  text-align: start; justify-content: flex-start; min-height: 3.25rem;
+  line-height: 1.25; font-size: clamp(1.05rem, 1.65vw, 1.3rem);
+}
+.modo-professor .slide .decisao .parecer { grid-row: 1 / span 3; gap: .45rem; }
+.modo-professor .slide .decisao .parecer > div { padding: .55rem .9rem; border-top-width: 2px; }
+.modo-professor .slide .decisao .parecer dt { font-size: .87rem; }
+.modo-professor .slide .decisao .parecer dd { font-size: 1.08rem; line-height: 1.27; margin-top: .2rem; }
+.modo-professor .slide .graf svg text { font-size: 15px; }
+.modo-professor .slide .instrumento .campos input { font-size: 1rem; }
+
+@media (max-width: 1000px) {
+  .modo-aluno { --tl-rodape: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 700px) {
+  /* Base opaca sob as duas fileiras de comandos. A rolagem vertical continua nativa. */
+  .modo-aluno::after {
+    content: ""; position: fixed; z-index: 35; pointer-events: none;
+    inset: auto 0 0; height: calc(var(--tl-rodape) - 6px);
+    background: var(--tl-fundo); border-top: 1px solid var(--tl-regua);
+  }
+  .modo-aluno .tela-nav { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .modo-aluno .gp-narration {
+    max-width: calc(100% - 95px); flex-wrap: nowrap; gap: 2px; padding: 3px;
+  }
+  .modo-aluno .gp-n-label { white-space: normal; line-height: 1.12; min-width: 0; }
+  .modo-aluno .gp-n-btn { flex-shrink: 0; }
+  body.modo-aluno .gp-n-cap { bottom: var(--tl-rodape); }
+  .modo-aluno :is(button, input, select, .material-card a, .aula-footer a),
+  .modo-professor :is(button, input, .hud a) {
+    min-width: 44px; min-height: 44px;
+  }
+  .modo-aluno :is(.material-card, .aula-footer) a {
+    display: inline-flex; align-items: center; max-width: 100%; vertical-align: middle;
+  }
+  .modo-aluno .material-card { overflow-wrap: anywhere; }
+  .modo-aluno .cta-row { flex-direction: column; }
+  .modo-aluno .tela-corpo :is(.conceito, .previsao) { padding: 1.25rem; }
+  .modo-aluno .previsao .opcoes { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .modo-aluno .previsao .opcao { min-height: 3.15rem; }
+  .modo-aluno .tela-titulo { font-size: clamp(1.72rem, 7.5vw, 2.1rem); }
+  .modo-aluno .texto-corpo ul, .modo-aluno .passos { padding-inline-start: 1.55rem; }
+  .modo-aluno .resultado { font: 600 1.4rem/1.24 var(--tl-sans); }
+  .modo-aluno #sec-k .palco { aspect-ratio: 1.48; }
+
+  .modo-aluno .cena-valor .legenda { display: block; margin-top: .25rem; }
+  .modo-aluno .estados { gap: .45rem; }
+  .modo-aluno .estados .quadro { aspect-ratio: 2 / 1; }
+  .modo-aluno #sec-fad-estados .quadro img { object-position: center 84%; }
+  .modo-aluno #sec-tenacidade .quadro img { object-fit: contain; }
+  .modo-aluno .estados-lado { padding: 0; }
+  .modo-aluno .tela-corpo .graf { padding: .25rem; }
+  .modo-aluno .tela-corpo .graf svg text, .modo-professor .slide .graf svg text { font-size: 19px; }
+  /* As figuras têm viewBox 1000 × 420; os widgets usam 560 × 300. */
+  :is(.modo-aluno, .modo-professor) .tela-corpo .graf:has(svg[viewBox="0 0 560 300"]) {
+    padding-top: 1.5rem;
+  }
+  :is(.modo-aluno, .modo-professor) .graf svg[viewBox="0 0 560 300"] { overflow: visible; }
+  :is(.modo-aluno, .modo-professor) .graf svg[viewBox="0 0 560 300"] text[transform] {
+    transform: translate(0, -151px); text-anchor: start;
+  }
+  /* Figuras calculadas (viewBox de 1000): no celular o texto cresce para continuar legível. */
+  .modo-aluno .tela-corpo .tela-fig svg.fig text { font-size: 26px; }
+  /* Gráfico de curvas (abertura_src/curvas.py): no celular entra a versão estreita, com letra de 12 px. */
+  .modo-aluno .tela-fig:has(.fig-cel) > .fig:not(.fig-cel) { display: none; }
+  .modo-aluno .tela-corpo .tela-fig svg.fig-cel { display: block !important; max-height: none; }
+  .modo-aluno .tela-corpo .tela-fig svg.fig-cel text { font-size: 15px; }
+
+  /* No celular, o deck empilha as colunas e reserva a base para os comandos. */
+  .modo-professor .slide, body.modo-professor.crono-on .slide {
+    padding: calc(6.2rem + env(safe-area-inset-top, 0px)) 1rem calc(5rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; overflow-x: clip;
+  }
+  .modo-professor .slide .bignum { right: 0; bottom: 4.5rem; }
+  .modo-professor .slide .conteudo { min-height: auto; margin-block: auto; }
+  .modo-professor .slide .conteudo > *, .modo-professor .slide .tela-corpo > * { min-width: 0; }
+  .modo-professor .slide :is(.cena, .estados, .instrumento, .decisao, .grafico-tela) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modo-professor .slide .decisao { grid-template-rows: auto; }
+  .modo-professor .slide .decisao .parecer { grid-area: auto; }
+  .modo-professor .slide .previsao .opcoes { display: grid; gap: .65rem; }
+  .modo-professor .slide .graf { padding: .25rem; }
+  .modo-professor .slide .instrumento .saidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modo-professor .hud { justify-content: center; padding: .45rem .5rem; background: #111418; }
+  .modo-professor .crono { background: #111418; }
+}
+
+/* Equação dentro do quadro de variáveis: sem o filete do conceito; várias linhas uma sob a outra (07/12/2026) */
+:is(.modo-aluno, .modo-professor) .equacao .formula { margin: 0 0 .25rem; padding-top: 0; border-top: 0; }
+:is(.modo-aluno, .modo-professor) .equacao .formula:last-of-type { margin-bottom: .55rem; }
+.equacao sub, .variaveis sub { font-size: .72em; line-height: 0; }
+
+/* ===== Aula de fundamentos (07/12/2026): modelo do Blender + gráfico, e variável em foco ===== */
+.modelo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.modelo-palco { background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--tl-acento) 10%, var(--tl-painel)), var(--tl-fundo) 75%);
+  border: 1px solid var(--tl-regua); border-radius: 8px; overflow: hidden; }
+.quadro-modelo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.modelo-lado, .foco-lado { display: grid; gap: .5rem; align-content: start; }
+.foco-corpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: .6rem; }
+.foco .formula { line-height: 2.1; }
+/* um parêntese inteiro não se parte: no celular a equação quebra entre termos (07/12/2026) */
+.foco .eq-grupo { white-space: nowrap; display: inline-block; }
+:is(.modo-aluno, .modo-professor) .foco .var {
+  display: inline-block; text-align: center; line-height: 42px; min-width: 44px; min-height: 44px; margin: 0 .1rem;
+  padding: 0 .45rem; border: 1px solid var(--tl-contorno); border-radius: 8px; background: var(--tl-fundo);
+  color: var(--tl-realce); font: inherit; cursor: pointer; vertical-align: middle;
+}
+/* inline-block, não flex: no flex o <sub> vira item centrado e o subscrito sobe como expoente */
+:is(.modo-aluno, .modo-professor) .foco .var sub { line-height: 0; }
+:is(.modo-aluno, .modo-professor) .foco .var[aria-pressed="true"] { background: var(--tl-acento); color: var(--tl-fundo); border-color: var(--tl-acento); }
+.foco .variaveis > div.em-foco > * { color: var(--tl-titulo); font-weight: 700; }
+.foco-rotulo { font-weight: 600; }
+.efeito { border: 1px solid var(--tl-regua); border-inline-start: 4px solid var(--tl-contorno); border-radius: 6px;
+  padding: .55rem .75rem; background: var(--tl-painel); }
+.efeito > b { display: block; margin-bottom: .25rem; color: var(--tl-titulo); }
+.efeito p { margin: .2rem 0; color: var(--tl-texto); line-height: 1.4; }
+.efeito p > span:first-child { display: block; font: 600 .78rem/1.3 var(--tl-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--tl-secundario); }
+.efeito.sobe.agora { border-inline-start-color: var(--tl-alerta); }
+.efeito.desce.agora { border-inline-start-color: var(--tl-positivo); }
+@media (max-width: 760px) {
+  .modelo, .foco-corpo { grid-template-columns: 1fr; }
+}
+
+/* ===== Telas cheias (23/12/2026): o conteúdo ocupa a tela, em vez de uma lista miúda no alto =====
+   Listas em linhas; "termo: explicação" em duas colunas; exemplo e "tente você" com a equação à esquerda e a conta
+   à direita; o simulador com a equação em uma faixa; resultado em frase deixa a letra de máquina. */
+.texto-corpo ul.linhas { list-style: none; margin: 0; padding: 0; }
+.texto-corpo ul.linhas > li { position: relative; padding: .62rem 0 .62rem 1.5rem; border-top: 1px solid var(--tl-regua); color: var(--tl-texto); line-height: 1.38; }
+.texto-corpo ul.linhas > li:first-child { border-top: 0; }
+.texto-corpo ul.linhas > li::before { content: ""; position: absolute; left: 0; top: 1.28em; width: .8rem; height: 3px; background: var(--tl-acento); }
+.texto-corpo ul.linhas > li.par > b { display: block; color: var(--tl-titulo); font-weight: 600; }
+.texto-corpo ul.linhas b { color: var(--tl-titulo); }
+.tela-corpo .texto-rodape { font: 400 1rem/1.45 var(--tl-sans); }
+.texto-corpo ul.linhas + .texto-rodape { margin: .3rem 0 0; padding-top: .8rem; border-top: 1px solid var(--tl-regua); }
+.resultado.frase { font: 600 clamp(1.2rem, 1.9vw, 1.55rem)/1.32 var(--tl-sans); letter-spacing: -.015em; text-wrap: pretty; }
+
+@media (min-width: 1001px) {
+  .modo-aluno .texto-tela:not(.com-fig) .texto-corpo { padding: 1rem 2.2rem; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas > li { font-size: 1.32rem; padding-block: .85rem; padding-left: 2.1rem; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas > li::before { width: 1.2rem; top: 1.42em; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas:is([data-n="6"], [data-n="7"]) > li { font-size: 1.2rem; padding-block: .62rem; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas:is([data-n="8"], [data-n="9"], [data-n="10"], [data-n="11"], [data-n="12"]) > li { font-size: 1rem; padding-block: .4rem; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas:is([data-n="8"], [data-n="9"], [data-n="10"], [data-n="11"], [data-n="12"]) > li::before { top: 1.02em; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas > li.par { display: grid; grid-template-columns: minmax(9rem, 17rem) minmax(0, 1fr); gap: 0 1.8rem; align-items: baseline; }
+  .modo-aluno .texto-tela:not(.com-fig) .texto-corpo > p:not(.texto-rotulo, .texto-rodape) { font-size: 1.45rem; line-height: 1.45; max-width: 62ch; margin: 1rem 0; }
+  .modo-aluno .texto-tela.com-fig ul.linhas > li { font-size: 1.14rem; }
+  .modo-aluno .texto-tela .texto-rodape { font-size: 1.08rem; }
+  /* ao lado de uma imagem, cinco itens ou mais: termo e explicação na mesma linha */
+  .modo-aluno .texto-tela.com-fig ul.linhas:not(:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"])) > li { font-size: 1.02rem; padding-block: .4rem; line-height: 1.32; }
+  .modo-aluno .texto-tela.com-fig ul.linhas:not(:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"])) > li.par > b { display: inline; }
+  .modo-aluno .texto-tela.com-fig ul.linhas:not(:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"])) > li.par > b::after { content: ":"; }
+  .modo-aluno .texto-tela.com-fig ul.linhas:not(:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"])) + .texto-rodape { font-size: .95rem; padding-top: .5rem; }
+  .modo-aluno .tela table.simple { font-size: 1.12rem; }
+
+  .modo-aluno :is(.exemplo, .tente):has(> .equacao) { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); gap: 0 1.8rem; align-items: start; }
+  .modo-aluno :is(.exemplo, .tente):has(> .equacao) > :is(.enunciado, .video-ex, .resultado) { grid-column: 1 / -1; }
+  .modo-aluno :is(.exemplo, .tente):has(> .equacao) > .equacao { grid-column: 1; margin: 0; }
+  .modo-aluno .exemplo:has(> .equacao) > .passos { grid-column: 2; margin: 0; }
+  .modo-aluno .tente:has(> .equacao) { grid-template-rows: auto auto auto 1fr; }
+  .modo-aluno .tente:has(> .equacao) > .equacao { grid-row: 2 / span 3; }
+  .modo-aluno .tente:has(> .equacao) > :is(.numerica, .retorno, .passos) { grid-column: 2; }
+  .modo-aluno :is(.exemplo, .tente) .passos li { font-size: 1.12rem; }
+  .modo-aluno .exemplo > .resultado { margin-top: 1.1rem; padding: .8rem 1.1rem; border-inline-start: 5px solid var(--tl-acento); background: var(--tl-fundo); }
+
+  .modo-aluno .tela:is([data-tela="instrumento"], [data-tela="conceito"]) .equacao:has(> .variaveis) { display: grid; grid-template-columns: fit-content(48%) minmax(0, 1fr); gap: 0 2.2rem; align-items: center; padding: .5rem .9rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao { margin: .5rem 0 .7rem; }
+  .modo-aluno .tela:is([data-tela="instrumento"], [data-tela="conceito"]) .equacao > .formula { grid-column: 1; margin: 0; }
+  .modo-aluno .tela:is([data-tela="instrumento"], [data-tela="conceito"]) .equacao > .variaveis { grid-column: 2; grid-row: 1 / span 6; gap: .1rem .8rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao > .variaveis { font-size: .88rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao > .variaveis:has(> :nth-child(5)) { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao > .variaveis .unid { white-space: normal; }
+  .modo-aluno .tela[data-tela="instrumento"] .tela-texto { margin-bottom: .5rem; }
+}
+/* tela baixa de computador (até 760 px): o título encolhe para a conta caber sem rolar */
+@media (min-width: 1001px) and (max-height: 760px) {
+  .modo-aluno .telas { padding-top: .9rem; }
+  .modo-aluno .tela-titulo { font-size: 2.3rem; margin-bottom: .75rem; }
+  .modo-aluno :is(.exemplo, .tente) .enunciado { font-size: 1.4rem; margin-bottom: .8rem; }
+  .modo-aluno :is(.exemplo, .tente) .passos li { padding-block: .5rem; }
+  .modo-aluno .instrumento .graf svg { max-height: 278px; }
+  .modo-aluno :is(.exemplo, .tente) .variaveis:has(> :nth-child(6)) { font-size: .86rem; gap: .02rem .8rem; }
+  .modo-aluno :is(.exemplo, .tente) .variaveis:has(> :nth-child(6)) dd { line-height: 1.3; }
+  .modo-aluno :is(.exemplo, .tente) .equacao:has(> .formula:nth-child(3)) .formula { font-size: 1.05rem; }
+  .modo-aluno .exemplo > .resultado { margin-top: .8rem; padding: .6rem 1rem; font-size: 1.3rem; }
+  .modo-aluno .estados { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); }
+  .modo-aluno .estados .graf svg { max-height: 230px; }
+  .modo-aluno .tela[data-tela="conceito"] .conceito > p { font-size: 2.1rem; }
+}
+
+/* Projetor: tabela e lista lidas do fundo da sala; quatro opções ao lado do parecer sem buraco entre elas. */
+.modo-professor .slide .texto-corpo table.simple { width: 100%; font-size: clamp(1.1rem, 1.75vw, 1.5rem); }
+.modo-professor .slide .texto-corpo table.simple :is(th, td) { padding: .5rem .9rem; text-align: start; line-height: 1.3; font-size: inherit; }
+.modo-professor .slide .texto-corpo ul.linhas > li { font-size: clamp(1.1rem, 1.8vw, 1.55rem); }
+.modo-professor .slide .texto-corpo .texto-rotulo { font-size: 1rem; }
+.modo-professor .slide .decisao:has(> .escolha:nth-of-type(4)) { grid-template-rows: auto auto auto 1fr; }
+.modo-professor .slide .decisao:has(> .escolha:nth-of-type(4)) > .parecer { grid-row: 1 / span 4; }
+@media (max-width: 900px) { .modo-professor .slide .decisao:has(> .escolha:nth-of-type(4)) { grid-template-rows: auto; } .modo-professor .slide .decisao:has(> .escolha:nth-of-type(4)) > .parecer { grid-area: auto; } }
+
+/* ===== ENCAIXE: início ===== 1280 x 720 é a tela de aula: a tela inteira cabe acima da barra, sem rolar. */
+@media (min-width: 1001px) {
+  /* foto em pé aparece inteira, sem empurrar o texto */
+  .modo-aluno :is(.texto-tela.com-fig, .revelacao, .grafico-tela) .tela-fig img.foto { max-height: calc(100vh - 262px); object-fit: contain; }
+  .modo-aluno .grafico-tela:has(.tela-fig + .tela-fig) .tela-fig img.foto { max-height: calc(100vh - 380px); }
+  .modo-aluno .abertura .tela-fig img.foto { max-height: calc(100vh - 250px); object-fit: cover; }
+  /* a tela da ficha, com botão: termo e explicação na mesma linha, corpo menor */
+  .modo-aluno .texto-tela:has(.cta-row) ul.linhas > li { font-size: 1.02rem; padding-block: .38rem; line-height: 1.32; }
+  .modo-aluno .texto-tela.com-fig:has(.cta-row) ul.linhas > li.par > b { display: inline; }
+  .modo-aluno .texto-tela.com-fig:has(.cta-row) ul.linhas > li.par > b::after { content: ":"; }
+  .modo-aluno .texto-tela:has(.cta-row) .texto-rodape { font-size: .95rem; padding-top: .45rem; }
+  .modo-aluno .texto-tela .cta-row { margin-top: .7rem; }
+  /* tabela longa: corpo menor, e a primeira coluna só do tamanho do nome */
+  .modo-aluno .texto-tela:not(.com-fig):has(tbody tr:nth-child(7)) table.simple { font-size: 1rem; }
+  .modo-aluno .texto-tela:not(.com-fig):has(tbody tr:nth-child(7)) table.simple td { padding-block: .36rem; line-height: 1.28; }
+  .modo-aluno .texto-tela:not(.com-fig):has(tbody tr:nth-child(7)) table.simple:not(:has(tr > :nth-child(3), td:first-child b)) :is(th, td):first-child { width: 31%; }
+  .modo-aluno .texto-tela.com-fig table.simple:has(tbody tr:nth-child(5)) { font-size: .98rem; }
+  .modo-aluno .texto-tela.com-fig table.simple:has(tbody tr:nth-child(5)) td { padding-block: .34rem; line-height: 1.3; }
+  .modo-aluno .texto-tela.com-fig table.simple:has(tbody tr:nth-child(5)) + .texto-rodape { font-size: .95rem; line-height: 1.38; }
+  .modo-aluno .texto-tela.com-fig:has(tbody tr:nth-child(5)) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  .modo-aluno .texto-tela.com-fig ul.linhas[data-n="4"]:has(+ .texto-rodape) > li { font-size: 1.03rem; padding-block: .42rem; line-height: 1.32; }
+  .modo-aluno .texto-tela.com-fig ul.linhas[data-n="4"] + .texto-rodape { font-size: .95rem; padding-top: .5rem; }
+  /* equações com muitos símbolos */
+  .modo-aluno .tela[data-tela="instrumento"]:has(.instrumento .campos > :nth-child(3)) .tela-corpo > .equacao > .formula { font-size: 1.02rem; line-height: 1.45; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao:has(.variaveis > :nth-child(14)) { font-size: .86em; }
+  .modo-aluno .tela[data-tela="instrumento"]:has(.variaveis > :nth-child(12)) .instrumento .graf svg { max-height: 192px; }
+  /* "mexa numa variável": a fórmula à esquerda, os símbolos à direita */
+  .modo-aluno .tela[data-tela="foco"] .foco > .equacao:has(> .variaveis) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.6rem; align-items: center; }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  .modo-aluno .instrumento { padding: .55rem .75rem; }
+  .modo-aluno .instrumento .cenarios { margin-bottom: .35rem; gap: .3rem; }
+  .modo-aluno .instrumento .cenarios button { min-height: 32px; padding: .2rem .6rem; font-size: .84rem; }
+  .modo-aluno .instrumento .campos { gap: .25rem .7rem; }
+  .modo-aluno .instrumento .campos label { font-size: .78rem; line-height: 1.2; gap: .1rem; }
+  .modo-aluno .instrumento .campos input { min-height: 32px; height: 32px; padding-block: .15rem; }
+  .modo-aluno .instrumento .saidas { grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); margin-top: .45rem; padding-top: .35rem; gap: .2rem .7rem; }
+  .modo-aluno .instrumento .saidas div { font-size: .76rem; line-height: 1.2; }
+  .modo-aluno .instrumento .saidas b { font-size: 1rem; line-height: 1.3; }
+  .modo-aluno .instrumento .graf svg { max-height: 240px; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao .formula { font-size: 1.05rem; line-height: 1.4; }
+  .modo-aluno .texto-tela.com-fig:has(.cta-row) ul.linhas[data-n="7"] > li { font-size: .92rem; padding-block: .26rem; }
+  .modo-aluno .texto-tela.com-fig ul.linhas[data-n="4"]:not(:has(+ .texto-rodape)):has(> li.par:nth-child(4)) > li { font-size: 1rem; padding-block: .34rem; line-height: 1.3; }
+  .modo-aluno .tela[data-tela="instrumento"] > .tela-corpo > .tela-texto { font-size: 1rem; line-height: 1.35; margin-bottom: .35rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao { margin: .35rem 0 .5rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao:has(.variaveis > :nth-child(9)) { padding: .35rem .8rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao:has(.variaveis > :nth-child(9)) > .variaveis { font-size: .77rem; line-height: 1.22; gap: 0 .7rem; }
+  .modo-aluno .tela[data-tela="instrumento"] .equacao:has(.variaveis > :nth-child(9)) > .variaveis dd { line-height: 1.22; }
+  .modo-aluno .tela[data-tela="instrumento"]:has(.variaveis > :nth-child(9)) .instrumento .graf svg { max-height: 184px; }
+  .modo-aluno .tela[data-tela="conceito"]:has(.variaveis > :nth-child(6)) .conceito > p { font-size: 1.75rem; line-height: 1.25; }
+  .modo-aluno .tela[data-tela="conceito"] .equacao:has(.variaveis > :nth-child(6)) > .variaveis { font-size: .84rem; gap: 0 .8rem; }
+  .modo-aluno .tela[data-tela="conceito"] .equacao:has(.variaveis > :nth-child(6)) > .variaveis dd { line-height: 1.28; }
+  .modo-aluno .tela[data-tela="cena"] .tela-texto { font-size: 1rem; line-height: 1.38; margin: .5rem 0 0; }
+  .modo-aluno .tela[data-tela="revelacao"] .tela-texto { font-size: 1rem; line-height: 1.38; margin-top: .5rem; }
+  .modo-aluno .texto-tela.com-fig ul.linhas:not(:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"])) > li { font-size: .98rem; padding-block: .32rem; line-height: 1.28; }
+  .modo-aluno :is(.exemplo, .tente) .variaveis:has(> :nth-child(9)) { font-size: .78rem; gap: 0 .7rem; }
+  .modo-aluno :is(.exemplo, .tente) .variaveis:has(> :nth-child(9)) dd { line-height: 1.22; }
+  .modo-aluno .instrumento .inst-esq:has(> .auto) { display: flex; flex-wrap: wrap; gap: .35rem .4rem; align-items: center; align-content: start; }
+  .modo-aluno .instrumento .inst-esq > .auto { order: 1; margin: 0; }
+  .modo-aluno .instrumento .inst-esq > .cenarios { order: 0; margin: 0; }
+  .modo-aluno .instrumento .inst-esq > :is(.campos, .saidas) { order: 2; flex: 1 0 100%; }
+  .modo-aluno .instrumento .inst-esq > :not(.auto, .cenarios, .campos, .saidas) { order: 3; flex: 1 0 100%; }
+  .modo-aluno .instrumento .auto { min-height: 32px; padding: .2rem .7rem; font-size: .84rem; }
+  .modo-aluno .cena { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .modo-aluno .cena-controles { gap: .75rem; }
+  .modo-aluno .texto-tela.com-fig table.simple:has(tbody tr:nth-child(7)) { font-size: .92rem; }
+  .modo-aluno .texto-tela.com-fig table.simple:has(tbody tr:nth-child(7)) td { padding-block: .24rem; line-height: 1.25; }
+  .modo-aluno .texto-tela:not(.com-fig) ul.linhas[data-n="5"]:has(+ .texto-rodape) > li { font-size: 1.18rem; padding-block: .6rem; }
+  .modo-aluno .revelacao .leitura { font-size: 1.22rem; }
+  .modo-aluno .tela[data-tela="conceito"] .conceito:has(> .equacao) > p { max-width: none; }
+  .modo-aluno :is(.exemplo, .tente):has(.variaveis > :nth-child(9)) > .enunciado { font-size: 1.2rem; line-height: 1.35; }
+  .modo-aluno :is(.exemplo, .tente):has(.variaveis > :nth-child(9)) .equacao > .formula { font-size: .98rem; line-height: 1.35; margin: 0; }
+  .modo-aluno .exemplo:has(.variaveis > :nth-child(9)) > .resultado { font-size: 1.12rem; padding: .45rem .9rem; margin-top: .55rem; }
+  .modo-aluno .estados .quadro { max-height: 372px; }
+  .modo-aluno .estados .graf svg { max-height: 204px; }
+  .modo-aluno .tela[data-tela="foco"] .foco > .equacao { padding: .35rem .9rem; }
+  .modo-aluno .tela[data-tela="foco"] .foco .formula { line-height: 1.75; margin: 0; }
+  .modo-aluno .tela[data-tela="foco"] .foco .variaveis { font-size: .84rem; gap: .02rem .8rem; }
+  .modo-aluno .tela[data-tela="foco"] .foco-corpo { margin-top: .45rem; }
+  .modo-aluno .tela[data-tela="foco"] .foco-lado { gap: .3rem; }
+  .modo-aluno .tela[data-tela="foco"] .efeito { padding: .3rem .6rem; font-size: .88rem; }
+  .modo-aluno .tela[data-tela="foco"] .efeito p { margin: .08rem 0; line-height: 1.3; }
+  .modo-aluno .tela[data-tela="foco"] .efeito p > span:first-child { display: inline; font-size: .68rem; margin-inline-end: .35rem; }
+  .modo-aluno .tela[data-tela="foco"] .graf svg { max-height: 268px; }
+  .modo-aluno .tela[data-tela="foco"] .tela-texto { margin: .45rem 0 0; font-size: .95rem; line-height: 1.35; }
+  .modo-aluno .tela[data-tela="materiais"] .materiais > h3 { display: none; }
+  .modo-aluno .tela[data-tela="materiais"] .cta-row { margin-top: .7rem; }
+  .modo-aluno #sec-refs .texto-tela ul.linhas > li { font-size: .92rem; padding-block: .27rem; line-height: 1.3; }
+  .modo-aluno #sec-refs .texto-tela .texto-rodape { font-size: .88rem; padding-top: .35rem; }
+}
+/* projetor: a cena de abertura se lê do fundo da sala, e o deslizante não encosta no cronômetro nem no rodapé */
+.modo-professor .slide .abertura-texto > p { font-size: clamp(1.15rem, 1.95vw, 1.7rem); line-height: 1.4; }
+.modo-professor .slide .abertura-texto > h3 { font-size: 1rem; }
+@media (min-width: 901px) and (max-height: 760px) {
+  .modo-professor .slide .estados .graf svg { max-height: 32vh; }
+  .modo-professor .slide .estados .quadro { width: min(100%, calc(46vh * 4 / 3)); }
+  .modo-professor .slide .estados { padding-block: .5rem; }
+}
+/* ===== ENCAIXE: fim ===== */
+
+/* Expoente: menor, e sem empurrar a linha de cima. */
+:is(.tela, .slide) sup:not(.ref) { font-size: .7em; line-height: 0; vertical-align: super; }
+
+/* No computador, a letra dos gráficos acompanha a das lâminas: legível num notebook. */
+@media (min-width: 701px) { .modo-aluno .tela-corpo .graf svg text { font-size: 18px; } }
+@media (min-width: 701px) { .modo-aluno .tela-corpo .graf svg text[transform*="rotate"] { font-size: 15px; } }   /* o título em pé fica menor: não encosta nos números do eixo */
+
+/* deck do professor: fórmula à esquerda e variáveis em duas colunas, para o simulador caber inteiro no slide */
+@media (min-width: 900px) {
+  .modo-professor .slide .equacao:has(> .variaveis) { display: grid; grid-template-columns: fit-content(46%) minmax(0, 1fr); gap: .1rem 1.8rem; align-content: center; padding: .4rem .8rem; margin: .3rem 0 .5rem; }
+  .modo-professor .slide .equacao:has(> .variaveis) > .formula { grid-column: 1; margin: 0; font-size: 1rem; line-height: 1.4; }
+  .modo-professor .slide .equacao > .variaveis { grid-column: 2; grid-row: 1 / span 6; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: .05rem .7rem; font-size: .84rem; }
+  .modo-professor .slide .equacao > .variaveis .unid { white-space: normal; }
+}
+
+/* celular: o nome da aula cabe em duas linhas curtas, em vez de sair com reticências */
+@media (max-width: 700px) {
+  .modo-aluno .aula-topo .aula-nome { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .74rem; line-height: 1.25; }
+  /* esquema com letra miúda: o toque abre a figura grande (common.js); o aviso diz isso */
+  .modo-aluno .tela-fig:has(> svg[role="img"]):not(:has(> .fig-cel))::after { content: "Toque na figura para ampliar"; display: block; padding: .3rem 0 .1rem; color: var(--tl-secundario); font-size: .78rem; text-align: center; }
+}
+
+/* celular: a coluna da tabela toma a largura das palavras, para não partir "intertravamento" no meio */
+@media (max-width: 760px) {
+  .tela table.simple { table-layout: auto; }
+  .tela table.simple :is(th, td) { overflow-wrap: break-word; padding: .45rem .5rem; }
+}

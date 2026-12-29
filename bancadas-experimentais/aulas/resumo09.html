@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bancadas">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo — Aula 09 · Instrumentação I, sensores e cadeia de medição</title>
+<!-- PALETA. Esta folha é a MESMA do molde dos resumos (resumo01.html): paleta
+     CLARA e própria, inline, porque a página existe para sair na impressora.
+     Ela não carrega o blueprint.css de propósito (o blueprint é escuro, e uma
+     folha escura imprime como um borrão de toner), e por isso var(--steel) e
+     companhia não resolveriam aqui. NENHUMA tinta nova foi escrita: os valores
+     abaixo são os do molde, um a um. As duas tintas APOSENTADAS do pack (o
+     prata e o cinza claro da marca antiga, retirados na limpeza de paleta e
+     documentados no comentário da regra .btn-accent do blueprint.css) não
+     aparecem neste arquivo, e não devem voltar por aqui. -->
+<style>
+  :root{ --navy:#2b3440; --navy2:#3c4a59; --gold:#5f6b7a; --ink:#1a1a23; --soft:#5b5b66; --line:#d9d9e0; --bg:#f6f6f2; --danger:#b23b30; }
+  *{ box-sizing:border-box; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink); background:var(--bg); margin:0; padding:24px; line-height:1.42; }
+  .page{ max-width:880px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px 34px; box-shadow:0 2px 18px rgba(0,0,0,.08); }
+  header{ border-bottom:3px solid var(--gold); padding-bottom:10px; margin-bottom:14px; }
+  header .kicker{ font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  header h1{ font-size:1.5rem; margin:.15rem 0 .1rem; color:var(--navy); }
+  header .sub{ color:var(--soft); font-size:.95rem; }
+  
+  h2{ font-size:.98rem; text-transform:uppercase; letter-spacing:.08em; color:var(--navy2); border-left:4px solid var(--gold); padding-left:8px; margin:16px 0 7px; }
+  .cols{ columns:2; column-gap:26px; }
+  .cols > div{ break-inside:avoid; margin-bottom:11px; }
+  ul{ margin:.2rem 0 .2rem; padding-left:1.05rem; }
+  li{ margin:.12rem 0; font-size:.9rem; }
+  b{ color:var(--navy2); }
+  .eq{ font-family:"Cambria Math",Georgia,serif; background:#f0f1f5; border:1px solid var(--line); border-radius:6px; padding:5px 9px; display:inline-block; font-size:.92rem; margin:.15rem 0; }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin:12px 0; background:#fbfaf5; break-inside:avoid; }
+  .box.caso{ background:#eef1f5; border-color:#d3dae3; }
+  .box.pitch{ background:#fbf4f2; border-color:#ecccc6; }
+  .box h3{ margin:0 0 .35rem; font-size:.98rem; color:var(--navy); }
+  .box.pitch h3{ color:var(--danger); }
+  .tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:20px; padding:1px 9px; font-size:.72rem; margin:0 3px 3px 0; }
+  footer{ margin-top:16px; border-top:1px solid var(--line); padding-top:9px; font-size:.74rem; color:var(--soft); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .refs{ font-size:.72rem; color:var(--soft); }
+  .toolbar{ max-width:880px; margin:0 auto 12px; display:flex; justify-content:flex-end; gap:8px; }
+  .btn{ background:var(--navy); color:#fff; border:none; border-radius:7px; padding:8px 16px; font-size:.9rem; cursor:pointer; font-weight:600; }
+  .btn:hover{ background:var(--navy2); }
+  .btn.ghost{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  
+  @media print{
+    html{ font-size:12.8px; }
+    body{ background:#fff; padding:0; font-size:11px; }
+    .page{ border:none; box-shadow:none; border-radius:0; max-width:none; padding:0; }
+    .toolbar{ display:none; }
+    header{ padding-bottom:6px; margin-bottom:8px; }
+    
+    header, footer{ break-inside:avoid; }
+    h2{ margin:8px 0 3px; }
+    .cols{ column-gap:22px; }
+    .cols > div{ margin-bottom:4px; }
+    li{ margin:.06rem 0; }
+    ul{ margin:.12rem 0; }
+    .box h3{ margin:0 0 .25rem; }
+    .tag{ margin:0 3px 2px 0; }
+    .box{ margin:6px 0; padding:7px 12px; }
+    .eq{ padding:2px 6px; }
+    footer{ margin-top:7px; padding-top:5px; }
+    @page{ margin:14mm; }
+  }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn ghost" onclick="location.href='aula09.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page"><header><div class="kicker">Projeto de Bancadas Experimentais · Aula 09 · Resumo</div><h1>Instrumentação I, sensores e cadeia de medição</h1></header><div class="cols"><div><h2>Escala</h2><p>Leve a unidade de N até mV/V, mV, V e códigos. Retorne a uma força conhecida para conferir a conversão.</p></div><div><h2>Ponte</h2><p>Em flexão, Vₒ/Vexc ≈ nKε/4. Meia ponte e ponte completa somam braços ativos e podem cancelar temperatura comum.</p></div><div><h2>Seleção</h2><p>Confronte capacidade, menor incremento e ganho dinâmico na frequência de interesse. Declare sentido e ponto de montagem.</p></div><div><h2>Verificação</h2><p>Aplique forças conhecidas em cada direção e observe todos os canais. Varie o braço para revelar a contribuição do momento.</p></div></div><div class="box caso"><h3>🔧 Bancada de referência</h3><ul><li><b>Pergunta.</b> Como medir componentes rápidas da força de corte preservando a rigidez da montagem?</li><li><b>O que media.</b> Forças em três direções por combinações dos sinais piezoelétricos das placas carregadas.</li><li><b>Onde podia mentir.</b> Momentos de montagem, acoplamento entre eixos e fuga da carga podem alterar a indicação.</li><li><b>O que a validou.</b> Cargas conhecidas nos eixos, leitura dos canais transversais e verificação da banda testam a interpretação das componentes.</li></ul></div><div class="box"><h3>Dimensionar o ganho</h3><p>Uma célula de 100 N e 2 mV/V, excitada a 5 V, entrega 10 mV a 100 N. Para 1,0 V nessa carga, G = 1/0,010 = 100 V/V. Para 1 N, a saída condicionada ideal é 10 mV.</p></div><div class="box pitch"><h3>No seu projeto · Ficha 9</h3><ul><li>Uma linha por grandeza, com unidade, faixa, menor incremento e banda útil.</li><li>Descreva princípio, posição, orientação, alimentação e transdutor de referência.</li><li>Indique cargas e eixos a aplicar, canais a observar e limites de aceite.</li></ul></div><p class="refs">YALDIZ, S. e ÜNSAÇAR, F. A dynamometer design for measurement the cutting forces on turning. Measurement, 39, 80–89, 2006.</p><footer><span>FEMEC · UFU</span><span>Projeto de Bancadas Experimentais · Aula 09</span></footer></div></body></html>

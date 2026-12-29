@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 09 — Manutenção antes da quebra | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula09.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 09 — Manutenção antes da quebra</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+    <li>A pergunta não é <b>se</b> a máquina vai falhar, é <b>quando</b>. A quebra surpresa custa muito mais que o reparo: a <b>parada</b> (produção perdida, atraso, ociosidade, cliente irritado) é o custo invisível, e ele <b>explode</b> nos casos extremos.</li>
+    <li>Antes de perguntar "quanto custa o conserto?", pergunte "quanto custa <b>uma hora parada?</b>". É essa segunda conta que decide a estratégia.</li>
+    <li>Três estratégias formam uma <b>escada de maturidade</b>: corretiva → preventiva → preditiva. Cada degrau acima dá mais previsibilidade em troca de mais dado, disciplina e investimento. <b>Misture</b> conforme a criticidade; ninguém é 100% preditivo.</li>
+    <li><b>Disponibilidade</b> é fator do <b>OEE</b> (Aula 06). Confiabilidade (MTBF) e velocidade de reparo (MTTR) trabalham <b>juntas</b>: às vezes baixar o MTTR rende mais que fazer a máquina quebrar menos.</li>
+  </ul>
+
+  <h2>🔢 Equações-chave</h2>
+  <div>
+    <span class="eq">Disponibilidade = MTBF ÷ (MTBF + MTTR)</span>
+    <span class="eq">MTBF = Tempo em operação ÷ Nº de falhas</span>
+    <span class="eq">MTTR = Tempo parado em reparo ÷ Nº de reparos</span>
+  </div>
+  <ul>
+    <li><b>MTBF</b> alto = confiabilidade (quebra pouco). <b>MTTR</b> baixo = agilidade (conserta rápido). MTBF alto com MTTR alto ainda pode dar disponibilidade ruim: o que conta é a razão entre os dois.</li>
+    <li>Ex.: MTBF 90 h e MTTR 10 h → 90 ÷ (90 + 10) = <b>90%</b>. Terminologia padronizada no Brasil pela <b>NBR 5462</b>.</li>
+  </ul>
+
+  <h2>💡 Conceitos</h2>
+  <div class="duas">
+    <ul>
+      <li><b>Corretiva × preventiva × preditiva:</b> consertar depois (barata de planejar, cara ao quebrar) × trocar por calendário (evita surpresa, gasta à toa) × agir pela condição real medida por sensores (na hora certa).</li>
+      <li><b>Curva da banheira:</b> taxa de falha alta no início (mortalidade infantil), baixa e aleatória (vida útil), alta no fim (desgaste). Preditiva na vida útil; preventiva perto do desgaste.</li>
+      <li><b>TPM / manutenção autônoma:</b> o operador limpa, lubrifica e inspeciona; é o primeiro sensor da máquina. Quem tem pele em jogo cuida melhor. Ataca as 6 grandes perdas e eleva o OEE.</li>
+    </ul>
+    <ul>
+      <li><b>Curva P-F:</b> entre o ponto P (falha potencial, já há sinal detectável) e o ponto F (falha funcional, a máquina para ou deixa de cumprir a função) existe uma <b>janela</b>; a preditiva detecta P cedo e age dentro dela.</li>
+      <li><b>Sensores IoT + CMMS + dados:</b> o sensor mede, o CMMS guarda histórico e ordens, a análise prevê, a equipe age, e a ação realimenta a previsão.</li>
+      <li><b>LOTO / NR-12:</b> bloqueio e etiquetagem antes de pôr a mão na máquina; a NR-12 rege a segurança de máquinas. Segurança não entra na barganha.</li>
+    </ul>
+  </div>
+
+  <h2>🏭 Números da Aurora</h2>
+  <table>
+    <thead><tr><th>Máquina</th><th>MTBF</th><th>MTTR</th><th>Disponibilidade</th></tr></thead>
+    <tbody>
+      <tr><td>Solda MIG</td><td>180 h</td><td>6 h</td><td>180 ÷ (180 + 6) ≈ <b>96,8%</b></td></tr>
+      <tr><td>CNC de corte</td><td>120 h</td><td>8 h</td><td>120 ÷ (120 + 8) ≈ <b>93,8%</b></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>O CNC falha mais <b>e</b> demora mais para voltar: é nele, não na solda, que a manutenção age primeiro. Estratégia atual: corretiva no CNC, candidato a preditiva por vibração.</li>
+    <li>Montagem (gargalo): OEE ≈ <b>72%</b> = disponibilidade 82% × desempenho 90% × qualidade 97%. A disponibilidade de 82% é o fator mais fraco; alvo de OEE = <b>85%</b>.</li>
+    <li>Em uso contínuo, o CNC teria cerca de 1,5 falha por mês. No cenário econômico, 12 paradas por ano a R$ 12.000 somam R$ 144.000. O sensor de R$ 8.000 se paga na primeira parada evitada.</li>
+  </ul>
+
+  <h2>⚠️ Erros clássicos</h2>
+  <ul>
+    <li><b>Preventiva cega em falha aleatória:</b> trocar peça boa na vida útil não evita falha e reintroduz mortalidade infantil.</li>
+    <li><b>Medir só o MTTR:</b> a equipe fica craque em apagar incêndio e "falhar menos" some do radar. Meça os dois, e a disponibilidade que eles geram.</li>
+    <li><b>Preditiva sem dono do alarme:</b> o painel pisca, ninguém age. Dado sem dono é dado morto.</li>
+    <li><b>Cortar manutenção na crise:</b> a economia volta como parada não planejada meses depois, quase sempre maior.</li>
+  </ul>
+
+  <h2>🗣 Como se fala no mercado</h2>
+  <table>
+    <thead><tr><th>Em português</th><th>No mercado (inglês)</th></tr></thead>
+    <tbody>
+      <tr><td>Manutenção preditiva</td><td>predictive maintenance (PdM)</td></tr>
+      <tr><td>Tempo médio entre falhas</td><td>MTBF (mean time between failures)</td></tr>
+      <tr><td>Tempo médio de reparo</td><td>MTTR (mean time to repair)</td></tr>
+      <tr><td>Parada não planejada</td><td>unplanned downtime</td></tr>
+      <tr><td>Ordem de serviço</td><td>work order</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

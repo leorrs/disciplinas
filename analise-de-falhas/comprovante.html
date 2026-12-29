@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Análise de Falhas">
+  <meta name="format-detection" content="telephone=no">
+<title>Certificados · Análise de Falhas</title>
+<link rel="stylesheet" href="assets/css/blueprint.css">
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/config.js"></script>
+<style>
+  :root{--ok:#34d07f}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;min-height:100vh;position:relative;overflow-x:hidden}
+  .wrap{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:26px 18px 60px}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px}
+  .top h1{font-size:19px;color:var(--accent);margin:0}
+  .top .home{margin-left:auto;color:var(--accent);text-decoration:none;font-weight:700;font-size:13.5px}
+  /* O CARTÃO É ESCURO EM TODO TEMA, e a tinta dentro dele também é fixa.
+     Antes o fundo era escuro fixo mas os textos herdavam as variáveis do tema:
+     em "Alto contraste (claro)" a --text-light vira #1f1f2e e a --accent-light
+     vira #7a5c00, então o subtítulo, a grade das 14 aulas, o aviso do assunto
+     do e-mail e o código de verificação ficavam escuros SOBRE escuro (~1,3:1).
+     É justamente a tela que o aluno fotografa para valer 25 pontos, e o tema
+     existe por acessibilidade. Manter o cartão escuro é de propósito: ele é um
+     documento, e a foto sai igual em qualquer tema. Por isso a cor vem daqui,
+     não do tema. Na impressão ele inverte (ver @media print no fim). */
+  .comp{background:linear-gradient(180deg,rgba(29,29,51,.94),rgba(21,21,42,.94));border:2px solid var(--accent);
+        border-radius:18px;padding:26px 24px;margin-top:20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);
+        color:#e7eaef}
+  .comp .selo{font-size:42px}
+  .comp h2{color:var(--accent);margin:.15em 0 .1em;font-size:25px}
+  .comp .sub{color:var(--text-light);margin:0 0 6px}
+  .dados{display:inline-block;text-align:left;margin:14px auto;font-size:15px;line-height:1.95}
+  .dados b{color:var(--text)}
+  .codigo{font-family:Consolas,monospace;font-size:22px;letter-spacing:3px;color:var(--accent-light);
+          background:#0d0d18;border:1px dashed var(--accent);border-radius:10px;padding:8px 16px;display:inline-block;margin:6px 0 4px}
+  .checkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;margin:18px 0;text-align:left}
+  .checkgrid div{font-size:13px;color:var(--text-light)}
+  .checkgrid div::before{content:"✓ ";color:var(--ok);font-weight:800}
+  .honest{display:flex;gap:.55em;align-items:flex-start;text-align:left;background:var(--bg);border:1px solid var(--border);
+          border-radius:10px;padding:.7em .85em;margin:6px 0 14px;font-size:13.5px;color:var(--text-light);line-height:1.5}
+  .honest input{margin-top:.2em;accent-color:var(--accent);transform:scale(1.2)}
+  .send{cursor:pointer;border:none;background:var(--accent);color:#1a1a2e;padding:12px 22px;border-radius:10px;font-size:15px;font-weight:800}
+  .send:disabled{opacity:.45;cursor:not-allowed}
+  .hint{color:var(--text-dim);font-size:12.5px;margin-top:.7em}
+  /* Envio à mão: num WebView de Android (e no iPhone sem o Mail configurado) o
+     mailto: simplesmente não abre nada, e o aluno ficava sem saber PARA QUEM
+     mandar. Endereço e assunto ficam aqui em texto selecionável, com botão de
+     copiar; no papel os dois continuam legíveis, só os botões somem. */
+  .envio{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.75em .85em;margin:12px 0 6px;text-align:left}
+  .envio-tit{font-size:13px;color:var(--text-light);margin-bottom:.55em;line-height:1.45}
+  .envio-linha{display:flex;flex-wrap:wrap;align-items:center;gap:.45em;margin:.35em 0}
+  .envio-linha .rot{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:700;min-width:56px}
+  .envio-linha .val{flex:1 1 12em;min-width:0;font-family:Consolas,monospace;font-size:13.5px;color:#e6ebf1;
+        background:#0d0d18;border:1px solid var(--border);border-radius:8px;padding:.42em .55em;word-break:break-word;
+        user-select:all;-webkit-user-select:all}
+  .cp-btn{flex:0 0 auto;min-height:32px;padding:.42em .8em;border-radius:8px;border:1px solid var(--border);
+        background:var(--card-bg);color:var(--text);font-size:13px;font-weight:700;cursor:pointer}
+  .cp-btn:hover{border-color:var(--accent)}
+  .envio-msg{font-size:12.5px;color:var(--text-light);min-height:1.1em;margin-top:.45em}
+  .envio-msg.erro{color:#ff8f8f}
+  .pend{background:var(--card-bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:14px;
+        padding:22px 22px;margin-top:20px;color:var(--text-light);line-height:1.6}
+  .pend h2{color:var(--accent);margin:.1em 0 .4em}
+  .pend ul{margin:.6em 0 0;padding-left:1.1em}
+  .pend a{color:var(--accent);font-weight:700}
+  /* Tinta do cartão, DEPOIS das regras acima de propósito: elas usam as
+     variáveis do tema e, com a mesma especificidade, quem vem por último
+     manda. Ver a explicação no .comp lá em cima. */
+  .comp .sub,.comp .checkgrid div,.comp .hint{color:#dfe4ec}
+  .comp .dados,.comp .dados b{color:#f2f5fa}
+  .comp h2{color:#e8c26a}
+  .comp .codigo{color:#f0d79a;background:#0d0d18;border-color:#e8c26a}
+  .comp .honest{color:#dfe4ec;background:rgba(0,0,0,.30);border-color:rgba(232,194,106,.45)}
+  .comp .checkgrid div::before{color:#7ee2a8}
+
+  /* No papel o cartão inverte: fundo branco e tinta preta. Impressora não
+     imprime fundo por padrão, e sem isto o texto claro sairia invisível. */
+  @media print{
+    .top .home,.honest,.send,.hint,.cp-btn,.envio-tit{display:none}
+    .comp{background:#fff !important;box-shadow:none;border-color:#000;color:#000 !important}
+    .comp .sub,.comp .checkgrid div,.comp .dados,.comp .dados b,.comp h2,
+    .comp .codigo{color:#000 !important}
+    .comp .codigo{background:#fff !important;border-color:#000}
+    .comp .checkgrid div::before{color:#000 !important}
+  }
+  .cert-intro{color:var(--text-light);line-height:1.6;margin:18px 0 0;text-align:center}
+  @media print{.cert-intro,.pend{display:none}.comp{break-inside:avoid}.comp + .comp{break-before:page;margin-top:0}}
+</style>
+</head>
+<body data-mc-wm="strong">
+<div class="wrap">
+  <div class="top">
+    <h1>Análise de Falhas</h1>
+    <a class="home" href="index.html">← Voltar ao hub</a>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/aluno.js"></script>
+<script>
+(function () {
+  /* endereço do professor num lugar só: mailto e texto copiável */
+  var EMAIL = "leorrs@ufu.br";
+  var AULAS = ["Aula 01 — Introdução à análise de falhas","Aula 02 — Metodologia e fractografia","Aula 03 — Fratura frágil",
+    "Aula 04 — Fratura dúctil e sobrecarga","Aula 05 — Fadiga: alto ciclo","Aula 06 — Fadiga: propagação e fadiga múltipla",
+    "Aula 07 — Fadiga de contato e fretting","Aula 08 — Corrosão e SCC","Aula 09 — Fluência e alta temperatura",
+    "Aula 10 — Desgaste e erosão","Aula 11 — Fragilização por hidrogênio","Aula 12 — Defeitos de fabricação",
+    "Aula 13 — Falhas sistêmicas","Aula 14 — Falhas em polímeros, compósitos e cerâmicas"];
+
+  function esc(s){ return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function dataHoje(){ var d=new Date(),p=function(n){return (n<10?"0":"")+n;}; return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear(); }
+  function progMap(){ try{ return JSON.parse(localStorage.getItem("af_progresso_v1"))||{}; }catch(e){ return {}; } }
+  function dois(n){ return (n<10?"0":"")+n; }
+  /* os capítulos do Chrono Falha vêm do aluno.js: é ele quem diz quais são exigidos */
+  function exigidos(){ return (window.MCAluno && MCAluno.capsExigidos) ? MCAluno.capsExigidos() : []; }
+  function faltando(){ return (window.MCAluno && MCAluno.capsFaltando) ? MCAluno.capsFaltando() : []; }
+
+  /* Dois certificados, 25 pontos cada (regra de 26/12/2026). Um não depende do outro, e o simulado é treino:
+     não entra em nenhum dos dois. */
+  function certificados(){
+    var m = progMap(), faltam = [], i;
+    for (i = 1; i <= 14; i++) if (!m[i]) faltam.push(dois(i));
+    var ex = exigidos(), fj = faltando().map(function(id){ return id.slice(3); });
+    return [
+      { id:"aulas", selo:"🎓", nome:"Certificado das aulas", feitos:14-faltam.length, total:14, faltam:faltam, un:"aulas concluídas",
+        itens:AULAS, abrir:'<a href="index.html">Ir para as aulas</a>',
+        declara:"ouvi todas as aulas até o fim, sem pular", feito:"Concluí as 14 aulas: narração até o fim e 100% no autoteste." },
+      { id:"jogo", selo:"🎮", nome:"Certificado do jogo", feitos:ex.length-fj.length, total:ex.length, faltam:fj, un:"capítulos do Chrono Falha concluídos",
+        itens:ex.map(function(id){ return "Capítulo " + id.slice(3) + " do Chrono Falha"; }), abrir:'<a href="jogo.html">Abrir o jogo</a>',
+        declara:"joguei todos os capítulos", feito:"Concluí os " + ex.length + " capítulos do Chrono Falha." }
+    ];
+  }
+
+  function pendente(c){
+    return '<section class="pend" id="cert-' + c.id + '"><h2>' + c.selo + ' ' + c.nome + '</h2>' +
+      '<p>Vale 25 pontos e fica pronto quando você fechar tudo.</p><ul><li>' + c.un + ': <b>' + c.feitos + ' de ' + c.total + '</b></li>' +
+      '<li>faltam: <b>' + c.faltam.join(", ") + '</b></li></ul><p style="margin-top:1em">' + c.abrir + '</p></section>';
+  }
+
+  function pronto(c, a, disc){
+    var code = MCAluno.code(c.id), assunto = "[Análise de Falhas] " + c.nome + ", " + a.nome + ", " + a.matricula + (disc ? ", " + disc : "");
+    return '<section class="comp" id="cert-' + c.id + '">' +
+        '<div class="selo">' + c.selo + '</div>' +
+        '<h2>' + c.nome + '</h2>' +
+        '<p class="sub">Análise de Falhas' + (disc ? ' (' + esc(disc) + ')' : '') + '. Vale 25 pontos.</p>' +
+        '<div class="dados">' +
+          '<div>Aluno(a): <b>' + esc(a.nome) + '</b></div>' +
+          '<div>Matrícula: <b>' + esc(a.matricula) + '</b></div>' +
+          (disc ? '<div>Turma: <b>' + esc(disc) + '</b></div>' : '') +
+          '<div>Data: <b>' + dataHoje() + '</b></div>' +
+        '</div>' +
+        '<div>Código de verificação:<br><span class="codigo">' + esc(code) + '</span></div>' +
+        '<div class="checkgrid">' + c.itens.map(function(n){ return "<div>"+esc(n)+"</div>"; }).join("") + '</div>' +
+        '<label class="honest"><input type="checkbox" class="cert-ok">' +
+          '<span>Declaro que <b>' + c.declara + '</b>, e que os dados acima são verdadeiros. ' +
+          'Informações falsas podem acarretar perda de pontuação.</span></label>' +
+        '<button type="button" class="send" disabled data-assunto="' + esc(assunto).replace(/"/g,"&quot;") + '" data-cert="' + c.id + '">📧 Enviar este certificado por e-mail</button>' +
+        '<div class="envio">' +
+          '<div class="envio-tit">O botão abre o seu aplicativo de e-mail já preenchido. ' +
+            'Se ele não abrir nada (acontece no celular sem e-mail configurado), envie à mão com estes dados:</div>' +
+          '<div class="envio-linha"><span class="rot">Para</span>' +
+            '<code class="val" id="para-' + c.id + '">' + esc(EMAIL) + '</code>' +
+            '<button type="button" class="cp-btn" data-cp="para-' + c.id + '" data-nome="endereço">📋 Copiar</button></div>' +
+          '<div class="envio-linha"><span class="rot">Assunto</span>' +
+            '<code class="val" id="assunto-' + c.id + '">' + esc(assunto) + '</code>' +
+            '<button type="button" class="cp-btn" data-cp="assunto-' + c.id + '" data-nome="assunto">📋 Copiar</button></div>' +
+          '<div class="envio-msg" role="status" aria-live="polite"></div>' +
+        '</div>' +
+        '<div class="hint">Tire também um <b>print deste certificado</b> ' +
+          '(a marca d\'água com seu nome cobre a página) e anexe ao e-mail.</div>' +
+      '</section>';
+  }
+
+  function render(){
+    var app = document.getElementById("app");
+    var a = (window.MCAluno && MCAluno.get()) || null;
+    if (!a) return; // aluno.js mostra o modal de identificação
+    var disc = MCAluno.discLabel(), cs = certificados(), algum = false;
+    app.innerHTML = '<p class="cert-intro">São dois certificados, e cada um vale 25 pontos. Envie cada um em um e-mail próprio, assim que ficar pronto.</p>' +
+      cs.map(function(c){ var ok = c.total > 0 && c.feitos >= c.total; algum = algum || ok; return ok ? pronto(c, a, disc) : pendente(c); }).join("");
+    if (location.hash) { var alvo0 = document.getElementById(location.hash.slice(1)); if (alvo0) alvo0.scrollIntoView(); }
+    if (!algum) return;
+
+    /* copiar: GPCopiar (common.js) tenta a área de transferência e cai para o
+       execCommand; se as duas falharem, ao menos deixamos o texto selecionado */
+    function selecionar(no) {
+      try {
+        var r = document.createRange(); r.selectNodeContents(no);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      } catch (e) {}
+    }
+    [].forEach.call(document.querySelectorAll(".cp-btn"), function (b) {
+      b.addEventListener("click", function () {
+        var alvo = document.getElementById(b.getAttribute("data-cp")), nome = b.getAttribute("data-nome") || "texto";
+        var msg = b.parentNode.parentNode.querySelector(".envio-msg");
+        if (!alvo) return;
+        function ok() { msg.className = "envio-msg"; msg.textContent = "✓ " + nome + " copiado."; }
+        function nao() {
+          msg.className = "envio-msg erro";
+          msg.textContent = "Não consegui copiar sozinho. O " + nome + " já está selecionado: copie à mão.";
+          selecionar(alvo);
+        }
+        if (window.GPCopiar) window.GPCopiar(alvo.textContent, ok, nao); else nao();
+      });
+    });
+    cs.forEach(function (c) {
+      var sec = document.getElementById("cert-" + c.id), chk = sec.querySelector(".cert-ok"), btn = sec.querySelector(".send");
+      if (!chk) return;
+      chk.addEventListener("change", function(){ btn.disabled = !chk.checked; });
+      btn.addEventListener("click", function(){
+        var corpo = c.nome + ", Análise de Falhas\n\n" +
+          "Aluno(a): " + a.nome + "\nMatrícula: " + a.matricula + (disc ? "\nTurma: " + disc : "") +
+          "\nData: " + dataHoje() + "\nCódigo de verificação: " + MCAluno.code(c.id) +
+          "\n\n" + c.feito + "\nDeclaro que " + c.declara + " e que os dados são verdadeiros." +
+          "\n\n(Anexo o print do certificado.)";
+        window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(btn.getAttribute("data-assunto")) + "&body=" + encodeURIComponent(corpo);
+      });
+    });
+  }
+
+  if (document.readyState !== "loading") setTimeout(render, 0);
+  else document.addEventListener("DOMContentLoaded", render);
+})();
+</script>
+</body>
+</html>

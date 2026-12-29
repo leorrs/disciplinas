@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · Aula 14 — Produção sustentável e economia circular | Gestão da Produção</title>
+<style>
+:root { --ink:#1c1916; --line:#b9ab92; --soft:#f4efe6; --accent:#8c6230; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; background:#e9e2d4; color:var(--ink); padding:1.2rem; font-size:13px; line-height:1.45; }
+.toolbar { max-width:800px; margin:0 auto .8rem; display:flex; gap:.6rem; align-items:center; }
+.toolbar a, .toolbar button { font:inherit; font-weight:600; padding:.45rem .9rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+.folha { max-width:800px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+h1 { font-size:1.05rem; margin:0; }
+.sub { color:#7a6c55; font-size:.78rem; margin-bottom:.7rem; }
+h2 { font-size:.78rem; margin:.85rem 0 .3rem; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+ul { margin:.2rem 0 .2rem 1.1rem; padding:0; } li { margin:.18rem 0; }
+.eq { font-family:"IBM Plex Mono",Consolas,monospace; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:.25rem .55rem; display:inline-block; margin:.15rem .3rem .15rem 0; font-size:.82rem; }
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:0 1.4rem; }
+table { width:100%; border-collapse:collapse; margin:.2rem 0; }
+th, td { border:1px solid var(--line); padding:.3rem .5rem; text-align:left; font-size:.8rem; }
+th { background:var(--soft); text-transform:uppercase; font-size:.68rem; }
+.pe { color:#7a6c55; font-size:.72rem; margin-top:.7rem; border-top:1px solid var(--line); padding-top:.4rem; display:flex; justify-content:space-between; gap:1rem; }
+@media print { body { background:#fff; padding:0; } .toolbar { display:none; } .folha { border:none; border-radius:0; max-width:none; } }
+  /* leitura no celular: o tamanho de folha impressa fica miúdo na tela; o papel não muda */
+  @media screen and (max-width: 760px) {
+    body li, body p, body td, body th, body .box p { font-size: 1rem !important; line-height: 1.5; }
+    body h2, body h3 { font-size: 1.05rem; }
+    body .sub { font-size: 1rem; }
+    body .kicker, body .tag, body .refs, body .refs *, body footer, body footer *, body .pe, body .pe * { font-size: .88rem !important; }
+    body .eq { font-size: 1.02rem; } body sub, body sup { font-size: .8em; }
+    body .duas { grid-template-columns: minmax(0, 1fr); } body .folha { padding: 1rem .95rem; } body h1 { font-size: 1.3rem; }
+    body table { display: block; max-width: 100%; overflow-x: auto; } body td, body th { font-size: .92rem !important; padding: .35rem .45rem; }
+    body .eq { max-width: 100%; overflow-wrap: anywhere; } body .cols { columns: 1; column-count: 1; } body .folha { font-size: 1rem; }
+  }
+  /* uma folha A4 na impressão */
+  @media print {
+    @page { margin: 10mm; }
+    html { font-size: 13.4px; } body { font-size: 11.4px; line-height: 1.26; }
+    .folha { padding: 0; }
+    .sub { margin-bottom: .3rem; }
+    h2 { margin: .4rem 0 .15rem; }
+    li { margin: .05rem 0; } ul { margin-top: .08rem; margin-bottom: .08rem; }
+    .eq { margin: .08rem .3rem .08rem 0; padding: .14rem .5rem; }
+    th, td { padding: .12rem .4rem; }
+    .pe { margin-top: .35rem; padding-top: .2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="aula14.html">← Voltar à aula</a><button onclick="window.print()">🖨 Imprimir / PDF</button></div>
+<div class="folha">
+  <h1>Resumo de 1 página · Aula 14 — Produção sustentável e economia circular</h1>
+  <div class="sub">Gestão da Produção · UFU</div>
+
+  <h2>🎯 O essencial</h2>
+  <ul>
+<li>Compare o serviço entregue, com durabilidade, fronteiras e regras de alocação explícitas.</li>
+<li>Use inventário físico por etapa e fatores rastreáveis. Na pegada de produto, some todas as emissões e conte cada processo uma vez só.</li>
+<li>Confronte benefício material, pegada climática e aptidão da peça. Rastreie a massa entre coleta, triagem e destino.</li>
+</ul>
+<h2>🔢 Equações-chave</h2><span class="eq">Emissão = atividade × fator</span> <span class="eq">Pegada = Σ emissões por unidade funcional</span> <span class="eq">MCI = máx(0, 1 − LFI·0,9/X)</span>
+<h2>💡 Conceitos</h2><ul>
+<li><b>Unidade funcional</b> · Serviço quantificado empregado como referência comum numa avaliação do ciclo de vida.</li>
+<li><b>Fluxo de referência</b> · Quantidade de produto necessária para cumprir a unidade funcional definida.</li>
+<li><b>Produção mais limpa</b> · Estratégia preventiva aplicada a processos, produtos e serviços para reduzir perdas e riscos.</li>
+<li><b>Núcleo de retorno</b> · Conjunto usado recebido como entrada para triagem e possível remanufatura.</li>
+</ul>
+<h2>🏭 Números da Aurora · caso fictício</h2><table class="dados-aula"><thead><tr><th>Objeto</th><th>Indicador</th><th>Base de cálculo</th></tr></thead><tbody><tr><td>Escorrimento</td><td>45% dos defeitos</td><td>Participação no Pareto do caso fictício</td></tr>
+<tr><td>Retrabalho na pintura</td><td>3%</td><td>Indicador da operação da Aurora</td></tr>
+<tr><td>Massa perdida por quadro bom</td><td>A medir</td><td>Pesar entradas, saídas e variação de estoque no turno</td></tr></tbody></table>
+<h2>⚠️ Erros clássicos</h2><ul>
+<li>Usar massa coletada como massa reciclada ignora rejeitos e variação de estoque.</li>
+<li>Somar os escopos integrais de empresas vizinhas duplica alguns processos.</li>
+<li>Comparar uma peça nova e uma usada sem corrigir durabilidade pode inverter a decisão.</li>
+</ul>
+<h2>🗣 Como se fala no mercado</h2><table class="dados-aula"><thead><tr><th>Em português</th><th>Termo técnico</th></tr></thead><tbody><tr><td>Avaliação do ciclo de vida</td><td>Life cycle assessment</td></tr>
+<tr><td>Núcleo devolvido</td><td>Core</td></tr>
+<tr><td>Remanufatura</td><td>Remanufacturing</td></tr>
+<tr><td>Pegada de produto</td><td>Product carbon footprint</td></tr></tbody></table>
+<p>Fontes, hipóteses e exemplos resolvidos na <a href="aula14.html#sec-refs">bibliografia da aula</a>.</p>
+  <div class="pe"><span>Prof. Leonardo Rosa Ribeiro da Silva, PhD · UFU</span><span>Reprodução livre, pois só o conhecimento liberta.</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2026">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Integridade Estrutural e Inspeção">
+  <meta name="format-detection" content="telephone=no">
+<title>Resumo 03 — END de superfície e probabilidade de detecção | Integridade Estrutural e Inspeção</title>
+<link rel="stylesheet" href="../assets/css/blueprint.css">
+<link rel="stylesheet" href="../assets/css/resumo.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn btn-ghost" onclick="location.href='aula03.html'">← Voltar à aula</button>
+  <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+</div>
+<div class="page">
+  <header>
+    <div class="kicker">Integridade Estrutural e Inspeção · Aula 03 · Resumo de 1 página</div>
+    <h1>Ensaios não destrutivos de superfície e probabilidade de detecção</h1>
+    <div class="sub">Os quatro métodos e o que alcançam, a curva PoD e o tamanho detectável, fator humano e processo, e o caso Southwest 1380.</div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <h2>Métodos de superfície</h2>
+      <ul>
+        <li><b>Visual (VT):</b> luz, lupa, boroscópio. Primeira barreira; não vê trinca fina nem sob tinta.</li>
+        <li><b>Penetrante (PT):</b> capilaridade e revelador; qualquer material não poroso. Só o que está <b>aberto</b> à superfície.</li>
+        <li><b>Partículas magnéticas (MT):</b> fuga de fluxo; <b>só ferromagnéticos</b>; superfície e subsuperfície rasa; sensível à orientação do campo.</li>
+        <li><b>Correntes parasitas (ET):</b> indução em <b>condutores</b>; superfície e poucos milímetros; exige padrão de referência.</li>
+        <li>Regra: o método é escolhido pelo <b>defeito e pelo acesso</b>, nunca pelo equipamento disponível.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Probabilidade de detecção (PoD)</h2>
+      <ul>
+        <li>Inspeção é <b>estatística</b>: a chance de detectar cresce com o tamanho do defeito.</li>
+        <li><span class="eq">PoD(a) = 1/(1 + exp(−β·(ln a − ln a₅₀)))</span></li>
+        <li><b>a₅₀</b> posiciona a curva; <b>β</b> a inclina; <span class="eq">a₉₀ = a₅₀·9^(1/β)</span>.</li>
+        <li><b>a₉₀/₉₅</b> = a₉₀ com 95% de confiança: é o <b>tamanho detectável (a_det)</b> que entra no plano.</li>
+        <li>Construção: <b>hit/miss</b> (binário, regressão logística) ou <b>â vs a</b> (sinal e limiar). MIL-HDBK-1823A.</li>
+        <li>Referência sem demonstração: MIL-HDBK-1783B assume <b>0,070 pol (1,8 mm)</b> para END manual de superfície.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fator humano e processo</h2>
+      <ul>
+        <li>A curva de laboratório <b>não é</b> a de campo: luz, acesso, rugosidade, pressa e cansaço deslocam a curva.</li>
+        <li>No penetrante: tempo de penetração, limpeza, <b>cobertura do revelador</b>, tempo de revelação. Revelador que não chega à parede do furo <b>não revela nada</b>.</li>
+        <li>Qualificação de <b>pessoal</b> (ISO 9712; SNQC/Abendi) e de <b>procedimento</b> (demonstração de PoD na geometria real).</li>
+        <li><b>Redundância:</b> escapar de uma inspeção = (1 − p); de duas independentes = (1 − p)². Com p = 0,8: 20% → <b>4%</b> → 0,8%.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Onde a superfície não é a superfície</h2>
+      <ul>
+        <li>Tinta, revestimento, lubrificante sólido, furo profundo, canto: barreiras entre a sonda e o defeito.</li>
+        <li><b>PT</b> não passa por revestimento; <b>MT</b> tolera camada fina não condutora; <b>ET</b> sofre com camada condutora; <b>UT lateral</b> vê sob o revestimento.</li>
+        <li>Se o defeito nasce sob uma camada: <b>remova a camada</b> (na revisão) ou <b>mude o método</b>. Inspecionar "com mais cuidado" não muda a física.</li>
+        <li>"Não detectou" = defeito maior que o <b>a₉₀/₉₅</b> dificilmente teria passado, e nada além disso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box caso">
+    <h3>✈️ Caso da aula — Southwest 1380 (17/04/2018, NTSB AAR-19/03)</h3>
+    <p style="margin:.2rem 0;font-size:.9rem">Pá nº 13 do fan de um <b>CFM56-7B24</b> rompeu na raiz por <b>fadiga de baixo ciclo</b> nascida no <b>dovetail sob o revestimento</b>. Fragmentos da carenagem arrancaram uma janela; a cabine despressurizou e <b>uma passageira morreu</b>. Conjunto de pás com 32.636 ciclos; última revisão em 10/2012 (21.924 ciclos) com FPI de altíssima sensibilidade após remoção do revestimento, sem indicação; 7 relubrificações em asa com inspeção visual entre a revisão e o acidente.</p>
+    <span class="tag">trinca sob revestimento</span>
+    <span class="tag">FPI não alcança</span>
+    <span class="tag">linhas de parada: 0,068 → 0,263 → 0,483 pol</span>
+    <span class="tag">~10.000 ciclos desde a revisão</span>
+    <span class="tag">precedente: 3472 em 2016, 6 pás trincadas</span>
+    <p style="margin:.35rem 0 0;font-size:.9rem"><b>Resposta técnica:</b> <b>ultrassom em asa</b> pela face de raiz (com revestimento) na relubrificação e <b>correntes parasitas</b> no dovetail sem revestimento na revisão; ADs da FAA e da EASA tornaram o UT obrigatório e o intervalo caiu de <b>3.000 para 1.600 ciclos</b>. Até 08/2019, <b>15 pás trincadas</b> foram retiradas antes de romper. <b>Lição:</b> o intervalo sai do <b>tempo de crescimento</b> (≈10.000 ciclos), e o método precisa <b>alcançar o defeito onde ele nasce</b>.</p>
+  </div>
+
+  <div class="box plano">
+    <h3>📐 No seu plano — peça 3</h3>
+    <ul style="margin:.2rem 0">
+      <li><b>Método</b> de END de superfície do ativo, justificado pelo defeito e pelo acesso.</li>
+      <li><b>a₉₀/₉₅</b> adotado, com <b>fonte</b> (demonstração própria, norma ou literatura) e validade para o seu procedimento.</li>
+      <li><b>a_det</b>: o número que a Aula 05 usa como ponto de partida da trinca no cálculo do intervalo.</li>
+      <li><b>Camadas</b> entre o defeito e a sonda, e o que fazer com elas.</li>
+      <li>Teste final: <b>o método alcança o defeito onde ele nasce?</b> Se não, mude o método, não o critério.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span>Refs.: NTSB AAR-19/03 (2019) · MIL-HDBK-1823A (2009) · MIL-HDBK-1783B (2002) · Hellier (2020) · ASM Handbook v.17 (2018) · Georgiou, HSE RR454 (2006) · ISO 9712:2021 · NR-13 (2022).</span>
+    <span>Prof. Leonardo R. R. da Silva, PhD · FEMEC/UFU</span>
+  </footer>
+</div>
+</body>
+</html>
