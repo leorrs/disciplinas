@@ -25,7 +25,7 @@
    ============================================================ */
 /* 6.0.0 (24/12/2026): as 15 aulas no modelo em telas, o capítulo 14 do Chrono Falha, o desafio do semestre em equipes
    (portal, trabalho-final/ e Caderno da Perícia) e a página inicial nova. Subir a versão é o que troca o cache antigo. */
-const VERSAO = "6.8.0";
+const VERSAO = "6.9.0";
 const CACHE = "af-pack-v" + VERSAO;
 
 /* Páginas e código: tudo o que o aluno pode abrir sem rede. O áudio fica de
